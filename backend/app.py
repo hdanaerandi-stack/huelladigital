@@ -37,6 +37,8 @@ import json
 import stripe
 import requests
 
+from decimal import Decimal, ROUND_HALF_UP
+
 from datetime import (
     datetime,
     timedelta
@@ -51,6 +53,8 @@ from twilio.rest import Client
 
 from database import db
 
+from sqlalchemy.exc import IntegrityError
+
 from models import (
     Usuario,
     PasswordReset,
@@ -58,6 +62,7 @@ from models import (
     FotoMascota,
     DatosModuloMascota,
     Membresia,
+    FacturaInterna,
     VinculoVeterinarioMascota,
     ProductoProveedor,
     Pedido,
@@ -66,6 +71,7 @@ from models import (
     VerificacionVeterinario,
     Passkey,
     DispositivoGPS,
+    EventoStripe,
 )
 
 
@@ -170,6 +176,11 @@ STRIPE_PUBLISHABLE_KEY = os.environ.get(
     "STRIPE_PUBLISHABLE_KEY",
     ""
 )
+
+STRIPE_WEBHOOK_SECRET = os.environ.get(
+    "STRIPE_WEBHOOK_SECRET",
+    ""
+).strip()
 
 
 # ============================================================
@@ -321,7 +332,27 @@ google = oauth.register(
 # SEGURIDAD
 # ============================================================
 
-app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY") or os.urandom(32)
+secret_key = os.environ.get("SECRET_KEY", "").strip()
+
+if not secret_key:
+    raise RuntimeError(
+        "Falta SECRET_KEY. Configura una clave estable en el entorno."
+    )
+
+app.config["SECRET_KEY"] = secret_key
+
+def validar_csrf_membresia():
+    token_sesion = session.get("csrf_token")
+    token_solicitud = request.headers.get("X-CSRF-Token", "")
+
+    return (
+        isinstance(token_sesion, str)
+        and isinstance(token_solicitud, str)
+        and bool(token_sesion)
+        and secrets.compare_digest(token_sesion, token_solicitud)
+    )
+
+
 
 # ============================================================
 # BASE DE DATOS SQLITE
@@ -875,6 +906,12 @@ def checkout_config():
     )
 
 
+    csrf_token = session.get("csrf_token")
+
+    if not csrf_token:
+        csrf_token = secrets.token_urlsafe(32)
+        session["csrf_token"] = csrf_token
+
     return jsonify({
 
         "ok":
@@ -884,7 +921,10 @@ def checkout_config():
             stripe_public_key,
 
         "public_url":
-            public_url
+            public_url,
+
+        "csrf_token":
+            csrf_token
 
     }), 200
     # ============================================================
@@ -4038,612 +4078,46 @@ def comprobar_permiso_membresia(funcion):
     methods=["GET"]
 )
 def obtener_membresia():
-
-    usuario_id = session.get(
-        "usuario_id"
-    )
+    usuario_id = session.get("usuario_id")
 
     if not usuario_id:
-
         return jsonify({
             "ok": False,
-            "mensaje": "Debes iniciar sesiÃ³n"
+            "mensaje": "Debes iniciar sesion."
         }), 401
 
-
-    # ========================================================
-    # BUSCAR MEMBRESÃA DIRECTAMENTE EN SQLITE
-    # ========================================================
-
     membresia_db = (
         Membresia.query
-        .filter_by(
-            usuario_id=usuario_id
-        )
+        .filter_by(usuario_id=usuario_id)
         .first()
     )
 
-
     if not membresia_db:
-
-        session.pop(
-            "membresia",
-            None
-        )
-
+        session.pop("membresia", None)
         return jsonify({
             "ok": True,
             "membresia": None
         }), 200
 
-
-    # ========================================================
-    # COMPROBAR VENCIMIENTO
-    # ========================================================
-
     if (
         membresia_db.fecha_expiracion
-        and
-        datetime.now() > membresia_db.fecha_expiracion
+        and datetime.now() > membresia_db.fecha_expiracion
     ):
-
         membresia_db.estado = "Vencida"
-
         db.session.commit()
 
-
-    # ========================================================
-    # PREPARAR RESPUESTA
-    # ========================================================
-
-    membresia = (
-        membresia_db.to_dict()
-    )
-
-    membresia["db_id"] = (
-        membresia_db.id
-    )
-
-    membresia["id"] = (
-        membresia_db.plan_id
-    )
-
-
-    # ========================================================
-    # GUARDAR TAMBIÃ‰N EN LA SESIÃ“N
-    # ========================================================
-
-    session["membresia"] = (
-        membresia
-    )
-
-    session.modified = True
-
-
-    return jsonify({
-        "ok": True,
-        "membresia": membresia
-    }), 200
-
-
-    # ========================================================
-    # COMPROBAR VENCIMIENTO
-    # ========================================================
-
-    try:
-
-        fecha_expiracion = datetime.fromisoformat(
-            membresia["expiry"]
-        )
-
-
-        if datetime.now() > fecha_expiracion:
-
-            membresia["status"] = "Vencida"
-
-            session["membresia"] = membresia
-
-            session.modified = True
-
-    except Exception:
-
-        membresia["status"] = "Vencida"
-
-        session["membresia"] = membresia
-
-        session.modified = True
-
-
-    return jsonify({
-
-        "ok":
-            True,
-
-        "membresia":
-            membresia
-
-    }), 200
-
-
-# ============================================================
-# ACTIVAR MEMBRESÃA
-# MODO SANDBOX DEL PROYECTO
-# ============================================================
-
-
-    # ========================================================
-    # VALIDAR PLAN
-    # ========================================================
-
-    if plan_id not in PLANES_MEMBRESIA:
-
-        return jsonify({
-            "ok": False,
-            "mensaje": "El plan seleccionado no es vÃ¡lido"
-        }), 400
-
-
-    plan = PLANES_MEMBRESIA[
-        plan_id
-    ]
-
-
-    # ========================================================
-    # FECHAS
-    # ========================================================
-
-    inicio = datetime.now()
-
-    expiracion = (
-        inicio
-        +
-        timedelta(
-            days=plan["dias"]
-        )
-    )
-
-
-    # ========================================================
-    # REFERENCIA SANDBOX
-    # ========================================================
-
-    referencia = (
-        "HUE-"
-        +
-        secrets.token_hex(
-            4
-        ).upper()
-    )
-
-
-    # ========================================================
-    # BUSCAR SI EL USUARIO YA TIENE MEMBRESÃA
-    # ========================================================
-
-    membresia_db = (
-        Membresia.query
-        .filter_by(
-            usuario_id=usuario_id
-        )
-        .first()
-    )
-
-
-    # ========================================================
-    # SI NO EXISTE, CREARLA
-    # ========================================================
-
-    if not membresia_db:
-
-        membresia_db = Membresia(
-
-            usuario_id=
-                usuario_id,
-
-            plan_id=
-                plan_id,
-
-            nombre_plan=
-                plan["nombre"],
-
-            precio=
-                plan["precio"],
-
-            moneda=
-                "MXN",
-
-            duracion_dias=
-                plan["dias"],
-
-            max_mascotas=
-                plan["max_mascotas"],
-
-            permisos_json=
-                json.dumps(
-                    plan["permisos"],
-                    ensure_ascii=False
-                ),
-
-            beneficios_json=
-                json.dumps(
-                    [],
-                    ensure_ascii=False
-                ),
-
-            metodo_pago=
-                metodo_pago,
-
-            referencia_pago=
-                referencia,
-
-            estado_pago=
-                "Aprobado",
-
-            estado=
-                "Activa",
-
-            modo=
-                "sandbox",
-
-            fecha_inicio=
-                inicio,
-
-            fecha_expiracion=
-                expiracion
-
-        )
-
-        db.session.add(
-            membresia_db
-        )
-
-
-    # ========================================================
-    # SI YA EXISTE, ACTUALIZARLA
-    # ========================================================
-
-    else:
-
-        membresia_db.plan_id = (
-            plan_id
-        )
-
-        membresia_db.nombre_plan = (
-            plan["nombre"]
-        )
-
-        membresia_db.precio = (
-            plan["precio"]
-        )
-
-        membresia_db.moneda = (
-            "MXN"
-        )
-
-        membresia_db.duracion_dias = (
-            plan["dias"]
-        )
-
-        membresia_db.max_mascotas = (
-            plan["max_mascotas"]
-        )
-
-        membresia_db.permisos_json = (
-            json.dumps(
-                plan["permisos"],
-                ensure_ascii=False
-            )
-        )
-
-        membresia_db.metodo_pago = (
-            metodo_pago
-        )
-
-        membresia_db.referencia_pago = (
-            referencia
-        )
-
-        membresia_db.estado_pago = (
-            "Aprobado"
-        )
-
-        membresia_db.estado = (
-            "Activa"
-        )
-
-        membresia_db.modo = (
-            "sandbox"
-        )
-
-        membresia_db.fecha_inicio = (
-            inicio
-        )
-
-        membresia_db.fecha_expiracion = (
-            expiracion
-        )
-
-
-    # ========================================================
-    # GUARDAR EN SQLITE
-    # ========================================================
-
-    try:
-
-        db.session.commit()
-
-    except Exception as error:
-
-        db.session.rollback()
-
-        print(
-            "ERROR GUARDANDO MEMBRESÃA:",
-            error
-        )
-
-        return jsonify({
-            "ok": False,
-            "mensaje": "No fue posible guardar la membresÃ­a"
-        }), 500
-
-
-    # ========================================================
-    # PREPARAR RESPUESTA PARA EL FRONTEND
-    # ========================================================
-
-    membresia = (
-        membresia_db.to_dict()
-    )
-
-
-    # Guardamos el ID numÃ©rico de SQLite aparte.
-    membresia["db_id"] = (
-        membresia_db.id
-    )
-
-    # El frontend usa "id" para identificar
-    # el plan: basico, esencial, plus, etc.
-    membresia["id"] = (
-        membresia_db.plan_id
-    )
-
-
-    # ========================================================
-    # MANTENER SESIÃ“N COMPATIBLE
-    # ========================================================
-
-    session["membresia"] = (
-        membresia
-    )
-
-    session.modified = True
-
-
-    return jsonify({
-
-        "ok": True,
-
-        "mensaje":
-            "MembresÃ­a activada y guardada correctamente",
-
-        "membresia":
-            membresia
-
-    }), 200
-    # ========================================================
-    # VALIDAR PLAN
-    # ========================================================
-
-    if plan_id not in PLANES_MEMBRESIA:
-
-        return jsonify({
-
-            "ok":
-                False,
-
-            "mensaje":
-                "El plan seleccionado no es vÃ¡lido"
-
-        }), 400
-
-
-    plan = PLANES_MEMBRESIA[
-        plan_id
-    ]
-
-
-    # ========================================================
-    # CALCULAR VIGENCIA DESDE EL SERVIDOR
-    # ========================================================
-
-    inicio = datetime.now()
-
-
-    expiracion = (
-        inicio
-        +
-        timedelta(
-            days=plan["dias"]
-        )
-    )
-
-
-    # ========================================================
-    # REFERENCIA DE PAGO SANDBOX
-    # ========================================================
-
-    referencia = (
-
-        "HUE-"
-
-        +
-
-        secrets.token_hex(
-            4
-        ).upper()
-
-    )
-
-
-    # ========================================================
-    # MEMBRESÃA QUE GUARDARÃ FLASK
-    # ========================================================
-
-    membresia = {
-
-        "id":
-            plan_id,
-
-        "name":
-            plan["nombre"],
-
-        "price":
-            plan["precio"],
-
-        "currency":
-            "MXN",
-
-        "days":
-            plan["dias"],
-
-        "maxPets":
-            plan["max_mascotas"],
-
-        "permissions":
-            plan["permisos"],
-
-        "start":
-            inicio.isoformat(),
-
-        "expiry":
-            expiracion.isoformat(),
-
-        "paymentMethod":
-            metodo_pago,
-
-        "paymentReference":
-            referencia,
-
-        "paymentStatus":
-            "Aprobado",
-
-        "status":
-            "Activa",
-
-        "mode":
-            "sandbox"
-
-    }
-
-
-    # ========================================================
-    # GUARDAR EN SESIÃ“N DEL SERVIDOR
-    # ========================================================
+    membresia = membresia_db.to_dict()
+    membresia["db_id"] = membresia_db.id
+    membresia["id"] = membresia_db.plan_id
 
     session["membresia"] = membresia
-
     session.modified = True
-
-
-    return jsonify({
-
-        "ok":
-            True,
-
-        "mensaje":
-            "MembresÃ­a activada correctamente",
-
-        "membresia":
-            membresia
-
-    }), 200
-
-
-# ============================================================
-# CONSULTAR MEMBRESÃA ACTUAL
-# ============================================================
-
-
-
-    # ========================================================
-    # BUSCAR MEMBRESÃA REAL EN SQLITE
-    # ========================================================
-
-    membresia_db = (
-        Membresia.query
-        .filter_by(
-            usuario_id=usuario_id
-        )
-        .first()
-    )
-
-
-    if not membresia_db:
-
-        session.pop(
-            "membresia",
-            None
-        )
-
-        return jsonify({
-            "ok": True,
-            "membresia": None
-        }), 200
-
-
-    # ========================================================
-    # COMPROBAR VENCIMIENTO
-    # ========================================================
-
-    if (
-        membresia_db.fecha_expiracion
-        and
-        datetime.now() > membresia_db.fecha_expiracion
-    ):
-
-        membresia_db.estado = "Vencida"
-
-        db.session.commit()
-
-
-    # ========================================================
-    # CONVERTIR A RESPUESTA
-    # ========================================================
-
-    membresia = (
-        membresia_db.to_dict()
-    )
-
-    membresia["db_id"] = (
-        membresia_db.id
-    )
-
-    membresia["id"] = (
-        membresia_db.plan_id
-    )
-
-
-    # ========================================================
-    # ACTUALIZAR SESIÃ“N
-    # ========================================================
-
-    session["membresia"] = (
-        membresia
-    )
-
-    session.modified = True
-
 
     return jsonify({
         "ok": True,
         "membresia": membresia
     }), 200
 
-
-# ============================================================
-# ACTIVAR MEMBRESÃA
-# MODO SANDBOX DEL PROYECTO
-# ============================================================
 
 @app.route(
     "/api/membresia/activar",
@@ -4651,297 +4125,722 @@ def obtener_membresia():
 )
 def activar_membresia():
 
-    usuario_id = session.get(
-        "usuario_id"
-    )
+    return jsonify({
+        "ok": False,
+        "mensaje": (
+            "La activación directa está deshabilitada. "
+            "Completa primero el pago seguro de Stripe."
+        )
+    }), 410
+
+
+@app.route(
+    "/api/membresia/crear-intento",
+    methods=["POST"]
+)
+def crear_intento_membresia():
+
+    usuario_id = session.get("usuario_id")
 
     if not usuario_id:
-
         return jsonify({
             "ok": False,
-            "mensaje": "Debes iniciar sesiÃ³n"
+            "mensaje": "Debes iniciar sesión."
         }), 401
 
+    if session.get("rol") != "dueno":
+        return jsonify({
+            "ok": False,
+            "mensaje": "Esta función pertenece al perfil Dueño."
+        }), 403
 
-    datos = (
-        request.get_json(
-            silent=True
-        )
-        or {}
+    if not validar_csrf_membresia():
+        return jsonify({
+            "ok": False,
+            "mensaje": "La sesión de seguridad expiró o el token no es válido. Actualiza la página."
+        }), 403
+
+    secret_key = os.environ.get("STRIPE_SECRET_KEY", "").strip()
+    public_key = os.environ.get("STRIPE_PUBLISHABLE_KEY", "").strip()
+
+    if (
+        not secret_key.startswith("sk_test_")
+        or not public_key.startswith("pk_test_")
+    ):
+        return jsonify({
+            "ok": False,
+            "mensaje": "Stripe no está configurado con claves de prueba."
+        }), 503
+
+    datos = request.get_json(silent=True) or {}
+    plan_id = str(datos.get("plan_id", "")).strip().lower()
+    plan = PLANES_MEMBRESIA.get(plan_id)
+
+    if not plan:
+        return jsonify({
+            "ok": False,
+            "mensaje": "El plan seleccionado no es válido."
+        }), 400
+
+    request_id = str(datos.get("request_id", "")).strip()
+
+    try:
+        request_uuid = uuid.UUID(request_id)
+    except (ValueError, AttributeError, TypeError):
+        return jsonify({
+            "ok": False,
+            "mensaje": "El identificador de solicitud no es válido."
+        }), 400
+
+    if str(request_uuid) != request_id.lower():
+        return jsonify({
+            "ok": False,
+            "mensaje": "El identificador de solicitud no tiene un formato válido."
+        }), 400
+
+    idempotency_key = (
+        f"huella-membresia-{usuario_id}-{request_uuid.hex}"
     )
 
+    total = Decimal(str(plan["precio"])).quantize(Decimal("0.01"))
 
-    plan_id = str(
-        datos.get(
-            "plan_id",
-            ""
+    subtotal = (total / Decimal("1.16")).quantize(
+        Decimal("0.01"),
+        rounding=ROUND_HALF_UP
+    )
+
+    iva = total - subtotal
+    importe_centavos = int(total * 100)
+
+    try:
+        stripe.api_key = secret_key
+
+        intent = stripe.PaymentIntent.create(
+            amount=importe_centavos,
+            currency="mxn",
+            automatic_payment_methods={"enabled": True, "allow_redirects": "never"},
+            description="Membresía Huella Digital: " + plan["nombre"],
+            metadata={
+                "usuario_id": str(usuario_id),
+                "plan_id": plan_id,
+                "purpose": "huella_membresia"
+            },
+            idempotency_key=idempotency_key
         )
-    ).strip().lower()
 
+        return jsonify({
+            "ok": True,
+            "client_secret": intent.client_secret,
+            "payment_intent_id": intent.id,
+            "plan_id": plan_id,
+            "subtotal": str(subtotal),
+            "iva": str(iva),
+            "total": str(total),
+            "moneda": "MXN",
+            "modo": "sandbox"
+        }), 200
 
-    metodo_pago = str(
-        datos.get(
-            "metodo_pago",
-            ""
-        )
-    ).strip()
-
-
-    # ========================================================
-    # VALIDAR PLAN
-    # ========================================================
-
-    if plan_id not in PLANES_MEMBRESIA:
+    except Exception as error:
+        db.session.rollback()
+        print("ERROR CREANDO PAGO DE MEMBRESIA:", error)
 
         return jsonify({
             "ok": False,
-            "mensaje": "El plan seleccionado no es vÃ¡lido"
+            "mensaje": "No fue posible iniciar el pago de prueba."
+        }), 502
+
+
+@app.route(
+    "/api/membresia/confirmar",
+    methods=["POST"]
+)
+def confirmar_pago_membresia():
+
+    usuario_id = session.get("usuario_id")
+
+    if not usuario_id:
+        return jsonify({
+            "ok": False,
+            "mensaje": "Debes iniciar sesión."
+        }), 401
+
+    if session.get("rol") != "dueno":
+        return jsonify({
+            "ok": False,
+            "mensaje": "Esta función pertenece al perfil Dueño."
+        }), 403
+
+    if not validar_csrf_membresia():
+        return jsonify({
+            "ok": False,
+            "mensaje": "La sesión de seguridad expiró o el token no es válido. Actualiza la página."
+        }), 403
+
+    secret_key = os.environ.get("STRIPE_SECRET_KEY", "").strip()
+    public_key = os.environ.get("STRIPE_PUBLISHABLE_KEY", "").strip()
+
+    if (
+        not secret_key.startswith("sk_test_")
+        or not public_key.startswith("pk_test_")
+    ):
+        return jsonify({
+            "ok": False,
+            "mensaje": "La confirmación está limitada al modo de prueba."
+        }), 503
+
+    datos = request.get_json(silent=True) or {}
+    payment_intent_id = str(
+        datos.get("payment_intent_id", "")
+    ).strip()
+
+    if (
+        not payment_intent_id.startswith("pi_")
+        or not payment_intent_id[3:].isalnum()
+    ):
+        return jsonify({
+            "ok": False,
+            "mensaje": "Identificador de pago no válido."
         }), 400
 
+    try:
+        stripe.api_key = secret_key
 
-    plan = PLANES_MEMBRESIA[
-        plan_id
-    ]
+        intent = stripe.PaymentIntent.retrieve(payment_intent_id)
+        metadata = intent.get("metadata") or {}
 
+        if intent.get("livemode") is not False:
+            return jsonify({
+                "ok": False,
+                "mensaje": "El pago no pertenece al entorno de prueba."
+            }), 400
 
-    # ========================================================
-    # FECHAS
-    # ========================================================
+        if intent.get("status") != "succeeded":
+            return jsonify({
+                "ok": False,
+                "estado": intent.get("status"),
+                "mensaje": (
+                    "Stripe todavía no confirma el pago. "
+                    "La membresía no se activó."
+                )
+            }), 409
 
-    inicio = datetime.now()
+        if (
+            str(metadata.get("usuario_id", "")) != str(usuario_id)
+            or metadata.get("purpose") != "huella_membresia"
+        ):
+            return jsonify({
+                "ok": False,
+                "mensaje": "El pago no corresponde a esta cuenta."
+            }), 403
 
-    expiracion = (
-        inicio
-        +
-        timedelta(
-            days=plan["dias"]
+        plan_id = str(metadata.get("plan_id", ""))
+        plan = PLANES_MEMBRESIA.get(plan_id)
+
+        if not plan:
+            return jsonify({
+                "ok": False,
+                "mensaje": "El plan del pago no es válido."
+            }), 400
+
+        total = Decimal(str(plan["precio"])).quantize(
+            Decimal("0.01")
         )
-    )
+        importe_esperado = int(total * 100)
 
+        if (
+            intent.get("currency") != "mxn"
+            or intent.get("amount") != importe_esperado
+            or intent.get("amount_received") != importe_esperado
+        ):
+            return jsonify({
+                "ok": False,
+                "mensaje": "El importe o la moneda no coinciden."
+            }), 400
 
-    # ========================================================
-    # REFERENCIA DE PAGO SANDBOX
-    # ========================================================
+        usuario = db.session.get(Usuario, usuario_id)
 
-    referencia = (
-        "HUE-"
-        +
-        secrets.token_hex(
-            4
-        ).upper()
-    )
+        if not usuario:
+            return jsonify({
+                "ok": False,
+                "mensaje": "No se encontró el usuario."
+            }), 404
 
+        folio = "STRIPE-" + intent.id
 
-    # ========================================================
-    # BUSCAR MEMBRESÃA DEL USUARIO
-    # ========================================================
+        factura_existente = FacturaInterna.query.filter_by(
+            folio=folio
+        ).first()
 
-    membresia_db = (
-        Membresia.query
-        .filter_by(
+        if (
+            factura_existente
+            and factura_existente.usuario_id != usuario_id
+        ):
+            return jsonify({
+                "ok": False,
+                "mensaje": "El folio pertenece a otra cuenta."
+            }), 409
+
+        membresia_db = Membresia.query.filter_by(
             usuario_id=usuario_id
-        )
-        .first()
-    )
+        ).first()
 
-
-    # ========================================================
-    # CREAR MEMBRESÃA
-    # ========================================================
-
-    if not membresia_db:
-
-        membresia_db = Membresia(
-
-            usuario_id=usuario_id,
-
-            plan_id=plan_id,
-
-            nombre_plan=
-                plan["nombre"],
-
-            precio=
-                plan["precio"],
-
-            moneda=
-                "MXN",
-
-            duracion_dias=
-                plan["dias"],
-
-            max_mascotas=
-                plan["max_mascotas"],
-
-            permisos_json=
-                json.dumps(
-                    plan["permisos"],
-                    ensure_ascii=False
-                ),
-
-            beneficios_json=
-                json.dumps(
-                    [],
-                    ensure_ascii=False
-                ),
-
-            metodo_pago=
-                metodo_pago,
-
-            referencia_pago=
-                referencia,
-
-            estado_pago=
-                "Aprobado",
-
-            estado=
-                "Activa",
-
-            modo=
-                "sandbox",
-
-            fecha_inicio=
-                inicio,
-
-            fecha_expiracion=
-                expiracion
-
-        )
-
-        db.session.add(
+        pago_ya_aplicado = bool(
             membresia_db
+            and membresia_db.referencia_pago == intent.id
         )
 
+        pago_anterior_es_mas_reciente = False
+        membresia_no_stripe_vigente = False
 
-    # ========================================================
-    # ACTUALIZAR MEMBRESÃA EXISTENTE
-    # ========================================================
+        if membresia_db and membresia_db.referencia_pago:
+            referencia_actual = (
+                membresia_db.referencia_pago.strip()
+            )
 
-    else:
+            if referencia_actual != intent.id:
+                if referencia_actual.startswith("pi_"):
+                    pago_anterior = stripe.PaymentIntent.retrieve(
+                        referencia_actual
+                    )
 
-        membresia_db.plan_id = (
-            plan_id
+                    pago_anterior_es_mas_reciente = (
+                        int(pago_anterior.get("created") or 0)
+                        >= int(intent.get("created") or 0)
+                    )
+                else:
+                    membresia_no_stripe_vigente = bool(
+                        membresia_db.estado == "Activa"
+                        and membresia_db.fecha_expiracion
+                        and membresia_db.fecha_expiracion > datetime.now()
+                    )
+
+                    pago_anterior_es_mas_reciente = (
+                        membresia_no_stripe_vigente
+                    )
+
+        membresia_actualizada = (
+            not pago_ya_aplicado
+            and not pago_anterior_es_mas_reciente
         )
 
-        membresia_db.nombre_plan = (
-            plan["nombre"]
-        )
+        if membresia_actualizada:
+            inicio = datetime.now()
 
-        membresia_db.precio = (
-            plan["precio"]
-        )
+            if not membresia_db:
+                membresia_db = Membresia(usuario_id=usuario_id)
+                db.session.add(membresia_db)
 
-        membresia_db.moneda = (
-            "MXN"
-        )
-
-        membresia_db.duracion_dias = (
-            plan["dias"]
-        )
-
-        membresia_db.max_mascotas = (
-            plan["max_mascotas"]
-        )
-
-        membresia_db.permisos_json = (
-            json.dumps(
+            membresia_db.plan_id = plan_id
+            membresia_db.nombre_plan = plan["nombre"]
+            membresia_db.precio = float(total)
+            membresia_db.moneda = "MXN"
+            membresia_db.duracion_dias = plan["dias"]
+            membresia_db.max_mascotas = plan["max_mascotas"]
+            membresia_db.permisos_json = json.dumps(
                 plan["permisos"],
                 ensure_ascii=False
             )
-        )
+            membresia_db.beneficios_json = "[]"
+            membresia_db.metodo_pago = "Stripe"
+            membresia_db.referencia_pago = intent.id
+            membresia_db.estado_pago = "Aprobado"
+            membresia_db.estado = "Activa"
+            membresia_db.modo = "sandbox"
+            membresia_db.fecha_inicio = inicio
+            membresia_db.fecha_expiracion = (
+                inicio + timedelta(days=plan["dias"])
+            )
 
-        membresia_db.metodo_pago = (
-            metodo_pago
-        )
+        if not factura_existente:
+            subtotal = (total / Decimal("1.16")).quantize(
+                Decimal("0.01"),
+                rounding=ROUND_HALF_UP
+            )
+            iva = total - subtotal
 
-        membresia_db.referencia_pago = (
-            referencia
-        )
+            factura = FacturaInterna(
+                usuario_id=usuario_id,
+                folio=folio,
+                cliente_nombre=usuario.nombre,
+                concepto="Membresía Huella Digital: " + plan["nombre"],
+                subtotal=subtotal,
+                iva=iva,
+                total=total,
+                estado="Pagada"
+            )
 
-        membresia_db.estado_pago = (
-            "Aprobado"
-        )
-
-        membresia_db.estado = (
-            "Activa"
-        )
-
-        membresia_db.modo = (
-            "sandbox"
-        )
-
-        membresia_db.fecha_inicio = (
-            inicio
-        )
-
-        membresia_db.fecha_expiracion = (
-            expiracion
-        )
-
-
-    # ========================================================
-    # GUARDAR EN SQLITE
-    # ========================================================
-
-    try:
+            db.session.add(factura)
+        else:
+            factura = factura_existente
 
         db.session.commit()
 
-    except Exception as error:
+        membresia = membresia_db.to_dict()
+        session["membresia"] = membresia
+        session.modified = True
 
+        return jsonify({
+            "ok": True,
+            "mensaje": (
+                "El pago ya estaba registrado."
+                if pago_ya_aplicado
+                else (
+                    "El pago se registró; se conservó la membresía vigente."
+                    if pago_anterior_es_mas_reciente
+                    else "Pago verificado y membresía activada."
+                )
+            ),
+            "membership_updated": membresia_actualizada,
+            "membresia": membresia,
+            "factura": factura.to_dict()
+        }), 200
+
+    except IntegrityError as error:
         db.session.rollback()
 
         print(
-            "ERROR GUARDANDO MEMBRESÃA:",
+            "CONFLICTO DE REGISTRO EN PAGO DE MEMBRESIA:",
             error
         )
 
+        # Comprobar si otra solicitud ya registró este mismo pago.
+        if "intent" in locals():
+            factura_existente = FacturaInterna.query.filter_by(
+                folio="STRIPE-" + intent.id
+            ).first()
+
+            membresia_existente = Membresia.query.filter_by(
+                usuario_id=usuario_id
+            ).first()
+
+            if (
+                factura_existente
+                and factura_existente.usuario_id == usuario_id
+                and membresia_existente
+                and membresia_existente.referencia_pago == intent.id
+                and membresia_existente.modo == "sandbox"
+                and membresia_existente.estado_pago == "Aprobado"
+            ):
+                membresia = membresia_existente.to_dict()
+
+                session["membresia"] = membresia
+                session.modified = True
+
+                return jsonify({
+                    "ok": True,
+                    "mensaje": "El pago ya estaba registrado.",
+                    "membresia": membresia,
+                    "factura": factura_existente.to_dict()
+                }), 200
+
         return jsonify({
             "ok": False,
-            "mensaje": "No fue posible guardar la membresÃ­a"
+            "mensaje": (
+                "Se detectó un conflicto al registrar el pago. "
+                "Comprueba el historial antes de volver a intentarlo."
+            )
+        }), 409
+
+    except Exception as error:
+        db.session.rollback()
+        print("ERROR VERIFICANDO PAGO DE MEMBRESIA:", error)
+
+        return jsonify({
+            "ok": False,
+            "mensaje": "No fue posible verificar y registrar el pago."
+        }), 502
+
+
+
+@app.route(
+    "/api/stripe/webhook",
+    methods=["POST"]
+)
+def stripe_webhook():
+
+    secret_key = os.environ.get("STRIPE_SECRET_KEY", "").strip()
+    public_key = os.environ.get("STRIPE_PUBLISHABLE_KEY", "").strip()
+    webhook_secret = STRIPE_WEBHOOK_SECRET.strip()
+
+    if (
+        not secret_key.startswith("sk_test_")
+        or not public_key.startswith("pk_test_")
+        or not webhook_secret.startswith("whsec_")
+    ):
+        return jsonify({
+            "ok": False,
+            "mensaje": "Webhook no configurado para el entorno de prueba."
+        }), 503
+
+    payload = request.get_data(cache=False, as_text=False)
+    signature = request.headers.get("Stripe-Signature", "")
+
+    try:
+        event = stripe.Webhook.construct_event(
+            payload,
+            signature,
+            webhook_secret
+        )
+    except (ValueError, stripe.SignatureVerificationError):
+        return jsonify({
+            "ok": False,
+            "mensaje": "Firma o contenido del webhook no válido."
+        }), 400
+
+    if event.get("livemode") is not False:
+        return jsonify({
+            "ok": False,
+            "mensaje": "Solo se aceptan eventos del entorno de prueba."
+        }), 400
+
+    event_id = str(event.get("id") or "").strip()
+    event_type = str(event.get("type") or "").strip()
+
+    if not event_id:
+        return jsonify({
+            "ok": False,
+            "mensaje": "El evento no contiene un identificador válido."
+        }), 400
+
+    if event_type != "payment_intent.succeeded":
+        return jsonify({
+            "ok": True,
+            "mensaje": "Evento recibido; no requiere activar membresía."
+        }), 200
+
+    event_object = (event.get("data") or {}).get("object") or {}
+    payment_intent_id = str(event_object.get("id") or "").strip()
+
+    if (
+        not payment_intent_id.startswith("pi_")
+        or not payment_intent_id[3:].isalnum()
+    ):
+        return jsonify({
+            "ok": False,
+            "mensaje": "PaymentIntent no válido."
+        }), 400
+
+    try:
+        stripe.api_key = secret_key
+        intent = stripe.PaymentIntent.retrieve(payment_intent_id)
+        metadata = intent.get("metadata") or {}
+
+        if (
+            intent.get("livemode") is not False
+            or intent.get("status") != "succeeded"
+            or metadata.get("purpose") != "huella_membresia"
+        ):
+            return jsonify({
+                "ok": False,
+                "mensaje": "El pago no cumple las condiciones de verificación."
+            }), 400
+
+        try:
+            usuario_id = int(metadata.get("usuario_id", ""))
+        except (ValueError, TypeError):
+            return jsonify({
+                "ok": False,
+                "mensaje": "El usuario del pago no es válido."
+            }), 400
+
+        plan_id = str(metadata.get("plan_id") or "")
+        plan = PLANES_MEMBRESIA.get(plan_id)
+
+        if not plan:
+            return jsonify({
+                "ok": False,
+                "mensaje": "El plan del pago no es válido."
+            }), 400
+
+        total = Decimal(str(plan["precio"])).quantize(
+            Decimal("0.01")
+        )
+        importe_esperado = int(total * 100)
+
+        if (
+            intent.get("currency") != "mxn"
+            or intent.get("amount") != importe_esperado
+            or intent.get("amount_received") != importe_esperado
+        ):
+            return jsonify({
+                "ok": False,
+                "mensaje": "El importe o la moneda no coinciden."
+            }), 400
+
+        usuario = db.session.get(Usuario, usuario_id)
+
+        if not usuario:
+            return jsonify({
+                "ok": False,
+                "mensaje": "No se encontró el usuario del pago."
+            }), 404
+
+        evento_existente = EventoStripe.query.filter_by(
+            stripe_event_id=event_id
+        ).first()
+
+        if evento_existente and evento_existente.estado == "Procesado":
+            return jsonify({
+                "ok": True,
+                "mensaje": "El evento ya estaba procesado."
+            }), 200
+
+        folio = "STRIPE-" + intent.id
+        factura_existente = FacturaInterna.query.filter_by(
+            folio=folio
+        ).first()
+
+        if (
+            factura_existente
+            and factura_existente.usuario_id != usuario_id
+        ):
+            return jsonify({
+                "ok": False,
+                "mensaje": "El folio pertenece a otra cuenta."
+            }), 409
+
+        membresia_db = Membresia.query.filter_by(
+            usuario_id=usuario_id
+        ).first()
+
+        pago_ya_aplicado = bool(
+            membresia_db
+            and membresia_db.referencia_pago == intent.id
+        )
+
+        pago_anterior_es_mas_reciente = False
+        membresia_no_stripe_vigente = False
+
+        if membresia_db and membresia_db.referencia_pago:
+            referencia_actual = (
+                membresia_db.referencia_pago.strip()
+            )
+
+            if referencia_actual != intent.id:
+                if referencia_actual.startswith("pi_"):
+                    pago_anterior = stripe.PaymentIntent.retrieve(
+                        referencia_actual
+                    )
+
+                    pago_anterior_es_mas_reciente = (
+                        int(pago_anterior.get("created") or 0)
+                        >= int(intent.get("created") or 0)
+                    )
+                else:
+                    membresia_no_stripe_vigente = bool(
+                        membresia_db.estado == "Activa"
+                        and membresia_db.fecha_expiracion
+                        and membresia_db.fecha_expiracion > datetime.now()
+                    )
+
+                    pago_anterior_es_mas_reciente = (
+                        membresia_no_stripe_vigente
+                    )
+
+        membresia_actualizada = (
+            not pago_ya_aplicado
+            and not pago_anterior_es_mas_reciente
+        )
+
+        if membresia_actualizada:
+            inicio = datetime.now()
+
+            if not membresia_db:
+                membresia_db = Membresia(usuario_id=usuario_id)
+                db.session.add(membresia_db)
+
+            membresia_db.plan_id = plan_id
+            membresia_db.nombre_plan = plan["nombre"]
+            membresia_db.precio = float(total)
+            membresia_db.moneda = "MXN"
+            membresia_db.duracion_dias = plan["dias"]
+            membresia_db.max_mascotas = plan["max_mascotas"]
+            membresia_db.permisos_json = json.dumps(
+                plan["permisos"],
+                ensure_ascii=False
+            )
+            membresia_db.beneficios_json = "[]"
+            membresia_db.metodo_pago = "Stripe"
+            membresia_db.referencia_pago = intent.id
+            membresia_db.estado_pago = "Aprobado"
+            membresia_db.estado = "Activa"
+            membresia_db.modo = "sandbox"
+            membresia_db.fecha_inicio = inicio
+            membresia_db.fecha_expiracion = (
+                inicio + timedelta(days=plan["dias"])
+            )
+
+        if not factura_existente:
+            subtotal = (total / Decimal("1.16")).quantize(
+                Decimal("0.01"),
+                rounding=ROUND_HALF_UP
+            )
+            iva = total - subtotal
+
+            factura = FacturaInterna(
+                usuario_id=usuario_id,
+                folio=folio,
+                cliente_nombre=usuario.nombre,
+                concepto="Membresía Huella Digital: " + plan["nombre"],
+                subtotal=subtotal,
+                iva=iva,
+                total=total,
+                estado="Pagada"
+            )
+            db.session.add(factura)
+
+        if not evento_existente:
+            evento_existente = EventoStripe(
+                stripe_event_id=event_id,
+                tipo_evento=event_type,
+                payment_intent_id=intent.id,
+                estado="Pendiente",
+                intentos=0
+            )
+            db.session.add(evento_existente)
+
+        evento_existente.intentos = (
+            (evento_existente.intentos or 0) + 1
+        )
+        evento_existente.estado = "Procesado"
+        evento_existente.ultimo_error = None
+        evento_existente.procesado_en = datetime.utcnow()
+
+        db.session.commit()
+
+        return jsonify({
+            "ok": True,
+            "mensaje": "Webhook procesado correctamente."
+        }), 200
+
+    except IntegrityError:
+        db.session.rollback()
+
+        evento_existente = EventoStripe.query.filter_by(
+            stripe_event_id=event_id
+        ).first()
+
+        if evento_existente and evento_existente.estado == "Procesado":
+            return jsonify({
+                "ok": True,
+                "mensaje": "El evento ya estaba procesado."
+            }), 200
+
+        return jsonify({
+            "ok": False,
+            "mensaje": "Conflicto al registrar el evento; Stripe puede reintentarlo."
+        }), 500
+
+    except Exception as error:
+        db.session.rollback()
+        print("ERROR PROCESANDO WEBHOOK STRIPE:", type(error).__name__)
+
+        return jsonify({
+            "ok": False,
+            "mensaje": "No fue posible procesar el evento; Stripe puede reintentarlo."
         }), 500
 
 
-    # ========================================================
-    # PREPARAR RESPUESTA
-    # ========================================================
-
-    membresia = (
-        membresia_db.to_dict()
-    )
-
-    membresia["db_id"] = (
-        membresia_db.id
-    )
-
-    membresia["id"] = (
-        membresia_db.plan_id
-    )
-
-
-    # ========================================================
-    # GUARDAR TAMBIÃ‰N EN SESIÃ“N
-    # ========================================================
-
-    session["membresia"] = (
-        membresia
-    )
-
-    session.modified = True
-
-
-    return jsonify({
-
-        "ok": True,
-
-        "mensaje":
-            "MembresÃ­a activada y guardada correctamente",
-
-        "membresia":
-            membresia
-
-    }), 200
-
-# ============================================================
 # MASCOTAS - DATOS REALES EN BASE DE DATOS
 # ============================================================
 

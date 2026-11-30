@@ -1477,6 +1477,85 @@ class FacturaInterna(db.Model):
 
 
 # ============================================================
+# EVENTOS STRIPE - WEBHOOK E IDEMPOTENCIA
+# ============================================================
+
+class EventoStripe(db.Model):
+
+    __tablename__ = "eventos_stripe"
+
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    stripe_event_id = db.Column(
+        db.String(255),
+        unique=True,
+        nullable=False
+    )
+
+    tipo_evento = db.Column(
+        db.String(100),
+        nullable=False
+    )
+
+    payment_intent_id = db.Column(
+        db.String(120),
+        nullable=True,
+        index=True
+    )
+
+    estado = db.Column(
+        db.String(20),
+        nullable=False,
+        default="Pendiente"
+    )
+
+    intentos = db.Column(
+        db.Integer,
+        nullable=False,
+        default=0
+    )
+
+    ultimo_error = db.Column(
+        db.String(500),
+        nullable=True
+    )
+
+    recibido_en = db.Column(
+        db.DateTime,
+        nullable=False,
+        default=datetime.utcnow
+    )
+
+    procesado_en = db.Column(
+        db.DateTime,
+        nullable=True
+    )
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "stripe_event_id": self.stripe_event_id,
+            "tipo_evento": self.tipo_evento,
+            "payment_intent_id": self.payment_intent_id,
+            "estado": self.estado,
+            "intentos": self.intentos,
+            "ultimo_error": self.ultimo_error,
+            "recibido_en": (
+                self.recibido_en.isoformat()
+                if self.recibido_en else None
+            ),
+            "procesado_en": (
+                self.procesado_en.isoformat()
+                if self.procesado_en else None
+            )
+        }
+
+
+
+# ============================================================
 # MODULO DE REDES SOCIALES - CUENTAS
 # ============================================================
 

@@ -1333,6 +1333,8 @@ button{
 
 </style>
 
+    <script src="https://js.stripe.com/v3/"></script>
+
 </head>
 
 
@@ -1879,41 +1881,14 @@ button{
 
         <div class="field">
 
-
-            <label for="payment">
-
-                MÉTODO DE PAGO
-
+            <label>
+                PAGO SEGURO
             </label>
 
-
-            <select
-                id="payment"
-                onchange="updatePaymentInfo()"
-            >
-
-                <option value="credito">
-                    Tarjeta de crédito
-                </option>
-
-                <option value="debito">
-                    Tarjeta de débito
-                </option>
-
-                <option value="paypal">
-                    PayPal
-                </option>
-
-                <option value="google_pay">
-                    Google Pay
-                </option>
-
-                <option value="apple_pay">
-                    Apple Pay
-                </option>
-
-            </select>
-
+            <div
+                id="payment-element"
+                style="padding:14px; border:1px solid #dfe7e9; border-radius:12px; background:#fff;"
+            ></div>
 
         </div>
 
@@ -1921,7 +1896,10 @@ button{
         <div
             class="payment-detail"
             id="paymentDetail"
-        ></div>
+        >
+            El precio mostrado incluye IVA del 16 %.
+            El pago se procesa mediante Stripe en entorno de pruebas.
+        </div>
 
 
         <div
@@ -2448,6 +2426,19 @@ const MEMBERSHIP_KEY =
     "huella_membresia";
 
 
+let stripeInstance = null;
+let stripeElements = null;
+let stripePaymentElement = null;
+
+let currentPaymentIntentId = null;
+let currentClientSecret = null;
+let currentStripePlanId = null;
+let csrfToken = null;
+let currentPaymentRequestId = null;
+
+let paymentSetupVersion = 0;
+
+
 /* ============================================================
    INICIO
 ============================================================ */
@@ -2533,7 +2524,7 @@ async function cargarMembresiaServidor(){
 
                 plan =>
                     plan.id ===
-                    serverMembership.id
+                    serverMembership.plan_id
 
             );
 
@@ -2554,7 +2545,11 @@ async function cargarMembresiaServidor(){
                         serverMembership.features
                         ||
                         []
-                    )
+                    ),
+
+            paymentMethodName:
+                serverMembership.paymentMethod ||
+                "No registrado"
 
         };
 
@@ -2620,6 +2615,167 @@ async function cargarMembresiaServidor(){
    INICIO
 ============================================================ */
 
+async function recuperarPagoStripe(){
+
+    const url = new URL(window.location.href);
+
+    const paymentIntentId =
+        url.searchParams.get("payment_intent");
+
+    const parametrosStripe = [
+        "payment_intent",
+        "payment_intent_client_secret",
+        "redirect_status"
+    ];
+
+    const hayParametrosStripe =
+        parametrosStripe.some(
+            parametro => url.searchParams.has(parametro)
+        );
+
+    if(!hayParametrosStripe){
+        return;
+    }
+
+    // Retirar datos sensibles y conservar el identificador para reintentar.
+    url.searchParams.delete("payment_intent_client_secret");
+    url.searchParams.delete("redirect_status");
+
+    window.history.replaceState(
+        {},
+        document.title,
+        url.pathname + url.search + url.hash
+    );
+
+    if(
+        !paymentIntentId ||
+        !/^pi_[a-zA-Z0-9]+$/.test(paymentIntentId)
+    ){
+        alert(
+            "Stripe regresó sin un identificador de pago válido."
+        );
+        return;
+    }
+
+    try{
+
+        const configResponse = await fetch(
+            "/api/checkout/config",
+            {
+                method: "GET",
+                credentials: "same-origin"
+            }
+        );
+
+        const config = await configResponse.json();
+
+        if(
+            !configResponse.ok ||
+            !config.ok ||
+            !config.csrf_token ||
+            !config.stripe_publishable_key ||
+            !config.stripe_publishable_key.startsWith("pk_test_")
+        ){
+            throw new Error(
+                "No se pudo validar la configuración de prueba de Stripe."
+            );
+        }
+
+        csrfToken = config.csrf_token;
+
+        const response = await fetch(
+            "/api/membresia/confirmar",
+            {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRF-Token": csrfToken
+                },
+                body: JSON.stringify({
+                    payment_intent_id: paymentIntentId
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if(
+            !response.ok ||
+            !data.ok ||
+            !data.membresia ||
+            !data.factura
+        ){
+            throw new Error(
+                data.mensaje ||
+                "El servidor no pudo verificar el pago."
+            );
+        }
+
+        const cleanUrl = new URL(window.location.href);
+        cleanUrl.searchParams.delete("payment_intent");
+
+        window.history.replaceState(
+            {},
+            document.title,
+            cleanUrl.pathname + cleanUrl.search + cleanUrl.hash
+        );
+
+        const membership =
+            await cargarMembresiaServidor();
+
+        if(!membership){
+            throw new Error(
+                "El pago fue verificado, pero no se pudo cargar la membresía."
+            );
+        }
+
+        renderCurrent();
+        renderPlans();
+
+        showReceipt(
+            membership,
+            data.factura
+        );
+
+        if(data.membership_updated === false){
+
+            alert(
+                (data.mensaje || "El pago fue registrado.") +
+                "\nMembresía vigente: " +
+                membership.name
+            );
+
+        }
+        else{
+
+            alert(
+                "Pago de prueba aprobado y verificado por el servidor.\n\n" +
+                membership.name +
+                " quedó activado correctamente."
+            );
+
+        }
+
+    }
+    catch(error){
+
+        console.error(
+            "Error recuperando pago de Stripe:",
+            error
+        );
+
+        alert(
+            "No fue posible recuperar y verificar el pago. " +
+            "Consulta el estado de la membresía antes de intentar otro pago.\n\n" +
+            (error.message || "")
+        );
+
+    }
+
+}
+
+
 document.addEventListener(
 
     "DOMContentLoaded",
@@ -2628,11 +2784,11 @@ document.addEventListener(
 
         await cargarMembresiaServidor();
 
+        await recuperarPagoStripe();
+
         renderPlans();
 
         renderCurrent();
-
-        updatePaymentInfo();
 
     }
 
@@ -2831,6 +2987,7 @@ function selectPlan(
 
     }
 
+    currentPaymentRequestId = crypto.randomUUID();
 
     document.getElementById(
         "modalTitle"
@@ -2906,68 +3063,207 @@ function selectPlan(
 
 function closeModal(){
 
+    // Invalidar cualquier inicializacion pendiente de Stripe.
+    paymentSetupVersion++;
+
     document.getElementById(
         "modal"
-    )
-    .classList.remove(
-        "active"
-    );
-
+    ).classList.remove("active");
 
     document.getElementById(
         "paymentLoading"
-    )
-    .classList.remove(
-        "show"
-    );
-
+    ).classList.remove("show");
 
     document.getElementById(
         "confirmButton"
-    ).disabled =
-        false;
+    ).disabled = true;
+
+    // Desmontar y limpiar el formulario de pago.
+    if(stripePaymentElement){
+        stripePaymentElement.unmount();
+    }
+
+    stripePaymentElement = null;
+    stripeElements = null;
+    stripeInstance = null;
+
+    currentPaymentIntentId = null;
+    currentClientSecret = null;
+    currentStripePlanId = null;
+    currentPaymentRequestId = null;
 
 }
 
 
 /* ============================================================
-   INFORMACIÓN MÉTODO DE PAGO
+   PREPARAR PAGO SEGURO CON STRIPE
 ============================================================ */
 
-function updatePaymentInfo(){
+async function updatePaymentInfo(){
 
-    const payment =
-        document.getElementById(
-            "payment"
-        ).value;
+    const button =
+        document.getElementById("confirmButton");
 
+    const loading =
+        document.getElementById("paymentLoading");
 
-    const messages = {
+    const detail =
+        document.getElementById("paymentDetail");
 
-        credito:
-            "Tarjeta de crédito seleccionada. En producción se abrirá un checkout seguro del proveedor de pagos; Huella no debe almacenar el número de tarjeta ni el CVV.",
+    const setupVersion =
+        ++paymentSetupVersion;
 
-        debito:
-            "Tarjeta de débito seleccionada. En producción el pago se procesa mediante un proveedor seguro externo.",
+    button.disabled = true;
 
-        paypal:
-            "PayPal seleccionado. En una integración real se redirige al usuario a PayPal para autorizar el pago.",
+    loading.textContent =
+        "Preparando formulario seguro de pago...";
 
-        google_pay:
-            "Google Pay seleccionado. La disponibilidad real depende del dispositivo, navegador y proveedor de pagos configurado.",
+    loading.classList.add("show");
 
-        apple_pay:
-            "Apple Pay seleccionado. La disponibilidad real depende del dispositivo, navegador y configuración del comercio."
+    detail.textContent =
+        "Conectando con Stripe en entorno de pruebas...";
 
-    };
+    try{
 
+        if(!selectedPlan){
+            throw new Error("Selecciona un plan válido.");
+        }
 
-    document.getElementById(
-        "paymentDetail"
-    ).textContent =
+        if(typeof Stripe !== "function"){
+            throw new Error("No se pudo cargar Stripe.js.");
+        }
 
-        messages[payment] ||
-        "";
+        if(stripePaymentElement){
+            stripePaymentElement.unmount();
+            stripePaymentElement = null;
+        }
+
+        stripeElements = null;
+        stripeInstance = null;
+        currentPaymentIntentId = null;
+        currentClientSecret = null;
+        currentStripePlanId = null;
+
+        const configResponse = await fetch(
+            "/api/checkout/config",
+            {
+                method: "GET",
+                credentials: "same-origin"
+            }
+        );
+
+        const config = await configResponse.json();
+
+        if(
+            !configResponse.ok ||
+            !config.ok ||
+            !config.stripe_publishable_key ||
+            !config.stripe_publishable_key.startsWith("pk_test_") ||
+            !config.csrf_token
+        ){
+            throw new Error(
+                "Stripe no está configurado con una clave pública de prueba."
+            );
+        }
+
+        if(setupVersion !== paymentSetupVersion){
+            return;
+        }
+
+        csrfToken = config.csrf_token;
+
+        const intentResponse = await fetch(
+            "/api/membresia/crear-intento",
+            {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRF-Token": csrfToken
+                },
+                body: JSON.stringify({
+                    plan_id: selectedPlan.id,
+                    request_id: currentPaymentRequestId
+                })
+            }
+        );
+
+        const intentData = await intentResponse.json();
+
+        if(
+            !intentResponse.ok ||
+            !intentData.ok ||
+            !intentData.client_secret ||
+            !intentData.payment_intent_id ||
+            intentData.plan_id !== selectedPlan.id ||
+            intentData.modo !== "sandbox"
+        ){
+            throw new Error(
+                intentData.mensaje ||
+                "No fue posible preparar el pago."
+            );
+        }
+
+        if(setupVersion !== paymentSetupVersion){
+            return;
+        }
+
+        stripeInstance = Stripe(
+            config.stripe_publishable_key
+        );
+
+        stripeElements = stripeInstance.elements({
+            clientSecret: intentData.client_secret
+        });
+
+        stripePaymentElement =
+            stripeElements.create("payment");
+
+        stripePaymentElement.mount(
+            "#payment-element"
+        );
+
+        currentPaymentIntentId =
+            intentData.payment_intent_id;
+
+        currentClientSecret =
+            intentData.client_secret;
+
+        currentStripePlanId =
+            intentData.plan_id;
+
+        detail.textContent =
+            "Formulario seguro preparado. El total del plan ya incluye IVA del 16 %. " +
+            "Utiliza únicamente los datos de prueba de Stripe.";
+
+        button.disabled = false;
+
+    }
+    catch(error){
+
+        console.error(
+            "Error preparando Stripe:",
+            error
+        );
+
+        if(setupVersion === paymentSetupVersion){
+
+            detail.textContent =
+                error.message ||
+                "No fue posible preparar el formulario de pago.";
+
+            button.disabled = true;
+
+        }
+
+    }
+    finally{
+
+        if(setupVersion === paymentSetupVersion){
+            loading.classList.remove("show");
+        }
+
+    }
 
 }
 
@@ -2976,169 +3272,157 @@ function updatePaymentInfo(){
    CONFIRMAR PAGO SANDBOX
 ============================================================ */
 
+
+
 async function confirmPlan(){
 
     if(!selectedPlan){
-
         return;
-
     }
 
+    if(
+        !stripeInstance ||
+        !stripeElements ||
+        !stripePaymentElement ||
+        !currentPaymentIntentId ||
+        currentStripePlanId !== selectedPlan.id
+    ){
 
-    const payment =
-        document.getElementById(
-            "payment"
-        ).value;
+        alert(
+            "El formulario de pago todavía no está listo. Espera un momento."
+        );
 
+        return;
+    }
+
+    const confirmationSetupVersion =
+        paymentSetupVersion;
 
     const button =
-        document.getElementById(
-            "confirmButton"
-        );
-
+        document.getElementById("confirmButton");
 
     const loading =
-        document.getElementById(
-            "paymentLoading"
-        );
+        document.getElementById("paymentLoading");
 
-
-    button.disabled =
-        true;
-
-
-    loading.classList.add(
-        "show"
-    );
-
+    button.disabled = true;
 
     loading.textContent =
-        "Procesando pago de prueba...";
+        "Confirmando el pago con Stripe...";
 
+    loading.classList.add("show");
 
     try{
 
-        /* =====================================================
-           ENVIAR PLAN AL BACKEND FLASK
-        ===================================================== */
+        const result =
+            await stripeInstance.confirmPayment({
 
-        const response =
-            await fetch(
+                elements: stripeElements,
 
-                "/api/membresia/activar",
+                confirmParams: {
+                    return_url: window.location.href
+                },
 
-                {
+                redirect: "if_required"
 
-                    method:
-                        "POST",
+            });
 
-                    credentials:
-                        "same-origin",
-
-                    headers:{
-
-                        "Content-Type":
-                            "application/json"
-
-                    },
-
-                    body:
-                        JSON.stringify({
-
-                            plan_id:
-                                selectedPlan.id,
-
-                            metodo_pago:
-                                payment
-
-                        })
-
-                }
-
-            );
-
-
-        const data =
-            await response.json();
-
-
-        if(
-            !response.ok
-            ||
-            data.ok === false
-        ){
+        if(result.error){
 
             throw new Error(
-
-                data.mensaje
-                ||
-                "No fue posible activar la membresía."
-
+                result.error.message ||
+                "Stripe no pudo completar el pago."
             );
 
         }
 
+        const paymentIntent =
+            result.paymentIntent;
 
-        /* =====================================================
-           MEMBRESÍA DEVUELTA POR FLASK
-        ===================================================== */
+        if(
+            !paymentIntent ||
+            paymentIntent.status !== "succeeded"
+        ){
+
+            throw new Error(
+                "Stripe todavía no confirma el pago. " +
+                "La membresía no se activó."
+            );
+
+        }
+
+        loading.textContent =
+            "Pago recibido. Verificando el comprobante con Huella...";
+
+        const response = await fetch(
+            "/api/membresia/confirmar",
+            {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRF-Token": csrfToken
+                },
+                body: JSON.stringify({
+                    payment_intent_id: paymentIntent.id
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if(
+            !response.ok ||
+            !data.ok ||
+            !data.membresia ||
+            !data.factura
+        ){
+
+            throw new Error(
+                data.mensaje ||
+                "El servidor no pudo verificar el pago."
+            );
+
+        }
 
         const serverMembership =
             data.membresia;
 
-
-        if(!serverMembership){
-
-            throw new Error(
-                "El servidor no devolvió la membresía."
+        const localPlan =
+            plans.find(
+                plan =>
+                    plan.id === serverMembership.plan_id
             );
-
-        }
-
-
-        /* =====================================================
-           AGREGAR DATOS VISUALES DEL PLAN
-        ===================================================== */
 
         const membership = {
 
             ...serverMembership,
 
             duration:
-                selectedPlan.duration,
+                localPlan
+                    ? localPlan.duration
+                    : "",
 
             features:
-                [
-                    ...selectedPlan.features
-                ],
+                localPlan
+                    ? [...localPlan.features]
+                    : (serverMembership.features || []),
 
             paymentMethodName:
-                getPaymentName(
-                    payment
-                )
+                serverMembership.paymentMethod ||
+                "Stripe (entorno de prueba)"
 
         };
 
-
-        /* =====================================================
-           GUARDAR COPIA LOCAL PARA LA INTERFAZ
-        ===================================================== */
+        const invoice =
+            data.factura;
 
         localStorage.setItem(
-
             MEMBERSHIP_KEY,
-
-            JSON.stringify(
-                membership
-            )
-
+            JSON.stringify(membership)
         );
 
-
         localStorage.setItem(
-
             "huella_permisos_membresia",
-
             JSON.stringify({
 
                 plan:
@@ -3154,71 +3438,63 @@ async function confirmPlan(){
                     membership.permissions
 
             })
-
         );
-
-
-        /* =====================================================
-           CERRAR Y ACTUALIZAR
-        ===================================================== */
 
         closeModal();
 
-
         renderCurrent();
-
 
         renderPlans();
 
-
         showReceipt(
-            membership
+            membership,
+            invoice
         );
 
+        if(data.membership_updated === false){
 
-        alert(
+            alert(
+                (data.mensaje || "El pago fue registrado.") +
+                "\\nMembresía vigente: " +
+                membership.name
+            );
 
-            "Pago de prueba aprobado.\n\n"
+        }
+        else{
 
-            +
+            alert(
+                (data.mensaje || "Pago de prueba verificado.") +
+                "\\n\\n" +
+                membership.name +
+                " es la membresía vigente."
+            );
 
-            membership.name
-
-            +
-
-            " quedó activado correctamente."
-
-        );
+        }
 
     }
     catch(error){
 
         console.error(
-            "Error activando membresía:",
+            "Error confirmando membresía:",
             error
         );
 
-
         alert(
-
-            error.message
-
-            ||
-
-            "No fue posible activar la membresía."
-
+            error.message ||
+            "No fue posible confirmar el pago."
         );
 
     }
     finally{
 
-        button.disabled =
-            false;
+        if(
+            confirmationSetupVersion === paymentSetupVersion
+        ){
+            button.disabled =
+                !stripePaymentElement;
 
-
-        loading.classList.remove(
-            "show"
-        );
+            loading.classList.remove("show");
+        }
 
     }
 
@@ -3228,6 +3504,8 @@ async function confirmPlan(){
 /* ============================================================
    MOSTRAR PLAN ACTUAL
 ============================================================ */
+
+
 
 function renderCurrent(){
 
@@ -3445,86 +3723,57 @@ function getMembership(){
 
 
 /* ============================================================
-   MOSTRAR RECIBO
+   MOSTRAR RECIBO CON DESGLOSE DE IVA
 ============================================================ */
 
 function showReceipt(
-    membership
+    membership,
+    invoice
 ){
 
     const receipt =
-        document.getElementById(
-            "receipt"
+        document.getElementById("receipt");
+
+    const receiptText =
+        document.getElementById("receiptText");
+
+    receiptText.style.whiteSpace =
+        "pre-line";
+
+    receiptText.textContent =
+
+        "Concepto: " +
+        (invoice.concepto || membership.name) +
+
+        "\nFolio: " +
+        invoice.folio +
+
+        "\nMétodo de pago: Stripe" +
+
+        "\nSubtotal: $" +
+        invoice.subtotal +
+        " MXN" +
+
+        "\nIVA (16 %): $" +
+        invoice.iva +
+        " MXN" +
+
+        "\nTotal pagado: $" +
+        invoice.total +
+        " MXN" +
+
+        "\nEstado: " +
+        invoice.estado +
+
+        "\nReferencia de pago: " +
+        (
+            invoice.folio &&
+            invoice.folio.startsWith("STRIPE-")
+                ? invoice.folio.slice("STRIPE-".length)
+                : (membership.paymentReference || "No disponible")
         );
 
-
-    document.getElementById(
-        "receiptText"
-    ).innerHTML =
-
-        `
-            Plan:
-            <strong>
-                ${membership.name}
-            </strong>
-
-            ·
-
-            Método:
-            <strong>
-                ${membership.paymentMethodName}
-            </strong>
-
-            ·
-
-            Referencia:
-            <strong>
-                ${membership.paymentReference}
-            </strong>
-
-            ·
-
-            Total:
-            <strong>
-                $${membership.price} MXN
-            </strong>
-        `;
-
-
-    receipt.classList.add(
-        "show"
-    );
-
-}
-
-
-/* ============================================================
-   REFERENCIA DE PAGO
-============================================================ */
-
-function createPaymentReference(){
-
-    return (
-
-        "HUE-"
-
-        +
-
-        Date.now()
-
-        +
-
-        "-"
-
-        +
-
-        Math.floor(
-            Math.random() *
-            9000 +
-            1000
-        )
-
-    );
+    receipt.classList.add("show");
 
 }
 
@@ -3532,6 +3781,8 @@ function createPaymentReference(){
 /* ============================================================
    NOMBRE MÉTODO
 ============================================================ */
+
+
 
 function getPaymentName(
     value
