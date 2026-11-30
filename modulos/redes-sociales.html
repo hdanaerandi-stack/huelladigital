@@ -57,10 +57,42 @@
     <div class="redes-aviso">
         <span class="material-symbols-outlined">info</span>
         <p>
-            Las cuentas y métricas se administran manualmente.
-            Este módulo todavía no se conecta directamente con las plataformas.
+            Conecta tus cuentas profesionales para consultar la información
+            que las plataformas autoricen. Los permisos disponibles y las
+            métricas dependen de cada red social.
         </p>
     </div>
+
+    <section class="redes-panel" id="panelConexionesMeta">
+        <div class="redes-panel-heading">
+            <div>
+                <h2>Conectar redes sociales</h2>
+                <p>
+                    Autoriza tus cuentas para vincularlas de forma segura con Huella.
+                </p>
+            </div>
+        </div>
+
+        <div class="redes-cuenta-acciones">
+            <a class="btn-redes-secundario"
+               href="/api/redes-sociales/oauth/facebook">
+                <span class="material-symbols-outlined">link</span>
+                Conectar Facebook
+            </a>
+
+            <a class="btn-redes-secundario"
+               href="/api/redes-sociales/oauth/instagram">
+                <span class="material-symbols-outlined">photo_camera</span>
+                Conectar Instagram
+            </a>
+        </div>
+
+        <div id="mensajeConexionMeta" role="status" aria-live="polite"></div>
+
+        <div id="listaConexionesMeta" class="redes-cuentas-grid">
+            <p>Cargando conexiones...</p>
+        </div>
+    </section>
 
     <section class="redes-panel">
         <div class="redes-panel-heading">
@@ -178,6 +210,31 @@
                         placeholder="Escribe aquí el contenido de tu publicación..."></textarea>
                 </div>
 
+                <div class="redes-form-group redes-form-full">
+                    <label for="archivosPublicacion">
+                        Imágenes y videos
+                    </label>
+
+                    <input
+                        id="archivosPublicacion"
+                        name="archivos"
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/quicktime,video/webm"
+                        multiple
+                    >
+
+                    <small class="redes-ayuda-archivos">
+                        Hasta 10 archivos. Imágenes: máximo 8 MB cada una.
+                        Videos: máximo 40 MB cada uno.
+                    </small>
+
+                    <div
+                        id="vistaPreviaArchivos"
+                        class="redes-vista-previa"
+                        aria-live="polite"
+                    ></div>
+                </div>
+
             </div>
 
             <div id="mensajePublicacion" class="redes-mensaje"
@@ -226,6 +283,6 @@
 
 </main>
 
-<script src="/assets/redes-sociales.js?v=1"></script>
+<script src="/assets/redes-sociales.js?v=3"></script>
 </body>
 </html>

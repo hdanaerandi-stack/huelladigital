@@ -146,6 +146,44 @@ def crear_factura():
 
 
 # ============================================================
+# ELIMINAR FACTURA INTERNA
+# ============================================================
+
+@facturacion_bp.route("/<int:factura_id>", methods=["DELETE"])
+def eliminar_factura(factura_id):
+
+    usuario_id = obtener_usuario()
+
+    factura = FacturaInterna.query.filter_by(
+        id=factura_id,
+        usuario_id=usuario_id
+    ).first()
+
+    if not factura:
+        return jsonify({
+            "ok": False,
+            "mensaje": "No se encontró el registro."
+        }), 404
+
+    try:
+        db.session.delete(factura)
+        db.session.commit()
+
+    except Exception:
+        db.session.rollback()
+
+        return jsonify({
+            "ok": False,
+            "mensaje": "No fue posible eliminar la factura."
+        }), 500
+
+    return jsonify({
+        "ok": True,
+        "mensaje": "Factura eliminada correctamente."
+    }), 200
+
+
+# ============================================================
 # ACTUALIZAR ESTADO DE FACTURA
 # ============================================================
 

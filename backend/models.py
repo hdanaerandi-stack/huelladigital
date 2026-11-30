@@ -1608,11 +1608,194 @@ class PublicacionSocial(db.Model):
             "creada_en": (
                 self.creada_en.isoformat()
                 if self.creada_en else None
+            ),
+            "archivos": [
+                archivo.to_dict()
+                for archivo in ArchivoPublicacion.query.filter_by(
+                    publicacion_id=self.id,
+                    usuario_id=self.usuario_id
+                ).order_by(ArchivoPublicacion.id).all()
+            ]
+        }
+
+
+class ArchivoPublicacion(db.Model):
+
+    __tablename__ = "archivos_publicaciones_sociales"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    publicacion_id = db.Column(
+        db.Integer,
+        db.ForeignKey("publicaciones_sociales.id"),
+        nullable=False,
+        index=True
+    )
+
+    usuario_id = db.Column(
+        db.Integer,
+        db.ForeignKey("usuarios.id"),
+        nullable=False,
+        index=True
+    )
+
+    nombre_archivo = db.Column(
+        db.String(255),
+        nullable=False
+    )
+
+    nombre_original = db.Column(
+        db.String(255),
+        nullable=False
+    )
+
+    ruta_relativa = db.Column(
+        db.String(500),
+        nullable=False
+    )
+
+    tipo_mime = db.Column(
+        db.String(100),
+        nullable=False
+    )
+
+    tipo = db.Column(
+        db.String(20),
+        nullable=False
+    )
+
+    creado_en = db.Column(
+        db.DateTime,
+        nullable=False,
+        default=datetime.utcnow
+    )
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "nombre_original": self.nombre_original,
+            "tipo_mime": self.tipo_mime,
+            "tipo": self.tipo,
+            "url": (
+                f"/api/redes-sociales/publicaciones/"
+                f"{self.publicacion_id}/archivos/{self.id}"
+            ),
+            "creado_en": (
+                self.creado_en.isoformat()
+                if self.creado_en else None
             )
         }
 
 
 # ============================================================
+
+# ============================================================
+# CONEXIONES REALES CON PLATAFORMAS DE REDES SOCIALES
+# ============================================================
+
+class ConexionSocial(db.Model):
+
+    __tablename__ = "conexiones_sociales"
+
+    __table_args__ = (
+        db.UniqueConstraint(
+            "usuario_id",
+            "plataforma",
+            "cuenta_externa_id",
+            name="uq_conexion_social_usuario_plataforma"
+        ),
+    )
+
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    usuario_id = db.Column(
+        db.Integer,
+        db.ForeignKey("usuarios.id"),
+        nullable=False,
+        index=True
+    )
+
+    plataforma = db.Column(
+        db.String(30),
+        nullable=False
+    )
+
+    cuenta_externa_id = db.Column(
+        db.String(150),
+        nullable=False
+    )
+
+    nombre_cuenta = db.Column(
+        db.String(180),
+        nullable=False
+    )
+
+    nombre_usuario = db.Column(
+        db.String(150),
+        nullable=True
+    )
+
+    token_cifrado = db.Column(
+        db.Text,
+        nullable=False
+    )
+
+    token_expira_en = db.Column(
+        db.DateTime,
+        nullable=True
+    )
+
+    metadatos = db.Column(
+        db.Text,
+        nullable=True
+    )
+
+    estado_conexion = db.Column(
+        db.String(30),
+        nullable=False,
+        default="Conectada"
+    )
+
+    conectada_en = db.Column(
+        db.DateTime,
+        nullable=False,
+        default=datetime.utcnow
+    )
+
+    actualizada_en = db.Column(
+        db.DateTime,
+        nullable=False,
+        default=datetime.utcnow,
+        onupdate=datetime.utcnow
+    )
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "usuario_id": self.usuario_id,
+            "plataforma": self.plataforma,
+            "cuenta_externa_id": self.cuenta_externa_id,
+            "nombre_cuenta": self.nombre_cuenta,
+            "nombre_usuario": self.nombre_usuario,
+            "estado_conexion": self.estado_conexion,
+            "token_expira_en": (
+                self.token_expira_en.isoformat()
+                if self.token_expira_en else None
+            ),
+            "conectada_en": (
+                self.conectada_en.isoformat()
+                if self.conectada_en else None
+            ),
+            "actualizada_en": (
+                self.actualizada_en.isoformat()
+                if self.actualizada_en else None
+            )
+        }
+
+
 # CREDENCIALES BIOMETRICAS WEBAUTHN / PASSKEYS
 # ============================================================
 
@@ -1689,4 +1872,157 @@ class Passkey(db.Model):
                 else None
             ),
             "activo": self.activo
+        }
+
+# ============================================================
+# DISPOSITIVOS GPS VINCULADOS A MASCOTAS
+# ============================================================
+
+class DispositivoGPS(db.Model):
+
+    __tablename__ = "dispositivos_gps"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    usuario_id = db.Column(
+        db.Integer,
+        db.ForeignKey("usuarios.id"),
+        nullable=False,
+        index=True
+    )
+
+    mascota_id = db.Column(
+        db.Integer,
+        db.ForeignKey("mascotas.id"),
+        nullable=True,
+        index=True
+    )
+
+    identificador = db.Column(
+        db.String(150),
+        nullable=False,
+        unique=True,
+        index=True
+    )
+
+    nombre = db.Column(
+        db.String(120),
+        nullable=False,
+        default="Rastreador GPS"
+    )
+
+    fabricante = db.Column(db.String(120), nullable=True)
+    modelo = db.Column(db.String(120), nullable=True)
+
+    tipo_conexion = db.Column(
+        db.String(30),
+        nullable=False,
+        default="pendiente"
+    )
+
+    metodo_vinculacion = db.Column(
+        db.String(10),
+        nullable=False,
+        default="qr"
+    )
+
+    estado_vinculacion = db.Column(
+        db.String(30),
+        nullable=False,
+        default="pendiente"
+    )
+
+    estado_conexion = db.Column(
+        db.String(30),
+        nullable=False,
+        default="desconectado"
+    )
+
+    pin_hash = db.Column(db.String(255), nullable=True)
+    qr_token_hash = db.Column(db.String(255), nullable=True)
+
+    # Vencimiento de los códigos de vinculación
+    qr_token_expira_en = db.Column(
+        db.DateTime,
+        nullable=True
+    )
+
+    pin_expira_en = db.Column(
+        db.DateTime,
+        nullable=True
+    )
+
+    # Protección contra intentos repetidos de PIN
+    intentos_pin = db.Column(
+        db.Integer,
+        nullable=False,
+        default=0
+    )
+
+    bloqueado_hasta = db.Column(
+        db.DateTime,
+        nullable=True
+    )
+
+    latitud = db.Column(db.Float, nullable=True)
+    longitud = db.Column(db.Float, nullable=True)
+    precision = db.Column(db.Float, nullable=True)
+    bateria = db.Column(db.Float, nullable=True)
+
+    fuente_ubicacion = db.Column(db.String(40), nullable=True)
+
+    ultima_comunicacion = db.Column(
+        db.DateTime,
+        nullable=True
+    )
+
+    fecha_vinculacion = db.Column(
+        db.DateTime,
+        nullable=True
+    )
+
+    creado_en = db.Column(
+        db.DateTime,
+        nullable=False,
+        default=datetime.utcnow
+    )
+
+    actualizado_en = db.Column(
+        db.DateTime,
+        nullable=False,
+        default=datetime.utcnow,
+        onupdate=datetime.utcnow
+    )
+
+    def to_dict(self):
+
+        return {
+            "id": self.id,
+            "usuario_id": self.usuario_id,
+            "mascota_id": self.mascota_id,
+            "identificador": self.identificador,
+            "nombre": self.nombre,
+            "fabricante": self.fabricante,
+            "modelo": self.modelo,
+            "tipo_conexion": self.tipo_conexion,
+            "metodo_vinculacion": self.metodo_vinculacion,
+            "estado_vinculacion": self.estado_vinculacion,
+            "estado_conexion": self.estado_conexion,
+            "latitud": self.latitud,
+            "longitud": self.longitud,
+            "precision": self.precision,
+            "bateria": self.bateria,
+            "fuente_ubicacion": self.fuente_ubicacion,
+            "ultima_comunicacion": (
+                self.ultima_comunicacion.isoformat()
+                if self.ultima_comunicacion else None
+            ),
+            "fecha_vinculacion": (
+                self.fecha_vinculacion.isoformat()
+                if self.fecha_vinculacion else None
+            ),
+            "creado_en": (
+                self.creado_en.isoformat()
+                if self.creado_en else None
+            )
         }

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<div class="tracking-layout"></div><!DOCTYPE html>
 <html lang="es">
 
 <head>
@@ -890,6 +890,281 @@
 
         }
 
+/* =====================================================
+   RASTREADORES FÍSICOS
+===================================================== */
+
+.physical-trackers {
+    margin-top: 20px;
+    padding: 22px;
+    border: 1px solid #e4ebed;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 4px 16px rgba(30, 50, 60, 0.05);
+}
+
+.physical-trackers-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.physical-trackers-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #263b42;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.physical-trackers-title .material-symbols-outlined {
+    color: #dd9242;
+    font-size: 25px;
+}
+
+.physical-trackers-description {
+    margin: 7px 0 0;
+    color: #718087;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.tracker-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border: 0;
+    border-radius: 10px;
+    background: #dd9242;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.tracker-button:hover {
+    opacity: 0.88;
+}
+
+.tracker-button:disabled {
+    opacity: 0.55;
+    cursor: wait;
+}
+
+
+.tracker-form {
+    margin: 18px 0;
+    padding: 18px;
+    border: 1px solid #e4ebed;
+    border-radius: 14px;
+    background: #fbfcfc;
+}
+
+.tracker-form-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 16px;
+}
+
+.tracker-form-heading strong {
+    color: #263b42;
+    font-size: 14px;
+}
+
+.tracker-form-heading span,
+.tracker-form-note {
+    color: #718087;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.tracker-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.tracker-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.tracker-field label {
+    color: #354247;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.tracker-field input,
+.tracker-field select {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #dce5e7;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #263b42;
+    font: inherit;
+    font-size: 12px;
+    box-sizing: border-box;
+}
+
+.tracker-field input:focus,
+.tracker-field select:focus {
+    outline: 2px solid rgba(221, 146, 66, 0.22);
+    border-color: #dd9242;
+}
+
+.tracker-field small {
+    color: #718087;
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.tracker-submit {
+    margin-top: 16px;
+}
+
+.tracker-form-note {
+    margin: 10px 0 0;
+}
+
+.tracker-list {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+    gap: 13px;
+}
+
+.tracker-item {
+    padding: 16px;
+    border: 1px solid #e4ebed;
+    border-radius: 13px;
+    background: #f9fbfb;
+}
+
+.tracker-item strong {
+    display: block;
+    margin-bottom: 10px;
+    color: #263b42;
+    font-size: 14px;
+}
+
+.tracker-item p {
+    margin: 6px 0;
+    color: #64757b;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.tracker-status {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #fff2df;
+    color: #95601f;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.tracker-qr-button {
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 9px;
+    background: #dd9242;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tracker-qr-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.tracker-qr-panel {
+    margin-top: 14px;
+    padding: 14px;
+    border: 1px dashed #dd9242;
+    border-radius: 12px;
+    background: white;
+    text-align: center;
+}
+
+.tracker-qr-panel[hidden] {
+    display: none;
+}
+
+.tracker-qr-image {
+    display: flex;
+    justify-content: center;
+    padding: 12px;
+}
+
+.tracker-qr-image img,
+.tracker-qr-image canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+.tracker-qr-message {
+    margin: 8px 0 0;
+    color: #64757b;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.tracker-empty {
+    grid-column: 1 / -1;
+    padding: 20px;
+    border: 1px dashed #d7e0e3;
+    border-radius: 12px;
+    color: #718087;
+    background: #f9fbfb;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .tracker-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .physical-trackers {
+        padding: 16px;
+    }
+
+    .physical-trackers-header {
+        align-items: stretch;
+    }
+
+    .tracker-button {
+        width: 100%;
+    }
+
+    .tracker-list {
+        grid-template-columns: 1fr;
+    }
+}
+
 
         /* =====================================================
            MAPA
@@ -1560,6 +1835,7 @@
         rel="stylesheet"
     >
     <script src="../../assets/huella-db.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
     <link
         href="../../assets/dueno-theme-force.css?v=30"
@@ -2249,6 +2525,133 @@
         </section>
 
 
+
+<!-- =================================================
+     RASTREADORES FÍSICOS
+================================================== -->
+
+<section class="physical-trackers">
+
+    <div class="physical-trackers-header">
+
+        <div>
+            <div class="physical-trackers-title">
+                <span class="material-symbols-outlined">
+                    devices
+                </span>
+                Mis rastreadores físicos
+            </div>
+
+            <p class="physical-trackers-description">
+                Administra los dispositivos GPS asociados a esta mascota.
+                La ubicación física estará disponible cuando el rastreador
+                sea vinculado y transmita datos autenticados.
+            </p>
+        </div>
+
+        <button
+            type="button"
+            class="tracker-button"
+            id="btnRecargarRastreadores"
+        >
+            <span class="material-symbols-outlined">
+                refresh
+            </span>
+            Actualizar dispositivos
+        </button>
+
+    </div>
+
+    <form id="formRegistrarRastreador" class="tracker-form">
+
+        <div class="tracker-form-heading">
+            <strong>Registrar un rastreador</strong>
+            <span>Agrega los datos del dispositivo que utilizarás con esta mascota.</span>
+        </div>
+
+        <div class="tracker-form-grid">
+
+            <div class="tracker-field">
+                <label for="trackerNombre">Nombre del dispositivo *</label>
+                <input type="text" id="trackerNombre" name="nombre"
+                    maxlength="120" placeholder="Ej. Collar GPS de Piloncillo"
+                    required>
+            </div>
+
+            <div class="tracker-field">
+                <label for="trackerIdentificador">Identificador único *</label>
+                <input type="text" id="trackerIdentificador"
+                    name="identificador" minlength="4" maxlength="150"
+                    pattern="[A-Za-z0-9._:-]{4,150}"
+                    placeholder="Identificador real del dispositivo" required>
+                <small>Usa el identificador indicado por el fabricante.</small>
+            </div>
+
+            <div class="tracker-field">
+                <label for="trackerFabricante">Fabricante</label>
+                <input type="text" id="trackerFabricante" name="fabricante"
+                    maxlength="120" placeholder="Fabricante">
+            </div>
+
+            <div class="tracker-field">
+                <label for="trackerModelo">Modelo</label>
+                <input type="text" id="trackerModelo" name="modelo"
+                    maxlength="120" placeholder="Modelo del rastreador">
+            </div>
+
+            <div class="tracker-field">
+                <label for="trackerTipoConexion">Tipo de conexión *</label>
+                <select id="trackerTipoConexion" name="tipo_conexion" required>
+                    <option value="">Selecciona una conexión</option>
+                    <option value="bluetooth">Bluetooth</option>
+                    <option value="wifi">Wi-Fi</option>
+                    <option value="celular">Red celular (SIM)</option>
+                </select>
+            </div>
+
+            <div class="tracker-field">
+                <label for="trackerMetodo">Método de vinculación *</label>
+                <select id="trackerMetodo" name="metodo_vinculacion" required>
+                    <option value="qr">Código QR</option>
+                    <option value="pin">Código PIN</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit" class="tracker-button tracker-submit"
+            id="btnRegistrarRastreador">
+            <span class="material-symbols-outlined">add_circle</span>
+            Registrar dispositivo
+        </button>
+
+        <p class="tracker-form-note">
+            El registro no significa que el dispositivo ya esté conectado.
+            La vinculación física deberá verificarse posteriormente.
+        </p>
+
+    </form>
+
+    <div
+        id="trackerList"
+        class="tracker-list"
+    >
+
+        <div class="tracker-empty">
+            <span class="material-symbols-outlined">
+                devices_other
+            </span>
+
+            <p>
+                Cargando dispositivos registrados...
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
         <!-- =================================================
              MAPA
         ================================================== -->
@@ -2758,13 +3161,15 @@ document.addEventListener(
 
         try{
 
-            await loadPetInformation();
+            await loadPet();
 
-            await loadGpsData();
+            await cargarRastreadoresFisicos();
 
-            await loadBatteryInformation();
+            await loadGps();
 
-            updateSecureContextMessage();
+            await loadBattery();
+
+            checkGeolocationSupport();
 
         }
         catch(error){
@@ -2785,12 +3190,363 @@ document.addEventListener(
 
 
 /* ============================================================
+   RASTREADORES FÍSICOS
+============================================================ */
+
+async function cargarRastreadoresFisicos() {
+
+    const lista = document.getElementById("trackerList");
+    const boton = document.getElementById("btnRecargarRastreadores");
+
+    if (!lista || !selectedPetId) {
+        return;
+    }
+
+    lista.innerHTML = `
+        <div class="tracker-empty">
+            Consultando dispositivos registrados...
+        </div>
+    `;
+
+    if (boton) {
+        boton.disabled = true;
+    }
+
+    try {
+
+        const respuesta = await fetch("/api/gps/dispositivos", {
+            method: "GET",
+            credentials: "same-origin",
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        const datos = await respuesta.json().catch(() => ({}));
+
+        if (!respuesta.ok || !datos.ok) {
+            throw new Error(
+                datos.mensaje || "No fue posible consultar los dispositivos."
+            );
+        }
+
+        const dispositivos = Array.isArray(datos.dispositivos)
+            ? datos.dispositivos
+            : [];
+
+        const deEstaMascota = dispositivos.filter(dispositivo =>
+            Number(dispositivo.mascota_id) === Number(selectedPetId)
+        );
+
+        lista.replaceChildren();
+
+        if (deEstaMascota.length === 0) {
+
+            const vacio = document.createElement("div");
+            vacio.className = "tracker-empty";
+            vacio.textContent =
+                "Todavía no hay rastreadores físicos registrados para esta mascota.";
+
+            lista.appendChild(vacio);
+            return;
+        }
+
+        deEstaMascota.forEach(dispositivo => {
+
+            const tarjeta = document.createElement("article");
+            tarjeta.className = "tracker-item";
+
+            const nombre = document.createElement("strong");
+            nombre.textContent =
+                dispositivo.nombre || "Rastreador GPS";
+
+            const identificador = document.createElement("p");
+            identificador.textContent =
+                "Identificador: " + (dispositivo.identificador || "No disponible");
+
+            const conexion = document.createElement("p");
+            conexion.textContent =
+                "Conexión: " + (dispositivo.tipo_conexion || "Pendiente");
+
+            const estado = document.createElement("span");
+            estado.className = "tracker-status";
+            estado.textContent =
+                dispositivo.estado_vinculacion || "Pendiente de vinculación";
+
+            tarjeta.append(
+                nombre,
+                identificador,
+                conexion,
+                estado
+            );
+
+            if (
+                String(dispositivo.metodo_vinculacion || "").toLowerCase()
+                === "qr"
+            ) {
+                const botonQr = document.createElement("button");
+                botonQr.type = "button";
+                botonQr.className = "tracker-qr-button";
+                botonQr.textContent = "Generar código QR";
+
+                const panelQr = document.createElement("div");
+                panelQr.className = "tracker-qr-panel";
+                panelQr.hidden = true;
+
+                botonQr.addEventListener("click", () => {
+                    generarQrRastreador(
+                        dispositivo.id,
+                        panelQr,
+                        botonQr
+                    );
+                });
+
+                tarjeta.append(botonQr, panelQr);
+            }
+
+            lista.appendChild(tarjeta);
+
+        });
+
+    } catch (error) {
+
+        console.error(
+            "Error al cargar rastreadores físicos:",
+            error
+        );
+
+        lista.replaceChildren();
+
+        const mensaje = document.createElement("div");
+        mensaje.className = "tracker-empty";
+        mensaje.textContent = error.message;
+
+        lista.appendChild(mensaje);
+
+    } finally {
+
+        if (boton) {
+            boton.disabled = false;
+        }
+
+    }
+
+}
+
+
+/* ============================================================
+   GENERAR QR TEMPORAL PARA RASTREADOR FÍSICO
+============================================================ */
+
+async function generarQrRastreador(dispositivoId, panel, boton) {
+
+    if (typeof QRCode === "undefined") {
+        showToast("No se pudo cargar la biblioteca para generar códigos QR.");
+        return;
+    }
+
+    boton.disabled = true;
+    boton.textContent = "Generando código QR...";
+
+    panel.hidden = false;
+    panel.replaceChildren();
+
+    const mensaje = document.createElement("p");
+    mensaje.className = "tracker-qr-message";
+    mensaje.textContent = "Solicitando código temporal...";
+    panel.appendChild(mensaje);
+
+    try {
+
+        const respuesta = await fetch(
+            `/api/gps/dispositivos/${encodeURIComponent(dispositivoId)}/generar-qr`,
+            {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {
+                    "Accept": "application/json"
+                }
+            }
+        );
+
+        const datos = await respuesta.json().catch(() => ({}));
+
+        if (!respuesta.ok || !datos.ok || !datos.token) {
+            throw new Error(
+                datos.mensaje || "No fue posible generar el código QR."
+            );
+        }
+
+        panel.replaceChildren();
+
+        const imagen = document.createElement("div");
+        imagen.className = "tracker-qr-image";
+
+        const payloadQr = JSON.stringify({
+            version: 1,
+            tipo: "huella-gps-vinculacion",
+            dispositivo_id: Number(dispositivoId),
+            token: datos.token,
+            expira_en: datos.expira_en
+        });
+
+        new QRCode(imagen, {
+            text: payloadQr,
+            width: 220,
+            height: 220,
+            correctLevel: QRCode.CorrectLevel.M
+        });
+
+        const estado = document.createElement("p");
+        estado.className = "tracker-qr-message";
+
+        const expiracion = new Date(
+            String(datos.expira_en).endsWith("Z")
+                ? datos.expira_en
+                : datos.expira_en + "Z"
+        );
+
+        estado.textContent =
+            "Código temporal generado. " +
+            "Vence a las " +
+            expiracion.toLocaleTimeString() +
+            ". Debe validarse mediante el proceso de autenticación del dispositivo.";
+
+        panel.append(imagen, estado);
+
+        boton.textContent = "Generar otro código QR";
+
+        showToast("Código QR temporal generado correctamente.");
+
+    } catch (error) {
+
+        console.error("Error al generar QR:", error);
+
+        panel.replaceChildren();
+
+        const errorMensaje = document.createElement("p");
+        errorMensaje.className = "tracker-qr-message";
+        errorMensaje.textContent = error.message;
+
+        panel.appendChild(errorMensaje);
+
+        boton.textContent = "Reintentar generación";
+
+        showToast(error.message);
+
+    } finally {
+
+        boton.disabled = false;
+
+    }
+
+}
+
+
+/* ============================================================
+   REGISTRAR RASTREADOR FÍSICO
+============================================================ */
+
+async function registrarRastreadorFisico(evento) {
+
+    evento.preventDefault();
+
+    const formulario = document.getElementById(
+        "formRegistrarRastreador"
+    );
+
+    const boton = document.getElementById(
+        "btnRegistrarRastreador"
+    );
+
+    if (!formulario || !boton) return;
+
+    if (!selectedPetId) {
+        showToast("Primero selecciona una mascota.");
+        return;
+    }
+
+    if (!formulario.reportValidity()) return;
+
+    const datos = new FormData(formulario);
+
+    const payload = {
+        mascota_id: Number(selectedPetId),
+        nombre: String(datos.get("nombre") || "").trim(),
+        identificador: String(datos.get("identificador") || "").trim(),
+        fabricante: String(datos.get("fabricante") || "").trim(),
+        modelo: String(datos.get("modelo") || "").trim(),
+        tipo_conexion: datos.get("tipo_conexion"),
+        metodo_vinculacion: datos.get("metodo_vinculacion")
+    };
+
+    boton.disabled = true;
+
+    try {
+
+        const respuesta = await fetch("/api/gps/dispositivos", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify(payload)
+        });
+
+        const resultado = await respuesta.json().catch(() => ({}));
+
+        if (!respuesta.ok || !resultado.ok) {
+            throw new Error(
+                resultado.mensaje || "No fue posible registrar el rastreador."
+            );
+        }
+
+        formulario.reset();
+
+        showToast(
+            resultado.mensaje || "Rastreador registrado correctamente."
+        );
+
+        await cargarRastreadoresFisicos();
+
+    } catch (error) {
+
+        console.error("Error al registrar rastreador:", error);
+        showToast(error.message || "Error al registrar el dispositivo.");
+
+    } finally {
+
+        boton.disabled = false;
+
+    }
+}
+
+document
+    .getElementById("formRegistrarRastreador")
+    ?.addEventListener("submit", registrarRastreadorFisico);
+
+
+/* ============================================================
+   EVENTO DEL BOTÓN DE ACTUALIZACIÓN
+============================================================ */
+
+document
+    .getElementById("btnRecargarRastreadores")
+    ?.addEventListener(
+        "click",
+        cargarRastreadoresFisicos
+    );
+
+
+/* ============================================================
    CARGAR MASCOTA
 ============================================================ */
 
 async function loadPet(){
 
     if(!window.HuellaDB){
+
 
         throw new Error(
             "HuellaDB no disponible."

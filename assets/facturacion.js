@@ -117,6 +117,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
             }
 
+            const botonEliminar = document.createElement("button");
+            botonEliminar.type = "button";
+            botonEliminar.textContent = "Eliminar";
+            botonEliminar.addEventListener("click", () => {
+                eliminarFactura(factura.id);
+            });
+            acciones.appendChild(botonEliminar);
+
             fila.appendChild(acciones);
             listaFacturas.appendChild(fila);
         });
@@ -154,6 +162,28 @@ document.addEventListener("DOMContentLoaded", () => {
                     <td colspan="7">No fue posible cargar los registros.</td>
                 </tr>
             `;
+            mostrarMensaje(error.message, "error");
+        }
+    }
+
+    async function eliminarFactura(id) {
+        if (!confirm("¿Estás seguro de eliminar esta factura? Esta acción no se puede deshacer.")) {
+            return;
+        }
+
+        try {
+            await solicitar(`${API}/${id}`, {
+                method: "DELETE"
+            });
+
+            mostrarMensaje(
+                "Factura eliminada correctamente.",
+                "success"
+            );
+
+            await cargarFacturas();
+
+        } catch (error) {
             mostrarMensaje(error.message, "error");
         }
     }

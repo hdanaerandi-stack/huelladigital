@@ -13,3 +13,4 @@ gunicorn
 PyMySQL
 
 webauthn==3.0.1
+cryptography

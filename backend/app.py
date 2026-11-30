@@ -65,6 +65,7 @@ from models import (
     PerfilProveedor,
     VerificacionVeterinario,
     Passkey,
+    DispositivoGPS,
 )
 
 
@@ -334,7 +335,7 @@ app.config["SQLALCHEMY_DATABASE_URI"] = (
 
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
-app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024
+app.config["MAX_CONTENT_LENGTH"] = 100 * 1024 * 1024
 
 db.init_app(app)
 
@@ -354,6 +355,47 @@ app.register_blueprint(redes_bp)
 
 with app.app_context():
     db.create_all()
+
+    # Migración segura de dispositivos GPS.
+    # Agrega el método de vinculación sin eliminar datos.
+    with db.engine.begin() as conexion:
+        columnas_gps = {
+            fila[1]
+            for fila in conexion.exec_driver_sql(
+                "PRAGMA table_info(dispositivos_gps)"
+            ).fetchall()
+        }
+
+        if "metodo_vinculacion" not in columnas_gps:
+            conexion.exec_driver_sql(
+                """
+                ALTER TABLE dispositivos_gps
+                ADD COLUMN metodo_vinculacion
+                VARCHAR(10) NOT NULL DEFAULT 'qr'
+                """
+            )
+
+        # Compatibilidad con registros anteriores que guardaban
+        # qr o pin dentro de tipo_conexion.
+        conexion.exec_driver_sql(
+            """
+            UPDATE dispositivos_gps
+            SET
+                metodo_vinculacion = CASE
+                    WHEN LOWER(tipo_conexion) IN ('qr', 'pin')
+                    THEN LOWER(tipo_conexion)
+                    ELSE COALESCE(
+                        NULLIF(metodo_vinculacion, ''),
+                        'qr'
+                    )
+                END,
+                tipo_conexion = CASE
+                    WHEN LOWER(tipo_conexion) IN ('qr', 'pin')
+                    THEN 'pendiente'
+                    ELSE LOWER(tipo_conexion)
+                END
+            """
+        )
 
 # ============================================================
 # NORMALIZAR TELÃ‰FONO MÃ‰XICO
@@ -7328,6 +7370,359 @@ def guardar_modulo_mascota(mascota_id, modulo):
     })
     
     
+
+# ============================================================
+# GPS - LISTAR Y REGISTRAR DISPOSITIVOS
+# ============================================================
+
+@app.route(
+    "/api/gps/dispositivos",
+    methods=["GET", "POST"]
+)
+def gestionar_dispositivos_gps():
+
+    usuario_id = _usuario_actual_id()
+
+    if not usuario_id:
+        return jsonify({
+            "ok": False,
+            "mensaje": "Debes iniciar sesión"
+        }), 401
+
+    permitido, error_permiso, status_permiso = (
+        _verificar_permiso_modulo(usuario_id, "gps")
+    )
+
+    if not permitido:
+        return jsonify(error_permiso), status_permiso
+
+    if request.method == "GET":
+
+        dispositivos = (
+            DispositivoGPS.query
+            .filter_by(usuario_id=usuario_id)
+            .order_by(DispositivoGPS.creado_en.desc())
+            .all()
+        )
+
+        return jsonify({
+            "ok": True,
+            "dispositivos": [
+                dispositivo.to_dict()
+                for dispositivo in dispositivos
+            ]
+        }), 200
+
+    payload = request.get_json(silent=True)
+
+    if not isinstance(payload, dict):
+        return jsonify({
+            "ok": False,
+            "mensaje": "Envía datos JSON válidos"
+        }), 400
+
+    identificador = str(
+        payload.get("identificador", "")
+    ).strip()
+
+    if not re.fullmatch(
+        r"[A-Za-z0-9._:-]{4,150}",
+        identificador
+    ):
+        return jsonify({
+            "ok": False,
+            "mensaje": "El identificador del rastreador no es válido"
+        }), 400
+
+    try:
+        mascota_id = int(payload.get("mascota_id"))
+    except (TypeError, ValueError):
+        return jsonify({
+            "ok": False,
+            "mensaje": "Selecciona una mascota válida"
+        }), 400
+
+    mascota = _buscar_mascota_del_usuario(
+        mascota_id,
+        usuario_id
+    )
+
+    if not mascota:
+        return jsonify({
+            "ok": False,
+            "mensaje": "Mascota no encontrada"
+        }), 404
+
+    existente = (
+        DispositivoGPS.query
+        .filter_by(identificador=identificador)
+        .first()
+    )
+
+    if existente:
+        return jsonify({
+            "ok": False,
+            "mensaje": "Este rastreador ya está registrado"
+        }), 409
+
+    tipo_conexion = str(
+        payload.get("tipo_conexion", "")
+    ).strip().lower()
+
+    if tipo_conexion not in {
+        "bluetooth",
+        "wifi",
+        "celular"
+    }:
+        return jsonify({
+            "ok": False,
+            "mensaje": "Selecciona un tipo de conexión válido"
+        }), 400
+
+    metodo_vinculacion = str(
+        payload.get("metodo_vinculacion", "qr")
+    ).strip().lower()
+
+    if metodo_vinculacion not in {"qr", "pin"}:
+        return jsonify({
+            "ok": False,
+            "mensaje": "El método de vinculación debe ser QR o PIN"
+        }), 400
+
+    nombre = str(
+        payload.get("nombre", "Rastreador GPS")
+    ).strip()[:120]
+
+    fabricante = str(
+        payload.get("fabricante", "")
+    ).strip()[:120] or None
+
+    modelo = str(
+        payload.get("modelo", "")
+    ).strip()[:120] or None
+
+    dispositivo = DispositivoGPS(
+        usuario_id=usuario_id,
+        mascota_id=mascota_id,
+        identificador=identificador,
+        nombre=nombre or "Rastreador GPS",
+        fabricante=fabricante,
+        modelo=modelo,
+        tipo_conexion=tipo_conexion,
+        metodo_vinculacion=metodo_vinculacion,
+        estado_vinculacion="pendiente",
+        estado_conexion="desconectado"
+    )
+
+    try:
+        db.session.add(dispositivo)
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+        return jsonify({
+            "ok": False,
+            "mensaje": "No fue posible registrar el rastreador"
+        }), 500
+
+    return jsonify({
+        "ok": True,
+        "mensaje": (
+            "Rastreador registrado. "
+            "La vinculación física está pendiente de confirmación."
+        ),
+        "dispositivo": dispositivo.to_dict()
+    }), 201
+
+
+# ============================================================
+# GPS - GENERAR PIN TEMPORAL DE VINCULACION
+# ============================================================
+
+@app.route(
+    "/api/gps/dispositivos/<int:dispositivo_id>/generar-pin",
+    methods=["POST"]
+)
+def generar_pin_dispositivo_gps(dispositivo_id):
+
+    usuario_id = _usuario_actual_id()
+
+    if not usuario_id:
+        return jsonify({
+            "ok": False,
+            "mensaje": "Debes iniciar sesión"
+        }), 401
+
+    permitido, error_permiso, status_permiso = (
+        _verificar_permiso_modulo(usuario_id, "gps")
+    )
+
+    if not permitido:
+        return jsonify(error_permiso), status_permiso
+
+
+
+    dispositivo = DispositivoGPS.query.filter_by(
+        id=dispositivo_id,
+        usuario_id=usuario_id
+    ).first()
+
+    if not dispositivo:
+        return jsonify({
+            "ok": False,
+            "mensaje": "Rastreador no encontrado"
+        }), 404
+
+    if dispositivo.metodo_vinculacion != "pin":
+        return jsonify({
+            "ok": False,
+            "mensaje": "Este rastreador no utiliza vinculación mediante PIN"
+        }), 400
+
+
+    if dispositivo.estado_vinculacion == "vinculado":
+        return jsonify({
+            "ok": False,
+            "mensaje": "El rastreador ya está vinculado"
+        }), 409
+
+    ahora = datetime.utcnow()
+
+    # Respetar el bloqueo temporal del dispositivo.
+    if (
+        dispositivo.bloqueado_hasta
+        and dispositivo.bloqueado_hasta > ahora
+    ):
+        return jsonify({
+            "ok": False,
+            "mensaje": "El PIN está temporalmente bloqueado",
+            "bloqueado_hasta": dispositivo.bloqueado_hasta.isoformat()
+        }), 429
+
+    # Invalidar cualquier PIN anterior antes de generar otro.
+    dispositivo.pin_hash = None
+    dispositivo.pin_expira_en = None
+
+
+    # PIN numérico temporal de seis dígitos.
+    pin = f"{secrets.randbelow(1000000):06d}"
+
+    dispositivo.pin_hash = generate_password_hash(pin)
+    dispositivo.pin_expira_en = ahora + timedelta(minutes=5)
+    dispositivo.intentos_pin = 0
+    dispositivo.bloqueado_hasta = None
+    dispositivo.estado_vinculacion = "pendiente"
+
+    try:
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+        return jsonify({
+            "ok": False,
+            "mensaje": "No fue posible generar el PIN"
+        }), 500
+
+    return jsonify({
+        "ok": True,
+        "mensaje": "PIN temporal generado. Caduca en cinco minutos.",
+        "pin": pin,
+        "expira_en": dispositivo.pin_expira_en.isoformat(),
+        "estado_vinculacion": dispositivo.estado_vinculacion
+    }), 200
+
+
+
+# ============================================================
+# GPS - GENERAR TOKEN QR TEMPORAL
+# ============================================================
+
+@app.route(
+    "/api/gps/dispositivos/<int:dispositivo_id>/generar-qr",
+    methods=["POST"]
+)
+def generar_qr_dispositivo_gps(dispositivo_id):
+
+    usuario_id = _usuario_actual_id()
+
+    if not usuario_id:
+        return jsonify({
+            "ok": False,
+            "mensaje": "Debes iniciar sesión"
+        }), 401
+
+    permitido, error_permiso, status_permiso = (
+        _verificar_permiso_modulo(usuario_id, "gps")
+    )
+
+    if not permitido:
+        return jsonify(error_permiso), status_permiso
+
+    dispositivo = DispositivoGPS.query.filter_by(
+        id=dispositivo_id,
+        usuario_id=usuario_id
+    ).first()
+
+    if not dispositivo:
+        return jsonify({
+            "ok": False,
+            "mensaje": "Rastreador no encontrado"
+        }), 404
+
+    if dispositivo.metodo_vinculacion != "qr":
+        return jsonify({
+            "ok": False,
+            "mensaje": "Este rastreador no utiliza vinculación mediante QR"
+        }), 400
+
+    if dispositivo.estado_vinculacion == "vinculado":
+        return jsonify({
+            "ok": False,
+            "mensaje": "El rastreador ya está vinculado"
+        }), 409
+
+    ahora = datetime.utcnow()
+
+    # Respetar el bloqueo temporal del dispositivo.
+    if (
+        dispositivo.bloqueado_hasta
+        and dispositivo.bloqueado_hasta > ahora
+    ):
+        return jsonify({
+            "ok": False,
+            "mensaje": "El dispositivo está temporalmente bloqueado",
+            "bloqueado_hasta": dispositivo.bloqueado_hasta.isoformat()
+        }), 429
+
+    # Invalidar cualquier token QR anterior.
+    dispositivo.qr_token_hash = None
+    dispositivo.qr_token_expira_en = None
+
+    # Token aleatorio de uso temporal.
+    token = secrets.token_urlsafe(32)
+    dispositivo.qr_token_hash = generate_password_hash(token)
+    dispositivo.qr_token_expira_en = ahora + timedelta(minutes=5)
+    dispositivo.estado_vinculacion = "pendiente"
+
+    try:
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+        return jsonify({
+            "ok": False,
+            "mensaje": "No fue posible generar el código QR"
+        }), 500
+
+    return jsonify({
+        "ok": True,
+        "mensaje": (
+            "Token QR temporal generado. "
+            "Caduca en cinco minutos."
+        ),
+        "token": token,
+        "expira_en": dispositivo.qr_token_expira_en.isoformat(),
+        "estado_vinculacion": dispositivo.estado_vinculacion
+    }), 200
+
+
 # ============================================================
 # VETERINARIO - LISTAR PACIENTES VINCULADOS
 # ============================================================
