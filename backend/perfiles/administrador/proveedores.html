@@ -1,0 +1,5798 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Huella | Administración de Proveedores
+    </title>
+
+
+    <!-- ICONOS -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+        rel="stylesheet"
+    >
+
+
+    <!-- FUENTES -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- APARIENCIA GLOBAL DE HUELLA -->
+    <link
+        href="../../assets/huella-ui.css?v=26"
+        rel="stylesheet"
+    >
+
+    <script
+        src="../../assets/huella-ui.js?v=26"
+    ></script>
+
+
+    <style>
+
+        *{
+            box-sizing:border-box;
+            margin:0;
+            padding:0;
+        }
+
+
+        body{
+
+            font-family:
+                "Plus Jakarta Sans",
+                sans-serif;
+
+            background:#f4f8fa;
+
+            color:#172126;
+
+        }
+
+
+        button,
+        input,
+        select{
+
+            font:inherit;
+
+        }
+
+
+        button{
+
+            cursor:pointer;
+
+        }
+
+
+        /* =====================================================
+           SIDEBAR
+        ===================================================== */
+
+        .sidebar{
+
+            position:fixed;
+
+            top:0;
+
+            left:0;
+
+            width:270px;
+
+            height:100vh;
+
+            background:#eef3f5;
+
+            border-right:
+                1px solid #dfe7e9;
+
+            padding:
+                25px
+                18px;
+
+            overflow-y:auto;
+
+            z-index:30;
+
+        }
+
+
+        .brand{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:12px;
+
+            margin-bottom:25px;
+
+        }
+
+
+        .brand-logo{
+
+            width:46px;
+
+            height:46px;
+
+            min-width:46px;
+
+            border-radius:50%;
+
+            background:#00303c;
+
+            color:#ffd89a;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+        }
+
+
+        .brand-logo span{
+
+            font-size:28px;
+
+        }
+
+
+        .brand h2{
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            color:#00303c;
+
+            font-size:25px;
+
+        }
+
+
+        .brand small{
+
+            color:#946500;
+
+            font-size:10px;
+
+            font-weight:700;
+
+            letter-spacing:1px;
+
+        }
+
+
+        .role{
+
+            display:inline-flex;
+
+            align-items:center;
+
+            gap:7px;
+
+            background:#073d49;
+
+            color:white;
+
+            padding:
+                7px
+                12px;
+
+            border-radius:20px;
+
+            font-size:11px;
+
+            font-weight:700;
+
+            margin-bottom:28px;
+
+        }
+
+
+        .dot{
+
+            width:7px;
+
+            height:7px;
+
+            background:#ffd27d;
+
+            border-radius:50%;
+
+        }
+
+
+        .menu-title{
+
+            color:#687377;
+
+            font-size:10px;
+
+            font-weight:700;
+
+            letter-spacing:1px;
+
+            margin:
+                18px
+                0
+                10px;
+
+        }
+
+
+        .menu{
+
+            display:flex;
+
+            flex-direction:column;
+
+            gap:6px;
+
+        }
+
+
+        .menu a{
+
+            text-decoration:none;
+
+            display:flex;
+
+            align-items:center;
+
+            gap:12px;
+
+            padding:12px;
+
+            border-radius:10px;
+
+            color:#59666a;
+
+            transition:.2s;
+
+        }
+
+
+        .menu a:hover,
+        .menu a.active{
+
+            background:white;
+
+            color:#00303c;
+
+            box-shadow:
+                0
+                4px
+                15px
+                rgba(0,40,50,.05);
+
+        }
+
+
+        .huella-settings-trigger{
+
+            width:100%;
+
+            border:0;
+
+            display:flex;
+
+            align-items:center;
+
+            gap:12px;
+
+            padding:12px;
+
+            border-radius:10px;
+
+            color:#59666a;
+
+            background:transparent;
+
+            text-align:left;
+
+        }
+
+
+        .huella-settings-trigger:hover{
+
+            background:white;
+
+            color:#00303c;
+
+        }
+
+
+        .logout{
+
+            margin-top:25px;
+
+            border:0;
+
+            width:100%;
+
+            padding:12px;
+
+            border-radius:10px;
+
+            background:#fff3f3;
+
+            color:#9c3535;
+
+            font-weight:700;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+            gap:8px;
+
+        }
+
+
+        /* =====================================================
+           MAIN
+        ===================================================== */
+
+        .main{
+
+            margin-left:270px;
+
+            min-height:100vh;
+
+        }
+
+
+        .topbar{
+
+            height:82px;
+
+            background:white;
+
+            border-bottom:
+                1px solid #e6ecee;
+
+            padding:
+                0
+                30px;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:space-between;
+
+            position:sticky;
+
+            top:0;
+
+            z-index:20;
+
+        }
+
+
+        .topbar small{
+
+            color:#8a9699;
+
+            font-size:10px;
+
+        }
+
+
+        .topbar strong{
+
+            display:block;
+
+            color:#00303c;
+
+            margin-top:3px;
+
+        }
+
+
+        .back-button{
+
+            border:0;
+
+            background:#edf5f6;
+
+            color:#00303c;
+
+            width:42px;
+
+            height:42px;
+
+            border-radius:12px;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+        }
+
+
+        /* =====================================================
+           CONTENIDO
+        ===================================================== */
+
+        .content{
+
+            padding:30px;
+
+            max-width:1500px;
+
+            margin:auto;
+
+        }
+
+
+        .eyebrow{
+
+            display:inline-block;
+
+            background:#073d49;
+
+            color:white;
+
+            padding:
+                6px
+                11px;
+
+            border-radius:20px;
+
+            font-size:10px;
+
+            font-weight:700;
+
+            margin-bottom:10px;
+
+        }
+
+
+        .title{
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            color:#00303c;
+
+            font-size:40px;
+
+        }
+
+
+        .subtitle{
+
+            color:#687377;
+
+            margin-top:7px;
+
+            line-height:1.6;
+
+        }
+
+
+        /* =====================================================
+           ERROR
+        ===================================================== */
+
+        .error-box{
+
+            display:none;
+
+            margin-top:18px;
+
+            padding:
+                14px
+                16px;
+
+            border-radius:12px;
+
+            background:#fff0f0;
+
+            color:#963c3c;
+
+            font-size:11px;
+
+        }
+
+
+        /* =====================================================
+           ESTADÍSTICAS
+        ===================================================== */
+
+        .stats{
+
+            display:grid;
+
+            grid-template-columns:
+                repeat(
+                    4,
+                    1fr
+                );
+
+            gap:15px;
+
+            margin-top:25px;
+
+        }
+
+
+        .stat{
+
+            background:white;
+
+            border:
+                1px solid #e7edef;
+
+            border-radius:17px;
+
+            padding:20px;
+
+        }
+
+
+        .stat-top{
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:space-between;
+
+        }
+
+
+        .stat small{
+
+            color:#7c888c;
+
+            font-size:9px;
+
+            font-weight:700;
+
+        }
+
+
+        .stat strong{
+
+            display:block;
+
+            margin-top:10px;
+
+            color:#00303c;
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            font-size:27px;
+
+        }
+
+
+        .stat-icon{
+
+            width:42px;
+
+            height:42px;
+
+            border-radius:12px;
+
+            background:#edf5f6;
+
+            color:#07505e;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+        }
+
+
+        /* =====================================================
+           BUSCADOR
+        ===================================================== */
+
+        .toolbar{
+
+            margin-top:25px;
+
+            background:white;
+
+            border:
+                1px solid #e7edef;
+
+            border-radius:17px;
+
+            padding:17px;
+
+            display:flex;
+
+            gap:12px;
+
+            flex-wrap:wrap;
+
+        }
+
+
+        .search-box{
+
+            position:relative;
+
+            flex:1;
+
+            min-width:250px;
+
+        }
+
+
+        .search-box span{
+
+            position:absolute;
+
+            left:13px;
+
+            top:50%;
+
+            transform:
+                translateY(-50%);
+
+            color:#859195;
+
+        }
+
+
+        .search-box input{
+
+            width:100%;
+
+            height:44px;
+
+            border:
+                1px solid #dfe7e9;
+
+            border-radius:11px;
+
+            padding:
+                0
+                15px
+                0
+                43px;
+
+            outline:none;
+
+        }
+
+
+        .search-box input:focus,
+        .filter:focus{
+
+            border-color:#07505e;
+
+        }
+
+
+        .filter{
+
+            height:44px;
+
+            border:
+                1px solid #dfe7e9;
+
+            border-radius:11px;
+
+            background:white;
+
+            padding:
+                0
+                13px;
+
+            outline:none;
+
+        }
+
+
+        .refresh{
+
+            height:44px;
+
+            border:0;
+
+            border-radius:11px;
+
+            padding:
+                0
+                17px;
+
+            background:#00303c;
+
+            color:white;
+
+            display:flex;
+
+            align-items:center;
+
+            gap:7px;
+
+            font-weight:700;
+
+        }
+
+
+        /* =====================================================
+           RESULTADOS
+        ===================================================== */
+
+        .results{
+
+            margin-top:18px;
+
+            color:#778488;
+
+            font-size:10px;
+
+        }
+
+
+        .provider-grid{
+
+            display:grid;
+
+            grid-template-columns:
+                repeat(
+                    2,
+                    1fr
+                );
+
+            gap:18px;
+
+            margin-top:14px;
+
+        }
+
+
+        .provider-card{
+
+            background:white;
+
+            border:
+                1px solid #e7edef;
+
+            border-radius:20px;
+
+            padding:22px;
+
+            transition:.2s;
+
+        }
+
+
+        .provider-card:hover{
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0
+                10px
+                25px
+                rgba(0,48,60,.07);
+
+        }
+
+
+        .provider-header{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:14px;
+
+        }
+
+
+        .provider-logo{
+
+            width:65px;
+
+            height:65px;
+
+            min-width:65px;
+
+            border-radius:17px;
+
+            background:#00303c;
+
+            color:white;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+            overflow:hidden;
+
+        }
+
+
+        .provider-logo img{
+
+            width:100%;
+
+            height:100%;
+
+            object-fit:cover;
+
+        }
+
+
+        .provider-logo span{
+
+            font-size:34px;
+
+        }
+
+
+        .provider-name{
+
+            flex:1;
+
+            min-width:0;
+
+        }
+
+
+        .provider-name h3{
+
+            color:#00303c;
+
+            font-size:18px;
+
+            white-space:nowrap;
+
+            overflow:hidden;
+
+            text-overflow:ellipsis;
+
+        }
+
+
+        .provider-name p{
+
+            color:#849094;
+
+            font-size:9px;
+
+            margin-top:4px;
+
+        }
+
+
+        .badge{
+
+            display:inline-flex;
+
+            padding:
+                6px
+                10px;
+
+            border-radius:20px;
+
+            font-size:8px;
+
+            font-weight:700;
+
+        }
+
+
+        .active{
+
+            background:#dcf5e8;
+
+            color:#176342;
+
+        }
+
+
+        .inactive{
+
+            background:#fde5e5;
+
+            color:#9d3535;
+
+        }
+
+
+        /* =====================================================
+           DATOS DEL PROVEEDOR
+        ===================================================== */
+
+        .provider-info{
+
+            display:grid;
+
+            grid-template-columns:
+                repeat(
+                    2,
+                    1fr
+                );
+
+            gap:9px;
+
+            margin-top:18px;
+
+        }
+
+
+        .info{
+
+            background:#f7f9fa;
+
+            padding:12px;
+
+            border-radius:10px;
+
+            min-width:0;
+
+        }
+
+
+        .info small{
+
+            display:block;
+
+            color:#8a9699;
+
+            font-size:8px;
+
+            font-weight:700;
+
+        }
+
+
+        .info strong{
+
+            display:block;
+
+            color:#3e4d51;
+
+            font-size:10px;
+
+            margin-top:4px;
+
+            word-break:break-word;
+
+        }
+
+
+        .provider-stats{
+
+            display:grid;
+
+            grid-template-columns:
+                repeat(
+                    4,
+                    1fr
+                );
+
+            gap:8px;
+
+            margin-top:17px;
+
+        }
+
+
+        .mini-stat{
+
+            background:#edf5f6;
+
+            border-radius:11px;
+
+            padding:
+                12px
+                8px;
+
+            text-align:center;
+
+        }
+
+
+        .mini-stat strong{
+
+            display:block;
+
+            color:#00303c;
+
+            font-size:15px;
+
+        }
+
+
+        .mini-stat small{
+
+            display:block;
+
+            color:#718084;
+
+            font-size:7px;
+
+            margin-top:3px;
+
+            font-weight:700;
+
+        }
+
+
+        .stock-warning{
+
+            margin-top:15px;
+
+            background:#fff8e8;
+
+            color:#805b00;
+
+            border:
+                1px solid #f4dfac;
+
+            border-radius:11px;
+
+            padding:11px;
+
+            font-size:9px;
+
+            display:flex;
+
+            align-items:center;
+
+            gap:8px;
+
+        }
+
+
+        /* =====================================================
+           BOTONES
+        ===================================================== */
+
+        .actions{
+
+            display:flex;
+
+            gap:8px;
+
+            margin-top:17px;
+
+        }
+
+
+        .actions button{
+
+            flex:1;
+
+            border:0;
+
+            padding:11px;
+
+            border-radius:10px;
+
+            font-size:9px;
+
+            font-weight:700;
+
+        }
+
+
+        .view-btn{
+
+            background:#00303c;
+
+            color:white;
+
+        }
+
+
+        .status-btn{
+
+            background:#fff3d8;
+
+            color:#805b00;
+
+        }
+
+
+        .empty{
+
+            grid-column:1/-1;
+
+            background:white;
+
+            border:
+                1px solid #e7edef;
+
+            border-radius:18px;
+
+            padding:
+                50px
+                20px;
+
+            text-align:center;
+
+            color:#859195;
+
+        }
+
+
+        /* =====================================================
+           MODAL
+        ===================================================== */
+
+        .modal{
+
+            position:fixed;
+
+            inset:0;
+
+            background:
+                rgba(0,35,45,.55);
+
+            display:none;
+
+            align-items:center;
+
+            justify-content:center;
+
+            z-index:100;
+
+            padding:20px;
+
+        }
+
+
+        .modal.show{
+
+            display:flex;
+
+        }
+
+
+        .modal-card{
+
+            width:100%;
+
+            max-width:650px;
+
+            max-height:90vh;
+
+            overflow-y:auto;
+
+            background:white;
+
+            border-radius:20px;
+
+            padding:25px;
+
+        }
+
+
+        .modal-header{
+
+            display:flex;
+
+            justify-content:space-between;
+
+            gap:15px;
+
+        }
+
+
+        .modal-header h2{
+
+            color:#00303c;
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+        }
+
+
+        .close{
+
+            border:0;
+
+            width:38px;
+
+            height:38px;
+
+            border-radius:10px;
+
+            background:#edf5f6;
+
+            color:#00303c;
+
+        }
+
+
+        .big-logo{
+
+            width:85px;
+
+            height:85px;
+
+            margin:
+                20px
+                auto
+                12px;
+
+            border-radius:22px;
+
+            background:#00303c;
+
+            color:white;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+            overflow:hidden;
+
+        }
+
+
+        .big-logo img{
+
+            width:100%;
+
+            height:100%;
+
+            object-fit:cover;
+
+        }
+
+
+        .big-logo span{
+
+            font-size:43px;
+
+        }
+
+
+        .modal-name{
+
+            text-align:center;
+
+            color:#00303c;
+
+            font-size:22px;
+
+            font-weight:700;
+
+        }
+
+
+        .modal-category{
+
+            text-align:center;
+
+            color:#829094;
+
+            font-size:10px;
+
+            margin-top:4px;
+
+        }
+
+
+        .detail-grid{
+
+            display:grid;
+
+            grid-template-columns:
+                1fr
+                1fr;
+
+            gap:11px;
+
+            margin-top:22px;
+
+        }
+
+
+        .detail{
+
+            background:#f6f9fa;
+
+            border-radius:11px;
+
+            padding:13px;
+
+        }
+
+
+        .detail small{
+
+            display:block;
+
+            color:#879397;
+
+            font-size:8px;
+
+            font-weight:700;
+
+        }
+
+
+        .detail strong{
+
+            display:block;
+
+            margin-top:5px;
+
+            color:#354448;
+
+            font-size:11px;
+
+            word-break:break-word;
+
+        }
+
+
+        .modal-actions{
+
+            display:flex;
+
+            gap:10px;
+
+            margin-top:20px;
+
+        }
+
+
+        .modal-actions button{
+
+            flex:1;
+
+            border:0;
+
+            border-radius:11px;
+
+            padding:12px;
+
+            font-weight:700;
+
+        }
+
+
+        .primary{
+
+            background:#00303c;
+
+            color:white;
+
+        }
+
+
+        .secondary{
+
+            background:#edf2f3;
+
+            color:#425156;
+
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media(max-width:1100px){
+
+            .stats{
+
+                grid-template-columns:
+                    repeat(
+                        2,
+                        1fr
+                    );
+
+            }
+
+
+            .provider-grid{
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+        }
+
+
+        @media(max-width:700px){
+
+            .sidebar{
+
+                width:75px;
+
+                padding:
+                    20px
+                    10px;
+
+            }
+
+
+            .brand-text,
+            .role,
+            .menu-title,
+            .menu a div,
+            .logout div,
+            .huella-settings-trigger span:last-child{
+
+                display:none;
+
+            }
+
+
+            .brand,
+            .menu a,
+            .huella-settings-trigger{
+
+                justify-content:center;
+
+            }
+
+
+            .main{
+
+                margin-left:75px;
+
+            }
+
+
+            .content{
+
+                padding:
+                    20px
+                    14px;
+
+            }
+
+
+            .stats{
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .provider-stats{
+
+                grid-template-columns:
+                    repeat(
+                        2,
+                        1fr
+                    );
+
+            }
+
+
+            .provider-info,
+            .detail-grid{
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .title{
+
+                font-size:30px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside class="sidebar">
+
+
+    <div class="brand">
+
+
+        <div class="brand-logo">
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+        </div>
+
+
+        <div class="brand-text">
+
+            <h2>
+                Huella
+            </h2>
+
+            <small>
+                Digital
+            </small>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="role">
+
+        <span class="dot"></span>
+
+        Administrador
+
+    </div>
+
+
+    <div class="menu-title">
+
+        ADMINISTRACIÓN
+
+    </div>
+
+
+    <nav class="menu">
+
+
+        <a href="../administrador.html">
+
+            <span class="material-symbols-outlined">
+                dashboard
+            </span>
+
+            <div>
+                Inicio
+            </div>
+
+        </a>
+
+
+        <a href="usuarios.html">
+
+            <span class="material-symbols-outlined">
+                group
+            </span>
+
+            <div>
+                Usuarios
+            </div>
+
+        </a>
+
+
+        <a href="mascotas.html">
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+            <div>
+                Mascotas
+            </div>
+
+        </a>
+
+
+        <a href="veterinarios.html">
+
+            <span class="material-symbols-outlined">
+                stethoscope
+            </span>
+
+            <div>
+                Veterinarios
+            </div>
+
+        </a>
+
+
+        <a
+            href="proveedores.html"
+            class="active"
+        >
+
+            <span class="material-symbols-outlined">
+                storefront
+            </span>
+
+            <div>
+                Proveedores
+            </div>
+
+        </a>
+
+
+        <a href="productos.html">
+
+            <span class="material-symbols-outlined">
+                inventory_2
+            </span>
+
+            <div>
+                Productos
+            </div>
+
+        </a>
+
+
+        <a href="pedidos.html">
+
+            <span class="material-symbols-outlined">
+                package_2
+            </span>
+
+            <div>
+                Pedidos
+            </div>
+
+        </a>
+
+
+        <a href="reportes.html">
+
+            <span class="material-symbols-outlined">
+                monitoring
+            </span>
+
+            <div>
+                Reportes
+            </div>
+
+        </a>
+
+
+        <button
+            class="huella-settings-trigger"
+            type="button"
+            onclick="
+                window.location.href=
+                'ajustes.html'
+            "
+        >
+
+            <span class="material-symbols-outlined">
+                settings
+            </span>
+
+            <span>
+                Ajustes
+            </span>
+
+        </button>
+
+
+    </nav>
+
+
+    <button
+        class="logout"
+        type="button"
+        onclick="logout()"
+    >
+
+        <span class="material-symbols-outlined">
+            logout
+        </span>
+
+        <div>
+            Cerrar sesión
+        </div>
+
+    </button>
+
+
+</aside>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="main">
+
+
+    <header class="topbar">
+
+
+        <div>
+
+            <small>
+                ADMINISTRACIÓN
+            </small>
+
+            <strong>
+                Gestión de proveedores
+            </strong>
+
+        </div>
+
+
+        <button
+            class="back-button"
+            type="button"
+            onclick="
+                window.location.href=
+                '../administrador.html'
+            "
+            title="Regresar"
+        >
+
+            <span class="material-symbols-outlined">
+                arrow_back
+            </span>
+
+        </button>
+
+
+    </header>
+
+
+    <div class="content">
+
+
+        <div class="eyebrow">
+
+            COMERCIOS Y PROVEEDORES
+
+        </div>
+
+
+        <h1 class="title">
+
+            Proveedores
+
+        </h1>
+
+
+        <p class="subtitle">
+
+            Supervisa los comercios registrados,
+            su catálogo, inventario, pedidos y ventas
+            realizadas dentro de Huella.
+
+        </p>
+
+
+        <div
+            class="error-box"
+            id="errorBox"
+        ></div>
+
+
+        <!-- =================================================
+             ESTADÍSTICAS
+        ================================================== -->
+
+        <section class="stats">
+
+
+            <article class="stat">
+
+                <div class="stat-top">
+
+                    <small>
+                        PROVEEDORES
+                    </small>
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            storefront
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <strong id="providerCount">
+                    0
+                </strong>
+
+            </article>
+
+
+            <article class="stat">
+
+                <div class="stat-top">
+
+                    <small>
+                        PRODUCTOS ACTIVOS
+                    </small>
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            inventory_2
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <strong id="productCount">
+                    0
+                </strong>
+
+            </article>
+
+
+            <article class="stat">
+
+                <div class="stat-top">
+
+                    <small>
+                        PEDIDOS
+                    </small>
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            package_2
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <strong id="orderCount">
+                    0
+                </strong>
+
+            </article>
+
+
+            <article class="stat">
+
+                <div class="stat-top">
+
+                    <small>
+                        VENTAS COMPLETADAS
+                    </small>
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            payments
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <strong id="salesTotal">
+                    $0.00
+                </strong>
+
+            </article>
+
+
+        </section>
+
+
+        <!-- =================================================
+             FILTROS
+        ================================================== -->
+
+        <section class="toolbar">
+
+
+            <div class="search-box">
+
+                <span class="material-symbols-outlined">
+                    search
+                </span>
+
+                <input
+                    id="searchInput"
+                    type="text"
+                    placeholder="Buscar proveedor, correo, teléfono o categoría..."
+                    oninput="renderProviders()"
+                >
+
+            </div>
+
+
+            <select
+                class="filter"
+                id="statusFilter"
+                onchange="renderProviders()"
+            >
+
+                <option value="Todos">
+                    Todos los estados
+                </option>
+
+                <option value="Activo">
+                    Activos
+                </option>
+
+                <option value="Inactivo">
+                    Inactivos
+                </option>
+
+            </select>
+
+
+            <button
+                class="refresh"
+                type="button"
+                onclick="loadProviders()"
+            >
+
+                <span class="material-symbols-outlined">
+                    refresh
+                </span>
+
+                Actualizar
+
+            </button>
+
+
+        </section>
+
+
+        <div
+            class="results"
+            id="resultsText"
+        >
+
+            0 proveedores encontrados
+
+        </div>
+
+
+        <section
+            class="provider-grid"
+            id="providerGrid"
+        ></section>
+
+
+    </div>
+
+
+</main>
+
+
+<!-- =========================================================
+     MODAL
+========================================================= -->
+
+<div
+    class="modal"
+    id="providerModal"
+    onclick="closeModalBackground(event)"
+>
+
+
+    <div class="modal-card">
+
+
+        <div class="modal-header">
+
+
+            <div>
+
+                <small style="color:#879397;">
+                    PERFIL COMERCIAL
+                </small>
+
+                <h2>
+                    Información del proveedor
+                </h2>
+
+            </div>
+
+
+            <button
+                class="close"
+                type="button"
+                onclick="closeModal()"
+            >
+
+                <span class="material-symbols-outlined">
+                    close
+                </span>
+
+            </button>
+
+
+        </div>
+
+
+        <div id="modalContent"></div>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+
+/* ============================================================
+   HUELLA · ADMINISTRADOR · PROVEEDORES
+   SQLITE + PEDIDOS REALES
+============================================================ */
+
+
+let providers = [];
+
+let orders = [];
+
+
+let providerSummary = {
+
+    proveedores:
+        0,
+
+    productos_activos:
+        0,
+
+    pedidos:
+        0,
+
+    ventas:
+        0
+
+};
+
+
+let loadingProviders =
+    false;
+
+
+
+/* ============================================================
+   INICIO
+============================================================ */
+
+document.addEventListener(
+
+    "DOMContentLoaded",
+
+    async function(){
+
+        await loadProviders();
+
+    }
+
+);
+
+
+
+/* ============================================================
+   CARGAR PROVEEDORES
+============================================================ */
+
+async function loadProviders(){
+
+
+    if(loadingProviders){
+
+        return;
+
+    }
+
+
+    loadingProviders =
+        true;
+
+
+    hideError();
+
+
+    const grid =
+        document.getElementById(
+            "providerGrid"
+        );
+
+
+    if(grid){
+
+
+        grid.innerHTML = `
+
+            <div class="empty">
+
+                <span
+                    class="material-symbols-outlined"
+                    style="font-size:45px;"
+                >
+                    sync
+                </span>
+
+                <p style="margin-top:10px;">
+                    Consultando proveedores en SQLite...
+                </p>
+
+            </div>
+
+        `;
+
+
+    }
+
+
+    try{
+
+
+        /* ====================================================
+           PROVEEDORES REALES
+        ==================================================== */
+
+        const providerResponse =
+            await fetch(
+
+                "/api/administrador/proveedores",
+
+                {
+
+                    method:
+                        "GET",
+
+                    credentials:
+                        "same-origin",
+
+                    cache:
+                        "no-store",
+
+                    headers:{
+
+                        "Accept":
+                            "application/json"
+
+                    }
+
+                }
+
+            );
+
+
+        const providerData =
+            await providerResponse.json();
+
+
+        if(
+
+            !providerResponse.ok
+
+            ||
+
+            providerData.ok === false
+
+        ){
+
+
+            throw new Error(
+
+                providerData.mensaje
+
+                ||
+
+                "No fue posible cargar los proveedores."
+
+            );
+
+
+        }
+
+
+        providers =
+
+            Array.isArray(
+                providerData.proveedores
+            )
+
+            ?
+
+            providerData.proveedores.map(
+                normalizeProvider
+            )
+
+            :
+
+            [];
+
+
+        providerSummary = {
+
+            proveedores:
+
+                Number(
+
+                    providerData.resumen
+                    ?.proveedores
+
+                    ??
+
+                    providers.length
+
+                ),
+
+
+            productos_activos:
+
+                Number(
+
+                    providerData.resumen
+                    ?.productos_activos
+
+                    ??
+
+                    providers.reduce(
+
+                        function(total,provider){
+
+                            return (
+                                total
+                                +
+                                provider.productosActivos
+                            );
+
+                        },
+
+                        0
+
+                    )
+
+                ),
+
+
+            pedidos:
+
+                Number(
+
+                    providerData.resumen
+                    ?.pedidos
+
+                    ??
+
+                    providers.reduce(
+
+                        function(total,provider){
+
+                            return (
+                                total
+                                +
+                                provider.pedidos
+                            );
+
+                        },
+
+                        0
+
+                    )
+
+                ),
+
+
+            ventas:
+
+                Number(
+
+                    providerData.resumen
+                    ?.ventas
+
+                    ??
+
+                    0
+
+                )
+
+        };
+
+
+        /* ====================================================
+           PEDIDOS REALES
+        ==================================================== */
+
+        await loadOrdersForSales();
+
+
+        updateStatistics();
+
+        renderProviders();
+
+
+        console.log(
+
+            "PROVEEDORES REALES:",
+
+            providers
+
+        );
+
+
+        console.log(
+
+            "PEDIDOS REALES:",
+
+            orders
+
+        );
+
+
+        console.log(
+
+            "RESUMEN PROVEEDORES:",
+
+            providerSummary
+
+        );
+
+
+    }
+    catch(error){
+
+
+        console.error(
+
+            "ERROR CARGANDO PROVEEDORES:",
+
+            error
+
+        );
+
+
+        providers =
+            [];
+
+
+        orders =
+            [];
+
+
+        providerSummary = {
+
+            proveedores:
+                0,
+
+            productos_activos:
+                0,
+
+            pedidos:
+                0,
+
+            ventas:
+                0
+
+        };
+
+
+        updateStatistics();
+
+        renderProviders();
+
+
+        showError(
+
+            error.message
+
+            ||
+
+            "No fue posible cargar los proveedores."
+
+        );
+
+
+    }
+    finally{
+
+
+        loadingProviders =
+            false;
+
+
+    }
+
+
+}
+
+
+
+/* ============================================================
+   CARGAR PEDIDOS REALES
+============================================================ */
+
+async function loadOrdersForSales(){
+
+
+    try{
+
+
+        const response =
+            await fetch(
+
+                "/api/administrador/pedidos",
+
+                {
+
+                    method:
+                        "GET",
+
+                    credentials:
+                        "same-origin",
+
+                    cache:
+                        "no-store",
+
+                    headers:{
+
+                        "Accept":
+                            "application/json"
+
+                    }
+
+                }
+
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(
+
+            !response.ok
+
+            ||
+
+            data.ok === false
+
+        ){
+
+
+            throw new Error(
+
+                data.mensaje
+
+                ||
+
+                "No fue posible consultar los pedidos."
+
+            );
+
+
+        }
+
+
+        orders =
+
+            Array.isArray(
+                data.pedidos
+            )
+
+            ?
+
+            data.pedidos.map(
+                normalizeOrder
+            )
+
+            :
+
+            [];
+
+
+        syncProviderSales();
+
+
+    }
+    catch(error){
+
+
+        console.warn(
+
+            "No fue posible sincronizar las ventas:",
+
+            error
+
+        );
+
+
+        orders =
+            [];
+
+
+    }
+
+
+}
+
+
+
+/* ============================================================
+   NORMALIZAR PEDIDO
+============================================================ */
+
+function normalizeOrder(order){
+
+
+    const rawProducts =
+
+        Array.isArray(
+            order.productosDetalle
+        )
+
+        ?
+
+        order.productosDetalle
+
+        :
+
+        Array.isArray(
+            order.productos
+        )
+
+        ?
+
+        order.productos
+
+        :
+
+        [];
+
+
+    return {
+
+
+        id:
+
+            Number(
+
+                order.id
+
+                ??
+
+                order.pedido_id
+
+                ??
+
+                0
+
+            ),
+
+
+        numeroPedido:
+
+            order.numeroPedido
+
+            ||
+
+            order.numero
+
+            ||
+
+            order.numero_pedido
+
+            ||
+
+            "",
+
+
+        estado:
+
+            normalizeStatus(
+                order.estado
+            ),
+
+
+        subtotal:
+
+            Number(
+
+                order.subtotal
+
+                ??
+
+                0
+
+            ),
+
+
+        envio:
+
+            Number(
+
+                order.envio
+
+                ??
+
+                0
+
+            ),
+
+
+        total:
+
+            Number(
+
+                order.total
+
+                ??
+
+                order.total_pedido
+
+                ??
+
+                order.monto_total
+
+                ??
+
+                0
+
+            ),
+
+
+        proveedor_id:
+
+            order.proveedor_id
+
+            ??
+
+            null,
+
+
+        proveedorId:
+
+            order.proveedorId
+
+            ??
+
+            null,
+
+
+        usuario_proveedor_id:
+
+            order.usuario_proveedor_id
+
+            ??
+
+            null,
+
+
+        proveedor:
+
+            order.proveedor
+
+            ||
+
+            order.proveedor_nombre
+
+            ||
+
+            order.nombre_proveedor
+
+            ||
+
+            "",
+
+
+        productosDetalle:
+
+            rawProducts.map(
+                normalizeOrderProduct
+            )
+
+
+    };
+
+
+}
+
+
+
+/* ============================================================
+   NORMALIZAR PRODUCTO DE PEDIDO
+============================================================ */
+
+function normalizeOrderProduct(item){
+
+
+    if(
+
+        typeof item ===
+        "string"
+
+    ){
+
+
+        return {
+
+            productoId:
+                null,
+
+            proveedorId:
+                null,
+
+            proveedor:
+                "",
+
+            nombre:
+                item,
+
+            cantidad:
+                1,
+
+            precio:
+                0,
+
+            subtotal:
+                0
+
+        };
+
+
+    }
+
+
+    const cantidad =
+
+        Math.max(
+
+            1,
+
+            Number(
+
+                item.cantidad
+
+                ??
+
+                item.quantity
+
+                ??
+
+                1
+
+            )
+
+        );
+
+
+    const precio =
+
+        Number(
+
+            item.precio
+
+            ??
+
+            item.precio_unitario
+
+            ??
+
+            0
+
+        );
+
+
+    return {
+
+
+        productoId:
+
+            item.producto_id
+
+            ??
+
+            item.productoId
+
+            ??
+
+            item.id
+
+            ??
+
+            null,
+
+
+        proveedorId:
+
+            item.proveedor_id
+
+            ??
+
+            item.proveedorId
+
+            ??
+
+            item.usuario_proveedor_id
+
+            ??
+
+            null,
+
+
+        proveedor:
+
+            item.proveedor
+
+            ||
+
+            item.proveedor_nombre
+
+            ||
+
+            item.nombre_proveedor
+
+            ||
+
+            "",
+
+
+        nombre:
+
+            item.nombre
+
+            ||
+
+            item.nombre_producto
+
+            ||
+
+            item.producto
+
+            ||
+
+            "Producto",
+
+
+        cantidad:
+            cantidad,
+
+
+        precio:
+            precio,
+
+
+        subtotal:
+
+            Number(
+
+                item.subtotal
+
+                ??
+
+                (
+                    precio
+                    *
+                    cantidad
+                )
+
+            )
+
+
+    };
+
+
+}
+
+
+
+/* ============================================================
+   SINCRONIZAR VENTAS
+============================================================ */
+
+function syncProviderSales(){
+
+
+    /*
+       PEDIDOS TOTALES REALES
+    */
+
+    providerSummary.pedidos =
+        orders.length;
+
+
+    /*
+       SOLO PEDIDOS COMPLETADOS
+    */
+
+    const completedOrders =
+
+        orders.filter(
+
+            function(order){
+
+                return (
+                    order.estado ===
+                    "Completado"
+                );
+
+            }
+
+        );
+
+
+    /*
+       TOTAL DE VENTAS DEL ADMINISTRADOR
+
+       Se utiliza exactamente order.total,
+       igual que el módulo de pedidos.
+    */
+
+    providerSummary.ventas =
+
+        completedOrders.reduce(
+
+            function(total,order){
+
+                return (
+                    total
+                    +
+                    Number(
+                        order.total
+                        ||
+                        0
+                    )
+                );
+
+            },
+
+            0
+
+        );
+
+
+    /*
+       SINCRONIZAR DATOS INDIVIDUALES
+       DE CADA PROVEEDOR
+    */
+
+    providers =
+
+        providers.map(
+
+            function(provider){
+
+
+                let providerOrders =
+
+                    orders.filter(
+
+                        function(order){
+
+                            return orderBelongsToProvider(
+
+                                order,
+
+                                provider
+
+                            );
+
+                        }
+
+                    );
+
+
+                /*
+                   IMPORTANTE:
+
+                   Actualmente tienes un solo proveedor.
+
+                   Si los pedidos antiguos todavía no tienen
+                   proveedor_id guardado, se consideran de ese
+                   único proveedor para no perder los datos.
+                */
+
+                if(
+
+                    providers.length === 1
+
+                    &&
+
+                    providerOrders.length === 0
+
+                ){
+
+
+                    providerOrders =
+                        orders;
+
+
+                }
+
+
+                const completed =
+
+                    providerOrders.filter(
+
+                        function(order){
+
+                            return (
+                                order.estado ===
+                                "Completado"
+                            );
+
+                        }
+
+                    );
+
+
+                let sales =
+                    0;
+
+
+                /*
+                   SI SOLO EXISTE UN PROVEEDOR:
+
+                   venta = total completo del pedido.
+
+                   De esta manera:
+
+                   Pedidos:   $339
+                   Reportes:  $339
+                   Proveedor: $339
+                */
+
+                if(
+
+                    providers.length === 1
+
+                ){
+
+
+                    sales =
+
+                        completed.reduce(
+
+                            function(total,order){
+
+                                return (
+                                    total
+                                    +
+                                    Number(
+                                        order.total
+                                        ||
+                                        0
+                                    )
+                                );
+
+                            },
+
+                            0
+
+                        );
+
+
+                }
+                else{
+
+
+                    /*
+                       SI EXISTEN VARIOS PROVEEDORES:
+
+                       Se calcula la parte de cada proveedor.
+                    */
+
+                    sales =
+
+                        completed.reduce(
+
+                            function(total,order){
+
+                                return (
+                                    total
+                                    +
+                                    calculateProviderAmount(
+                                        order,
+                                        provider
+                                    )
+                                );
+
+                            },
+
+                            0
+
+                        );
+
+
+                }
+
+
+                return {
+
+                    ...provider,
+
+
+                    pedidos:
+
+                        providerOrders.length,
+
+
+                    ventasCompletadas:
+
+                        completed.length,
+
+
+                    ventas:
+
+                        sales
+
+                };
+
+
+            }
+
+        );
+
+
+    providerSummary.proveedores =
+        providers.length;
+
+
+    providerSummary.productos_activos =
+
+        providers.reduce(
+
+            function(total,provider){
+
+                return (
+                    total
+                    +
+                    Number(
+                        provider.productosActivos
+                        ||
+                        0
+                    )
+                );
+
+            },
+
+            0
+
+        );
+
+
+}
+
+
+
+/* ============================================================
+   PEDIDO PERTENECE AL PROVEEDOR
+============================================================ */
+
+function orderBelongsToProvider(
+    order,
+    provider
+){
+
+
+    if(
+
+        orderBelongsDirectly(
+            order,
+            provider
+        )
+
+    ){
+
+
+        return true;
+
+
+    }
+
+
+    return order.productosDetalle.some(
+
+        function(item){
+
+            return productBelongsToProvider(
+
+                item,
+
+                provider
+
+            );
+
+        }
+
+    );
+
+
+}
+
+
+
+/* ============================================================
+   PEDIDO ASIGNADO DIRECTAMENTE
+============================================================ */
+
+function orderBelongsDirectly(
+    order,
+    provider
+){
+
+
+    const providerIds =
+
+        getProviderIds(
+            provider
+        );
+
+
+    const orderIds =
+
+        [
+
+            order.proveedor_id,
+
+            order.proveedorId,
+
+            order.usuario_proveedor_id
+
+        ]
+
+        .filter(
+
+            function(value){
+
+                return (
+
+                    value !== null
+
+                    &&
+
+                    value !== undefined
+
+                    &&
+
+                    String(value).trim() !== ""
+
+                );
+
+            }
+
+        )
+
+        .map(String);
+
+
+    if(
+
+        orderIds.some(
+
+            function(id){
+
+                return providerIds.includes(
+                    id
+                );
+
+            }
+
+        )
+
+    ){
+
+
+        return true;
+
+
+    }
+
+
+    const providerName =
+
+        normalizeText(
+            provider.nombre
+        );
+
+
+    const orderProviderName =
+
+        normalizeText(
+            order.proveedor
+        );
+
+
+    return Boolean(
+
+        providerName
+
+        &&
+
+        orderProviderName
+
+        &&
+
+        (
+
+            providerName ===
+            orderProviderName
+
+            ||
+
+            orderProviderName.includes(
+                providerName
+            )
+
+            ||
+
+            providerName.includes(
+                orderProviderName
+            )
+
+        )
+
+    );
+
+
+}
+
+
+
+/* ============================================================
+   PRODUCTO PERTENECE AL PROVEEDOR
+============================================================ */
+
+function productBelongsToProvider(
+    item,
+    provider
+){
+
+
+    const providerIds =
+
+        getProviderIds(
+            provider
+        );
+
+
+    if(
+
+        item.proveedorId !== null
+
+        &&
+
+        item.proveedorId !== undefined
+
+        &&
+
+        providerIds.includes(
+            String(item.proveedorId)
+        )
+
+    ){
+
+
+        return true;
+
+
+    }
+
+
+    const providerName =
+
+        normalizeText(
+            provider.nombre
+        );
+
+
+    const productProviderName =
+
+        normalizeText(
+            item.proveedor
+        );
+
+
+    return Boolean(
+
+        providerName
+
+        &&
+
+        productProviderName
+
+        &&
+
+        (
+
+            providerName ===
+            productProviderName
+
+            ||
+
+            productProviderName.includes(
+                providerName
+            )
+
+            ||
+
+            providerName.includes(
+                productProviderName
+            )
+
+        )
+
+    );
+
+
+}
+
+
+
+/* ============================================================
+   IDs DEL PROVEEDOR
+============================================================ */
+
+function getProviderIds(provider){
+
+
+    return [
+
+        provider.id,
+
+        provider.usuarioId
+
+    ]
+
+    .filter(
+
+        function(value){
+
+            return (
+
+                value !== null
+
+                &&
+
+                value !== undefined
+
+                &&
+
+                Number(value) !== 0
+
+            );
+
+        }
+
+    )
+
+    .map(String);
+
+
+}
+
+
+
+/* ============================================================
+   CALCULAR VENTA CUANDO EXISTAN VARIOS PROVEEDORES
+============================================================ */
+
+function calculateProviderAmount(
+    order,
+    provider
+){
+
+
+    const products =
+
+        order.productosDetalle.filter(
+
+            function(item){
+
+                return productBelongsToProvider(
+
+                    item,
+
+                    provider
+
+                );
+
+            }
+
+        );
+
+
+    if(
+
+        products.length ===
+        0
+
+    ){
+
+
+        if(
+
+            orderBelongsDirectly(
+                order,
+                provider
+            )
+
+        ){
+
+
+            return Number(
+
+                order.total
+                ||
+                0
+
+            );
+
+
+        }
+
+
+        return 0;
+
+
+    }
+
+
+    const allProductsSubtotal =
+
+        order.productosDetalle.reduce(
+
+            function(total,item){
+
+                return (
+                    total
+                    +
+                    Number(
+                        item.subtotal
+                        ||
+                        0
+                    )
+                );
+
+            },
+
+            0
+
+        );
+
+
+    const providerSubtotal =
+
+        products.reduce(
+
+            function(total,item){
+
+                return (
+                    total
+                    +
+                    Number(
+                        item.subtotal
+                        ||
+                        0
+                    )
+                );
+
+            },
+
+            0
+
+        );
+
+
+    /*
+       Reparte envío u otros cargos proporcionalmente.
+    */
+
+    if(
+
+        allProductsSubtotal > 0
+
+    ){
+
+
+        const proportion =
+
+            providerSubtotal
+            /
+            allProductsSubtotal;
+
+
+        return (
+
+            Number(
+                order.total
+                ||
+                0
+            )
+
+            *
+
+            proportion
+
+        );
+
+
+    }
+
+
+    return providerSubtotal;
+
+
+}
+
+
+
+/* ============================================================
+   NORMALIZAR ESTADO
+============================================================ */
+
+function normalizeStatus(value){
+
+
+    const status =
+
+        normalizeText(
+            value
+        );
+
+
+    if(
+
+        status === "completado"
+
+        ||
+
+        status === "completada"
+
+        ||
+
+        status === "entregado"
+
+        ||
+
+        status === "entregada"
+
+        ||
+
+        status === "completed"
+
+    ){
+
+
+        return "Completado";
+
+
+    }
+
+
+    if(
+
+        status === "pendiente"
+
+    ){
+
+
+        return "Pendiente";
+
+
+    }
+
+
+    if(
+
+        status === "preparando"
+
+    ){
+
+
+        return "Preparando";
+
+
+    }
+
+
+    if(
+
+        status === "enviado"
+
+    ){
+
+
+        return "Enviado";
+
+
+    }
+
+
+    if(
+
+        status === "cancelado"
+
+    ){
+
+
+        return "Cancelado";
+
+
+    }
+
+
+    return value
+
+        ?
+
+        String(value)
+
+        :
+
+        "Pendiente";
+
+
+}
+
+
+
+/* ============================================================
+   NORMALIZAR PROVEEDOR
+============================================================ */
+
+function normalizeProvider(provider){
+
+
+    const active =
+
+        provider.activo ===
+        true
+
+        ||
+
+        String(
+
+            provider.estado
+
+            ||
+
+            ""
+
+        )
+        .trim()
+        .toLowerCase()
+
+        ===
+
+        "activo";
+
+
+    return {
+
+
+        id:
+
+            Number(
+
+                provider.id
+
+                ||
+
+                provider.usuario_id
+
+                ||
+
+                0
+
+            ),
+
+
+        usuarioId:
+
+            Number(
+
+                provider.usuario_id
+
+                ||
+
+                provider.id
+
+                ||
+
+                0
+
+            ),
+
+
+        nombre:
+
+            provider.nombre_comercial
+
+            ||
+
+            provider.nombre
+
+            ||
+
+            "Proveedor Huella",
+
+
+        responsable:
+
+            provider.responsable
+
+            ||
+
+            "Sin registrar",
+
+
+        correo:
+
+            provider.correo
+
+            ||
+
+            "Sin registrar",
+
+
+        telefono:
+
+            provider.telefono
+
+            ||
+
+            "Sin registrar",
+
+
+        categoria:
+
+            provider.categoria
+
+            ||
+
+            "Tienda de mascotas",
+
+
+        direccion:
+
+            provider.direccion
+
+            ||
+
+            "Sin registrar",
+
+
+        descripcion:
+
+            provider.descripcion
+
+            ||
+
+            "Proveedor registrado dentro de Huella.",
+
+
+        logo:
+
+            provider.logo
+
+            ||
+
+            "",
+
+
+        estado:
+
+            active
+
+            ?
+
+            "Activo"
+
+            :
+
+            "Inactivo",
+
+
+        activo:
+
+            active,
+
+
+        fechaRegistro:
+
+            provider.fecha_registro
+
+            ||
+
+            "",
+
+
+        horarioSemana:
+
+            provider.horario_semana
+
+            ||
+
+            provider.horarioSemana
+
+            ||
+
+            "Sin registrar",
+
+
+        horarioSabado:
+
+            provider.horario_sabado
+
+            ||
+
+            provider.horarioSabado
+
+            ||
+
+            "Sin registrar",
+
+
+        horarioDomingo:
+
+            provider.horario_domingo
+
+            ||
+
+            provider.horarioDomingo
+
+            ||
+
+            "Sin registrar",
+
+
+        productos:
+
+            Number(
+
+                provider.productos
+
+                ??
+
+                0
+
+            ),
+
+
+        productosActivos:
+
+            Number(
+
+                provider.productos_activos
+
+                ??
+
+                provider.productosActivos
+
+                ??
+
+                0
+
+            ),
+
+
+        stockBajo:
+
+            Number(
+
+                provider.stock_bajo
+
+                ??
+
+                provider.stockBajo
+
+                ??
+
+                0
+
+            ),
+
+
+        pedidos:
+
+            Number(
+
+                provider.pedidos
+
+                ??
+
+                0
+
+            ),
+
+
+        ventasCompletadas:
+
+            Number(
+
+                provider.pedidos_completados
+
+                ??
+
+                provider.ventasCompletadas
+
+                ??
+
+                0
+
+            ),
+
+
+        ventas:
+
+            Number(
+
+                provider.ventas
+
+                ??
+
+                0
+
+            )
+
+
+    };
+
+
+}
+
+
+
+/* ============================================================
+   ESTADÍSTICAS
+============================================================ */
+
+function updateStatistics(){
+
+
+    setText(
+
+        "providerCount",
+
+        Number(
+
+            providerSummary.proveedores
+
+            ??
+
+            providers.length
+
+        )
+
+    );
+
+
+    setText(
+
+        "productCount",
+
+        Number(
+
+            providerSummary.productos_activos
+
+            ||
+
+            0
+
+        )
+
+    );
+
+
+    setText(
+
+        "orderCount",
+
+        Number(
+
+            providerSummary.pedidos
+
+            ||
+
+            0
+
+        )
+
+    );
+
+
+    setText(
+
+        "salesTotal",
+
+        formatMoney(
+
+            providerSummary.ventas
+
+            ||
+
+            0
+
+        )
+
+    );
+
+
+}
+
+
+
+/* ============================================================
+   RENDER PROVEEDORES
+============================================================ */
+
+function renderProviders(){
+
+
+    const grid =
+        document.getElementById(
+            "providerGrid"
+        );
+
+
+    if(!grid){
+
+        return;
+
+    }
+
+
+    const searchInput =
+        document.getElementById(
+            "searchInput"
+        );
+
+
+    const statusInput =
+        document.getElementById(
+            "statusFilter"
+        );
+
+
+    const search =
+
+        String(
+
+            searchInput
+
+            ?
+
+            searchInput.value
+
+            :
+
+            ""
+
+        )
+        .trim()
+        .toLowerCase();
+
+
+    const status =
+
+        statusInput
+
+        ?
+
+        statusInput.value
+
+        :
+
+        "Todos";
+
+
+    const filtered =
+
+        providers.filter(
+
+            function(provider){
+
+
+                const searchable =
+
+                    [
+
+                        provider.nombre,
+
+                        provider.responsable,
+
+                        provider.correo,
+
+                        provider.telefono,
+
+                        provider.categoria,
+
+                        provider.direccion,
+
+                        provider.estado
+
+                    ]
+
+                    .join(" ")
+
+                    .toLowerCase();
+
+
+                const matchesSearch =
+
+                    !search
+
+                    ||
+
+                    searchable.includes(
+                        search
+                    );
+
+
+                const matchesStatus =
+
+                    status ===
+                    "Todos"
+
+                    ||
+
+                    provider.estado ===
+                    status;
+
+
+                return (
+
+                    matchesSearch
+
+                    &&
+
+                    matchesStatus
+
+                );
+
+
+            }
+
+        );
+
+
+    setText(
+
+        "resultsText",
+
+        filtered.length
+
+        +
+
+        (
+
+            filtered.length ===
+            1
+
+            ?
+
+            " proveedor encontrado"
+
+            :
+
+            " proveedores encontrados"
+
+        )
+
+    );
+
+
+    if(
+
+        filtered.length ===
+        0
+
+    ){
+
+
+        grid.innerHTML = `
+
+            <div class="empty">
+
+                <span
+                    class="material-symbols-outlined"
+                    style="font-size:45px;"
+                >
+                    storefront
+                </span>
+
+                <p style="margin-top:10px;">
+                    No hay proveedores registrados
+                    que coincidan con la búsqueda.
+                </p>
+
+            </div>
+
+        `;
+
+
+        return;
+
+
+    }
+
+
+    grid.innerHTML =
+
+        filtered.map(
+
+            function(provider){
+
+
+                const statusClass =
+
+                    provider.estado ===
+                    "Activo"
+
+                    ?
+
+                    "active"
+
+                    :
+
+                    "inactive";
+
+
+                const logoHTML =
+
+                    provider.logo
+
+                    ?
+
+                    `
+
+                    <img
+                        src="${escapeAttribute(
+                            normalizeImageUrl(
+                                provider.logo
+                            )
+                        )}"
+                        alt="Logo del proveedor"
+                        onerror="
+                            this.style.display='none';
+                            this.nextElementSibling.style.display='inline-block';
+                        "
+                    >
+
+                    <span
+                        class="material-symbols-outlined"
+                        style="display:none;"
+                    >
+                        storefront
+                    </span>
+
+                    `
+
+                    :
+
+                    `
+
+                    <span class="material-symbols-outlined">
+                        storefront
+                    </span>
+
+                    `;
+
+
+                return `
+
+
+                    <article class="provider-card">
+
+
+                        <div class="provider-header">
+
+
+                            <div class="provider-logo">
+
+                                ${logoHTML}
+
+                            </div>
+
+
+                            <div class="provider-name">
+
+
+                                <h3>
+
+                                    ${escapeHTML(
+                                        provider.nombre
+                                    )}
+
+                                </h3>
+
+
+                                <p>
+
+                                    ${escapeHTML(
+                                        provider.categoria
+                                    )}
+
+                                </p>
+
+
+                            </div>
+
+
+                            <span
+                                class="badge ${statusClass}"
+                            >
+
+                                ${escapeHTML(
+                                    provider.estado
+                                )}
+
+                            </span>
+
+
+                        </div>
+
+
+                        <div class="provider-info">
+
+
+                            <div class="info">
+
+                                <small>
+                                    RESPONSABLE
+                                </small>
+
+                                <strong>
+
+                                    ${escapeHTML(
+                                        provider.responsable
+                                    )}
+
+                                </strong>
+
+                            </div>
+
+
+                            <div class="info">
+
+                                <small>
+                                    TELÉFONO
+                                </small>
+
+                                <strong>
+
+                                    ${escapeHTML(
+                                        provider.telefono
+                                    )}
+
+                                </strong>
+
+                            </div>
+
+
+                            <div class="info">
+
+                                <small>
+                                    CORREO
+                                </small>
+
+                                <strong>
+
+                                    ${escapeHTML(
+                                        provider.correo
+                                    )}
+
+                                </strong>
+
+                            </div>
+
+
+                            <div class="info">
+
+                                <small>
+                                    UBICACIÓN
+                                </small>
+
+                                <strong>
+
+                                    ${escapeHTML(
+                                        provider.direccion
+                                    )}
+
+                                </strong>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="provider-stats">
+
+
+                            <div class="mini-stat">
+
+                                <strong>
+                                    ${provider.productosActivos}
+                                </strong>
+
+                                <small>
+                                    PRODUCTOS
+                                </small>
+
+                            </div>
+
+
+                            <div class="mini-stat">
+
+                                <strong>
+                                    ${provider.stockBajo}
+                                </strong>
+
+                                <small>
+                                    STOCK BAJO
+                                </small>
+
+                            </div>
+
+
+                            <div class="mini-stat">
+
+                                <strong>
+                                    ${provider.pedidos}
+                                </strong>
+
+                                <small>
+                                    PEDIDOS
+                                </small>
+
+                            </div>
+
+
+                            <div class="mini-stat">
+
+                                <strong>
+
+                                    ${formatMoney(
+                                        provider.ventas
+                                    )}
+
+                                </strong>
+
+                                <small>
+                                    VENTAS
+                                </small>
+
+                            </div>
+
+
+                        </div>
+
+
+                        ${
+
+                            provider.stockBajo > 0
+
+                            ?
+
+                            `
+
+                            <div class="stock-warning">
+
+                                <span class="material-symbols-outlined">
+                                    warning
+                                </span>
+
+                                ${provider.stockBajo}
+                                producto(s) requieren atención de inventario.
+
+                            </div>
+
+                            `
+
+                            :
+
+                            ""
+
+                        }
+
+
+                        <div class="actions">
+
+
+                            <button
+                                class="view-btn"
+                                type="button"
+                                onclick="
+                                    viewProvider(
+                                        ${Number(provider.id)}
+                                    )
+                                "
+                            >
+
+                                Ver proveedor
+
+                            </button>
+
+
+                            <button
+                                class="status-btn"
+                                type="button"
+                                onclick="
+                                    toggleProvider(
+                                        ${Number(provider.id)}
+                                    )
+                                "
+                            >
+
+                                ${
+
+                                    provider.estado ===
+                                    "Activo"
+
+                                    ?
+
+                                    "Desactivar"
+
+                                    :
+
+                                    "Activar"
+
+                                }
+
+                            </button>
+
+
+                        </div>
+
+
+                    </article>
+
+
+                `;
+
+
+            }
+
+        )
+
+        .join("");
+
+
+}
+
+
+
+/* ============================================================
+   VER PROVEEDOR
+============================================================ */
+
+function viewProvider(id){
+
+
+    const provider =
+
+        providers.find(
+
+            function(item){
+
+                return (
+
+                    Number(item.id)
+
+                    ===
+
+                    Number(id)
+
+                );
+
+            }
+
+        );
+
+
+    if(!provider){
+
+        return;
+
+    }
+
+
+    const container =
+
+        document.getElementById(
+            "modalContent"
+        );
+
+
+    if(!container){
+
+        return;
+
+    }
+
+
+    const logoHTML =
+
+        provider.logo
+
+        ?
+
+        `
+
+        <img
+            src="${escapeAttribute(
+                normalizeImageUrl(
+                    provider.logo
+                )
+            )}"
+            alt="Logo"
+            onerror="
+                this.style.display='none';
+                this.nextElementSibling.style.display='inline-block';
+            "
+        >
+
+        <span
+            class="material-symbols-outlined"
+            style="display:none;"
+        >
+            storefront
+        </span>
+
+        `
+
+        :
+
+        `
+
+        <span class="material-symbols-outlined">
+            storefront
+        </span>
+
+        `;
+
+
+    container.innerHTML = `
+
+
+        <div class="big-logo">
+
+            ${logoHTML}
+
+        </div>
+
+
+        <div class="modal-name">
+
+            ${escapeHTML(
+                provider.nombre
+            )}
+
+        </div>
+
+
+        <div class="modal-category">
+
+            ${escapeHTML(
+                provider.categoria
+            )}
+
+        </div>
+
+
+        <div class="detail-grid">
+
+
+            <div class="detail">
+
+                <small>
+                    ID DEL PROVEEDOR
+                </small>
+
+                <strong>
+                    #${escapeHTML(provider.id)}
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    ESTADO
+                </small>
+
+                <strong>
+                    ${escapeHTML(provider.estado)}
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    RESPONSABLE
+                </small>
+
+                <strong>
+                    ${escapeHTML(provider.responsable)}
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    FECHA DE REGISTRO
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+
+                        formatDate(
+                            provider.fechaRegistro
+                        )
+
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    CORREO
+                </small>
+
+                <strong>
+                    ${escapeHTML(provider.correo)}
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    TELÉFONO
+                </small>
+
+                <strong>
+                    ${escapeHTML(provider.telefono)}
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    DIRECCIÓN
+                </small>
+
+                <strong>
+                    ${escapeHTML(provider.direccion)}
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    PRODUCTOS TOTALES
+                </small>
+
+                <strong>
+                    ${provider.productos}
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    PRODUCTOS ACTIVOS
+                </small>
+
+                <strong>
+                    ${provider.productosActivos}
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    PRODUCTOS CON STOCK BAJO
+                </small>
+
+                <strong>
+                    ${provider.stockBajo}
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    PEDIDOS
+                </small>
+
+                <strong>
+                    ${provider.pedidos}
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    PEDIDOS COMPLETADOS
+                </small>
+
+                <strong>
+                    ${provider.ventasCompletadas}
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    INGRESOS REGISTRADOS
+                </small>
+
+                <strong>
+
+                    ${formatMoney(
+                        provider.ventas
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    LUNES A VIERNES
+                </small>
+
+                <strong>
+                    ${escapeHTML(provider.horarioSemana)}
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    SÁBADO
+                </small>
+
+                <strong>
+                    ${escapeHTML(provider.horarioSabado)}
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    DOMINGO
+                </small>
+
+                <strong>
+                    ${escapeHTML(provider.horarioDomingo)}
+                </strong>
+
+            </div>
+
+
+            <div
+                class="detail"
+                style="grid-column:1/-1;"
+            >
+
+                <small>
+                    DESCRIPCIÓN
+                </small>
+
+                <strong>
+                    ${escapeHTML(provider.descripcion)}
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="modal-actions">
+
+
+            <button
+                class="secondary"
+                type="button"
+                onclick="closeModal()"
+            >
+
+                Cerrar
+
+            </button>
+
+
+            <button
+                class="primary"
+                type="button"
+                onclick="
+                    toggleProvider(
+                        ${Number(provider.id)}
+                    )
+                "
+            >
+
+                ${
+
+                    provider.estado ===
+                    "Activo"
+
+                    ?
+
+                    "Desactivar proveedor"
+
+                    :
+
+                    "Activar proveedor"
+
+                }
+
+            </button>
+
+
+        </div>
+
+
+    `;
+
+
+    document
+        .getElementById(
+            "providerModal"
+        )
+        .classList
+        .add(
+            "show"
+        );
+
+
+}
+
+
+
+/* ============================================================
+   ACTIVAR / DESACTIVAR PROVEEDOR
+============================================================ */
+
+async function toggleProvider(id){
+
+
+    const provider =
+
+        providers.find(
+
+            function(item){
+
+                return (
+
+                    Number(item.id)
+
+                    ===
+
+                    Number(id)
+
+                );
+
+            }
+
+        );
+
+
+    if(!provider){
+
+        return;
+
+    }
+
+
+    const newActive =
+        !provider.activo;
+
+
+    const action =
+
+        newActive
+
+        ?
+
+        "activar"
+
+        :
+
+        "desactivar";
+
+
+    const responseConfirm =
+
+        confirm(
+
+            `¿Deseas ${action} al proveedor ${provider.nombre}?`
+
+        );
+
+
+    if(!responseConfirm){
+
+        return;
+
+    }
+
+
+    try{
+
+
+        const response =
+
+            await fetch(
+
+                "/api/administrador/usuarios/"
+
+                +
+
+                encodeURIComponent(
+                    provider.usuarioId
+                )
+
+                +
+
+                "/estado",
+
+                {
+
+                    method:
+                        "PATCH",
+
+                    credentials:
+                        "same-origin",
+
+                    headers:{
+
+                        "Content-Type":
+                            "application/json",
+
+                        "Accept":
+                            "application/json"
+
+                    },
+
+                    body:
+
+                        JSON.stringify({
+
+                            activo:
+                                newActive
+
+                        })
+
+                }
+
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(
+
+            !response.ok
+
+            ||
+
+            data.ok === false
+
+        ){
+
+
+            throw new Error(
+
+                data.mensaje
+
+                ||
+
+                "No fue posible actualizar el proveedor."
+
+            );
+
+
+        }
+
+
+        closeModal();
+
+
+        await loadProviders();
+
+
+        alert(
+
+            data.mensaje
+
+            ||
+
+            "Estado actualizado correctamente."
+
+        );
+
+
+    }
+    catch(error){
+
+
+        alert(
+
+            error.message
+
+            ||
+
+            "No fue posible actualizar el estado."
+
+        );
+
+
+    }
+
+
+}
+
+
+
+/* ============================================================
+   IMÁGENES
+============================================================ */
+
+function normalizeImageUrl(value){
+
+
+    const image =
+
+        String(
+
+            value
+
+            ||
+
+            ""
+
+        )
+        .trim();
+
+
+    if(!image){
+
+        return "";
+
+    }
+
+
+    if(
+
+        image.startsWith(
+            "http://"
+        )
+
+        ||
+
+        image.startsWith(
+            "https://"
+        )
+
+        ||
+
+        image.startsWith(
+            "data:"
+        )
+
+        ||
+
+        image.startsWith(
+            "/"
+        )
+
+    ){
+
+
+        return image;
+
+
+    }
+
+
+    return (
+        "/"
+        +
+        image
+    );
+
+
+}
+
+
+
+/* ============================================================
+   FECHA
+============================================================ */
+
+function formatDate(value){
+
+
+    if(!value){
+
+        return "Sin registrar";
+
+    }
+
+
+    const date =
+        new Date(
+            value
+        );
+
+
+    if(
+
+        Number.isNaN(
+            date.getTime()
+        )
+
+    ){
+
+
+        return String(
+            value
+        );
+
+
+    }
+
+
+    return new Intl.DateTimeFormat(
+
+        "es-MX",
+
+        {
+
+            day:
+                "2-digit",
+
+            month:
+                "short",
+
+            year:
+                "numeric"
+
+        }
+
+    )
+    .format(
+        date
+    );
+
+
+}
+
+
+
+/* ============================================================
+   DINERO
+============================================================ */
+
+function formatMoney(value){
+
+
+    return new Intl.NumberFormat(
+
+        "es-MX",
+
+        {
+
+            style:
+                "currency",
+
+            currency:
+                "MXN"
+
+        }
+
+    )
+    .format(
+
+        Number(
+
+            value
+
+            ||
+
+            0
+
+        )
+
+    );
+
+
+}
+
+
+
+/* ============================================================
+   NORMALIZAR TEXTO
+============================================================ */
+
+function normalizeText(value){
+
+
+    return String(
+
+        value
+
+        ??
+
+        ""
+
+    )
+
+    .trim()
+
+    .toLowerCase()
+
+    .normalize(
+        "NFD"
+    )
+
+    .replace(
+
+        /[\u0300-\u036f]/g,
+
+        ""
+
+    );
+
+
+}
+
+
+
+/* ============================================================
+   MODAL
+============================================================ */
+
+function closeModal(){
+
+
+    const modal =
+
+        document.getElementById(
+            "providerModal"
+        );
+
+
+    if(modal){
+
+
+        modal
+            .classList
+            .remove(
+                "show"
+            );
+
+
+    }
+
+
+}
+
+
+
+function closeModalBackground(event){
+
+
+    if(
+
+        event.target.id ===
+        "providerModal"
+
+    ){
+
+
+        closeModal();
+
+
+    }
+
+
+}
+
+
+
+/* ============================================================
+   ERROR
+============================================================ */
+
+function showError(message){
+
+
+    const box =
+
+        document.getElementById(
+            "errorBox"
+        );
+
+
+    if(!box){
+
+        return;
+
+    }
+
+
+    box.textContent =
+        message;
+
+
+    box.style.display =
+        "block";
+
+
+}
+
+
+
+function hideError(){
+
+
+    const box =
+
+        document.getElementById(
+            "errorBox"
+        );
+
+
+    if(!box){
+
+        return;
+
+    }
+
+
+    box.textContent =
+        "";
+
+
+    box.style.display =
+        "none";
+
+
+}
+
+
+
+/* ============================================================
+   UTILIDADES
+============================================================ */
+
+function setText(
+    id,
+    value
+){
+
+
+    const element =
+
+        document.getElementById(
+            id
+        );
+
+
+    if(element){
+
+
+        element.textContent =
+            value;
+
+
+    }
+
+
+}
+
+
+
+function escapeHTML(value){
+
+
+    return String(
+
+        value
+
+        ??
+
+        ""
+
+    )
+
+    .replaceAll(
+        "&",
+        "&amp;"
+    )
+
+    .replaceAll(
+        "<",
+        "&lt;"
+    )
+
+    .replaceAll(
+        ">",
+        "&gt;"
+    )
+
+    .replaceAll(
+        '"',
+        "&quot;"
+    )
+
+    .replaceAll(
+        "'",
+        "&#039;"
+    );
+
+
+}
+
+
+
+function escapeAttribute(value){
+
+
+    return escapeHTML(
+        value
+    );
+
+
+}
+
+
+
+/* ============================================================
+   ACTUALIZAR AL REGRESAR A LA VENTANA
+============================================================ */
+
+window.addEventListener(
+
+    "focus",
+
+    async function(){
+
+
+        await loadProviders();
+
+
+    }
+
+);
+
+
+
+/* ============================================================
+   CERRAR SESIÓN
+============================================================ */
+
+function logout(){
+
+
+    const response =
+
+        confirm(
+            "¿Deseas cerrar la sesión de administrador?"
+        );
+
+
+    if(!response){
+
+        return;
+
+    }
+
+
+    localStorage.removeItem(
+        "huella_sesion"
+    );
+
+
+    localStorage.removeItem(
+        "huella_usuario_actual"
+    );
+
+
+    localStorage.removeItem(
+        "huellaSession"
+    );
+
+
+    window.location.href =
+        "../../index.html";
+
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,2938 @@
+<!doctype html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+>
+
+<title>
+    Huella | Comercio del Proveedor
+</title>
+
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    rel="stylesheet"
+>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+>
+
+
+<link
+    href="../../assets/huella-ui.css?v=26"
+    rel="stylesheet"
+>
+
+<script src="../../assets/huella-ui.js?v=26"></script>
+
+<script src="../../assets/huella-media.js"></script>
+
+
+<style>
+
+/* ============================================================
+   GENERAL
+============================================================ */
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:"Plus Jakarta Sans",sans-serif;
+    background:#f4f8fa;
+    color:#172126;
+}
+
+button,
+input{
+    font:inherit;
+}
+
+
+/* ============================================================
+   SIDEBAR
+============================================================ */
+
+.sidebar{
+
+    position:fixed;
+
+    inset:
+        0 auto 0 0;
+
+    width:275px;
+
+    background:#eef3f5;
+
+    border-right:
+        1px solid #dfe7e9;
+
+    padding:
+        25px 18px;
+
+    overflow:auto;
+
+}
+
+
+.brand{
+
+    display:flex;
+
+    gap:12px;
+
+    align-items:center;
+
+    margin-bottom:24px;
+
+}
+
+
+.logo{
+
+    width:47px;
+    height:47px;
+
+    border-radius:50%;
+
+    background:#00303c;
+
+    color:#ffd89a;
+
+    display:grid;
+
+    place-items:center;
+
+}
+
+
+.brand h2{
+
+    font:
+        700
+        25px
+        "Playfair Display",
+        serif;
+
+    color:#00303c;
+
+}
+
+
+.brand small{
+
+    font-size:9px;
+
+    color:#946500;
+
+    font-weight:800;
+
+}
+
+
+.role{
+
+    display:inline-flex;
+
+    gap:7px;
+
+    align-items:center;
+
+    background:#073d49;
+
+    color:#fff;
+
+    padding:
+        7px 12px;
+
+    border-radius:20px;
+
+    font-size:10px;
+
+    font-weight:800;
+
+    margin-bottom:28px;
+
+}
+
+
+.menu-title{
+
+    font-size:9px;
+
+    color:#7b878b;
+
+    font-weight:800;
+
+    letter-spacing:1px;
+
+    margin:
+        15px 0 8px;
+
+}
+
+
+.menu{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:5px;
+
+}
+
+
+.menu a{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    text-decoration:none;
+
+    color:#59666a;
+
+    padding:
+        11px 12px;
+
+    border-radius:10px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+
+
+.menu a:hover,
+.menu a.active{
+
+    background:#fff;
+
+    color:#00303c;
+
+}
+
+
+/* ============================================================
+   MAIN
+============================================================ */
+
+.main{
+
+    margin-left:275px;
+
+    min-height:100vh;
+
+}
+
+
+.topbar{
+
+    min-height:82px;
+
+    background:#fff;
+
+    border-bottom:
+        1px solid #e6ecee;
+
+    padding:
+        14px 28px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:20;
+
+}
+
+
+.back{
+
+    border:0;
+
+    border-radius:10px;
+
+    background:#edf3f4;
+
+    color:#00303c;
+
+    padding:
+        10px 14px;
+
+    font-weight:800;
+
+    cursor:pointer;
+
+}
+
+
+.top-actions{
+
+    display:flex;
+
+    gap:10px;
+
+    align-items:center;
+
+}
+
+
+.secondary{
+
+    border:
+        1px solid #dbe5e7;
+
+    background:#fff;
+
+    color:#00303c;
+
+    padding:
+        10px 13px;
+
+    border-radius:10px;
+
+    font-weight:800;
+
+    cursor:pointer;
+
+}
+
+
+.primary{
+
+    border:0;
+
+    background:#073d49;
+
+    color:#fff;
+
+    padding:
+        11px 15px;
+
+    border-radius:10px;
+
+    font-weight:800;
+
+    cursor:pointer;
+
+}
+
+
+.content{
+
+    padding:30px;
+
+}
+
+
+.eyebrow{
+
+    display:inline-flex;
+
+    background:#073d49;
+
+    color:#fff;
+
+    padding:
+        6px 11px;
+
+    border-radius:20px;
+
+    font-size:9px;
+
+    font-weight:800;
+
+}
+
+
+.title{
+
+    font:
+        700
+        42px
+        "Playfair Display",
+        serif;
+
+    color:#00303c;
+
+    margin-top:10px;
+
+}
+
+
+.subtitle{
+
+    color:#687377;
+
+    font-size:12px;
+
+    margin-top:6px;
+
+    line-height:1.6;
+
+    max-width:850px;
+
+}
+
+
+/* ============================================================
+   HERO
+============================================================ */
+
+.hero{
+
+    margin-top:22px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #00303c,
+            #07515e
+        );
+
+    color:#fff;
+
+    padding:25px;
+
+    border-radius:22px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:18px;
+
+    align-items:center;
+
+}
+
+
+.hero h2{
+
+    font:
+        700
+        29px
+        "Playfair Display",
+        serif;
+
+}
+
+
+.hero p{
+
+    color:#c9dcdf;
+
+    font-size:11px;
+
+    margin-top:6px;
+
+}
+
+
+.hero .actions{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:9px;
+
+}
+
+
+.hero .actions button{
+
+    border:0;
+
+    border-radius:10px;
+
+    padding:
+        11px 14px;
+
+    font-weight:800;
+
+    cursor:pointer;
+
+}
+
+
+.hero .actions .new{
+
+    background:#ffd27d;
+
+    color:#203238;
+
+}
+
+
+.hero .actions .view{
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .12
+        );
+
+    color:#fff;
+
+    border:
+        1px solid
+        rgba(
+            255,
+            255,
+            255,
+            .18
+        );
+
+}
+
+
+/* ============================================================
+   ESTADÍSTICAS
+============================================================ */
+
+.stats{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            4,
+            1fr
+        );
+
+    gap:14px;
+
+    margin-top:18px;
+
+}
+
+
+.stat{
+
+    background:#fff;
+
+    border:
+        1px solid #e4eaec;
+
+    border-radius:16px;
+
+    padding:18px;
+
+}
+
+
+.stat small{
+
+    font-size:9px;
+
+    color:#7b878b;
+
+    font-weight:800;
+
+}
+
+
+.stat strong{
+
+    display:block;
+
+    color:#00303c;
+
+    font-size:24px;
+
+    margin-top:6px;
+
+}
+
+
+/* ============================================================
+   BUSCADOR
+============================================================ */
+
+.toolbar{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:10px;
+
+    margin-top:22px;
+
+}
+
+
+.search-box{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:9px;
+
+    background:#fff;
+
+    border:
+        1px solid #e1e8ea;
+
+    border-radius:12px;
+
+    padding:
+        10px 13px;
+
+    flex:1;
+
+    max-width:600px;
+
+}
+
+
+.search-box input{
+
+    border:0;
+
+    outline:0;
+
+    width:100%;
+
+    background:transparent;
+
+}
+
+
+/* ============================================================
+   CATÁLOGO
+============================================================ */
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            3,
+            minmax(
+                0,
+                1fr
+            )
+        );
+
+    gap:16px;
+
+    margin-top:18px;
+
+}
+
+
+.commerce-card{
+
+    background:#fff;
+
+    border:
+        1px solid #e3eaec;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    box-shadow:
+        0 10px 28px
+        rgba(
+            0,
+            43,
+            54,
+            .04
+        );
+
+}
+
+
+.media{
+
+    height:190px;
+
+    background:#edf3f4;
+
+    display:grid;
+
+    place-items:center;
+
+    overflow:hidden;
+
+    position:relative;
+
+}
+
+
+.media img,
+.media video{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+}
+
+
+.media .placeholder{
+
+    font-size:52px;
+
+    color:#76939a;
+
+}
+
+
+.media-count{
+
+    position:absolute;
+
+    right:10px;
+
+    bottom:10px;
+
+    background:
+        rgba(
+            0,
+            48,
+            60,
+            .86
+        );
+
+    color:#fff;
+
+    border-radius:20px;
+
+    padding:
+        6px 9px;
+
+    font-size:9px;
+
+    font-weight:800;
+
+}
+
+
+.body{
+
+    padding:16px;
+
+}
+
+
+.category{
+
+    font-size:9px;
+
+    font-weight:800;
+
+    color:#947000;
+
+}
+
+
+.body h3{
+
+    font-size:17px;
+
+    color:#00303c;
+
+    margin-top:5px;
+
+}
+
+
+.desc{
+
+    font-size:11px;
+
+    color:#718085;
+
+    line-height:1.5;
+
+    margin-top:7px;
+
+    min-height:33px;
+
+}
+
+
+.price-row{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-top:14px;
+
+}
+
+
+.price{
+
+    font-size:19px;
+
+    font-weight:800;
+
+    color:#00303c;
+
+}
+
+
+.stock{
+
+    font-size:9px;
+
+    font-weight:800;
+
+    background:#e4f7ed;
+
+    color:#176342;
+
+    padding:
+        6px 8px;
+
+    border-radius:20px;
+
+}
+
+
+.stock.low{
+
+    background:#fff2d8;
+
+    color:#8b5d00;
+
+}
+
+
+.stock.out{
+
+    background:#ffe4e1;
+
+    color:#9a332e;
+
+}
+
+
+.card-actions{
+
+    display:flex;
+
+    gap:8px;
+
+    margin-top:14px;
+
+}
+
+
+.card-actions button{
+
+    flex:1;
+
+    border:0;
+
+    border-radius:9px;
+
+    padding:9px;
+
+    font-weight:800;
+
+    cursor:pointer;
+
+}
+
+
+.edit{
+
+    background:#edf3f4;
+
+    color:#00303c;
+
+}
+
+
+.preview-btn{
+
+    background:#073d49;
+
+    color:#fff;
+
+}
+
+
+/* ============================================================
+   VACÍO / CARGANDO
+============================================================ */
+
+.empty{
+
+    grid-column:
+        1 / -1;
+
+    text-align:center;
+
+    background:#fff;
+
+    border:
+        1px dashed
+        #ccdadd;
+
+    border-radius:18px;
+
+    padding:42px;
+
+    color:#748084;
+
+}
+
+
+.empty .material-symbols-outlined{
+
+    font-size:50px;
+
+    color:#7fa0a7;
+
+}
+
+
+.empty h3{
+
+    color:#00303c;
+
+    margin-top:8px;
+
+}
+
+
+.loading{
+
+    grid-column:
+        1 / -1;
+
+    text-align:center;
+
+    background:#fff;
+
+    border-radius:18px;
+
+    padding:40px;
+
+    color:#718085;
+
+}
+
+
+.loading .material-symbols-outlined{
+
+    font-size:42px;
+
+    color:#07505e;
+
+}
+
+
+/* ============================================================
+   AYUDA
+============================================================ */
+
+.hint{
+
+    margin-top:20px;
+
+    background:#fff7e3;
+
+    border:
+        1px solid
+        #eedcae;
+
+    border-radius:14px;
+
+    padding:14px;
+
+    color:#6f5a25;
+
+    font-size:11px;
+
+    line-height:1.55;
+
+}
+
+
+/* ============================================================
+   GALERÍA
+============================================================ */
+
+.gallery{
+
+    display:none;
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+        rgba(
+            0,
+            14,
+            20,
+            .72
+        );
+
+    z-index:1000;
+
+    padding:25px;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+.gallery.active{
+
+    display:flex;
+
+}
+
+
+.gallery-box{
+
+    background:#fff;
+
+    width:
+        min(
+            900px,
+            100%
+        );
+
+    max-height:90vh;
+
+    overflow:auto;
+
+    border-radius:20px;
+
+    padding:22px;
+
+}
+
+
+.gallery-head{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:15px;
+
+}
+
+
+.gallery-head h2{
+
+    font:
+        700
+        25px
+        "Playfair Display",
+        serif;
+
+    color:#00303c;
+
+}
+
+
+.gallery-head button{
+
+    border:0;
+
+    background:#edf3f4;
+
+    border-radius:50%;
+
+    width:39px;
+    height:39px;
+
+    cursor:pointer;
+
+}
+
+
+.gallery-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            2,
+            minmax(
+                0,
+                1fr
+            )
+        );
+
+    gap:12px;
+
+    margin-top:17px;
+
+}
+
+
+.gallery-item{
+
+    height:280px;
+
+    background:#edf3f4;
+
+    border-radius:14px;
+
+    overflow:hidden;
+
+}
+
+
+.gallery-item img,
+.gallery-item video{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:contain;
+
+    background:#0b151d;
+
+}
+
+
+.gallery-empty{
+
+    color:#718085;
+
+    padding:25px;
+
+    text-align:center;
+
+}
+
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media(max-width:1050px){
+
+    .stats,
+    .grid{
+
+        grid-template-columns:
+            repeat(
+                2,
+                1fr
+            );
+
+    }
+
+}
+
+
+@media(max-width:760px){
+
+    .sidebar{
+
+        position:relative;
+
+        width:100%;
+
+        height:auto;
+
+    }
+
+
+    .main{
+
+        margin-left:0;
+
+    }
+
+
+    .stats,
+    .grid,
+    .gallery-grid{
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .content{
+
+        padding:20px;
+
+    }
+
+
+    .hero{
+
+        align-items:flex-start;
+
+        flex-direction:column;
+
+    }
+
+
+    .topbar{
+
+        align-items:flex-start;
+
+        gap:12px;
+
+        flex-direction:column;
+
+    }
+
+
+    .top-actions{
+
+        width:100%;
+
+        flex-wrap:wrap;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ============================================================
+     SIDEBAR
+============================================================ -->
+
+<aside class="sidebar">
+
+
+<div class="brand">
+
+    <div class="logo">
+
+        <span class="material-symbols-outlined">
+            pets
+        </span>
+
+    </div>
+
+
+    <div>
+
+        <h2>
+            Huella
+        </h2>
+
+        <small>
+         Digital
+        </small>
+
+    </div>
+
+</div>
+
+
+<div class="role">
+
+    <span
+        class="material-symbols-outlined"
+        style="font-size:15px"
+    >
+        storefront
+    </span>
+
+    Proveedor / Comercio
+
+</div>
+
+
+<div class="menu-title">
+    GESTIÓN COMERCIAL
+</div>
+
+
+<nav class="menu">
+
+    <a href="../proveedor.html">
+
+        <span class="material-symbols-outlined">
+            dashboard
+        </span>
+
+        Inicio
+
+    </a>
+
+
+    <a
+        class="active"
+        href="comercio.html"
+    >
+
+        <span class="material-symbols-outlined">
+            shopping_bag
+        </span>
+
+        Comercio
+
+    </a>
+
+
+    <a href="productos.html">
+
+        <span class="material-symbols-outlined">
+            inventory_2
+        </span>
+
+        Productos
+
+    </a>
+
+
+    <a href="inventario.html">
+
+        <span class="material-symbols-outlined">
+            warehouse
+        </span>
+
+        Inventario
+
+    </a>
+
+
+    <a href="pedidos.html">
+
+        <span class="material-symbols-outlined">
+            local_shipping
+        </span>
+
+        Pedidos
+
+    </a>
+
+
+    <a href="ventas.html">
+
+        <span class="material-symbols-outlined">
+            monitoring
+        </span>
+
+        Ventas
+
+    </a>
+
+
+    <a href="perfil-proveedor.html">
+
+        <span class="material-symbols-outlined">
+            storefront
+        </span>
+
+        Perfil del proveedor
+
+    </a>
+
+
+    <a href="ajustes.html">
+
+        <span class="material-symbols-outlined">
+            settings
+        </span>
+
+        Ajustes
+
+    </a>
+
+</nav>
+
+</aside>
+
+
+<!-- ============================================================
+     MAIN
+============================================================ -->
+
+<main class="main">
+
+
+<header class="topbar">
+
+
+<button
+    class="back"
+    onclick="location.href='../proveedor.html'"
+>
+
+    ← Volver al panel
+
+</button>
+
+
+<div class="top-actions">
+
+
+<button
+    class="secondary"
+    onclick="location.href='../dueno/tienda.html'"
+>
+
+    Vista del cliente
+
+</button>
+
+
+<button
+    class="primary"
+    onclick="location.href='productos.html?nuevo=1'"
+>
+
+    + Agregar producto
+
+</button>
+
+
+</div>
+
+</header>
+
+
+<section class="content">
+
+
+<span class="eyebrow">
+    E-COMMERCE · PROVEEDOR
+</span>
+
+
+<h1 class="title">
+    Mi comercio en Huella
+</h1>
+
+
+<p class="subtitle">
+
+    Desde aquí puedes publicar y administrar
+    los productos que verá el Dueño / Tutor.
+
+    Cada producto puede incluir hasta cinco
+    archivos entre fotografías y videos.
+
+</p>
+
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+
+<section class="hero">
+
+
+<div>
+
+    <h2>
+        Catálogo conectado con la tienda
+    </h2>
+
+    <p>
+
+        Los productos activos se cargan directamente
+        desde la base de datos de Huella y aparecen
+        automáticamente en el e-commerce del Dueño / Tutor.
+
+    </p>
+
+</div>
+
+
+<div class="actions">
+
+
+<button
+    class="new"
+    onclick="location.href='productos.html?nuevo=1'"
+>
+
+    + Nuevo producto
+
+</button>
+
+
+<button
+    class="view"
+    onclick="location.href='../dueno/tienda.html'"
+>
+
+    Ver e-commerce
+
+</button>
+
+
+</div>
+
+
+</section>
+
+
+<!-- ============================================================
+     ESTADÍSTICAS
+============================================================ -->
+
+<div class="stats">
+
+
+<div class="stat">
+
+    <small>
+        PRODUCTOS
+    </small>
+
+    <strong id="statProducts">
+        0
+    </strong>
+
+</div>
+
+
+<div class="stat">
+
+    <small>
+        ACTIVOS
+    </small>
+
+    <strong id="statActive">
+        0
+    </strong>
+
+</div>
+
+
+<div class="stat">
+
+    <small>
+        CON MULTIMEDIA
+    </small>
+
+    <strong id="statMedia">
+        0
+    </strong>
+
+</div>
+
+
+<div class="stat">
+
+    <small>
+        UNIDADES EN STOCK
+    </small>
+
+    <strong id="statStock">
+        0
+    </strong>
+
+</div>
+
+
+</div>
+
+
+<!-- ============================================================
+     BUSCADOR
+============================================================ -->
+
+<div class="toolbar">
+
+
+<div class="search-box">
+
+    <span class="material-symbols-outlined">
+        search
+    </span>
+
+
+    <input
+        id="search"
+        placeholder="Buscar en mi comercio..."
+        oninput="render()"
+    >
+
+</div>
+
+
+<button
+    class="primary"
+    onclick="location.href='productos.html?nuevo=1'"
+>
+
+    Agregar producto
+
+</button>
+
+
+</div>
+
+
+<!-- ============================================================
+     CATÁLOGO
+============================================================ -->
+
+<div
+    class="grid"
+    id="catalog"
+>
+
+    <div class="loading">
+
+        <span class="material-symbols-outlined">
+            sync
+        </span>
+
+        <p>
+            Cargando productos reales...
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="hint">
+
+    <b>
+        Multimedia:
+    </b>
+
+    entra en “Agregar producto” o “Editar”.
+
+    Puedes seleccionar hasta
+
+    <b>
+        5 fotos o videos
+    </b>
+
+    por producto.
+
+    Los productos, precios y existencias se consultan
+    directamente desde la base de datos de Huella.
+
+</div>
+
+
+</section>
+
+</main>
+
+
+<!-- ============================================================
+     GALERÍA
+============================================================ -->
+
+<div
+    class="gallery"
+    id="gallery"
+    onclick="
+        if(event.target===this){
+            closeGallery();
+        }
+    "
+>
+
+
+<div class="gallery-box">
+
+
+<div class="gallery-head">
+
+
+<div>
+
+    <h2 id="galleryTitle">
+        Multimedia
+    </h2>
+
+    <small id="galleryCount"></small>
+
+</div>
+
+
+<button
+    onclick="closeGallery()"
+>
+
+    ✕
+
+</button>
+
+
+</div>
+
+
+<div
+    class="gallery-grid"
+    id="galleryGrid"
+>
+</div>
+
+
+</div>
+
+</div>
+
+
+<script>
+
+/* ============================================================
+   VARIABLES
+============================================================ */
+
+let products = [];
+
+
+/* ============================================================
+   SEGURIDAD HTML
+============================================================ */
+
+function esc(
+    value
+){
+
+    return String(
+        value
+        ??
+        ""
+    )
+    .replace(
+        /[&<>"']/g,
+        function(character){
+
+            return {
+
+                "&":
+                    "&amp;",
+
+                "<":
+                    "&lt;",
+
+                ">":
+                    "&gt;",
+
+                '"':
+                    "&quot;",
+
+                "'":
+                    "&#039;"
+
+            }[
+                character
+            ];
+
+        }
+    );
+
+}
+
+
+/* ============================================================
+   DINERO
+============================================================ */
+
+function money(
+    value
+){
+
+    return new Intl.NumberFormat(
+        "es-MX",
+        {
+
+            style:
+                "currency",
+
+            currency:
+                "MXN"
+
+        }
+    )
+    .format(
+        Number(
+            value
+            ||
+            0
+        )
+    );
+
+}
+
+
+/* ============================================================
+   INICIO
+============================================================ */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    async function(){
+
+        await loadProducts();
+
+    }
+);
+
+
+/* ============================================================
+   CARGAR PRODUCTOS REALES DESDE SQLITE
+============================================================ */
+
+async function loadProducts(){
+
+    const catalog =
+        document.getElementById(
+            "catalog"
+        );
+
+
+    catalog.innerHTML = `
+
+        <div class="loading">
+
+            <span class="material-symbols-outlined">
+                sync
+            </span>
+
+            <p>
+                Cargando productos reales...
+            </p>
+
+        </div>
+
+    `;
+
+
+    try{
+
+        const response =
+            await fetch(
+                "/api/proveedor/productos",
+                {
+
+                    method:
+                        "GET",
+
+                    credentials:
+                        "same-origin"
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        console.log(
+            "COMERCIO / PRODUCTOS REALES:",
+            data
+        );
+
+
+        if(
+            !response.ok
+            ||
+            data.ok === false
+        ){
+
+            throw new Error(
+                data.mensaje
+                ||
+                "No fue posible cargar los productos."
+            );
+
+        }
+
+
+        const source =
+            Array.isArray(
+                data.productos
+            )
+            ?
+            data.productos
+            :
+            [];
+
+
+        products =
+            source.map(
+                function(product){
+
+                    return {
+
+                        id:
+                            product.id,
+
+
+                        proveedor_id:
+                            product.proveedor_id
+                            ??
+                            null,
+
+
+                        nombre:
+                            product.nombre
+                            ||
+                            "Producto",
+
+
+                        categoria:
+                            product.categoria
+                            ||
+                            "Producto",
+
+
+                        descripcion:
+                            product.descripcion
+                            ||
+                            "Sin descripción.",
+
+
+                        precio:
+                            Number(
+                                product.precio
+                                ??
+                                0
+                            ),
+
+
+                        stock:
+                            Math.max(
+                                0,
+                                Number(
+                                    product.stock
+                                    ??
+                                    0
+                                )
+                            ),
+
+
+                        estado:
+                            product.estado
+                            ||
+                            "Activo",
+
+
+                        imagen:
+                            product.imagen
+                            ||
+                            "",
+
+
+                        mediaCount:
+                            0
+
+                    };
+
+                }
+            );
+
+
+        /*
+           Consultar multimedia guardada para
+           cada producto.
+        */
+
+        if(
+            typeof HuellaMedia
+            !==
+            "undefined"
+        ){
+
+            for(
+                const product
+                of
+                products
+            ){
+
+                try{
+
+                    const items =
+                        await HuellaMedia.list(
+                            String(
+                                product.id
+                            )
+                        );
+
+
+                    product.mediaCount =
+                        Array.isArray(
+                            items
+                        )
+                        ?
+                        items.length
+                        :
+                        0;
+
+                }
+                catch(error){
+
+                    product.mediaCount =
+                        0;
+
+                }
+
+            }
+
+        }
+
+
+        render();
+
+
+    }
+    catch(error){
+
+        console.error(
+            "ERROR CARGANDO COMERCIO:",
+            error
+        );
+
+
+        products =
+            [];
+
+
+        updateStats();
+
+
+        catalog.innerHTML = `
+
+            <div class="empty">
+
+                <span class="material-symbols-outlined">
+                    error
+                </span>
+
+                <h3>
+                    No fue posible cargar el comercio
+                </h3>
+
+                <p>
+                    ${esc(
+                        error.message
+                        ||
+                        "Error al consultar los productos."
+                    )}
+                </p>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+/* ============================================================
+   ESTADÍSTICAS
+============================================================ */
+
+function updateStats(){
+
+    const active =
+        products.filter(
+            function(product){
+
+                return (
+                    String(
+                        product.estado
+                        ||
+                        ""
+                    )
+                    .trim()
+                    .toLowerCase()
+                    !==
+                    "inactivo"
+                );
+
+            }
+        );
+
+
+    const withMedia =
+        products.filter(
+            function(product){
+
+                return (
+                    Number(
+                        product.mediaCount
+                        ||
+                        0
+                    )
+                    >
+                    0
+                );
+
+            }
+        );
+
+
+    const totalStock =
+        products.reduce(
+            function(
+                total,
+                product
+            ){
+
+                return (
+                    total
+                    +
+                    Number(
+                        product.stock
+                        ||
+                        0
+                    )
+                );
+
+            },
+            0
+        );
+
+
+    document.getElementById(
+        "statProducts"
+    ).textContent =
+        products.length;
+
+
+    document.getElementById(
+        "statActive"
+    ).textContent =
+        active.length;
+
+
+    document.getElementById(
+        "statMedia"
+    ).textContent =
+        withMedia.length;
+
+
+    document.getElementById(
+        "statStock"
+    ).textContent =
+        totalStock;
+
+}
+
+
+/* ============================================================
+   MOSTRAR PRODUCTOS
+============================================================ */
+
+function render(){
+
+    updateStats();
+
+
+    const searchInput =
+        document.getElementById(
+            "search"
+        );
+
+
+    const query =
+        String(
+            searchInput
+            ?.value
+            ||
+            ""
+        )
+        .trim()
+        .toLowerCase();
+
+
+    const filtered =
+        products.filter(
+            function(product){
+
+                const text =
+                    [
+
+                        product.nombre,
+                        product.categoria,
+                        product.descripcion
+
+                    ]
+                    .join(
+                        " "
+                    )
+                    .toLowerCase();
+
+
+                return text.includes(
+                    query
+                );
+
+            }
+        );
+
+
+    const catalog =
+        document.getElementById(
+            "catalog"
+        );
+
+
+    if(
+        filtered.length
+        ===
+        0
+    ){
+
+        if(
+            products.length
+            ===
+            0
+        ){
+
+            catalog.innerHTML = `
+
+                <div class="empty">
+
+                    <span class="material-symbols-outlined">
+                        storefront
+                    </span>
+
+                    <h3>
+                        Aún no hay productos
+                    </h3>
+
+                    <p>
+                        Agrega tu primer producto para verlo
+                        en el comercio.
+                    </p>
+
+                    <br>
+
+                    <button
+                        class="primary"
+                        onclick="
+                            location.href=
+                            'productos.html?nuevo=1'
+                        "
+                    >
+                        + Agregar producto
+                    </button>
+
+                </div>
+
+            `;
+
+        }
+        else{
+
+            catalog.innerHTML = `
+
+                <div class="empty">
+
+                    <span class="material-symbols-outlined">
+                        search_off
+                    </span>
+
+                    <h3>
+                        Sin resultados
+                    </h3>
+
+                    <p>
+                        No se encontraron productos
+                        con esa búsqueda.
+                    </p>
+
+                </div>
+
+            `;
+
+        }
+
+
+        return;
+
+    }
+
+
+    catalog.innerHTML =
+        filtered
+        .map(
+            function(product){
+
+                const stock =
+                    Number(
+                        product.stock
+                        ||
+                        0
+                    );
+
+
+                const stockClass =
+                    stock <=
+                    0
+                    ?
+                    "out"
+                    :
+                    (
+                        stock <=
+                        5
+                        ?
+                        "low"
+                        :
+                        ""
+                    );
+
+
+                const stockText =
+                    stock <=
+                    0
+                    ?
+                    "Agotado"
+                    :
+                    (
+                        stock
+                        +
+                        " en stock"
+                    );
+
+
+                const mediaCount =
+                    Number(
+                        product.mediaCount
+                        ||
+                        0
+                    );
+
+
+                return `
+
+                    <article class="commerce-card">
+
+
+                        <div
+                            class="media"
+                            data-cover="${esc(
+                                String(
+                                    product.id
+                                )
+                            )}"
+                        >
+
+                            <span
+                                class="material-symbols-outlined placeholder"
+                            >
+                                inventory_2
+                            </span>
+
+
+                            ${
+                                mediaCount >
+                                0
+                                ?
+                                `
+
+                                    <span class="media-count">
+
+                                        ${mediaCount}/5 archivos
+
+                                    </span>
+
+                                `
+                                :
+                                ""
+                            }
+
+                        </div>
+
+
+                        <div class="body">
+
+
+                            <div class="category">
+
+                                ${esc(
+                                    product.categoria
+                                    ||
+                                    "Producto"
+                                )}
+
+                            </div>
+
+
+                            <h3>
+
+                                ${esc(
+                                    product.nombre
+                                    ||
+                                    "Producto"
+                                )}
+
+                            </h3>
+
+
+                            <p class="desc">
+
+                                ${esc(
+                                    product.descripcion
+                                    ||
+                                    "Sin descripción."
+                                )}
+
+                            </p>
+
+
+                            <div class="price-row">
+
+
+                                <span class="price">
+
+                                    ${money(
+                                        product.precio
+                                    )}
+
+                                </span>
+
+
+                                <span
+                                    class="stock ${stockClass}"
+                                >
+
+                                    ${esc(
+                                        stockText
+                                    )}
+
+                                </span>
+
+
+                            </div>
+
+
+                            <div class="card-actions">
+
+
+                                <button
+                                    class="edit"
+                                    onclick="
+                                        editProduct(
+                                            ${Number(
+                                                product.id
+                                            )}
+                                        )
+                                    "
+                                >
+
+                                    Editar
+
+                                </button>
+
+
+                                <button
+                                    class="preview-btn"
+                                    onclick="
+                                        openProductGallery(
+                                            ${Number(
+                                                product.id
+                                            )}
+                                        )
+                                    "
+                                >
+
+                                    Ver fotos/videos
+
+                                </button>
+
+
+                            </div>
+
+
+                        </div>
+
+
+                    </article>
+
+                `;
+
+            }
+        )
+        .join(
+            ""
+        );
+
+
+    hydrateCovers();
+
+}
+
+
+/* ============================================================
+   EDITAR PRODUCTO
+============================================================ */
+
+function editProduct(
+    id
+){
+
+    window.location.href =
+        "productos.html?editar="
+        +
+        encodeURIComponent(
+            id
+        );
+
+}
+
+
+/* ============================================================
+   PORTADAS DE MULTIMEDIA
+============================================================ */
+
+async function hydrateCovers(){
+
+    if(
+        typeof HuellaMedia
+        ===
+        "undefined"
+    ){
+
+        return;
+
+    }
+
+
+    const elements =
+        document.querySelectorAll(
+            "[data-cover]"
+        );
+
+
+    for(
+        const element
+        of
+        elements
+    ){
+
+        try{
+
+            const productId =
+                String(
+                    element.dataset.cover
+                );
+
+
+            const items =
+                await HuellaMedia.list(
+                    productId
+                );
+
+
+            if(
+                !Array.isArray(
+                    items
+                )
+                ||
+                items.length
+                ===
+                0
+            ){
+
+                continue;
+
+            }
+
+
+            const item =
+                items[
+                    0
+                ];
+
+
+            const url =
+                HuellaMedia.objectURL(
+                    item
+                );
+
+
+            const mediaCount =
+                element.querySelector(
+                    ".media-count"
+                );
+
+
+            const mediaBadge =
+                mediaCount
+                ?
+                mediaCount.outerHTML
+                :
+                "";
+
+
+            if(
+                String(
+                    item.type
+                    ||
+                    ""
+                )
+                .startsWith(
+                    "video/"
+                )
+            ){
+
+                element.innerHTML = `
+
+                    <video
+                        src="${url}"
+                        muted
+                        playsinline
+                    ></video>
+
+                    ${mediaBadge}
+
+                `;
+
+            }
+            else{
+
+                element.innerHTML = `
+
+                    <img
+                        src="${url}"
+                        alt="Producto"
+                    >
+
+                    ${mediaBadge}
+
+                `;
+
+            }
+
+        }
+        catch(error){
+
+            console.warn(
+                "No fue posible cargar portada:",
+                error
+            );
+
+        }
+
+    }
+
+}
+
+
+/* ============================================================
+   ABRIR GALERÍA
+============================================================ */
+
+async function openProductGallery(
+    id
+){
+
+    const product =
+        products.find(
+            function(item){
+
+                return (
+                    Number(
+                        item.id
+                    )
+                    ===
+                    Number(
+                        id
+                    )
+                );
+
+            }
+        );
+
+
+    const name =
+        product
+        ?
+        product.nombre
+        :
+        "Producto";
+
+
+    await openGallery(
+        id,
+        name
+    );
+
+}
+
+
+/* ============================================================
+   GALERÍA
+============================================================ */
+
+async function openGallery(
+    id,
+    name
+){
+
+    document.getElementById(
+        "galleryTitle"
+    ).textContent =
+        name;
+
+
+    const box =
+        document.getElementById(
+            "galleryGrid"
+        );
+
+
+    const counter =
+        document.getElementById(
+            "galleryCount"
+        );
+
+
+    box.innerHTML = `
+
+        <div class="gallery-empty">
+            Cargando multimedia...
+        </div>
+
+    `;
+
+
+    counter.textContent =
+        "";
+
+
+    document.getElementById(
+        "gallery"
+    )
+    .classList.add(
+        "active"
+    );
+
+
+    if(
+        typeof HuellaMedia
+        ===
+        "undefined"
+    ){
+
+        box.innerHTML = `
+
+            <div class="gallery-empty">
+                La multimedia no está disponible.
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    try{
+
+        const items =
+            await HuellaMedia.list(
+                String(
+                    id
+                )
+            );
+
+
+        counter.textContent =
+            (
+                items.length
+                +
+                " de 5 archivos"
+            );
+
+
+        if(
+            !items.length
+        ){
+
+            box.innerHTML = `
+
+                <div class="gallery-empty">
+
+                    Este producto aún no tiene
+                    fotos o videos.
+
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+
+        box.innerHTML =
+            items
+            .map(
+                function(
+                    item,
+                    index
+                ){
+
+                    const url =
+                        HuellaMedia.objectURL(
+                            item
+                        );
+
+
+                    const type =
+                        String(
+                            item.type
+                            ||
+                            ""
+                        );
+
+
+                    if(
+                        type.startsWith(
+                            "video/"
+                        )
+                    ){
+
+                        return `
+
+                            <div class="gallery-item">
+
+                                <video
+                                    src="${url}"
+                                    controls
+                                ></video>
+
+                            </div>
+
+                        `;
+
+                    }
+
+
+                    return `
+
+                        <div class="gallery-item">
+
+                            <img
+                                src="${url}"
+                                alt="Foto ${index + 1}"
+                            >
+
+                        </div>
+
+                    `;
+
+                }
+            )
+            .join(
+                ""
+            );
+
+    }
+    catch(error){
+
+        console.error(
+            "ERROR MULTIMEDIA:",
+            error
+        );
+
+
+        box.innerHTML = `
+
+            <div class="gallery-empty">
+
+                No fue posible cargar la multimedia.
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+/* ============================================================
+   CERRAR GALERÍA
+============================================================ */
+
+function closeGallery(){
+
+    document.getElementById(
+        "gallery"
+    )
+    .classList.remove(
+        "active"
+    );
+
+}
+
+
+/* ============================================================
+   ACTUALIZAR AL REGRESAR A LA PESTAÑA
+============================================================ */
+
+window.addEventListener(
+    "focus",
+    async function(){
+
+        await loadProducts();
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

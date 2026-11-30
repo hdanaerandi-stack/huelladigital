@@ -1,0 +1,7313 @@
+<!DOCTYPE html>
+<html lang="es" data-huella-role="dueno">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>
+    Huella | Perfil de Mascota
+</title>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    rel="stylesheet"
+>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+>
+
+
+<script>
+
+(function(){
+
+    const allowed = [
+
+        "normal",
+        "futurista",
+        "futurista-neon",
+        "futurista-dorado",
+        "minimal-pastel",
+        "oceano-turquesa",
+        "costa-natural",
+        "bosque-verde",
+        "brote-oliva",
+        "negro-profundo",
+        "personalizado"
+
+    ];
+
+
+    try{
+
+        const key =
+            "huellaAppearance:dueno";
+
+
+        const data =
+            JSON.parse(
+                localStorage.getItem(
+                    key
+                )
+                ||
+                "null"
+            );
+
+
+        let theme =
+
+            data
+            &&
+            data.theme
+
+            ?
+
+            data.theme
+
+            :
+
+            "normal";
+
+
+        if(
+            theme ===
+            "future"
+        ){
+
+            theme =
+                "futurista";
+
+        }
+
+
+        if(
+            theme ===
+            "cosmico-cristal"
+        ){
+
+            theme =
+                "normal";
+
+        }
+
+
+        if(
+            !allowed.includes(
+                theme
+            )
+        ){
+
+            theme =
+                "normal";
+
+        }
+
+
+        document.documentElement.setAttribute(
+
+            "data-huella-role",
+
+            "dueno"
+
+        );
+
+
+        document.documentElement.setAttribute(
+
+            "data-huella-theme",
+
+            theme
+
+        );
+
+
+        document.documentElement.setAttribute(
+
+            "data-huella-motion",
+
+            data
+            &&
+            data.motion === false
+
+            ?
+
+            "off"
+
+            :
+
+            "on"
+
+        );
+
+
+        document.documentElement.classList.add(
+
+            "huella-theme-"
+            +
+            theme
+
+        );
+
+    }
+    catch(error){
+
+        document.documentElement.setAttribute(
+
+            "data-huella-theme",
+
+            "normal"
+
+        );
+
+    }
+
+})();
+
+</script>
+
+
+<link
+    href="../../assets/huella-ui.css?v=26"
+    rel="stylesheet"
+>
+
+<script
+    src="../../assets/huella-ui.js?v=26"
+></script>
+
+<link
+    href="../../assets/dueno-modulos-tema.css?v=26"
+    rel="stylesheet"
+>
+
+<link
+    href="../../assets/dueno-theme-force.css?v=18"
+    rel="stylesheet"
+>
+
+
+<style>
+
+*{
+
+    box-sizing:
+        border-box;
+
+    margin:
+        0;
+
+    padding:
+        0;
+
+}
+
+
+body{
+
+    font-family:
+        "Plus Jakarta Sans",
+        sans-serif;
+
+    background:
+        #f4f8fa;
+
+    color:
+        #182126;
+
+}
+
+
+button,
+input,
+select{
+
+    font:
+        inherit;
+
+}
+
+
+button{
+
+    cursor:
+        pointer;
+
+}
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.sidebar{
+
+    width:
+        270px;
+
+    height:
+        100vh;
+
+    position:
+        fixed;
+
+    left:
+        0;
+
+    top:
+        0;
+
+    background:
+        #eef3f5;
+
+    border-right:
+        1px solid #e0e7e9;
+
+    padding:
+        25px 18px;
+
+    overflow-y:
+        auto;
+
+    z-index:
+        50;
+
+}
+
+
+.logo{
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        12px;
+
+    margin-bottom:
+        30px;
+
+}
+
+
+.logo-circle{
+
+    width:
+        45px;
+
+    height:
+        45px;
+
+    border-radius:
+        50%;
+
+    background:
+        #00303c;
+
+    color:
+        #ffd89a;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+}
+
+
+.logo h2{
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    color:
+        #00303c;
+
+    font-size:
+        25px;
+
+}
+
+
+.logo small{
+
+    color:
+        #94680a;
+
+    font-size:
+        10px;
+
+    font-weight:
+        700;
+
+}
+
+
+.role{
+
+    background:
+        #073d49;
+
+    color:
+        white;
+
+    display:
+        inline-block;
+
+    padding:
+        7px 12px;
+
+    border-radius:
+        20px;
+
+    font-size:
+        11px;
+
+    font-weight:
+        700;
+
+    margin-bottom:
+        28px;
+
+}
+
+
+.menu-title{
+
+    font-size:
+        10px;
+
+    color:
+        #697579;
+
+    font-weight:
+        700;
+
+    margin-bottom:
+        10px;
+
+}
+
+
+.menu{
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    gap:
+        4px;
+
+}
+
+
+.menu a,
+.huella-settings-trigger{
+
+    text-decoration:
+        none;
+
+    color:
+        #566267;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        12px;
+
+    padding:
+        12px;
+
+    border-radius:
+        10px;
+
+    transition:
+        .2s ease;
+
+    border:
+        0;
+
+    background:
+        transparent;
+
+    width:
+        100%;
+
+    text-align:
+        left;
+
+}
+
+
+.menu a:hover,
+.menu a.active,
+.huella-settings-trigger:hover{
+
+    background:
+        white;
+
+    color:
+        #00303c;
+
+}
+
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.main{
+
+    margin-left:
+        270px;
+
+    min-height:
+        100vh;
+
+}
+
+
+/* =====================================================
+   TOPBAR
+===================================================== */
+
+.topbar{
+
+    height:
+        88px;
+
+    background:
+        white;
+
+    border-bottom:
+        1px solid #e6ebed;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    padding:
+        0 30px;
+
+    justify-content:
+        space-between;
+
+    position:
+        sticky;
+
+    top:
+        0;
+
+    z-index:
+        40;
+
+}
+
+
+.back{
+
+    border:
+        0;
+
+    background:
+        #edf3f5;
+
+    color:
+        #00303c;
+
+    padding:
+        11px 16px;
+
+    border-radius:
+        10px;
+
+    font-weight:
+        700;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        7px;
+
+}
+
+
+.top-actions{
+
+    display:
+        flex;
+
+    gap:
+        10px;
+
+}
+
+
+.icon{
+
+    width:
+        43px;
+
+    height:
+        43px;
+
+    border-radius:
+        50%;
+
+    border:
+        1px solid #e4eaec;
+
+    background:
+        white;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    color:
+        #00303c;
+
+}
+
+
+/* =====================================================
+   CONTENIDO
+===================================================== */
+
+.content{
+
+    padding:
+        30px;
+
+}
+
+
+.badge{
+
+    display:
+        inline-block;
+
+    background:
+        #073d49;
+
+    color:
+        white;
+
+    padding:
+        6px 11px;
+
+    border-radius:
+        20px;
+
+    font-size:
+        10px;
+
+    font-weight:
+        700;
+
+}
+
+
+.title{
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size:
+        43px;
+
+    color:
+        #00303c;
+
+    margin-top:
+        10px;
+
+}
+
+
+.subtitle{
+
+    color:
+        #687377;
+
+    margin-top:
+        5px;
+
+}
+
+
+/* =====================================================
+   PERFIL
+===================================================== */
+
+.profile-card{
+
+    margin-top:
+        25px;
+
+    background:
+        white;
+
+    border-radius:
+        20px;
+
+    padding:
+        25px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        25px;
+
+    box-shadow:
+        0 10px 30px rgba(0,48,60,.04);
+
+}
+
+
+.pet-photo{
+
+    width:
+        125px;
+
+    height:
+        125px;
+
+    min-width:
+        125px;
+
+    border-radius:
+        50%;
+
+    background:
+        #e4f0f3;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    color:
+        #07515e;
+
+    overflow:
+        hidden;
+
+    position:
+        relative;
+
+}
+
+
+.pet-photo span{
+
+    font-size:
+        70px;
+
+}
+
+
+.pet-photo img{
+
+    width:
+        100%;
+
+    height:
+        100%;
+
+    object-fit:
+        cover;
+
+}
+
+
+.pet-info{
+
+    flex:
+        1;
+
+}
+
+
+.pet-info h2{
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    color:
+        #00303c;
+
+    font-size:
+        32px;
+
+    text-transform:
+        capitalize;
+
+}
+
+
+#pagePetName{
+
+    text-transform:
+        capitalize;
+
+}
+
+
+.pet-info p{
+
+    color:
+        #687377;
+
+    margin-top:
+        5px;
+
+}
+
+
+.status{
+
+    display:
+        inline-block;
+
+    background:
+        #d9f7e7;
+
+    color:
+        #176342;
+
+    padding:
+        6px 10px;
+
+    border-radius:
+        20px;
+
+    font-size:
+        11px;
+
+    font-weight:
+        700;
+
+    margin-top:
+        10px;
+
+}
+
+
+.edit{
+
+    border:
+        0;
+
+    background:
+        #00303c;
+
+    color:
+        white;
+
+    padding:
+        11px 17px;
+
+    border-radius:
+        10px;
+
+    font-weight:
+        700;
+
+    transition:
+        .2s;
+
+}
+
+
+.edit:hover{
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(0,48,60,.20);
+
+}
+
+
+/* =====================================================
+   FOTO
+===================================================== */
+
+.photo-label{
+
+    font-size:
+        11px;
+
+    font-weight:
+        800;
+
+    margin-top:
+        10px;
+
+    color:
+        #566267;
+
+}
+
+
+.manual-pet-photo{
+
+    margin-top:
+        10px;
+
+    padding:
+        12px;
+
+    border:
+        1px solid #dce6e9;
+
+    border-radius:
+        12px;
+
+    background:
+        #f8fbfc;
+
+    max-width:
+        430px;
+
+}
+
+
+.manual-pet-photo strong{
+
+    display:
+        block;
+
+    font-size:
+        12px;
+
+    color:
+        #00303c;
+
+}
+
+
+.manual-pet-photo small{
+
+    display:
+        block;
+
+    margin:
+        4px 0 9px;
+
+    color:
+        #6e7b80;
+
+    line-height:
+        1.45;
+
+}
+
+
+.manual-pet-photo input[type="file"]{
+
+    display:
+        none;
+
+}
+
+
+.photo-actions{
+
+    display:
+        flex;
+
+    gap:
+        8px;
+
+    flex-wrap:
+        wrap;
+
+    margin-top:
+        10px;
+
+}
+
+
+.photo-button{
+
+    border:
+        0;
+
+    border-radius:
+        9px;
+
+    background:
+        #edf3f5;
+
+    color:
+        #00303c;
+
+    padding:
+        8px 10px;
+
+    font-weight:
+        800;
+
+    cursor:
+        pointer;
+
+    font-size:
+        11px;
+
+}
+
+
+/* =====================================================
+   DATOS
+===================================================== */
+
+.data-grid{
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:
+        12px;
+
+    margin-top:
+        18px;
+
+}
+
+
+.data-card{
+
+    background:
+        white;
+
+    border-radius:
+        15px;
+
+    padding:
+        17px;
+
+    min-height:
+        85px;
+
+}
+
+
+.data-card small{
+
+    color:
+        #687377;
+
+    font-size:
+        10px;
+
+    font-weight:
+        700;
+
+}
+
+
+.data-card strong{
+
+    display:
+        block;
+
+    color:
+        #00303c;
+
+    margin-top:
+        6px;
+
+    line-height:
+        1.4;
+
+}
+
+
+/* =====================================================
+   ALERTA
+===================================================== */
+
+.alert{
+
+    background:
+        #fff3d8;
+
+    border-radius:
+        15px;
+
+    padding:
+        17px;
+
+    margin-top:
+        20px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        13px;
+
+}
+
+
+.alert > span{
+
+    color:
+        #996a07;
+
+    font-size:
+        31px;
+
+}
+
+
+.alert strong{
+
+    color:
+        #684700;
+
+}
+
+
+.alert p{
+
+    color:
+        #725d32;
+
+    font-size:
+        12px;
+
+    margin-top:
+        3px;
+
+}
+
+
+/* =====================================================
+   SERVICIOS
+===================================================== */
+
+.section-title{
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    color:
+        #00303c;
+
+    font-size:
+        27px;
+
+    margin-top:
+        30px;
+
+}
+
+
+.section-description{
+
+    color:
+        #687377;
+
+    font-size:
+        13px;
+
+    margin-top:
+        4px;
+
+}
+
+
+.services{
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:
+        14px;
+
+    margin-top:
+        17px;
+
+}
+
+
+.service{
+
+    background:
+        white;
+
+    border-radius:
+        17px;
+
+    padding:
+        20px;
+
+    min-height:
+        155px;
+
+    transition:
+        .2s;
+
+    border:
+        1px solid transparent;
+
+}
+
+
+.service:hover{
+
+    transform:
+        translateY(-3px);
+
+    border-color:
+        #d8e3e6;
+
+    box-shadow:
+        0 8px 22px rgba(0,35,45,.07);
+
+}
+
+
+.service > span{
+
+    font-size:
+        30px;
+
+    color:
+        #07515e;
+
+}
+
+
+.service h3{
+
+    color:
+        #00303c;
+
+    margin:
+        10px 0 5px;
+
+}
+
+
+.service p{
+
+    color:
+        #687377;
+
+    font-size:
+        12px;
+
+    line-height:
+        1.5;
+
+}
+
+
+.service button{
+
+    border:
+        0;
+
+    background:
+        transparent;
+
+    color:
+        #94680a;
+
+    font-weight:
+        700;
+
+    margin-top:
+        12px;
+
+}
+
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+#petEditModal{
+
+    position:
+        fixed;
+
+    inset:
+        0;
+
+    background:
+        rgba(0,20,28,.55);
+
+    backdrop-filter:
+        blur(7px);
+
+    display:
+        none;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    padding:
+        20px;
+
+    z-index:
+        9999;
+
+}
+
+
+.pet-modal-box{
+
+    width:
+        min(760px,100%);
+
+    max-height:
+        90vh;
+
+    overflow-y:
+        auto;
+
+    background:
+        white;
+
+    border-radius:
+        24px;
+
+    padding:
+        28px;
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.25);
+
+}
+
+
+.modal-header{
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        flex-start;
+
+    gap:
+        15px;
+
+    margin-bottom:
+        22px;
+
+}
+
+
+.modal-header h2{
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    color:
+        #00303c;
+
+    font-size:
+        30px;
+
+}
+
+
+.modal-header p{
+
+    color:
+        #6f7b7f;
+
+    font-size:
+        13px;
+
+    margin-top:
+        4px;
+
+}
+
+
+.modal-close{
+
+    width:
+        40px;
+
+    height:
+        40px;
+
+    border-radius:
+        50%;
+
+    border:
+        0;
+
+    background:
+        #edf3f5;
+
+    color:
+        #00303c;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+}
+
+
+.modal-grid{
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:
+        16px;
+
+}
+
+
+.form-group{
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    gap:
+        7px;
+
+}
+
+
+.form-group.full{
+
+    grid-column:
+        1 / -1;
+
+}
+
+
+.form-group label{
+
+    color:
+        #3d4b50;
+
+    font-size:
+        12px;
+
+    font-weight:
+        800;
+
+}
+
+
+.form-group input,
+.form-group select{
+
+    width:
+        100%;
+
+    padding:
+        12px 13px;
+
+    border:
+        1px solid #d9e3e6;
+
+    border-radius:
+        11px;
+
+    background:
+        #f9fbfc;
+
+    color:
+        #203238;
+
+    outline:
+        none;
+
+    transition:
+        .2s;
+
+}
+
+
+.form-group input:focus,
+.form-group select:focus{
+
+    border-color:
+        #0b6675;
+
+    box-shadow:
+        0 0 0 3px rgba(11,102,117,.10);
+
+}
+
+
+.modal-actions{
+
+    display:
+        flex;
+
+    justify-content:
+        flex-end;
+
+    gap:
+        10px;
+
+    margin-top:
+        25px;
+
+}
+
+
+.btn-cancel,
+.btn-save{
+
+    border:
+        0;
+
+    padding:
+        12px 18px;
+
+    border-radius:
+        10px;
+
+    font-weight:
+        700;
+
+}
+
+
+.btn-cancel{
+
+    background:
+        #edf3f5;
+
+    color:
+        #294149;
+
+}
+
+
+.btn-save{
+
+    background:
+        #00303c;
+
+    color:
+        white;
+
+}
+
+
+.btn-save:disabled{
+
+    opacity:
+        .6;
+
+    cursor:
+        not-allowed;
+
+}
+
+
+/* =====================================================
+   CARGANDO
+===================================================== */
+
+.loading-box{
+
+    margin-top:
+        20px;
+
+    background:
+        white;
+
+    border-radius:
+        15px;
+
+    padding:
+        15px;
+
+    color:
+        #687377;
+
+    font-size:
+        12px;
+
+    display:
+        none;
+
+}
+
+
+.loading-box.show{
+
+    display:
+        block;
+
+}
+
+
+/* =====================================================
+   CARRUSEL
+===================================================== */
+
+.gallery-card{
+
+    margin-top:
+        20px;
+
+    background:
+        white;
+
+    border-radius:
+        20px;
+
+    padding:
+        22px;
+
+    box-shadow:
+        0 10px 30px rgba(0,48,60,.04);
+
+    border:
+        1px solid #e5edef;
+
+}
+
+
+.gallery-header{
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    gap:
+        16px;
+
+    flex-wrap:
+        wrap;
+
+    margin-bottom:
+        16px;
+
+}
+
+
+.gallery-header h2{
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    color:
+        #00303c;
+
+    font-size:
+        26px;
+
+}
+
+
+.gallery-header p{
+
+    color:
+        #687377;
+
+    font-size:
+        12px;
+
+    margin-top:
+        4px;
+
+}
+
+
+.gallery-count{
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    gap:
+        7px;
+
+    background:
+        #edf7f8;
+
+    color:
+        #07515e;
+
+    padding:
+        8px 12px;
+
+    border-radius:
+        999px;
+
+    font-size:
+        11px;
+
+    font-weight:
+        800;
+
+}
+
+
+.gallery-main{
+
+    display:
+        grid;
+
+    grid-template-columns:
+        48px minmax(0,1fr) 48px;
+
+    align-items:
+        center;
+
+    gap:
+        12px;
+
+    max-width:
+        760px;
+
+    margin:
+        0 auto;
+
+}
+
+
+.gallery-nav{
+
+    width:
+        44px;
+
+    height:
+        44px;
+
+    border:
+        1px solid #d7e5e8;
+
+    background:
+        white;
+
+    color:
+        #07515e;
+
+    border-radius:
+        50%;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+}
+
+
+.gallery-nav:disabled{
+
+    opacity:
+        .35;
+
+    cursor:
+        not-allowed;
+
+}
+
+
+.gallery-photo-frame{
+
+    position:
+        relative;
+
+    min-height:
+        340px;
+
+    border-radius:
+        18px;
+
+    overflow:
+        hidden;
+
+    background:
+        linear-gradient(145deg,#edf7f9,#dfeff2);
+
+    border:
+        1px solid #d7e7ea;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+}
+
+
+.gallery-photo-frame img{
+
+    width:
+        100%;
+
+    height:
+        340px;
+
+    object-fit:
+        contain;
+
+}
+
+
+.gallery-empty{
+
+    min-height:
+        340px;
+
+    width:
+        100%;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    gap:
+        9px;
+
+    color:
+        #6c7d82;
+
+    text-align:
+        center;
+
+}
+
+
+.gallery-portada{
+
+    position:
+        absolute;
+
+    top:
+        14px;
+
+    left:
+        14px;
+
+    display:
+        none;
+
+    padding:
+        7px 10px;
+
+    border-radius:
+        999px;
+
+    background:
+        #00303c;
+
+    color:
+        white;
+
+    font-size:
+        10px;
+
+    font-weight:
+        800;
+
+}
+
+
+.gallery-portada.show{
+
+    display:
+        flex;
+
+}
+
+
+.gallery-dots{
+
+    min-height:
+        22px;
+
+    margin-top:
+        13px;
+
+    display:
+        flex;
+
+    justify-content:
+        center;
+
+    gap:
+        7px;
+
+}
+
+
+.gallery-dot{
+
+    width:
+        9px;
+
+    height:
+        9px;
+
+    border:
+        none;
+
+    border-radius:
+        50%;
+
+    background:
+        #c7d9dd;
+
+    padding:
+        0;
+
+}
+
+
+.gallery-dot.active{
+
+    width:
+        24px;
+
+    border-radius:
+        999px;
+
+    background:
+        #07515e;
+
+}
+
+
+.gallery-actions{
+
+    margin-top:
+        16px;
+
+    display:
+        flex;
+
+    justify-content:
+        center;
+
+    gap:
+        9px;
+
+    flex-wrap:
+        wrap;
+
+}
+
+
+.gallery-action{
+
+    border:
+        0;
+
+    border-radius:
+        10px;
+
+    padding:
+        10px 14px;
+
+    font-size:
+        11px;
+
+    font-weight:
+        800;
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    gap:
+        7px;
+
+}
+
+
+.gallery-action.primary{
+
+    background:
+        #00303c;
+
+    color:
+        white;
+
+}
+
+
+.gallery-action.secondary{
+
+    background:
+        #edf3f5;
+
+    color:
+        #00303c;
+
+}
+
+
+.gallery-action.danger{
+
+    background:
+        #fff0f0;
+
+    color:
+        #a83232;
+
+}
+
+
+.gallery-action:disabled{
+
+    opacity:
+        .45;
+
+    cursor:
+        not-allowed;
+
+}
+
+
+#petGalleryInput{
+
+    display:
+        none;
+
+}
+
+
+/* =====================================================
+   ESTUDIO CREATIVO
+===================================================== */
+
+.creative-card{
+
+    margin-top:
+        20px;
+
+    border-radius:
+        20px;
+
+    padding:
+        22px;
+
+    background:
+        linear-gradient(120deg,#00303c,#075f6d);
+
+    color:
+        white;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    gap:
+        20px;
+
+}
+
+
+.creative-copy small{
+
+    font-size:
+        10px;
+
+    font-weight:
+        800;
+
+    color:
+        #bcebf0;
+
+}
+
+
+.creative-copy h2{
+
+    margin-top:
+        5px;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size:
+        27px;
+
+}
+
+
+.creative-copy p{
+
+    margin-top:
+        6px;
+
+    color:
+        #d9eef1;
+
+    font-size:
+        12px;
+
+}
+
+
+.creative-btn{
+
+    border:
+        0;
+
+    border-radius:
+        11px;
+
+    padding:
+        12px 16px;
+
+    background:
+        #ffd89a;
+
+    color:
+        #00303c;
+
+    font-weight:
+        800;
+
+}
+
+
+.species-other{
+
+    display:
+        none;
+
+}
+
+
+.species-other.show{
+
+    display:
+        flex;
+
+}
+
+
+@media(max-width:1050px){
+
+    .data-grid{
+
+        grid-template-columns:
+            repeat(2,1fr);
+
+    }
+
+}
+
+
+@media(max-width:700px){
+
+    .sidebar{
+
+        display:
+            none;
+
+    }
+
+
+    .main{
+
+        margin-left:
+            0;
+
+    }
+
+
+    .profile-card{
+
+        flex-direction:
+            column;
+
+    }
+
+
+    .data-grid,
+    .services,
+    .modal-grid{
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<aside class="sidebar">
+
+
+<div class="logo">
+
+    <div class="logo-circle">
+
+        <span class="material-symbols-outlined">
+            pets
+        </span>
+
+    </div>
+
+    <div>
+
+        <h2>
+            Huella
+        </h2>
+
+        <small>
+            DIGITAL
+        </small>
+
+    </div>
+
+</div>
+
+
+<div class="role">
+    ● Dueño / Tutor
+</div>
+
+
+<div class="menu-title">
+    PERFIL DE MASCOTA
+</div>
+
+
+<nav class="menu">
+
+<a href="../dueno.html">
+
+    <span class="material-symbols-outlined">
+        home
+    </span>
+
+    Inicio
+
+</a>
+
+
+<a
+    class="active"
+    href="#"
+>
+
+    <span class="material-symbols-outlined">
+        pets
+    </span>
+
+    Perfil
+
+</a>
+
+
+<a
+    href="#"
+    onclick="go('pasaporte-biometrico.html'); return false;"
+>
+
+    <span class="material-symbols-outlined">
+        fingerprint
+    </span>
+
+    Pasaporte Biométrico
+
+</a>
+
+
+<a
+    href="#"
+    onclick="openCarnetVeterinario(); return false;"
+>
+
+    <span class="material-symbols-outlined">
+        id_card
+    </span>
+
+    Carnet Digital
+
+</a>
+
+
+<a
+    href="#"
+    onclick="go('chatbot-mascota.html'); return false;"
+>
+
+    <span class="material-symbols-outlined">
+        smart_toy
+    </span>
+
+    Chatbot del animalito
+
+</a>
+
+
+<a
+    href="expediente.html"
+    data-pet-page="expediente.html"
+>
+
+    <span class="material-symbols-outlined">
+        clinical_notes
+    </span>
+
+    Expediente
+
+</a>
+
+
+<a
+    href="consultas.html"
+    data-pet-page="consultas.html"
+>
+
+    <span class="material-symbols-outlined">
+        medical_information
+    </span>
+
+    Consultas
+
+</a>
+
+
+<a
+    href="tratamientos.html"
+    data-pet-page="tratamientos.html"
+>
+
+    <span class="material-symbols-outlined">
+        medication
+    </span>
+
+    Tratamientos
+
+</a>
+
+
+<a
+    href="vacunas.html"
+    data-pet-page="vacunas.html"
+>
+
+    <span class="material-symbols-outlined">
+        vaccines
+    </span>
+
+    Vacunas
+
+</a>
+
+
+<a
+    href="citas.html"
+    data-pet-page="citas.html"
+>
+
+    <span class="material-symbols-outlined">
+        calendar_month
+    </span>
+
+    Citas
+
+</a>
+
+
+<a
+    href="telemedicina.html"
+    data-pet-page="telemedicina.html"
+>
+
+    <span class="material-symbols-outlined">
+        video_call
+    </span>
+
+    Telemedicina
+
+</a>
+
+
+<a
+    href="estudios.html"
+    data-pet-page="estudios.html"
+>
+
+    <span class="material-symbols-outlined">
+        radiology
+    </span>
+
+    Estudios / Placas
+
+</a>
+
+
+<a
+    href="gps.html"
+    data-pet-page="gps.html"
+>
+
+    <span class="material-symbols-outlined">
+        location_on
+    </span>
+
+    GPS
+
+</a>
+
+
+<a
+    href="recetas.html"
+    data-pet-page="recetas.html"
+>
+
+    <span class="material-symbols-outlined">
+        prescriptions
+    </span>
+
+    Recetas
+
+</a>
+
+
+<a
+    href="membresias.html"
+    data-pet-page="membresias.html"
+>
+
+    <span class="material-symbols-outlined">
+        workspace_premium
+    </span>
+
+    Membresías
+
+</a>
+
+
+<button
+    class="huella-settings-trigger"
+    type="button"
+    onclick="window.location.href='ajustes.html'"
+>
+
+    <span class="material-symbols-outlined">
+        settings
+    </span>
+
+    Ajustes
+
+</button>
+
+</nav>
+
+</aside>
+
+
+<main class="main">
+
+
+<header class="topbar">
+
+<button
+    class="back"
+    type="button"
+    onclick="location.href='../dueno.html'"
+>
+
+    <span class="material-symbols-outlined">
+        arrow_back
+    </span>
+
+    Mis mascotas
+
+</button>
+
+
+<div class="top-actions">
+
+<button
+    class="icon"
+    type="button"
+>
+
+    <span class="material-symbols-outlined">
+        notifications
+    </span>
+
+</button>
+
+
+<button
+    class="icon"
+    type="button"
+    onclick="location.href='../dueno.html'"
+>
+
+    <span class="material-symbols-outlined">
+        person
+    </span>
+
+</button>
+
+</div>
+
+</header>
+
+
+<div class="content">
+
+
+<span class="badge">
+
+    EXPEDIENTE MULTIESPECIE · RF-03
+
+</span>
+
+
+<h1 class="title">
+
+    Perfil de
+
+    <span id="pagePetName">
+        Mascota
+    </span>
+
+</h1>
+
+
+<p class="subtitle">
+
+    Información individual, salud,
+    seguimiento y servicios de tu mascota.
+
+</p>
+
+
+<div
+    id="profileLoading"
+    class="loading-box"
+>
+
+    Cargando información real de la mascota...
+
+</div>
+
+
+<div class="profile-card">
+
+
+<div
+    class="pet-photo"
+    id="petPhoto"
+>
+
+    <span class="material-symbols-outlined">
+        pets
+    </span>
+
+</div>
+
+
+<div class="pet-info">
+
+<h2 id="petName">
+    Mascota
+</h2>
+
+
+<p id="petSpeciesBreed">
+    Sin información
+</p>
+
+
+<p id="petHuellaId">
+    ID Huella: Sin asignar
+</p>
+
+
+<span
+    class="status"
+    id="petStatus"
+>
+
+    ● Perfil creado
+
+</span>
+
+
+<div class="photo-label">
+
+    Foto de perfil de la mascota
+
+</div>
+
+
+<div class="manual-pet-photo">
+
+<strong>
+
+    Agregar foto manualmente
+
+</strong>
+
+
+<small>
+
+    Selecciona una imagen desde tu computadora.
+    La fotografía se guarda en el perfil real
+    de esta mascota.
+
+</small>
+
+
+<input
+    id="petPhotoInput"
+    type="file"
+    accept="image/jpeg,image/png,image/webp"
+    onchange="savePetPhoto(this)"
+>
+
+
+<div class="photo-actions">
+
+<button
+    class="photo-button"
+    type="button"
+    onclick="document.getElementById('petPhotoInput').click()"
+>
+
+    Elegir foto
+
+</button>
+
+
+<button
+    class="photo-button"
+    type="button"
+    onclick="removePetPhoto()"
+>
+
+    Quitar foto
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<button
+    class="edit"
+    type="button"
+    onclick="openPetEditModal()"
+>
+
+    Editar perfil
+
+</button>
+
+</div>
+
+
+<!-- =====================================================
+     CARRUSEL
+===================================================== -->
+
+<section
+    class="gallery-card"
+    id="petGalleryCard"
+>
+
+<div class="gallery-header">
+
+
+<div>
+
+<h2>
+
+    Fotografías de
+
+    <span id="galleryPetName">
+        Mascota
+    </span>
+
+</h2>
+
+
+<p>
+
+    Guarda hasta 20 fotografías y elige cuál será
+    la imagen principal del perfil.
+
+</p>
+
+</div>
+
+
+<div class="gallery-count">
+
+<span class="material-symbols-outlined">
+    photo_library
+</span>
+
+<span id="galleryCounter">
+    0 fotografías
+</span>
+
+</div>
+
+</div>
+
+
+<div class="gallery-main">
+
+
+<button
+    class="gallery-nav"
+    id="galleryPrev"
+    type="button"
+    onclick="movePetGallery(-1)"
+>
+
+    <span class="material-symbols-outlined">
+        chevron_left
+    </span>
+
+</button>
+
+
+<div class="gallery-photo-frame">
+
+
+<div
+    class="gallery-portada"
+    id="galleryCoverBadge"
+>
+
+    PORTADA
+
+</div>
+
+
+<img
+    id="galleryMainImage"
+    src=""
+    alt="Fotografía de mascota"
+    style="display:none;"
+>
+
+
+<div
+    class="gallery-empty"
+    id="galleryEmpty"
+>
+
+    <span class="material-symbols-outlined">
+        add_photo_alternate
+    </span>
+
+    <strong>
+        Aún no hay fotografías en el carrusel
+    </strong>
+
+    <small>
+        Agrega imágenes de tu mascota.
+    </small>
+
+</div>
+
+</div>
+
+
+<button
+    class="gallery-nav"
+    id="galleryNext"
+    type="button"
+    onclick="movePetGallery(1)"
+>
+
+    <span class="material-symbols-outlined">
+        chevron_right
+    </span>
+
+</button>
+
+</div>
+
+
+<div
+    class="gallery-dots"
+    id="galleryDots"
+></div>
+
+
+<input
+    id="petGalleryInput"
+    type="file"
+    accept="image/jpeg,image/png,image/webp"
+    onchange="uploadPetGalleryPhoto(this)"
+>
+
+
+<div class="gallery-actions">
+
+
+<button
+    class="gallery-action primary"
+    type="button"
+    onclick="document.getElementById('petGalleryInput').click()"
+>
+
+    <span class="material-symbols-outlined">
+        add_photo_alternate
+    </span>
+
+    Agregar fotografía
+
+</button>
+
+
+<button
+    class="gallery-action secondary"
+    id="galleryCoverButton"
+    type="button"
+    onclick="setCurrentGalleryPhotoAsCover()"
+>
+
+    <span class="material-symbols-outlined">
+        star
+    </span>
+
+    Usar como portada
+
+</button>
+
+
+<button
+    class="gallery-action danger"
+    id="galleryDeleteButton"
+    type="button"
+    onclick="deleteCurrentGalleryPhoto()"
+>
+
+    <span class="material-symbols-outlined">
+        delete
+    </span>
+
+    Eliminar fotografía
+
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     ESTUDIO CREATIVO IA
+===================================================== -->
+
+<section class="creative-card">
+
+<div class="creative-copy">
+
+<small>
+    ✨ ESTUDIO CREATIVO IA
+</small>
+
+
+<h2>
+
+    Convierte las fotos de tu mascota
+    en videos divertidos
+
+</h2>
+
+
+<p>
+
+    Próximamente podrás elegir una fotografía
+    y crear escenas como saludos, cumpleaños,
+    baile, cocina, vacaciones y otras ideas.
+
+</p>
+
+</div>
+
+
+<button
+    class="creative-btn"
+    type="button"
+    onclick="openCreativeStudio()"
+>
+
+    <span class="material-symbols-outlined">
+        movie
+    </span>
+
+    Crear video con IA
+
+</button>
+
+</section>
+
+
+<!-- =====================================================
+     DATOS DE LA MASCOTA
+===================================================== -->
+
+<div class="data-grid">
+
+
+<div class="data-card">
+
+<small>
+    EDAD
+</small>
+
+<strong id="petAge">
+    Sin información registrada
+</strong>
+
+</div>
+
+
+<div class="data-card">
+
+<small>
+    PESO
+</small>
+
+<strong id="petWeight">
+    Sin información registrada
+</strong>
+
+</div>
+
+
+<div class="data-card">
+
+<small>
+    RAZA
+</small>
+
+<strong id="petBreed">
+    Sin información registrada
+</strong>
+
+</div>
+
+
+<div class="data-card">
+
+<small>
+    TEMPERATURA
+</small>
+
+<strong id="petTemperature">
+    Sin información registrada
+</strong>
+
+</div>
+
+
+<div class="data-card">
+
+<small>
+    RASGOS
+</small>
+
+<strong id="petTraits">
+    Sin información registrada
+</strong>
+
+</div>
+
+
+<div class="data-card">
+
+<small>
+    SEXO
+</small>
+
+<strong id="petSex">
+    Sin información registrada
+</strong>
+
+</div>
+
+
+<div class="data-card">
+
+<small>
+    ESTERILIZACIÓN
+</small>
+
+<strong id="petSterilization">
+    Sin información registrada
+</strong>
+
+</div>
+
+
+<div class="data-card">
+
+<small>
+    MICROCHIP
+</small>
+
+<strong id="petMicrochip">
+    Sin información registrada
+</strong>
+
+</div>
+
+</div>
+
+
+<div class="alert">
+
+<span class="material-symbols-outlined">
+    notifications_active
+</span>
+
+<div>
+
+<strong>
+    Próxima cita veterinaria
+</strong>
+
+<p>
+    Consulta tus citas programadas para esta mascota.
+</p>
+
+</div>
+
+</div>
+
+
+<h2 class="section-title">
+    Salud
+</h2>
+
+
+<p class="section-description">
+
+    Toda la información clínica pertenece
+    específicamente a esta mascota.
+
+</p>
+
+
+<div class="services">
+
+
+<div class="service">
+
+<span class="material-symbols-outlined">
+    clinical_notes
+</span>
+
+<h3>
+    Expediente clínico
+</h3>
+
+<p>
+
+    Historial médico, diagnósticos,
+    tratamientos, alergias y antecedentes.
+
+</p>
+
+<button
+    type="button"
+    onclick="go('expediente.html')"
+>
+    Abrir expediente →
+</button>
+
+</div>
+
+
+<div class="service">
+
+<span class="material-symbols-outlined">
+    medical_information
+</span>
+
+<h3>
+    Consultas
+</h3>
+
+<p>
+
+    Consulta el historial de revisiones
+    y atenciones veterinarias.
+
+</p>
+
+<button
+    type="button"
+    onclick="go('consultas.html')"
+>
+    Ver consultas →
+</button>
+
+</div>
+
+
+<div class="service">
+
+<span class="material-symbols-outlined">
+    medication
+</span>
+
+<h3>
+    Tratamientos
+</h3>
+
+<p>
+
+    Medicamentos, indicaciones y tratamientos
+    activos de esta mascota.
+
+</p>
+
+<button
+    type="button"
+    onclick="go('tratamientos.html')"
+>
+    Ver tratamientos →
+</button>
+
+</div>
+
+
+<div class="service">
+
+<span class="material-symbols-outlined">
+    vaccines
+</span>
+
+<h3>
+    Vacunas
+</h3>
+
+<p>
+
+    Esquema de vacunación, dosis aplicadas
+    y próximas vacunas.
+
+</p>
+
+<button
+    type="button"
+    onclick="go('vacunas.html')"
+>
+    Ver vacunas →
+</button>
+
+</div>
+
+
+<div class="service">
+
+<span class="material-symbols-outlined">
+    calendar_month
+</span>
+
+<h3>
+    Citas
+</h3>
+
+<p>
+
+    Agenda consultas y revisa
+    las citas anteriores.
+
+</p>
+
+<button
+    type="button"
+    onclick="go('citas.html')"
+>
+    Ver citas →
+</button>
+
+</div>
+
+
+<div class="service">
+
+<span class="material-symbols-outlined">
+    video_call
+</span>
+
+<h3>
+    Telemedicina
+</h3>
+
+<p>
+
+    Solicita orientación veterinaria
+    mediante videoconsulta.
+
+</p>
+
+<button
+    type="button"
+    onclick="go('telemedicina.html')"
+>
+    Abrir telemedicina →
+</button>
+
+</div>
+
+
+<div class="service">
+
+<span class="material-symbols-outlined">
+    radiology
+</span>
+
+<h3>
+    Estudios y placas
+</h3>
+
+<p>
+
+    Consulta resultados, análisis clínicos
+    e imágenes veterinarias.
+
+</p>
+
+<button
+    type="button"
+    onclick="go('estudios.html')"
+>
+    Ver estudios →
+</button>
+
+</div>
+
+
+<div class="service">
+
+<span class="material-symbols-outlined">
+    prescriptions
+</span>
+
+<h3>
+    Recetas
+</h3>
+
+<p>
+
+    Consulta recetas e indicaciones
+    asociadas a esta mascota.
+
+</p>
+
+<button
+    type="button"
+    onclick="go('recetas.html')"
+>
+    Consultar recetas →
+</button>
+
+</div>
+
+</div>
+
+
+<h2 class="section-title">
+    Vida y seguridad
+</h2>
+
+
+<p class="section-description">
+
+    Ubicación, seguridad
+    y seguimiento cotidiano.
+
+</p>
+
+
+<div class="services">
+
+
+<div class="service">
+
+<span class="material-symbols-outlined">
+    location_on
+</span>
+
+<h3>
+    GPS
+</h3>
+
+<p>
+
+    Consulta la última ubicación
+    recibida del dispositivo.
+
+</p>
+
+<button
+    type="button"
+    onclick="go('gps.html')"
+>
+    Ver ubicación →
+</button>
+
+</div>
+
+
+<div class="service">
+
+<span class="material-symbols-outlined">
+    radar
+</span>
+
+<h3>
+    Geocercas
+</h3>
+
+<p>
+
+    Define zonas seguras y recibe alertas
+    relacionadas con la ubicación.
+
+</p>
+
+<button
+    type="button"
+    onclick="go('geocercas.html')"
+>
+    Administrar →
+</button>
+
+</div>
+
+
+<div class="service">
+
+<span class="material-symbols-outlined">
+    notifications
+</span>
+
+<h3>
+    Recordatorios
+</h3>
+
+<p>
+
+    Medicamentos, vacunas, citas,
+    alimentación y cuidados.
+
+</p>
+
+<button
+    type="button"
+    onclick="go('recordatorios.html')"
+>
+    Ver recordatorios →
+</button>
+
+</div>
+
+</div>
+
+
+</div>
+
+</main>
+
+
+<!-- =====================================================
+     MODAL EDITAR MASCOTA
+===================================================== -->
+
+<div id="petEditModal">
+
+<div class="pet-modal-box">
+
+
+<div class="modal-header">
+
+<div>
+
+<h2>
+    Editar mascota
+</h2>
+
+<p>
+    Modifica la información del perfil real de tu mascota.
+</p>
+
+</div>
+
+
+<button
+    class="modal-close"
+    type="button"
+    onclick="closePetEditModal()"
+>
+
+<span class="material-symbols-outlined">
+    close
+</span>
+
+</button>
+
+</div>
+
+
+<div class="modal-grid">
+
+
+<div class="form-group">
+
+<label for="editPetName">
+    Nombre
+</label>
+
+<input
+    id="editPetName"
+    type="text"
+    placeholder="Ej. Luna"
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label for="editPetSpecies">
+    Especie
+</label>
+
+
+<select
+    id="editPetSpecies"
+    onchange="toggleCustomSpecies()"
+>
+
+<option value="">
+    Seleccionar
+</option>
+
+<option value="Perro">
+    🐶 Perro
+</option>
+
+<option value="Gato">
+    🐱 Gato
+</option>
+
+<option value="Cerdo">
+    🐷 Cerdo
+</option>
+
+<option value="Caballo">
+    🐴 Caballo
+</option>
+
+<option value="Burro">
+    🫏 Burro
+</option>
+
+<option value="Vaca">
+    🐄 Vaca
+</option>
+
+<option value="Toro">
+    🐂 Toro
+</option>
+
+<option value="Cabra">
+    🐐 Cabra
+</option>
+
+<option value="Oveja">
+    🐑 Oveja
+</option>
+
+<option value="Conejo">
+    🐰 Conejo
+</option>
+
+<option value="Hámster">
+    🐹 Hámster
+</option>
+
+<option value="Cuyo">
+    🐹 Cuyo / Cobaya
+</option>
+
+<option value="Hurón">
+    🐾 Hurón
+</option>
+
+<option value="Gallina">
+    🐔 Gallina
+</option>
+
+<option value="Gallo">
+    🐓 Gallo
+</option>
+
+<option value="Pato">
+    🦆 Pato
+</option>
+
+<option value="Ganso">
+    🪿 Ganso
+</option>
+
+<option value="Pavo">
+    🦃 Pavo
+</option>
+
+<option value="Codorniz">
+    🐦 Codorniz
+</option>
+
+<option value="Paloma">
+    🕊️ Paloma
+</option>
+
+<option value="Canario">
+    🐤 Canario
+</option>
+
+<option value="Periquito">
+    🦜 Periquito
+</option>
+
+<option value="Loro">
+    🦜 Loro
+</option>
+
+<option value="Guacamaya">
+    🦜 Guacamaya
+</option>
+
+<option value="Ave">
+    🐦 Otra ave
+</option>
+
+<option value="Tortuga">
+    🐢 Tortuga
+</option>
+
+<option value="Iguana">
+    🦎 Iguana
+</option>
+
+<option value="Lagarto">
+    🦎 Lagarto
+</option>
+
+<option value="Serpiente">
+    🐍 Serpiente
+</option>
+
+<option value="Reptil">
+    🦎 Otro reptil
+</option>
+
+<option value="Pez">
+    🐠 Pez
+</option>
+
+<option value="Ajolote">
+    🌊 Ajolote
+</option>
+
+<option value="Rana">
+    🐸 Rana
+</option>
+
+<option value="Anfibio">
+    🐸 Otro anfibio
+</option>
+
+<option value="Otro">
+    🐾 Otro
+</option>
+
+</select>
+
+</div>
+
+
+<div
+    class="form-group full species-other"
+    id="editPetSpeciesOtherGroup"
+>
+
+<label for="editPetSpeciesOther">
+
+    Escribe el tipo de animal
+
+</label>
+
+
+<input
+    id="editPetSpeciesOther"
+    type="text"
+    maxlength="80"
+    placeholder="Ej. Erizo, alpaca, faisán, gecko..."
+>
+
+</div>
+
+
+<div class="form-group full">
+
+<label for="editPetBreed">
+    Raza
+</label>
+
+<input
+    id="editPetBreed"
+    type="text"
+    placeholder="Ej. Labrador"
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label for="editPetTemperature">
+
+    Temperatura °C
+
+</label>
+
+<input
+    id="editPetTemperature"
+    type="number"
+    min="20"
+    max="50"
+    step="0.1"
+    placeholder="Ej. 38.5"
+>
+
+</div>
+
+
+<div class="form-group full">
+
+<label for="editPetTraits">
+    Rasgos
+</label>
+
+<input
+    id="editPetTraits"
+    type="text"
+    maxlength="255"
+    placeholder="Ej. Mancha blanca, orejas largas..."
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label for="editPetAge">
+    Edad
+</label>
+
+<input
+    id="editPetAge"
+    type="number"
+    min="0"
+    step="0.1"
+    placeholder="Ej. 4"
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label for="editPetWeight">
+    Peso en kg
+</label>
+
+<input
+    id="editPetWeight"
+    type="number"
+    min="0"
+    step="0.1"
+    placeholder="Ej. 8.5"
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label for="editPetSex">
+    Sexo
+</label>
+
+<select id="editPetSex">
+
+<option value="">
+    Sin especificar
+</option>
+
+<option value="Macho">
+    Macho
+</option>
+
+<option value="Hembra">
+    Hembra
+</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label for="editPetSterilization">
+    Esterilización
+</label>
+
+<select id="editPetSterilization">
+
+<option value="">
+    Sin especificar
+</option>
+
+<option value="Sí">
+    Sí
+</option>
+
+<option value="No">
+    No
+</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group full">
+
+<label for="editPetMicrochip">
+    Microchip
+</label>
+
+<input
+    id="editPetMicrochip"
+    type="text"
+    placeholder="Número de microchip"
+>
+
+</div>
+
+</div>
+
+
+<div class="modal-actions">
+
+<button
+    class="btn-cancel"
+    type="button"
+    onclick="closePetEditModal()"
+>
+    Cancelar
+</button>
+
+
+<button
+    class="btn-save"
+    type="button"
+    onclick="savePetProfileChanges()"
+>
+    Guardar cambios
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+
+let huellaPerfilPet =
+    null;
+
+
+let huellaPerfilLoading =
+    false;
+
+
+let huellaPetGallery =
+    [];
+
+
+let huellaGalleryIndex =
+    0;
+
+
+/* =====================================================
+   UTILIDADES
+===================================================== */
+
+function $(id){
+
+    return document.getElementById(
+        id
+    );
+
+}
+
+
+function setText(
+    id,
+    value
+){
+
+    const element =
+        $(id);
+
+
+    if(element){
+
+        element.textContent =
+            value;
+
+    }
+
+}
+
+
+function normalizeText(
+    value
+){
+
+    return String(
+        value
+        ??
+        ""
+    )
+    .trim()
+    .toLowerCase();
+
+}
+
+
+function getPetName(
+    pet
+){
+
+    return String(
+
+        pet?.nombre
+
+        ??
+
+        pet?.name
+
+        ??
+
+        ""
+
+    ).trim();
+
+}
+
+
+function getPetId(
+    pet
+){
+
+    const id =
+        Number(
+
+            pet?.id
+
+            ??
+
+            pet?.mascota_id
+
+            ??
+
+            0
+
+        );
+
+
+    return (
+
+        Number.isInteger(
+            id
+        )
+
+        &&
+
+        id > 0
+
+    )
+
+    ?
+
+    id
+
+    :
+
+    null;
+
+}
+
+
+/* =====================================================
+   OBTENER ID DE URL
+===================================================== */
+
+function petIdFromUrl(){
+
+    const query =
+        new URLSearchParams(
+            window.location.search
+        );
+
+
+    const direct =
+
+        query.get(
+            "mascota_id"
+        )
+
+        ||
+
+        query.get(
+            "id"
+        );
+
+
+    if(
+        direct
+        &&
+        /^\d+$/.test(
+            direct
+        )
+    ){
+
+        return Number(
+            direct
+        );
+
+    }
+
+
+    const stored =
+        localStorage.getItem(
+            "huella_mascota_activa_id"
+        );
+
+
+    if(
+        stored
+        &&
+        /^\d+$/.test(
+            stored
+        )
+    ){
+
+        return Number(
+            stored
+        );
+
+    }
+
+
+    return null;
+
+}
+
+
+/* =====================================================
+   NOMBRE DESDE URL
+===================================================== */
+
+function petNameFromUrl(){
+
+    const query =
+        new URLSearchParams(
+            window.location.search
+        );
+
+
+    return String(
+
+        query.get(
+            "mascota"
+        )
+
+        ||
+
+        localStorage.getItem(
+            "huella_mascota_activa"
+        )
+
+        ||
+
+        ""
+
+    ).trim();
+
+}
+
+
+/* =====================================================
+   RESPUESTA JSON
+===================================================== */
+
+async function readJson(
+    response
+){
+
+    let data =
+        {};
+
+
+    try{
+
+        data =
+            await response.json();
+
+    }
+    catch(error){}
+
+
+    if(
+        response.status ===
+        401
+    ){
+
+        window.location.href =
+            "/";
+
+
+        throw new Error(
+            "Sesión no válida."
+        );
+
+    }
+
+
+    if(
+        !response.ok
+        ||
+        data.ok === false
+    ){
+
+        throw new Error(
+
+            data.mensaje
+
+            ||
+
+            data.message
+
+            ||
+
+            (
+                "Error HTTP "
+                +
+                response.status
+            )
+
+        );
+
+    }
+
+
+    return data;
+
+}
+
+
+/* =====================================================
+   FOTO
+===================================================== */
+
+function renderPhoto(
+    photo
+){
+
+    const box =
+        $(
+            "petPhoto"
+        );
+
+
+    if(!box){
+
+        return;
+
+    }
+
+
+    box.innerHTML =
+        "";
+
+
+    const source =
+        String(
+            photo
+            ||
+            ""
+        ).trim();
+
+
+    if(source){
+
+        const image =
+            document.createElement(
+                "img"
+            );
+
+
+        image.src =
+            source;
+
+
+        image.alt =
+
+            "Foto de "
+
+            +
+
+            (
+                huellaPerfilPet
+
+                ?
+
+                getPetName(
+                    huellaPerfilPet
+                )
+
+                :
+
+                "la mascota"
+            );
+
+
+        image.onerror =
+            function(){
+
+                box.innerHTML =
+
+                    '<span class="material-symbols-outlined">pets</span>';
+
+            };
+
+
+        box.appendChild(
+            image
+        );
+
+
+        return;
+
+    }
+
+
+    box.innerHTML =
+
+        '<span class="material-symbols-outlined">pets</span>';
+
+}
+
+
+/* =====================================================
+   CARRUSEL
+===================================================== */
+
+function currentGalleryPhoto(){
+
+    if(
+        !Array.isArray(
+            huellaPetGallery
+        )
+        ||
+        huellaPetGallery.length === 0
+    ){
+
+        return null;
+
+    }
+
+
+    if(
+        huellaGalleryIndex < 0
+        ||
+        huellaGalleryIndex >=
+        huellaPetGallery.length
+    ){
+
+        huellaGalleryIndex =
+            0;
+
+    }
+
+
+    return (
+
+        huellaPetGallery[
+            huellaGalleryIndex
+        ]
+
+        ||
+
+        null
+
+    );
+
+}
+
+
+function galleryPhotoUrl(
+    photo
+){
+
+    return String(
+
+        photo?.archivo
+
+        ??
+
+        photo?.url
+
+        ??
+
+        ""
+
+    ).trim();
+
+}
+
+
+function renderPetGallery(){
+
+    const image =
+        $("galleryMainImage");
+
+    const empty =
+        $("galleryEmpty");
+
+    const dots =
+        $("galleryDots");
+
+    const prev =
+        $("galleryPrev");
+
+    const next =
+        $("galleryNext");
+
+    const coverButton =
+        $("galleryCoverButton");
+
+    const deleteButton =
+        $("galleryDeleteButton");
+
+    const coverBadge =
+        $("galleryCoverBadge");
+
+
+    const total =
+
+        Array.isArray(
+            huellaPetGallery
+        )
+
+        ?
+
+        huellaPetGallery.length
+
+        :
+
+        0;
+
+
+    setText(
+
+        "galleryCounter",
+
+        total
+
+        +
+
+        (
+            total === 1
+            ?
+            " fotografía"
+            :
+            " fotografías"
+        )
+
+    );
+
+
+    setText(
+
+        "galleryPetName",
+
+        huellaPerfilPet
+
+        ?
+
+        getPetName(
+            huellaPerfilPet
+        )
+        ||
+        "Mascota"
+
+        :
+
+        "Mascota"
+
+    );
+
+
+    if(dots){
+
+        dots.innerHTML =
+            "";
+
+    }
+
+
+    if(
+        total === 0
+    ){
+
+        huellaGalleryIndex =
+            0;
+
+
+        if(image){
+
+            image.src =
+                "";
+
+            image.style.display =
+                "none";
+
+        }
+
+
+        if(empty){
+
+            empty.style.display =
+                "flex";
+
+        }
+
+
+        coverBadge
+        ?.classList
+        .remove(
+            "show"
+        );
+
+
+        if(prev){
+
+            prev.disabled =
+                true;
+
+        }
+
+
+        if(next){
+
+            next.disabled =
+                true;
+
+        }
+
+
+        if(coverButton){
+
+            coverButton.disabled =
+                true;
+
+        }
+
+
+        if(deleteButton){
+
+            deleteButton.disabled =
+                true;
+
+        }
+
+
+        return;
+
+    }
+
+
+    if(
+        huellaGalleryIndex >=
+        total
+    ){
+
+        huellaGalleryIndex =
+            total - 1;
+
+    }
+
+
+    const photo =
+        currentGalleryPhoto();
+
+
+    const source =
+        galleryPhotoUrl(
+            photo
+        );
+
+
+    if(empty){
+
+        empty.style.display =
+            "none";
+
+    }
+
+
+    if(image){
+
+        image.src =
+            source;
+
+
+        image.style.display =
+            source
+            ?
+            "block"
+            :
+            "none";
+
+    }
+
+
+    coverBadge
+    ?.classList
+    .toggle(
+
+        "show",
+
+        Boolean(
+            photo?.portada
+        )
+
+    );
+
+
+    if(prev){
+
+        prev.disabled =
+            total <= 1;
+
+    }
+
+
+    if(next){
+
+        next.disabled =
+            total <= 1;
+
+    }
+
+
+    if(coverButton){
+
+        coverButton.disabled =
+            Boolean(
+                photo?.portada
+            );
+
+
+        coverButton.innerHTML =
+
+            photo?.portada
+
+            ?
+
+            '<span class="material-symbols-outlined">verified</span> Ya es portada'
+
+            :
+
+            '<span class="material-symbols-outlined">star</span> Usar como portada';
+
+    }
+
+
+    if(deleteButton){
+
+        deleteButton.disabled =
+            false;
+
+    }
+
+
+    if(dots){
+
+        huellaPetGallery.forEach(
+
+            function(
+                item,
+                index
+            ){
+
+                const button =
+                    document.createElement(
+                        "button"
+                    );
+
+
+                button.type =
+                    "button";
+
+
+                button.className =
+
+                    "gallery-dot"
+
+                    +
+
+                    (
+                        index ===
+                        huellaGalleryIndex
+
+                        ?
+
+                        " active"
+
+                        :
+
+                        ""
+                    );
+
+
+                button.onclick =
+                    function(){
+
+                        huellaGalleryIndex =
+                            index;
+
+                        renderPetGallery();
+
+                    };
+
+
+                dots.appendChild(
+                    button
+                );
+
+            }
+
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   CARGAR GALERÍA
+===================================================== */
+
+async function loadPetGallery(){
+
+    if(!huellaPerfilPet){
+
+        huellaPetGallery =
+            [];
+
+        huellaGalleryIndex =
+            0;
+
+        renderPetGallery();
+
+        return;
+
+    }
+
+
+    const id =
+        getPetId(
+            huellaPerfilPet
+        );
+
+
+    if(!id){
+
+        huellaPetGallery =
+            [];
+
+        renderPetGallery();
+
+        return;
+
+    }
+
+
+    try{
+
+        const response =
+            await fetch(
+
+                "/api/mascotas/"
+
+                +
+
+                encodeURIComponent(
+                    id
+                )
+
+                +
+
+                "/fotos",
+
+                {
+
+                    method:
+                        "GET",
+
+                    credentials:
+                        "same-origin",
+
+                    cache:
+                        "no-store",
+
+                    headers:{
+
+                        "Accept":
+                            "application/json"
+
+                    }
+
+                }
+
+            );
+
+
+        const data =
+            await readJson(
+                response
+            );
+
+
+        huellaPetGallery =
+
+            Array.isArray(
+                data.fotos
+            )
+
+            ?
+
+            data.fotos
+
+            :
+
+            [];
+
+
+        const coverIndex =
+            huellaPetGallery.findIndex(
+
+                function(
+                    photo
+                ){
+
+                    return Boolean(
+                        photo?.portada
+                    );
+
+                }
+
+            );
+
+
+        huellaGalleryIndex =
+
+            coverIndex >= 0
+
+            ?
+
+            coverIndex
+
+            :
+
+            0;
+
+
+        renderPetGallery();
+
+    }
+    catch(error){
+
+        console.error(
+            "Error cargando carrusel:",
+            error
+        );
+
+
+        huellaPetGallery =
+            [];
+
+
+        huellaGalleryIndex =
+            0;
+
+
+        renderPetGallery();
+
+    }
+
+}
+
+
+/* =====================================================
+   MOVER GALERÍA
+===================================================== */
+
+function movePetGallery(
+    direction
+){
+
+    const total =
+        huellaPetGallery.length;
+
+
+    if(
+        total <= 1
+    ){
+
+        return;
+
+    }
+
+
+    huellaGalleryIndex =
+
+        (
+            huellaGalleryIndex
+
+            +
+
+            Number(
+                direction
+            )
+
+            +
+
+            total
+        )
+
+        %
+
+        total;
+
+
+    renderPetGallery();
+
+}
+
+
+/* =====================================================
+   SUBIR FOTO
+===================================================== */
+
+async function uploadPetGalleryPhoto(
+    input,
+    makeCover = false
+){
+
+    if(!huellaPerfilPet){
+
+        return;
+
+    }
+
+
+    const id =
+        getPetId(
+            huellaPerfilPet
+        );
+
+
+    const file =
+
+        input.files
+
+        &&
+
+        input.files[0];
+
+
+    if(
+        !id
+        ||
+        !file
+    ){
+
+        input.value =
+            "";
+
+        return;
+
+    }
+
+
+    const allowed = [
+
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+
+    ];
+
+
+    if(
+        !allowed.includes(
+            file.type
+        )
+    ){
+
+        alert(
+            "Selecciona una imagen JPG, PNG o WEBP."
+        );
+
+        input.value =
+            "";
+
+        return;
+
+    }
+
+
+    const formData =
+        new FormData();
+
+
+    formData.append(
+        "foto",
+        file
+    );
+
+
+    try{
+
+        const response =
+            await fetch(
+
+                "/api/mascotas/"
+
+                +
+
+                encodeURIComponent(
+                    id
+                )
+
+                +
+
+                "/fotos",
+
+                {
+
+                    method:
+                        "POST",
+
+                    credentials:
+                        "same-origin",
+
+                    headers:{
+
+                        "Accept":
+                            "application/json"
+
+                    },
+
+                    body:
+                        formData
+
+                }
+
+            );
+
+
+        const data =
+            await readJson(
+                response
+            );
+
+
+        if(
+            data.mascota
+        ){
+
+            huellaPerfilPet =
+                data.mascota;
+
+
+            renderPet(
+                data.mascota
+            );
+
+        }
+
+
+        input.value =
+            "";
+
+
+        await loadPetGallery();
+
+
+        if(
+            data.foto
+        ){
+
+            const newId =
+                Number(
+                    data.foto.id
+                    ??
+                    0
+                );
+
+
+            const newIndex =
+                huellaPetGallery.findIndex(
+
+                    function(
+                        photo
+                    ){
+
+                        return (
+
+                            Number(
+                                photo.id
+                                ??
+                                0
+                            )
+
+                            ===
+
+                            newId
+
+                        );
+
+                    }
+
+                );
+
+
+            if(
+                newIndex >= 0
+            ){
+
+                huellaGalleryIndex =
+                    newIndex;
+
+
+                renderPetGallery();
+
+
+                if(makeCover){
+
+                    await setCurrentGalleryPhotoAsCover();
+
+                }
+
+            }
+
+        }
+
+    }
+    catch(error){
+
+        console.error(
+            "Error agregando foto:",
+            error
+        );
+
+
+        input.value =
+            "";
+
+
+        alert(
+
+            error.message
+
+            ||
+
+            "No fue posible agregar la fotografía."
+
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   PORTADA
+===================================================== */
+
+async function setCurrentGalleryPhotoAsCover(){
+
+    const pet =
+        huellaPerfilPet;
+
+
+    const photo =
+        currentGalleryPhoto();
+
+
+    if(
+        !pet
+        ||
+        !photo
+    ){
+
+        return;
+
+    }
+
+
+    if(
+        photo.portada
+    ){
+
+        return;
+
+    }
+
+
+    const petId =
+        getPetId(
+            pet
+        );
+
+
+    const photoId =
+        Number(
+            photo.id
+            ??
+            0
+        );
+
+
+    if(
+        !petId
+        ||
+        !photoId
+    ){
+
+        return;
+
+    }
+
+
+    try{
+
+        const response =
+            await fetch(
+
+                "/api/mascotas/"
+
+                +
+
+                encodeURIComponent(
+                    petId
+                )
+
+                +
+
+                "/fotos/"
+
+                +
+
+                encodeURIComponent(
+                    photoId
+                )
+
+                +
+
+                "/portada",
+
+                {
+
+                    method:
+                        "PUT",
+
+                    credentials:
+                        "same-origin",
+
+                    headers:{
+
+                        "Accept":
+                            "application/json"
+
+                    }
+
+                }
+
+            );
+
+
+        const data =
+            await readJson(
+                response
+            );
+
+
+        if(
+            data.mascota
+        ){
+
+            renderPet(
+                data.mascota
+            );
+
+        }
+
+
+        await loadPetGallery();
+
+    }
+    catch(error){
+
+        console.error(
+            error
+        );
+
+
+        alert(
+
+            error.message
+
+            ||
+
+            "No fue posible cambiar la portada."
+
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   ELIMINAR FOTO
+===================================================== */
+
+async function deleteCurrentGalleryPhoto(){
+
+    const pet =
+        huellaPerfilPet;
+
+
+    const photo =
+        currentGalleryPhoto();
+
+
+    if(
+        !pet
+        ||
+        !photo
+    ){
+
+        return;
+
+    }
+
+
+    const petId =
+        getPetId(
+            pet
+        );
+
+
+    const photoId =
+        Number(
+            photo.id
+            ??
+            0
+        );
+
+
+    if(
+        !petId
+        ||
+        !photoId
+    ){
+
+        return;
+
+    }
+
+
+    if(
+        !confirm(
+            "¿Quieres eliminar esta fotografía del carrusel?"
+        )
+    ){
+
+        return;
+
+    }
+
+
+    try{
+
+        const response =
+            await fetch(
+
+                "/api/mascotas/"
+
+                +
+
+                encodeURIComponent(
+                    petId
+                )
+
+                +
+
+                "/fotos/"
+
+                +
+
+                encodeURIComponent(
+                    photoId
+                ),
+
+                {
+
+                    method:
+                        "DELETE",
+
+                    credentials:
+                        "same-origin",
+
+                    headers:{
+
+                        "Accept":
+                            "application/json"
+
+                    }
+
+                }
+
+            );
+
+
+        const data =
+            await readJson(
+                response
+            );
+
+
+        if(
+            data.mascota
+        ){
+
+            renderPet(
+                data.mascota
+            );
+
+        }
+
+
+        await loadPetGallery();
+
+    }
+    catch(error){
+
+        alert(
+
+            error.message
+
+            ||
+
+            "No fue posible eliminar la fotografía."
+
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   ESTUDIO CREATIVO
+===================================================== */
+
+function openCreativeStudio(){
+
+    if(!huellaPerfilPet){
+
+        alert(
+            "Primero selecciona una mascota."
+        );
+
+        return;
+
+    }
+
+
+    alert(
+
+        "El Estudio Creativo IA será el siguiente módulo que vamos a configurar."
+
+    );
+
+}
+
+
+/* =====================================================
+   GUARDAR MASCOTA ACTIVA
+===================================================== */
+
+function saveActivePet(
+    pet
+){
+
+    const id =
+        getPetId(
+            pet
+        );
+
+
+    const name =
+        getPetName(
+            pet
+        );
+
+
+    if(id){
+
+        localStorage.setItem(
+
+            "huella_mascota_activa_id",
+
+            String(
+                id
+            )
+
+        );
+
+    }
+
+
+    if(name){
+
+        localStorage.setItem(
+
+            "huella_mascota_activa",
+
+            name
+
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   LINKS
+===================================================== */
+
+function updatePetLinks(
+    pet
+){
+
+    const id =
+        getPetId(
+            pet
+        );
+
+
+    const name =
+        getPetName(
+            pet
+        );
+
+
+    if(!id){
+
+        return;
+
+    }
+
+
+    document
+    .querySelectorAll(
+        "[data-pet-page]"
+    )
+    .forEach(
+
+        function(
+            link
+        ){
+
+            const page =
+                link.getAttribute(
+                    "data-pet-page"
+                );
+
+
+            if(!page){
+
+                return;
+
+            }
+
+
+            link.href =
+
+                page
+
+                +
+
+                "?mascota_id="
+
+                +
+
+                encodeURIComponent(
+                    id
+                )
+
+                +
+
+                "&mascota="
+
+                +
+
+                encodeURIComponent(
+                    name
+                );
+
+        }
+
+    );
+
+}
+
+
+/* =====================================================
+   ACTUALIZAR URL
+===================================================== */
+
+function updateCurrentUrl(
+    pet
+){
+
+    const id =
+        getPetId(
+            pet
+        );
+
+
+    const name =
+        getPetName(
+            pet
+        );
+
+
+    if(!id){
+
+        return;
+
+    }
+
+
+    const url =
+
+        window.location.pathname
+
+        +
+
+        "?mascota_id="
+
+        +
+
+        encodeURIComponent(
+            id
+        )
+
+        +
+
+        "&mascota="
+
+        +
+
+        encodeURIComponent(
+            name
+        );
+
+
+    window.history.replaceState(
+
+        {},
+
+        "",
+
+        url
+
+    );
+
+}
+
+
+/* =====================================================
+   MOSTRAR DATOS
+===================================================== */
+
+function renderPet(
+    pet
+){
+
+    if(
+        !pet
+        ||
+        typeof pet !==
+        "object"
+    ){
+
+        return;
+
+    }
+
+
+    huellaPerfilPet =
+        pet;
+
+
+    const name =
+
+        getPetName(
+            pet
+        )
+
+        ||
+
+        "Mascota";
+
+
+    const species =
+
+        String(
+
+            pet.especie
+
+            ??
+
+            pet.species
+
+            ??
+
+            "Sin especie registrada"
+
+        ).trim();
+
+
+    const breed =
+
+        String(
+
+            pet.raza
+
+            ??
+
+            pet.breed
+
+            ??
+
+            "Sin raza registrada"
+
+        ).trim();
+
+
+    const temperature =
+
+        pet.temperatura
+
+        ??
+
+        pet.temperature
+
+        ??
+
+        "";
+
+
+    const traits =
+
+        pet.rasgos
+
+        ||
+
+        pet.traits
+
+        ||
+
+        "";
+
+
+    const age =
+
+        pet.edad
+
+        ??
+
+        pet.age
+
+        ??
+
+        "";
+
+
+    const weight =
+
+        pet.peso
+
+        ??
+
+        pet.weight
+
+        ??
+
+        "";
+
+
+    const sex =
+
+        String(
+
+            pet.sexo
+
+            ??
+
+            pet.sex
+
+            ??
+
+            ""
+
+        ).trim();
+
+
+    const sterilization =
+
+        String(
+
+            pet.esterilizacion
+
+            ??
+
+            pet.sterilization
+
+            ??
+
+            ""
+
+        ).trim();
+
+
+    const microchip =
+
+        String(
+
+            pet.microchip
+
+            ??
+
+            ""
+
+        ).trim();
+
+
+    const huellaId =
+
+        String(
+
+            pet.huella_id
+
+            ??
+
+            pet.huellaId
+
+            ??
+
+            ""
+
+        ).trim();
+
+
+    const photo =
+
+        String(
+
+            pet.foto
+
+            ??
+
+            pet.photo
+
+            ??
+
+            ""
+
+        ).trim();
+
+
+    setText(
+        "petName",
+        name
+    );
+
+
+    setText(
+        "pagePetName",
+        name
+    );
+
+
+    setText(
+
+        "petSpeciesBreed",
+
+        species
+
+        +
+
+        " · "
+
+        +
+
+        breed
+
+    );
+
+
+    setText(
+
+        "petAge",
+
+        age !== ""
+        &&
+        age !== null
+
+        ?
+
+        age
+        +
+        " años"
+
+        :
+
+        "Sin información registrada"
+
+    );
+
+
+    setText(
+
+        "petWeight",
+
+        weight !== ""
+        &&
+        weight !== null
+
+        ?
+
+        weight
+        +
+        " kg"
+
+        :
+
+        "Sin información registrada"
+
+    );
+
+
+    setText(
+
+        "petBreed",
+
+        breed
+
+        ||
+
+        "Sin información registrada"
+
+    );
+
+
+    setText(
+
+        "petTemperature",
+
+        temperature !== ""
+        &&
+        temperature !== null
+
+        ?
+
+        temperature
+        +
+        " °C"
+
+        :
+
+        "Sin información registrada"
+
+    );
+
+
+    setText(
+
+        "petTraits",
+
+        traits
+
+        ||
+
+        "Sin información registrada"
+
+    );
+
+
+    setText(
+
+        "petSex",
+
+        sex
+
+        ||
+
+        "Sin información registrada"
+
+    );
+
+
+    setText(
+
+        "petSterilization",
+
+        sterilization
+
+        ||
+
+        "Sin información registrada"
+
+    );
+
+
+    setText(
+
+        "petMicrochip",
+
+        microchip
+
+        ||
+
+        "Sin información registrada"
+
+    );
+
+
+    setText(
+
+        "petHuellaId",
+
+        huellaId
+
+        ?
+
+        "ID Huella: "
+        +
+        huellaId
+
+        :
+
+        "ID Huella: Sin asignar"
+
+    );
+
+
+    setText(
+        "petStatus",
+        "● Perfil creado"
+    );
+
+
+    renderPhoto(
+        photo
+    );
+
+
+    saveActivePet(
+        pet
+    );
+
+
+    updatePetLinks(
+        pet
+    );
+
+
+    updateCurrentUrl(
+        pet
+    );
+
+
+    loadPetGallery()
+    .catch(
+
+        function(
+            error
+        ){
+
+            console.warn(
+                error
+            );
+
+        }
+
+    );
+
+}
+
+
+/* =====================================================
+   SIN MASCOTA
+===================================================== */
+
+function renderEmptyPet(){
+
+    huellaPerfilPet =
+        null;
+
+
+    setText(
+        "pagePetName",
+        "Mascota"
+    );
+
+
+    setText(
+        "petName",
+        "Sin mascota registrada"
+    );
+
+
+    setText(
+        "petSpeciesBreed",
+        "Registra una mascota desde Mis mascotas."
+    );
+
+
+    setText(
+        "petAge",
+        "Sin información registrada"
+    );
+
+
+    setText(
+        "petWeight",
+        "Sin información registrada"
+    );
+
+
+    setText(
+        "petBreed",
+        "Sin información registrada"
+    );
+
+
+    setText(
+        "petTemperature",
+        "Sin información registrada"
+    );
+
+
+    setText(
+        "petTraits",
+        "Sin información registrada"
+    );
+
+
+    setText(
+        "petSex",
+        "Sin información registrada"
+    );
+
+
+    setText(
+        "petSterilization",
+        "Sin información registrada"
+    );
+
+
+    setText(
+        "petMicrochip",
+        "Sin información registrada"
+    );
+
+
+    renderPhoto(
+        ""
+    );
+
+
+    huellaPetGallery =
+        [];
+
+
+    renderPetGallery();
+
+}
+
+
+/* =====================================================
+   CARGAR MASCOTA POR ID
+===================================================== */
+
+async function loadPetById(
+    id
+){
+
+    const response =
+        await fetch(
+
+            "/api/mascotas/"
+
+            +
+
+            encodeURIComponent(
+                id
+            ),
+
+            {
+
+                method:
+                    "GET",
+
+                credentials:
+                    "same-origin",
+
+                cache:
+                    "no-store",
+
+                headers:{
+
+                    "Accept":
+                        "application/json"
+
+                }
+
+            }
+
+        );
+
+
+    const data =
+        await readJson(
+            response
+        );
+
+
+    return (
+
+        data.mascota
+
+        ??
+
+        data.pet
+
+        ??
+
+        null
+
+    );
+
+}
+
+
+/* =====================================================
+   LISTAR MASCOTAS
+===================================================== */
+
+async function loadPets(){
+
+    const response =
+        await fetch(
+
+            "/api/mascotas",
+
+            {
+
+                method:
+                    "GET",
+
+                credentials:
+                    "same-origin",
+
+                cache:
+                    "no-store",
+
+                headers:{
+
+                    "Accept":
+                        "application/json"
+
+                }
+
+            }
+
+        );
+
+
+    const data =
+        await readJson(
+            response
+        );
+
+
+    if(
+        Array.isArray(
+            data.mascotas
+        )
+    ){
+
+        return data.mascotas;
+
+    }
+
+
+    if(
+        Array.isArray(
+            data.pets
+        )
+    ){
+
+        return data.pets;
+
+    }
+
+
+    return [];
+
+}
+
+
+/* =====================================================
+   CARGAR PERFIL
+===================================================== */
+
+async function loadProfile(){
+
+    if(
+        huellaPerfilLoading
+    ){
+
+        return;
+
+    }
+
+
+    huellaPerfilLoading =
+        true;
+
+
+    $(
+        "profileLoading"
+    )
+    ?.classList
+    .add(
+        "show"
+    );
+
+
+    try{
+
+        const id =
+            petIdFromUrl();
+
+
+        let pet =
+            null;
+
+
+        if(id){
+
+            try{
+
+                pet =
+                    await loadPetById(
+                        id
+                    );
+
+            }
+            catch(error){
+
+                console.warn(
+                    error
+                );
+
+            }
+
+        }
+
+
+        if(!pet){
+
+            const pets =
+                await loadPets();
+
+
+            if(
+                pets.length === 0
+            ){
+
+                renderEmptyPet();
+
+                return;
+
+            }
+
+
+            const requestedName =
+                normalizeText(
+                    petNameFromUrl()
+                );
+
+
+            if(requestedName){
+
+                pet =
+                    pets.find(
+
+                        function(
+                            item
+                        ){
+
+                            return (
+
+                                normalizeText(
+                                    getPetName(
+                                        item
+                                    )
+                                )
+
+                                ===
+
+                                requestedName
+
+                            );
+
+                        }
+
+                    );
+
+            }
+
+
+            if(!pet){
+
+                pet =
+                    pets[0];
+
+            }
+
+        }
+
+
+        renderPet(
+            pet
+        );
+
+    }
+    catch(error){
+
+        console.error(
+            error
+        );
+
+
+        renderEmptyPet();
+
+
+        alert(
+
+            error.message
+
+            ||
+
+            "No fue posible cargar los datos de la mascota."
+
+        );
+
+    }
+    finally{
+
+        huellaPerfilLoading =
+            false;
+
+
+        $(
+            "profileLoading"
+        )
+        ?.classList
+        .remove(
+            "show"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   ABRIR EDITOR
+===================================================== */
+
+function openPetEditModal(){
+
+    if(!huellaPerfilPet){
+
+        alert(
+            "No fue posible encontrar los datos de esta mascota."
+        );
+
+        return;
+
+    }
+
+
+    $(
+        "editPetName"
+    ).value =
+        getPetName(
+            huellaPerfilPet
+        );
+
+
+    const currentSpecies =
+        String(
+
+            huellaPerfilPet.especie
+
+            ??
+
+            huellaPerfilPet.species
+
+            ??
+
+            ""
+
+        ).trim();
+
+
+    const speciesSelect =
+        $(
+            "editPetSpecies"
+        );
+
+
+    const speciesOther =
+        $(
+            "editPetSpeciesOther"
+        );
+
+
+    const existsInSelector =
+        Array.from(
+            speciesSelect.options
+        )
+        .some(
+
+            function(
+                option
+            ){
+
+                return (
+                    option.value ===
+                    currentSpecies
+                );
+
+            }
+
+        );
+
+
+    if(
+        currentSpecies
+        &&
+        !existsInSelector
+    ){
+
+        speciesSelect.value =
+            "Otro";
+
+
+        speciesOther.value =
+            currentSpecies;
+
+    }
+    else{
+
+        speciesSelect.value =
+            currentSpecies;
+
+
+        speciesOther.value =
+            "";
+
+    }
+
+
+    toggleCustomSpecies();
+
+
+    $(
+        "editPetBreed"
+    ).value =
+
+        huellaPerfilPet.raza
+
+        ??
+
+        huellaPerfilPet.breed
+
+        ??
+
+        "";
+
+
+    $(
+        "editPetTemperature"
+    ).value =
+
+        huellaPerfilPet.temperatura
+
+        ??
+
+        huellaPerfilPet.temperature
+
+        ??
+
+        "";
+
+
+    $(
+        "editPetTraits"
+    ).value =
+
+        huellaPerfilPet.rasgos
+
+        ??
+
+        huellaPerfilPet.traits
+
+        ??
+
+        "";
+
+
+    $(
+        "editPetAge"
+    ).value =
+
+        huellaPerfilPet.edad
+
+        ??
+
+        huellaPerfilPet.age
+
+        ??
+
+        "";
+
+
+    $(
+        "editPetWeight"
+    ).value =
+
+        huellaPerfilPet.peso
+
+        ??
+
+        huellaPerfilPet.weight
+
+        ??
+
+        "";
+
+
+    $(
+        "editPetSex"
+    ).value =
+
+        huellaPerfilPet.sexo
+
+        ??
+
+        huellaPerfilPet.sex
+
+        ??
+
+        "";
+
+
+    $(
+        "editPetSterilization"
+    ).value =
+
+        huellaPerfilPet.esterilizacion
+
+        ??
+
+        huellaPerfilPet.sterilization
+
+        ??
+
+        "";
+
+
+    $(
+        "editPetMicrochip"
+    ).value =
+
+        huellaPerfilPet.microchip
+
+        ??
+
+        "";
+
+
+    $(
+        "petEditModal"
+    ).style.display =
+        "flex";
+
+}
+
+
+/* =====================================================
+   ESPECIE PERSONALIZADA
+===================================================== */
+
+function toggleCustomSpecies(){
+
+    const select =
+        $(
+            "editPetSpecies"
+        );
+
+
+    const group =
+        $(
+            "editPetSpeciesOtherGroup"
+        );
+
+
+    if(
+        !select
+        ||
+        !group
+    ){
+
+        return;
+
+    }
+
+
+    group.classList.toggle(
+
+        "show",
+
+        select.value ===
+        "Otro"
+
+    );
+
+}
+
+
+function getEditedSpecies(){
+
+    const select =
+        $(
+            "editPetSpecies"
+        );
+
+
+    if(!select){
+
+        return "";
+
+    }
+
+
+    if(
+        select.value ===
+        "Otro"
+    ){
+
+        return String(
+
+            $(
+                "editPetSpeciesOther"
+            )
+            ?.value
+
+            ??
+
+            ""
+
+        ).trim();
+
+    }
+
+
+    return String(
+
+        select.value
+
+        ??
+
+        ""
+
+    ).trim();
+
+}
+
+
+/* =====================================================
+   CERRAR MODAL
+===================================================== */
+
+function closePetEditModal(){
+
+    const modal =
+        $(
+            "petEditModal"
+        );
+
+
+    if(modal){
+
+        modal.style.display =
+            "none";
+
+    }
+
+}
+
+
+/* =====================================================
+   GUARDAR CAMBIOS
+===================================================== */
+
+async function savePetProfileChanges(){
+
+    if(!huellaPerfilPet){
+
+        return;
+
+    }
+
+
+    const id =
+        getPetId(
+            huellaPerfilPet
+        );
+
+
+    if(!id){
+
+        alert(
+            "No fue posible identificar la mascota."
+        );
+
+        return;
+
+    }
+
+
+    const name =
+        $(
+            "editPetName"
+        )
+        .value
+        .trim();
+
+
+    if(!name){
+
+        alert(
+            "El nombre de la mascota es obligatorio."
+        );
+
+        return;
+
+    }
+
+
+    const editedSpecies =
+        getEditedSpecies();
+
+
+    if(!editedSpecies){
+
+        alert(
+            "Selecciona o escribe el tipo de animal."
+        );
+
+        return;
+
+    }
+
+
+    const formData =
+        new FormData();
+
+
+    formData.append(
+        "nombre",
+        name
+    );
+
+
+    formData.append(
+        "especie",
+        editedSpecies
+    );
+
+
+    formData.append(
+
+        "raza",
+
+        $(
+            "editPetBreed"
+        )
+        .value
+        .trim()
+
+    );
+
+
+    formData.append(
+
+        "temperatura",
+
+        $(
+            "editPetTemperature"
+        )
+        .value
+
+    );
+
+
+    formData.append(
+
+        "rasgos",
+
+        $(
+            "editPetTraits"
+        )
+        .value
+        .trim()
+
+    );
+
+
+    formData.append(
+
+        "edad",
+
+        $(
+            "editPetAge"
+        )
+        .value
+
+    );
+
+
+    formData.append(
+
+        "peso",
+
+        $(
+            "editPetWeight"
+        )
+        .value
+
+    );
+
+
+    formData.append(
+
+        "sexo",
+
+        $(
+            "editPetSex"
+        )
+        .value
+
+    );
+
+
+    formData.append(
+
+        "esterilizacion",
+
+        $(
+            "editPetSterilization"
+        )
+        .value
+
+    );
+
+
+    formData.append(
+
+        "microchip",
+
+        $(
+            "editPetMicrochip"
+        )
+        .value
+        .trim()
+
+    );
+
+
+    const button =
+        document.querySelector(
+            ".btn-save"
+        );
+
+
+    if(button){
+
+        button.disabled =
+            true;
+
+
+        button.textContent =
+            "Guardando...";
+
+    }
+
+
+    try{
+
+        const response =
+            await fetch(
+
+                "/api/mascotas/"
+
+                +
+
+                encodeURIComponent(
+                    id
+                ),
+
+                {
+
+                    method:
+                        "PUT",
+
+                    credentials:
+                        "same-origin",
+
+                    headers:{
+
+                        "Accept":
+                            "application/json"
+
+                    },
+
+                    body:
+                        formData
+
+                }
+
+            );
+
+
+        const data =
+            await readJson(
+                response
+            );
+
+
+        const updated =
+
+            data.mascota
+
+            ??
+
+            data.pet
+
+            ??
+
+            null;
+
+
+        if(updated){
+
+            renderPet(
+                updated
+            );
+
+        }
+        else{
+
+            await loadProfile();
+
+        }
+
+
+        closePetEditModal();
+
+
+        alert(
+            "Perfil de la mascota actualizado correctamente."
+        );
+
+    }
+    catch(error){
+
+        console.error(
+            "Error actualizando mascota:",
+            error
+        );
+
+
+        alert(
+
+            error.message
+
+            ||
+
+            "No fue posible actualizar la mascota."
+
+        );
+
+    }
+    finally{
+
+        if(button){
+
+            button.disabled =
+                false;
+
+
+            button.textContent =
+                "Guardar cambios";
+
+        }
+
+    }
+
+}
+
+
+/* =====================================================
+   FOTO DE PERFIL
+===================================================== */
+
+async function savePetPhoto(
+    input
+){
+
+    await uploadPetGalleryPhoto(
+        input,
+        true
+    );
+
+}
+
+
+async function removePetPhoto(){
+
+    if(!huellaPerfilPet){
+
+        return;
+
+    }
+
+
+    await loadPetGallery();
+
+
+    const coverIndex =
+        huellaPetGallery.findIndex(
+
+            function(
+                photo
+            ){
+
+                return Boolean(
+                    photo?.portada
+                );
+
+            }
+
+        );
+
+
+    if(
+        coverIndex < 0
+    ){
+
+        alert(
+            "Esta mascota no tiene una fotografía de portada."
+        );
+
+        return;
+
+    }
+
+
+    huellaGalleryIndex =
+        coverIndex;
+
+
+    await deleteCurrentGalleryPhoto();
+
+}
+
+
+/* =====================================================
+   NAVEGACIÓN
+===================================================== */
+
+function go(
+    page
+){
+
+    if(!huellaPerfilPet){
+
+        alert(
+            "Primero selecciona una mascota."
+        );
+
+        return;
+
+    }
+
+
+    const id =
+        getPetId(
+            huellaPerfilPet
+        );
+
+
+    const name =
+        getPetName(
+            huellaPerfilPet
+        );
+
+
+    if(!id){
+
+        alert(
+            "No fue posible identificar la mascota."
+        );
+
+        return;
+
+    }
+
+
+    saveActivePet(
+        huellaPerfilPet
+    );
+
+
+    window.location.href =
+
+        page
+
+        +
+
+        "?mascota_id="
+
+        +
+
+        encodeURIComponent(
+            id
+        )
+
+        +
+
+        "&mascota="
+
+        +
+
+        encodeURIComponent(
+            name
+        );
+
+}
+
+
+/* =====================================================
+   CERRAR MODAL CON CLIC
+===================================================== */
+
+$(
+    "petEditModal"
+)
+?.addEventListener(
+
+    "click",
+
+    function(
+        event
+    ){
+
+        if(
+            event.target ===
+            this
+        ){
+
+            closePetEditModal();
+
+        }
+
+    }
+
+);
+
+
+document.addEventListener(
+
+    "keydown",
+
+    function(
+        event
+    ){
+
+        if(
+            event.key ===
+            "Escape"
+        ){
+
+            closePetEditModal();
+
+        }
+
+    }
+
+);
+
+
+/* =====================================================
+   CARNET
+===================================================== */
+
+function openCarnetVeterinario(){
+
+    const petId =
+        petIdFromUrl();
+
+
+    const petName =
+        petNameFromUrl();
+
+
+    if(!petId){
+
+        alert(
+            "Selecciona una mascota."
+        );
+
+        return;
+
+    }
+
+
+    window.location.href =
+
+        "/perfiles/dueno/carnet.html"
+
+        +
+
+        "?mascota_id="
+
+        +
+
+        encodeURIComponent(
+            petId
+        )
+
+        +
+
+        "&mascota="
+
+        +
+
+        encodeURIComponent(
+            petName
+        );
+
+}
+
+
+/* =====================================================
+   INICIO
+===================================================== */
+
+loadProfile();
+
+
+</script>
+
+
+</body>
+</html>

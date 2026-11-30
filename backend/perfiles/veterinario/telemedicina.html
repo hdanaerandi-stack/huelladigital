@@ -1,0 +1,5399 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>Huella | Telemedicina Veterinaria</title>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    rel="stylesheet"
+>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+>
+
+<script
+    src="https://cdn.socket.io/4.7.5/socket.io.min.js"
+></script>
+
+<style>
+
+/* =========================================================
+   GENERAL
+========================================================= */
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:"Plus Jakarta Sans",sans-serif;
+    background:#f4f8fa;
+    color:#172126;
+}
+
+button,
+input,
+select,
+textarea{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+
+    width:275px;
+    height:100vh;
+
+    padding:25px 18px;
+
+    overflow-y:auto;
+
+    background:#eef3f5;
+
+    border-right:
+        1px solid #dfe7e9;
+
+    z-index:50;
+}
+
+
+.brand{
+    display:flex;
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:25px;
+}
+
+
+.logo{
+    width:47px;
+    height:47px;
+
+    min-width:47px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:#00303c;
+
+    color:#ffd89a;
+}
+
+
+.logo span{
+    font-size:28px;
+}
+
+
+.brand h2{
+    font-family:
+        "Playfair Display",
+        serif;
+
+    color:#00303c;
+
+    font-size:25px;
+}
+
+
+.brand small{
+    color:#946500;
+
+    font-size:9px;
+    font-weight:700;
+}
+
+
+.role{
+    display:inline-flex;
+    align-items:center;
+
+    gap:7px;
+
+    margin-bottom:28px;
+
+    padding:7px 12px;
+
+    border-radius:20px;
+
+    background:#073d49;
+
+    color:white;
+
+    font-size:10px;
+    font-weight:700;
+}
+
+
+.role-dot{
+    width:7px;
+    height:7px;
+
+    border-radius:50%;
+
+    background:#70d6a8;
+}
+
+
+.menu-title{
+    margin:15px 0 8px;
+
+    color:#7b878b;
+
+    font-size:9px;
+    font-weight:700;
+}
+
+
+.menu{
+    display:flex;
+    flex-direction:column;
+
+    gap:5px;
+}
+
+
+.menu a{
+    display:flex;
+    align-items:center;
+
+    gap:12px;
+
+    padding:11px 12px;
+
+    border-radius:10px;
+
+    color:#59666a;
+
+    text-decoration:none;
+
+    font-size:10px;
+    font-weight:600;
+}
+
+
+.menu a:hover,
+.menu a.active{
+    background:white;
+
+    color:#00303c;
+}
+
+
+.menu a span{
+    font-size:21px;
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.main{
+    min-height:100vh;
+
+    margin-left:275px;
+}
+
+
+.topbar{
+    position:sticky;
+    top:0;
+
+    z-index:30;
+
+    height:82px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 28px;
+
+    background:white;
+
+    border-bottom:
+        1px solid #e6ecee;
+}
+
+
+.back{
+    border:0;
+
+    padding:10px 14px;
+
+    border-radius:9px;
+
+    background:#edf3f4;
+
+    color:#00303c;
+
+    font-size:10px;
+    font-weight:700;
+}
+
+
+.connected{
+    padding:7px 11px;
+
+    border-radius:20px;
+
+    background:#dff6e9;
+
+    color:#176342;
+
+    font-size:9px;
+    font-weight:700;
+}
+
+
+.content{
+    padding:30px;
+}
+
+
+.eyebrow{
+    display:inline-block;
+
+    padding:6px 11px;
+
+    border-radius:20px;
+
+    background:#073d49;
+
+    color:white;
+
+    font-size:9px;
+    font-weight:700;
+}
+
+
+.title{
+    margin-top:10px;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    color:#00303c;
+
+    font-size:40px;
+}
+
+
+.subtitle{
+    margin-top:6px;
+
+    color:#687377;
+
+    font-size:11px;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+    margin-top:22px;
+
+    padding:24px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    gap:20px;
+
+    border-radius:20px;
+
+    background:#00303c;
+
+    color:white;
+}
+
+
+.hero h2{
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size:26px;
+}
+
+
+.hero p{
+    margin-top:6px;
+
+    color:#c7dadd;
+
+    font-size:10px;
+}
+
+
+.hero-icon{
+    width:70px;
+    height:70px;
+
+    min-width:70px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:18px;
+
+    background:#ffffff12;
+
+    color:#ffd27d;
+}
+
+
+.hero-icon span{
+    font-size:38px;
+}
+
+
+/* =========================================================
+   ESTADÍSTICAS
+========================================================= */
+
+.stats{
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:12px;
+
+    margin-top:18px;
+}
+
+
+.stat{
+    padding:16px;
+
+    border-radius:14px;
+
+    background:white;
+}
+
+
+.stat small{
+    color:#899397;
+
+    font-size:7px;
+    font-weight:700;
+}
+
+
+.stat strong{
+    display:block;
+
+    margin-top:5px;
+
+    color:#00303c;
+
+    font-size:20px;
+}
+
+
+/* =========================================================
+   FILTROS
+========================================================= */
+
+.toolbar{
+    margin-top:20px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+}
+
+
+.filters{
+    display:flex;
+
+    gap:7px;
+
+    flex-wrap:wrap;
+}
+
+
+.filter{
+    padding:8px 13px;
+
+    border:
+        1px solid #dce5e7;
+
+    border-radius:20px;
+
+    background:white;
+
+    color:#536064;
+
+    font-size:10px;
+    font-weight:700;
+}
+
+
+.filter.active{
+    background:#00303c;
+
+    color:white;
+}
+
+
+.primary{
+    padding:11px 15px;
+
+    border:0;
+
+    border-radius:9px;
+
+    background:#00303c;
+
+    color:white;
+
+    font-weight:700;
+}
+
+
+/* =========================================================
+   CONSULTAS
+========================================================= */
+
+.consultations{
+    display:grid;
+
+    gap:14px;
+
+    margin-top:18px;
+}
+
+
+.consultation{
+    padding:20px;
+
+    border-radius:17px;
+
+    background:white;
+
+    box-shadow:
+        0 3px 14px
+        rgba(0,35,45,.04);
+}
+
+
+.consultation-top{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+
+    gap:15px;
+}
+
+
+.consultation-left{
+    display:flex;
+
+    gap:13px;
+}
+
+
+.consultation-icon{
+    width:48px;
+    height:48px;
+
+    min-width:48px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:12px;
+
+    background:#edf6f7;
+
+    color:#07505e;
+}
+
+
+.consultation h3{
+    color:#00303c;
+
+    font-size:14px;
+}
+
+
+.reason{
+    margin-top:5px;
+
+    color:#687377;
+
+    font-size:10px;
+}
+
+
+.status{
+    padding:6px 10px;
+
+    border-radius:20px;
+
+    font-size:8px;
+    font-weight:700;
+}
+
+
+.requested{
+    background:#fff6dc;
+    color:#946500;
+}
+
+
+.confirmed{
+    background:#e8f2ff;
+    color:#285e92;
+}
+
+
+.completed{
+    background:#dff6e9;
+    color:#176342;
+}
+
+
+.cancelled{
+    background:#fff0f0;
+    color:#a33;
+}
+
+
+.data-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:8px;
+
+    margin-top:14px;
+}
+
+
+.data{
+    padding:10px;
+
+    border-radius:9px;
+
+    background:#f7f9fa;
+}
+
+
+.data small{
+    display:block;
+
+    color:#899397;
+
+    font-size:7px;
+    font-weight:700;
+}
+
+
+.data strong{
+    display:block;
+
+    margin-top:4px;
+
+    color:#354247;
+
+    font-size:9px;
+}
+
+
+.detail{
+    margin-top:10px;
+
+    padding:12px;
+
+    border-radius:9px;
+
+    background:#f7f9fa;
+}
+
+
+.detail small{
+    color:#899397;
+
+    font-size:7px;
+    font-weight:700;
+}
+
+
+.detail p{
+    margin-top:4px;
+
+    color:#59666a;
+
+    font-size:10px;
+    line-height:1.5;
+}
+
+
+.actions{
+    display:flex;
+
+    gap:8px;
+
+    flex-wrap:wrap;
+
+    margin-top:14px;
+}
+
+
+.action{
+    padding:9px 12px;
+
+    border:0;
+
+    border-radius:8px;
+
+    font-size:9px;
+    font-weight:700;
+}
+
+
+.accept{
+    background:#e8f2ff;
+
+    color:#285e92;
+}
+
+
+.finish{
+    background:#dff6e9;
+
+    color:#176342;
+}
+
+
+.cancel-action{
+    background:#fff0f0;
+
+    color:#9f3333;
+}
+
+
+.empty{
+    padding:40px;
+
+    border-radius:16px;
+
+    background:white;
+
+    color:#899397;
+
+    text-align:center;
+}
+
+
+/* =========================================================
+   MODAL NUEVA TELECONSULTA
+========================================================= */
+
+.modal{
+    position:fixed;
+
+    inset:0;
+
+    z-index:100;
+
+    display:none;
+
+    align-items:center;
+    justify-content:center;
+
+    padding:20px;
+
+    background:
+        rgba(0,30,40,.65);
+}
+
+
+.modal.active{
+    display:flex;
+}
+
+
+.modal-box{
+    width:100%;
+    max-width:700px;
+
+    max-height:90vh;
+
+    overflow:auto;
+
+    padding:24px;
+
+    border-radius:20px;
+
+    background:white;
+}
+
+
+.modal-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    margin-bottom:20px;
+}
+
+
+.modal-header h2{
+    font-family:
+        "Playfair Display",
+        serif;
+
+    color:#00303c;
+}
+
+
+.close{
+    width:36px;
+    height:36px;
+
+    border:0;
+
+    border-radius:50%;
+
+    background:#edf3f4;
+}
+
+
+.form-grid{
+    display:grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:12px;
+}
+
+
+.group.full{
+    grid-column:1/-1;
+}
+
+
+.group label{
+    display:block;
+
+    margin-bottom:5px;
+
+    color:#5f6c70;
+
+    font-size:8px;
+    font-weight:700;
+}
+
+
+.group input,
+.group select,
+.group textarea{
+    width:100%;
+
+    padding:11px;
+
+    border:
+        1px solid #dce5e7;
+
+    border-radius:9px;
+
+    outline:none;
+}
+
+
+.group textarea{
+    min-height:80px;
+
+    resize:vertical;
+}
+
+
+.readonly{
+    background:#f4f7f8;
+}
+
+
+.modal-actions{
+    display:flex;
+    justify-content:flex-end;
+
+    gap:8px;
+
+    margin-top:18px;
+}
+
+
+.secondary{
+    padding:10px 14px;
+
+    border:
+        1px solid #dce5e7;
+
+    border-radius:9px;
+
+    background:white;
+
+    color:#00303c;
+
+    font-weight:700;
+}
+
+
+.save{
+    padding:10px 14px;
+
+    border:0;
+
+    border-radius:9px;
+
+    background:#00303c;
+
+    color:white;
+
+    font-weight:700;
+}
+
+
+/* =========================================================
+   VIDEOLLAMADA
+========================================================= */
+
+.video-call-modal{
+    position:fixed;
+
+    inset:0;
+
+    z-index:500;
+
+    display:none;
+
+    align-items:center;
+    justify-content:center;
+
+    padding:20px;
+
+    background:
+        rgba(0,20,28,.88);
+}
+
+
+.video-call-modal.active{
+    display:flex;
+}
+
+
+.video-call-box{
+    width:100%;
+    max-width:1050px;
+
+    max-height:94vh;
+
+    overflow:hidden;
+
+    border-radius:22px;
+
+    background:#062f39;
+
+    box-shadow:
+        0 25px 80px
+        rgba(0,0,0,.35);
+}
+
+
+.video-call-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    gap:15px;
+
+    padding:18px 22px;
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,.10);
+
+    color:white;
+}
+
+
+.video-call-header h2{
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size:21px;
+}
+
+
+.video-call-header p{
+    margin-top:4px;
+
+    color:#bfd2d6;
+
+    font-size:10px;
+}
+
+
+.connection-status{
+    padding:7px 11px;
+
+    border-radius:20px;
+
+    background:#ffffff12;
+
+    color:#d9ecf0;
+
+    font-size:9px;
+    font-weight:700;
+}
+
+
+.video-stage{
+    position:relative;
+
+    min-height:520px;
+
+    overflow:hidden;
+
+    background:#021e25;
+}
+
+
+.remote-video{
+    width:100%;
+    height:520px;
+
+    display:block;
+
+    object-fit:cover;
+
+    background:#021e25;
+}
+
+
+.remote-waiting{
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    background:
+        radial-gradient(
+            circle,
+            #0b4c59,
+            #021e25
+        );
+
+    color:white;
+}
+
+
+.remote-waiting.hidden{
+    display:none;
+}
+
+
+.remote-waiting span{
+    color:#ffd58b;
+
+    font-size:60px;
+}
+
+
+.remote-waiting h3{
+    margin-top:12px;
+
+    font-family:
+        "Playfair Display",
+        serif;
+}
+
+
+.remote-waiting p{
+    margin-top:7px;
+
+    color:#c0d3d7;
+
+    font-size:10px;
+}
+
+
+.local-camera{
+    position:absolute;
+
+    right:20px;
+    bottom:20px;
+
+    width:220px;
+    height:155px;
+
+    overflow:hidden;
+
+    border:
+        2px solid
+        rgba(255,255,255,.65);
+
+    border-radius:16px;
+
+    background:#0a3a45;
+
+    box-shadow:
+        0 12px 30px
+        rgba(0,0,0,.30);
+}
+
+
+.local-camera video{
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    transform:scaleX(-1);
+}
+
+
+.video-call-info{
+    display:flex;
+    justify-content:space-between;
+
+    gap:20px;
+
+    padding:14px 22px;
+
+    background:#073d49;
+
+    color:white;
+}
+
+
+.video-call-info small{
+    display:block;
+
+    color:#9fc0c6;
+
+    font-size:7px;
+    font-weight:700;
+}
+
+
+.video-call-info strong{
+    display:block;
+
+    margin-top:4px;
+
+    font-size:11px;
+}
+
+
+.video-controls{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    gap:12px;
+
+    padding:18px;
+
+    background:#052c35;
+}
+
+
+.video-control{
+    width:48px;
+    height:48px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border:0;
+
+    border-radius:50%;
+
+    background:#ffffff14;
+
+    color:white;
+}
+
+
+.video-control:hover{
+    background:#ffffff25;
+}
+
+
+.video-control.off{
+    background:#805050;
+}
+
+
+.video-control.end{
+    width:58px;
+    height:58px;
+
+    background:#c84b4b;
+}
+
+
+.video-control.end:hover{
+    background:#b63e3e;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:800px){
+
+    .sidebar{
+        width:75px;
+        padding:20px 10px;
+    }
+
+    .brand div:last-child,
+    .role,
+    .menu-title,
+    .menu a div{
+        display:none;
+    }
+
+    .menu a{
+        justify-content:center;
+    }
+
+    .main{
+        margin-left:75px;
+    }
+
+    .content{
+        padding:20px 15px;
+    }
+
+    .stats,
+    .data-grid,
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .group.full{
+        grid-column:auto;
+    }
+
+}
+
+
+@media(max-width:700px){
+
+    .video-stage,
+    .remote-video{
+        height:420px;
+        min-height:420px;
+    }
+
+    .local-camera{
+        width:130px;
+        height:95px;
+
+        right:12px;
+        bottom:12px;
+    }
+
+    .video-call-info{
+        flex-direction:column;
+        gap:8px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     VIDEOLLAMADA
+========================================================= -->
+
+<div
+    class="video-call-modal"
+    id="videoCallModal"
+>
+
+    <div class="video-call-box">
+
+        <header class="video-call-header">
+
+            <div>
+
+                <h2>
+                    Consulta Huella
+                </h2>
+
+                <p>
+                    Videoconsulta veterinaria en tiempo real
+                </p>
+
+            </div>
+
+
+            <div
+                class="connection-status"
+                id="connectionStatus"
+            >
+                Preparando conexión...
+            </div>
+
+        </header>
+
+
+        <section class="video-stage">
+
+            <video
+                class="remote-video"
+                id="remoteVideo"
+                autoplay
+                playsinline
+            ></video>
+
+
+            <div
+                class="remote-waiting"
+                id="remoteWaiting"
+            >
+
+                <span class="material-symbols-outlined">
+                    person
+                </span>
+
+                <h3>
+                    Esperando al Tutor
+                </h3>
+
+                <p>
+                    La imagen aparecerá cuando el Tutor
+                    entre a la misma videoconsulta.
+                </p>
+
+            </div>
+
+
+            <div class="local-camera">
+
+                <video
+                    id="localVideo"
+                    autoplay
+                    muted
+                    playsinline
+                ></video>
+
+            </div>
+
+        </section>
+
+
+        <section class="video-call-info">
+
+            <div>
+
+                <small>
+                    PACIENTE
+                </small>
+
+                <strong id="callPetName">
+                    Paciente
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <small>
+                    MOTIVO
+                </small>
+
+                <strong id="callReason">
+                    Consulta veterinaria
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <footer class="video-controls">
+
+            <button
+                class="video-control"
+                id="microphoneButton"
+                type="button"
+                title="Micrófono"
+            >
+
+                <span class="material-symbols-outlined">
+                    mic
+                </span>
+
+            </button>
+
+
+            <button
+                class="video-control"
+                id="cameraButton"
+                type="button"
+                title="Cámara"
+            >
+
+                <span class="material-symbols-outlined">
+                    videocam
+                </span>
+
+            </button>
+
+
+            <button
+                class="video-control end"
+                id="endCallButton"
+                type="button"
+                title="Finalizar llamada"
+            >
+
+                <span class="material-symbols-outlined">
+                    call_end
+                </span>
+
+            </button>
+
+        </footer>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <div class="logo">
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+        </div>
+
+        <div>
+
+            <h2>
+                Huella
+            </h2>
+
+            <small>
+               Digital
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <div class="role">
+
+        <span class="role-dot"></span>
+
+        Veterinario
+
+    </div>
+
+
+    <div class="menu-title">
+        PACIENTE
+    </div>
+
+
+    <nav class="menu">
+
+        <a href="../veterinario.html">
+
+            <span class="material-symbols-outlined">
+                dashboard
+            </span>
+
+            <div>
+                Panel clínico
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="openPatientProfile();return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+            <div>
+                Perfil del paciente
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="openAgenda();return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                calendar_month
+            </span>
+
+            <div>
+                Agenda / Citas
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="openConsultations();return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                clinical_notes
+            </span>
+
+            <div>
+                Consultas
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="openTreatments();return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                medication
+            </span>
+
+            <div>
+                Tratamientos
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="openVaccines();return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                vaccines
+            </span>
+
+            <div>
+                Vacunas
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="openStudies();return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                radiology
+            </span>
+
+            <div>
+                Estudios
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="openRecipes();return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                prescriptions
+            </span>
+
+            <div>
+                Recetas
+            </div>
+
+        </a>
+
+
+        <a
+            class="active"
+            href="#"
+        >
+
+            <span class="material-symbols-outlined">
+                video_call
+            </span>
+
+            <div>
+                Telemedicina
+            </div>
+
+        </a>
+
+    </nav>
+
+</aside>
+
+
+<!-- =========================================================
+     CONTENIDO
+========================================================= -->
+
+<main class="main">
+
+    <header class="topbar">
+
+        <button
+            class="back"
+            onclick="openPatientProfile()"
+        >
+            ← Perfil del paciente
+        </button>
+
+
+        <div class="connected">
+            ● Telemedicina conectada
+        </div>
+
+    </header>
+
+
+    <section class="content">
+
+        <span class="eyebrow">
+            ATENCIÓN REMOTA
+        </span>
+
+
+        <h1
+            class="title"
+            id="pageTitle"
+        >
+            Telemedicina
+        </h1>
+
+
+        <p class="subtitle">
+            Solicitudes de atención remota
+            vinculadas con el Tutor de la mascota.
+        </p>
+
+
+        <section class="hero">
+
+            <div>
+
+                <h2 id="petName">
+                    Paciente
+                </h2>
+
+                <p id="petDescription">
+                    Cargando información...
+                </p>
+
+            </div>
+
+
+            <div class="hero-icon">
+
+                <span class="material-symbols-outlined">
+                    video_camera_front
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <section class="stats">
+
+            <article class="stat">
+                <small>TOTAL</small>
+                <strong id="totalCount">0</strong>
+            </article>
+
+
+            <article class="stat">
+                <small>SOLICITADAS</small>
+                <strong id="requestedCount">0</strong>
+            </article>
+
+
+            <article class="stat">
+                <small>CONFIRMADAS</small>
+                <strong id="confirmedCount">0</strong>
+            </article>
+
+
+            <article class="stat">
+                <small>COMPLETADAS</small>
+                <strong id="completedCount">0</strong>
+            </article>
+
+        </section>
+
+
+        <section class="toolbar">
+
+            <div class="filters">
+
+                <button
+                    class="filter active"
+                    onclick="changeFilter('todas',this)"
+                >
+                    Todas
+                </button>
+
+
+                <button
+                    class="filter"
+                    onclick="changeFilter('Solicitada',this)"
+                >
+                    Solicitadas
+                </button>
+
+
+                <button
+                    class="filter"
+                    onclick="changeFilter('Confirmada',this)"
+                >
+                    Confirmadas
+                </button>
+
+
+                <button
+                    class="filter"
+                    onclick="changeFilter('Completada',this)"
+                >
+                    Completadas
+                </button>
+
+
+                <button
+                    class="filter"
+                    onclick="changeFilter('Cancelada',this)"
+                >
+                    Canceladas
+                </button>
+
+            </div>
+
+
+            <button
+                class="primary"
+                onclick="openTelemedicineModal()"
+            >
+                + Nueva teleconsulta
+            </button>
+
+        </section>
+
+
+        <section
+            class="consultations"
+            id="consultationList"
+        ></section>
+
+    </section>
+
+</main>
+
+
+<!-- =========================================================
+     NUEVA TELECONSULTA
+========================================================= -->
+
+<div
+    class="modal"
+    id="telemedicineModal"
+>
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <h2>
+                Nueva teleconsulta
+            </h2>
+
+            <button
+                class="close"
+                onclick="closeTelemedicineModal()"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="form-grid">
+
+            <div class="group">
+
+                <label>
+                    FECHA *
+                </label>
+
+                <input
+                    id="consultationDate"
+                    type="date"
+                >
+
+            </div>
+
+
+            <div class="group">
+
+                <label>
+                    HORA *
+                </label>
+
+                <input
+                    id="consultationTime"
+                    type="time"
+                >
+
+            </div>
+
+
+            <div class="group">
+
+                <label>
+                    TIPO
+                </label>
+
+                <select id="consultationType">
+
+                    <option>Consulta general</option>
+                    <option>Seguimiento</option>
+                    <option>Nutrición</option>
+                    <option>Comportamiento</option>
+                    <option>Orientación preventiva</option>
+                    <option>Revisión de estudios</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="group">
+
+                <label>
+                    NIVEL DE ATENCIÓN
+                </label>
+
+                <select id="attentionLevel">
+
+                    <option>Normal</option>
+                    <option>Prioritaria</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="group">
+
+                <label>
+                    VETERINARIO
+                </label>
+
+                <input
+                    class="readonly"
+                    id="veterinarian"
+                    readonly
+                >
+
+            </div>
+
+
+            <div class="group">
+
+                <label>
+                    CLÍNICA
+                </label>
+
+                <input
+                    id="clinic"
+                    placeholder="Nombre de la clínica"
+                >
+
+            </div>
+
+
+            <div class="group full">
+
+                <label>
+                    MOTIVO *
+                </label>
+
+                <textarea
+                    id="consultationReason"
+                    placeholder="Motivo de la teleconsulta"
+                ></textarea>
+
+            </div>
+
+
+            <div class="group full">
+
+                <label>
+                    SÍNTOMAS OBSERVADOS *
+                </label>
+
+                <textarea
+                    id="symptoms"
+                    placeholder="Síntomas reportados por el tutor"
+                ></textarea>
+
+            </div>
+
+
+            <div class="group full">
+
+                <label>
+                    INFORMACIÓN ADICIONAL
+                </label>
+
+                <textarea
+                    id="additionalInfo"
+                    placeholder="Información adicional"
+                ></textarea>
+
+            </div>
+
+        </div>
+
+
+        <div class="modal-actions">
+
+            <button
+                class="secondary"
+                onclick="closeTelemedicineModal()"
+            >
+                Cancelar
+            </button>
+
+
+            <button
+                class="save"
+                onclick="saveConsultation()"
+            >
+                Guardar teleconsulta
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+const params =
+    new URLSearchParams(
+        window.location.search
+    );
+
+
+const selectedPetId =
+    Number(
+        params.get(
+            "mascota_id"
+        )
+    );
+
+
+let selectedPet =
+    params.get(
+        "mascota"
+    ) || "";
+
+
+let patient = null;
+
+let vetUser = null;
+
+let consultations = [];
+
+let currentFilter =
+    "todas";
+
+
+/* =========================================================
+   WEBRTC
+========================================================= */
+
+const rtcConfiguration = {
+
+    iceServers:[
+        {
+            urls:
+                "stun:stun.l.google.com:19302"
+        }
+    ]
+
+};
+
+
+let telemedicineStream =
+    null;
+
+
+let socket =
+    null;
+
+
+let peerConnection =
+    null;
+
+
+let currentVideoRoom =
+    null;
+
+
+let currentVideoConsultationId =
+    null;
+
+
+let veterinarianCallStartedAt =
+    null;
+
+
+let pendingIceCandidates =
+    [];
+
+
+let microphoneEnabled =
+    true;
+
+
+let cameraEnabled =
+    true;
+
+
+/* =========================================================
+   INICIO
+========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    async function(){
+
+        bindVideoButtons();
+
+
+        try{
+
+            if(
+                !Number.isInteger(
+                    selectedPetId
+                )
+                ||
+                selectedPetId <= 0
+            ){
+
+                throw new Error(
+                    "No se encontró el ID del paciente."
+                );
+
+            }
+
+
+            await loadPatient();
+
+            await loadVetSession();
+
+            await loadTelemedicine();
+
+
+            renderPatient();
+
+            renderConsultations();
+
+            setToday();
+
+        }
+        catch(error){
+
+            console.error(
+                error
+            );
+
+
+            alert(
+                error.message
+                ||
+                "No fue posible cargar Telemedicina."
+            );
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   BOTONES VIDEO
+========================================================= */
+
+function bindVideoButtons(){
+
+    const mic =
+        document.getElementById(
+            "microphoneButton"
+        );
+
+
+    const camera =
+        document.getElementById(
+            "cameraButton"
+        );
+
+
+    const end =
+        document.getElementById(
+            "endCallButton"
+        );
+
+
+    if(mic){
+
+        mic.addEventListener(
+            "click",
+            toggleVeterinarianMicrophone
+        );
+
+    }
+
+
+    if(camera){
+
+        camera.addEventListener(
+            "click",
+            toggleVeterinarianCamera
+        );
+
+    }
+
+
+    if(end){
+
+        end.addEventListener(
+            "click",
+            finishVeterinarianVideoCall
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   PACIENTE
+========================================================= */
+
+async function loadPatient(){
+
+    const response =
+        await fetch(
+            "/api/veterinario/pacientes/"
+            +
+            selectedPetId,
+            {
+                credentials:
+                    "same-origin"
+            }
+        );
+
+
+    const data =
+        await response.json();
+
+
+    if(
+        !response.ok
+        ||
+        data.ok === false
+    ){
+
+        throw new Error(
+            data.mensaje
+            ||
+            "No fue posible cargar el paciente."
+        );
+
+    }
+
+
+    patient =
+        data.paciente
+        ||
+        {};
+
+
+    selectedPet =
+        patient.nombre
+        ||
+        selectedPet
+        ||
+        "Paciente";
+
+}
+
+
+/* =========================================================
+   SESIÓN VETERINARIO
+========================================================= */
+
+async function loadVetSession(){
+
+    const response =
+        await fetch(
+            "/api/sesion",
+            {
+                credentials:
+                    "same-origin"
+            }
+        );
+
+
+    const data =
+        await response.json();
+
+
+    vetUser =
+        data.usuario
+        ||
+        data
+        ||
+        {};
+
+}
+
+
+/* =========================================================
+   CARGAR TELEMEDICINA
+========================================================= */
+
+async function loadTelemedicine(){
+
+    const response =
+        await fetch(
+            "/api/veterinario/pacientes/"
+            +
+            selectedPetId
+            +
+            "/modulos/telemedicina",
+            {
+                method:
+                    "GET",
+
+                credentials:
+                    "same-origin"
+            }
+        );
+
+
+    const data =
+        await response.json();
+
+
+    if(
+        !response.ok
+        ||
+        data.ok === false
+    ){
+
+        throw new Error(
+            data.mensaje
+            ||
+            "No fue posible cargar Telemedicina."
+        );
+
+    }
+
+
+    consultations =
+        Array.isArray(
+            data.datos
+        )
+        ?
+        data.datos
+        :
+        [];
+
+}
+
+
+/* =========================================================
+   GUARDAR TELEMEDICINA
+========================================================= */
+
+async function saveTelemedicine(){
+
+    const response =
+        await fetch(
+            "/api/veterinario/pacientes/"
+            +
+            selectedPetId
+            +
+            "/modulos/telemedicina",
+            {
+                method:
+                    "PUT",
+
+                credentials:
+                    "same-origin",
+
+                headers:{
+                    "Content-Type":
+                        "application/json"
+                },
+
+                body:
+                    JSON.stringify({
+                        datos:
+                            consultations
+                    })
+            }
+        );
+
+
+    const data =
+        await response.json();
+
+
+    if(
+        !response.ok
+        ||
+        data.ok === false
+    ){
+
+        throw new Error(
+            data.mensaje
+            ||
+            "No fue posible guardar Telemedicina."
+        );
+
+    }
+
+
+    return data;
+
+}
+
+
+/* =========================================================
+   MOSTRAR PACIENTE
+========================================================= */
+
+function renderPatient(){
+
+    document.getElementById(
+        "pageTitle"
+    ).textContent =
+        "Telemedicina · "
+        +
+        selectedPet;
+
+
+    document.getElementById(
+        "petName"
+    ).textContent =
+        selectedPet;
+
+
+    const especie =
+        patient?.especie
+        ||
+        patient?.species
+        ||
+        "Sin especie";
+
+
+    const raza =
+        patient?.raza
+        ||
+        patient?.breed
+        ||
+        "Sin raza";
+
+
+    const tutor =
+        patient?.propietario?.nombre
+        ||
+        patient?.dueno?.nombre
+        ||
+        patient?.owner?.nombre
+        ||
+        patient?.propietario
+        ||
+        patient?.dueno
+        ||
+        patient?.owner
+        ||
+        "Tutor";
+
+
+    document.getElementById(
+        "petDescription"
+    ).textContent =
+        especie
+        +
+        " · "
+        +
+        raza
+        +
+        " · Tutor: "
+        +
+        tutor;
+
+}
+
+
+/* =========================================================
+   RENDER CONSULTAS
+========================================================= */
+
+function renderConsultations(){
+
+    const container =
+        document.getElementById(
+            "consultationList"
+        );
+
+
+    let filtered =
+        [
+            ...consultations
+        ];
+
+
+    if(
+        currentFilter
+        !==
+        "todas"
+    ){
+
+        filtered =
+            filtered.filter(
+                item =>
+                    item.estado
+                    ===
+                    currentFilter
+            );
+
+    }
+
+
+    filtered.sort(
+        function(a,b){
+
+            return (
+                new Date(
+                    (
+                        b.fecha
+                        ||
+                        "1970-01-01"
+                    )
+                    +
+                    "T"
+                    +
+                    (
+                        b.hora
+                        ||
+                        "00:00"
+                    )
+                )
+                -
+                new Date(
+                    (
+                        a.fecha
+                        ||
+                        "1970-01-01"
+                    )
+                    +
+                    "T"
+                    +
+                    (
+                        a.hora
+                        ||
+                        "00:00"
+                    )
+                )
+            );
+
+        }
+    );
+
+
+    if(
+        filtered.length === 0
+    ){
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                <span
+                    class="material-symbols-outlined"
+                    style="font-size:45px"
+                >
+                    video_call
+                </span>
+
+                <h3>
+                    Sin teleconsultas
+                </h3>
+
+                <p>
+                    No existen solicitudes
+                    en esta sección.
+                </p>
+
+            </div>
+
+        `;
+
+
+        updateStats();
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+        filtered.map(
+            function(consultation){
+
+                const state =
+                    getStatus(
+                        consultation.estado
+                    );
+
+
+                const id =
+    String(
+        consultation.id
+    );
+
+
+                return `
+
+                    <article class="consultation">
+
+                        <div class="consultation-top">
+
+                            <div class="consultation-left">
+
+                                <div class="consultation-icon">
+
+                                    <span class="material-symbols-outlined">
+                                        video_call
+                                    </span>
+
+                                </div>
+
+
+                                <div>
+
+                                    <h3>
+
+                                        ${escapeHTML(
+                                            consultation.tipo
+                                            ||
+                                            "Teleconsulta"
+                                        )}
+
+                                    </h3>
+
+
+                                    <p class="reason">
+
+                                        ${escapeHTML(
+                                            consultation.motivo
+                                            ||
+                                            "Sin motivo registrado"
+                                        )}
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <span
+                                class="status ${state.className}"
+                            >
+
+                                ${state.text}
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="data-grid">
+
+                            <div class="data">
+
+                                <small>
+                                    FECHA
+                                </small>
+
+                                <strong>
+
+                                    ${formatDate(
+                                        consultation.fecha
+                                    )}
+
+                                </strong>
+
+                            </div>
+
+
+                            <div class="data">
+
+                                <small>
+                                    HORA
+                                </small>
+
+                                <strong>
+
+                                    ${escapeHTML(
+                                        consultation.hora
+                                        ||
+                                        "Sin hora"
+                                    )}
+
+                                </strong>
+
+                            </div>
+
+
+                            <div class="data">
+
+                                <small>
+                                    ATENCIÓN
+                                </small>
+
+                                <strong>
+
+                                    ${escapeHTML(
+                                        consultation.nivel
+                                        ||
+                                        "Normal"
+                                    )}
+
+                                </strong>
+
+                            </div>
+
+
+                            <div class="data">
+
+                                <small>
+                                    VETERINARIO
+                                </small>
+
+                                <strong>
+
+                                    ${escapeHTML(
+                                        consultation.veterinario
+                                        ||
+                                        "Por asignar"
+                                    )}
+
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="detail">
+
+                            <small>
+                                SÍNTOMAS OBSERVADOS
+                            </small>
+
+                            <p>
+
+                                ${escapeHTML(
+                                    consultation.sintomas
+                                    ||
+                                    "Sin información"
+                                )}
+
+                            </p>
+
+                        </div>
+
+
+                        ${
+                            consultation.adicional
+                            ?
+                            `
+
+                            <div class="detail">
+
+                                <small>
+                                    INFORMACIÓN ADICIONAL
+                                </small>
+
+                                <p>
+                                    ${escapeHTML(
+                                        consultation.adicional
+                                    )}
+                                </p>
+
+                            </div>
+
+                            `
+                            :
+                            ""
+                        }
+
+
+                        ${
+                            consultation.clinica
+                            ?
+                            `
+
+                            <div class="detail">
+
+                                <small>
+                                    CLÍNICA
+                                </small>
+
+                                <p>
+                                    ${escapeHTML(
+                                        consultation.clinica
+                                    )}
+                                </p>
+
+                            </div>
+
+                            `
+                            :
+                            ""
+                        }
+
+
+                        ${
+                            consultation.duracionTexto
+                            ?
+                            `
+
+                            <div class="detail">
+
+                                <small>
+                                    DURACIÓN
+                                </small>
+
+                                <p>
+                                    ${escapeHTML(
+                                        consultation.duracionTexto
+                                    )}
+                                </p>
+
+                            </div>
+
+                            `
+                            :
+                            ""
+                        }
+
+
+                        ${
+                            consultation.estado
+                            ===
+                            "Solicitada"
+                            ?
+                            `
+
+                            <div class="actions">
+
+                               <button
+    class="action accept"
+    onclick="changeStatus('${id}','Confirmada')"
+>
+    ✓ Confirmar solicitud
+</button>
+
+
+                                <<button
+            class="action cancel-action"
+            onclick="changeStatus('${id}','Cancelada')"
+        >
+            Cancelar
+        </button>
+
+                            </div>
+
+                            `
+                            :
+                            ""
+                        }
+
+
+                        ${
+                            consultation.estado
+                            ===
+                            "Confirmada"
+                            ?
+                            `
+
+                            <div class="actions">
+
+                               <button
+    class="action accept"
+    onclick="openVideoCall('${id}')"
+>
+
+    <span
+        class="material-symbols-outlined"
+        style="
+            font-size:17px;
+            vertical-align:middle;
+        "
+    >
+        video_call
+    </span>
+
+    Entrar a videoconsulta
+
+</button>
+
+
+                              <button
+    class="action cancel-action"
+    onclick="changeStatus('${id}','Cancelada')"
+>
+    Cancelar
+</button>
+
+                            </div>
+
+                            `
+                            :
+                            ""
+                        }
+
+                    </article>
+
+                `;
+
+            }
+        )
+        .join("");
+
+
+    updateStats();
+
+}
+
+
+/* =========================================================
+   ESTADOS
+========================================================= */
+
+function getStatus(status){
+
+    if(
+        status ===
+        "Confirmada"
+    ){
+
+        return {
+            text:
+                "Confirmada",
+
+            className:
+                "confirmed"
+        };
+
+    }
+
+
+    if(
+        status ===
+        "Completada"
+    ){
+
+        return {
+            text:
+                "Completada",
+
+            className:
+                "completed"
+        };
+
+    }
+
+
+    if(
+        status ===
+        "Cancelada"
+    ){
+
+        return {
+            text:
+                "Cancelada",
+
+            className:
+                "cancelled"
+        };
+
+    }
+
+
+    return {
+        text:
+            "Solicitada",
+
+        className:
+            "requested"
+    };
+
+}
+
+
+/* =========================================================
+   ESTADÍSTICAS
+========================================================= */
+
+function updateStats(){
+
+    document.getElementById(
+        "totalCount"
+    ).textContent =
+        consultations.length;
+
+
+    document.getElementById(
+        "requestedCount"
+    ).textContent =
+        consultations.filter(
+            item =>
+                item.estado
+                ===
+                "Solicitada"
+        ).length;
+
+
+    document.getElementById(
+        "confirmedCount"
+    ).textContent =
+        consultations.filter(
+            item =>
+                item.estado
+                ===
+                "Confirmada"
+        ).length;
+
+
+    document.getElementById(
+        "completedCount"
+    ).textContent =
+        consultations.filter(
+            item =>
+                item.estado
+                ===
+                "Completada"
+        ).length;
+
+}
+
+
+/* =========================================================
+   FILTROS
+========================================================= */
+
+function changeFilter(
+    filter,
+    button
+){
+
+    currentFilter =
+        filter;
+
+
+    document
+        .querySelectorAll(
+            ".filter"
+        )
+        .forEach(
+            function(item){
+
+                item.classList.remove(
+                    "active"
+                );
+
+            }
+        );
+
+
+    button.classList.add(
+        "active"
+    );
+
+
+    renderConsultations();
+
+}
+
+
+/* =========================================================
+   CAMBIAR ESTADO
+========================================================= */
+
+async function changeStatus(
+    id,
+    status
+){
+
+    const consultation =
+        consultations.find(
+            item =>
+                String(item.id)
+                ===
+                String(id)
+        );
+
+
+    if(!consultation){
+
+        return;
+
+    }
+
+
+    const oldStatus =
+        consultation.estado;
+
+
+    const oldVet =
+        consultation.veterinario;
+
+
+    consultation.estado =
+        status;
+
+
+    if(
+        status ===
+        "Confirmada"
+    ){
+
+        consultation.veterinario =
+            vetUser?.nombre
+            ||
+            consultation.veterinario
+            ||
+            "Veterinario";
+
+    }
+
+
+    try{
+
+        await saveTelemedicine();
+
+        renderConsultations();
+
+
+        alert(
+            "Estado actualizado correctamente."
+        );
+
+    }
+    catch(error){
+
+        consultation.estado =
+            oldStatus;
+
+
+        consultation.veterinario =
+            oldVet;
+
+
+        console.error(
+            error
+        );
+
+
+        alert(
+            "No fue posible actualizar la teleconsulta."
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   NUEVA TELECONSULTA
+========================================================= */
+
+function openTelemedicineModal(){
+
+    clearForm();
+
+    setToday();
+
+
+    document.getElementById(
+        "veterinarian"
+    ).value =
+        vetUser?.nombre
+        ||
+        "Veterinario";
+
+
+    document.getElementById(
+        "telemedicineModal"
+    ).classList.add(
+        "active"
+    );
+
+}
+
+
+function closeTelemedicineModal(){
+
+    document.getElementById(
+        "telemedicineModal"
+    ).classList.remove(
+        "active"
+    );
+
+}
+
+
+async function saveConsultation(){
+
+    const fecha =
+        document.getElementById(
+            "consultationDate"
+        ).value;
+
+
+    const hora =
+        document.getElementById(
+            "consultationTime"
+        ).value;
+
+
+    const tipo =
+        document.getElementById(
+            "consultationType"
+        ).value;
+
+
+    const nivel =
+        document.getElementById(
+            "attentionLevel"
+        ).value;
+
+
+    const motivo =
+        document.getElementById(
+            "consultationReason"
+        ).value.trim();
+
+
+    const sintomas =
+        document.getElementById(
+            "symptoms"
+        ).value.trim();
+
+
+    const clinica =
+        document.getElementById(
+            "clinic"
+        ).value.trim();
+
+
+    const adicional =
+        document.getElementById(
+            "additionalInfo"
+        ).value.trim();
+
+
+    if(
+        !fecha
+        ||
+        !hora
+        ||
+        !motivo
+        ||
+        !sintomas
+    ){
+
+        alert(
+            "Completa fecha, hora, motivo y síntomas."
+        );
+
+        return;
+
+    }
+
+
+    const consultation = {
+
+        id:
+            Date.now(),
+
+        mascota_id:
+            Number(
+                selectedPetId
+            ),
+
+        mascota:
+            selectedPet,
+
+        fecha:
+            fecha,
+
+        hora:
+            hora,
+
+        tipo:
+            tipo,
+
+        nivel:
+            nivel,
+
+        motivo:
+            motivo,
+
+        sintomas:
+            sintomas,
+
+        veterinario:
+            vetUser?.nombre
+            ||
+            "Veterinario",
+
+        clinica:
+            clinica,
+
+        adicional:
+            adicional,
+
+        estado:
+            "Confirmada",
+
+        notas:
+            "",
+
+        seguimiento:
+            "",
+
+        creadaEn:
+            new Date()
+                .toISOString()
+
+    };
+
+
+    consultations.push(
+        consultation
+    );
+
+
+    try{
+
+        await saveTelemedicine();
+
+        closeTelemedicineModal();
+
+        renderConsultations();
+
+
+        alert(
+            "Teleconsulta guardada correctamente."
+        );
+
+    }
+    catch(error){
+
+        consultations =
+            consultations.filter(
+                item =>
+                    String(item.id)
+                    !==
+                    String(
+                        consultation.id
+                    )
+            );
+
+
+        renderConsultations();
+
+
+        console.error(
+            error
+        );
+
+
+        alert(
+            "No fue posible guardar la teleconsulta."
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   CÁMARA Y MICRÓFONO
+========================================================= */
+
+async function startVeterinarianMedia(){
+
+    const localVideo =
+        document.getElementById(
+            "localVideo"
+        );
+
+
+    if(telemedicineStream){
+
+        localVideo.srcObject =
+            telemedicineStream;
+
+        return;
+
+    }
+
+
+    if(
+        !navigator.mediaDevices
+        ||
+        !navigator.mediaDevices
+            .getUserMedia
+    ){
+
+        throw new Error(
+            "Este navegador no permite utilizar cámara y micrófono."
+        );
+
+    }
+
+
+    try{
+
+        try{
+
+            telemedicineStream =
+                await navigator
+                    .mediaDevices
+                    .getUserMedia({
+                        video:true,
+                        audio:true
+                    });
+
+        }
+        catch(errorCompleto){
+
+            console.warn(
+                "No se pudo usar cámara + micrófono:",
+                errorCompleto
+            );
+
+
+            try{
+
+                telemedicineStream =
+                    await navigator
+                        .mediaDevices
+                        .getUserMedia({
+                            video:true,
+                            audio:false
+                        });
+
+            }
+            catch(errorCamara){
+
+                console.warn(
+                    "No se pudo usar cámara:",
+                    errorCamara
+                );
+
+
+                telemedicineStream =
+                    await navigator
+                        .mediaDevices
+                        .getUserMedia({
+                            video:false,
+                            audio:true
+                        });
+
+            }
+
+        }
+
+
+        localVideo.srcObject =
+            telemedicineStream;
+
+
+        await localVideo
+            .play()
+            .catch(
+                function(){}
+            );
+
+
+        cameraEnabled =
+            telemedicineStream
+                .getVideoTracks()
+                .length
+            >
+            0;
+
+
+        microphoneEnabled =
+            telemedicineStream
+                .getAudioTracks()
+                .length
+            >
+            0;
+
+
+        updateMediaButtons();
+
+    }
+    catch(error){
+
+        console.error(
+            "No fue posible iniciar los dispositivos:",
+            error
+        );
+
+
+        throw error;
+
+    }
+
+}
+
+
+function stopVeterinarianMedia(){
+
+    if(telemedicineStream){
+
+        telemedicineStream
+            .getTracks()
+            .forEach(
+                function(track){
+
+                    track.stop();
+
+                }
+            );
+
+
+        telemedicineStream =
+            null;
+
+    }
+
+
+    const localVideo =
+        document.getElementById(
+            "localVideo"
+        );
+
+
+    if(localVideo){
+
+        localVideo.srcObject =
+            null;
+
+    }
+
+}
+
+
+/* =========================================================
+   WEBRTC
+========================================================= */
+
+function createPeerConnection(){
+
+    if(peerConnection){
+
+        peerConnection.close();
+
+        peerConnection =
+            null;
+
+    }
+
+
+    peerConnection =
+        new RTCPeerConnection(
+            rtcConfiguration
+        );
+
+
+    if(telemedicineStream){
+
+        telemedicineStream
+            .getTracks()
+            .forEach(
+                function(track){
+
+                    peerConnection
+                        .addTrack(
+                            track,
+                            telemedicineStream
+                        );
+
+                }
+            );
+
+    }
+
+
+    peerConnection.ontrack =
+        function(event){
+
+            const remoteVideo =
+                document.getElementById(
+                    "remoteVideo"
+                );
+
+
+            const waiting =
+                document.getElementById(
+                    "remoteWaiting"
+                );
+
+
+            if(
+                event.streams
+                &&
+                event.streams[0]
+            ){
+
+                remoteVideo.srcObject =
+                    event.streams[0];
+
+
+                remoteVideo
+                    .play()
+                    .catch(
+                        function(){}
+                    );
+
+
+                waiting.classList.add(
+                    "hidden"
+                );
+
+            }
+
+        };
+
+
+    peerConnection.onicecandidate =
+        function(event){
+
+            if(
+                !event.candidate
+                ||
+                !socket
+                ||
+                !currentVideoRoom
+            ){
+
+                return;
+
+            }
+
+
+            socket.emit(
+                "webrtc-ice-candidate",
+                {
+
+                    room:
+                        currentVideoRoom,
+
+                    candidate:
+                        event.candidate
+                            .toJSON
+                        ?
+                        event.candidate
+                            .toJSON()
+                        :
+                        event.candidate
+
+                }
+            );
+
+        };
+
+
+    peerConnection.onconnectionstatechange =
+        function(){
+
+            if(!peerConnection){
+
+                return;
+
+            }
+
+
+            const state =
+                peerConnection
+                    .connectionState;
+
+
+            const status =
+                document.getElementById(
+                    "connectionStatus"
+                );
+
+
+            if(
+                state ===
+                "connected"
+            ){
+
+                status.textContent =
+                    "Conectado con el Tutor";
+
+
+                if(
+                    !veterinarianCallStartedAt
+                ){
+
+                    veterinarianCallStartedAt =
+                        Date.now();
+
+                }
+
+            }
+            else if(
+                state ===
+                "connecting"
+            ){
+
+                status.textContent =
+                    "Conectando...";
+
+            }
+            else if(
+                state ===
+                "disconnected"
+            ){
+
+                status.textContent =
+                    "Conexión interrumpida";
+
+            }
+            else if(
+                state ===
+                "failed"
+            ){
+
+                status.textContent =
+                    "Conexión fallida";
+
+            }
+
+        };
+
+}
+
+
+/* =========================================================
+   ICE PENDIENTES
+========================================================= */
+
+async function addPendingIceCandidates(){
+
+    if(
+        !peerConnection
+        ||
+        !peerConnection
+            .remoteDescription
+    ){
+
+        return;
+
+    }
+
+
+    for(
+        const candidate
+        of pendingIceCandidates
+    ){
+
+        try{
+
+            await peerConnection
+                .addIceCandidate(
+                    candidate
+                );
+
+        }
+        catch(error){
+
+            console.error(
+                "Error ICE:",
+                error
+            );
+
+        }
+
+    }
+
+
+    pendingIceCandidates =
+        [];
+
+}
+
+
+/* =========================================================
+   MENSAJE VISIBLE
+========================================================= */
+
+function showCallEndedMessage(
+    message
+){
+
+    let notice =
+        document.getElementById(
+            "globalCallEndedMessage"
+        );
+
+
+    if(!notice){
+
+        notice =
+            document.createElement(
+                "div"
+            );
+
+
+        notice.id =
+            "globalCallEndedMessage";
+
+
+        notice.style.cssText = `
+            position:fixed;
+            top:22px;
+            left:50%;
+            transform:translateX(-50%);
+            z-index:9999999;
+            min-width:320px;
+            max-width:90vw;
+            padding:14px 20px;
+            border-radius:14px;
+            background:#ffffff;
+            color:#00303c;
+            box-shadow:0 15px 45px rgba(0,0,0,.35);
+            text-align:center;
+            font-size:13px;
+            font-weight:700;
+            display:none;
+        `;
+
+
+        document.body.appendChild(
+            notice
+        );
+
+    }
+
+
+    notice.textContent =
+        message;
+
+
+    notice.style.display =
+        "block";
+
+
+    clearTimeout(
+        notice._hideTimer
+    );
+
+
+    notice._hideTimer =
+        setTimeout(
+            function(){
+
+                notice.style.display =
+                    "none";
+
+            },
+            5000
+        );
+
+}
+
+
+/* =========================================================
+   SOCKET.IO
+========================================================= */
+
+function prepareVideoSocket(){
+
+    if(socket){
+
+        return;
+
+    }
+
+
+    if(
+        typeof io ===
+        "undefined"
+    ){
+
+        alert(
+            "Socket.IO no está disponible."
+        );
+
+        return;
+
+    }
+
+
+    socket =
+        io();
+
+
+    socket.on(
+        "connect",
+        function(){
+
+            console.log(
+                "Socket Veterinario conectado:",
+                socket.id
+            );
+
+        }
+    );
+
+
+    /* =====================================================
+       TUTOR ENTRÓ
+    ===================================================== */
+
+    socket.on(
+        "user-joined",
+        async function(data){
+
+            if(
+                !currentVideoRoom
+            ){
+
+                return;
+
+            }
+
+
+            if(
+                data?.room
+                &&
+                String(data.room)
+                !==
+                String(
+                    currentVideoRoom
+                )
+            ){
+
+                return;
+
+            }
+
+
+            if(!peerConnection){
+
+                createPeerConnection();
+
+            }
+
+
+            try{
+
+                const offer =
+                    await peerConnection
+                        .createOffer();
+
+
+                await peerConnection
+                    .setLocalDescription(
+                        offer
+                    );
+
+
+                socket.emit(
+                    "webrtc-offer",
+                    {
+
+                        room:
+                            currentVideoRoom,
+
+                        offer:
+                            peerConnection
+                                .localDescription
+
+                    }
+                );
+
+            }
+            catch(error){
+
+                console.error(
+                    "Error creando oferta:",
+                    error
+                );
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       OFERTA
+    ===================================================== */
+
+    socket.on(
+        "webrtc-offer",
+        async function(data){
+
+            if(
+                !currentVideoRoom
+                ||
+                !data?.offer
+            ){
+
+                return;
+
+            }
+
+
+            if(
+                data.room
+                &&
+                String(data.room)
+                !==
+                String(
+                    currentVideoRoom
+                )
+            ){
+
+                return;
+
+            }
+
+
+            try{
+
+                if(!peerConnection){
+
+                    createPeerConnection();
+
+                }
+
+
+                await peerConnection
+                    .setRemoteDescription(
+                        new RTCSessionDescription(
+                            data.offer
+                        )
+                    );
+
+
+                await addPendingIceCandidates();
+
+
+                const answer =
+                    await peerConnection
+                        .createAnswer();
+
+
+                await peerConnection
+                    .setLocalDescription(
+                        answer
+                    );
+
+
+                socket.emit(
+                    "webrtc-answer",
+                    {
+
+                        room:
+                            currentVideoRoom,
+
+                        answer:
+                            peerConnection
+                                .localDescription
+
+                    }
+                );
+
+            }
+            catch(error){
+
+                console.error(
+                    "Error procesando oferta:",
+                    error
+                );
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       RESPUESTA
+    ===================================================== */
+
+    socket.on(
+        "webrtc-answer",
+        async function(data){
+
+            if(
+                !currentVideoRoom
+                ||
+                !peerConnection
+                ||
+                !data?.answer
+            ){
+
+                return;
+
+            }
+
+
+            if(
+                data.room
+                &&
+                String(data.room)
+                !==
+                String(
+                    currentVideoRoom
+                )
+            ){
+
+                return;
+
+            }
+
+
+            try{
+
+                await peerConnection
+                    .setRemoteDescription(
+                        new RTCSessionDescription(
+                            data.answer
+                        )
+                    );
+
+
+                await addPendingIceCandidates();
+
+            }
+            catch(error){
+
+                console.error(
+                    "Error procesando respuesta:",
+                    error
+                );
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       ICE
+    ===================================================== */
+
+    socket.on(
+        "webrtc-ice-candidate",
+        async function(data){
+
+            if(
+                !currentVideoRoom
+                ||
+                !data?.candidate
+            ){
+
+                return;
+
+            }
+
+
+            if(
+                data.room
+                &&
+                String(data.room)
+                !==
+                String(
+                    currentVideoRoom
+                )
+            ){
+
+                return;
+
+            }
+
+
+            const candidate =
+                new RTCIceCandidate(
+                    data.candidate
+                );
+
+
+            if(
+                peerConnection
+                &&
+                peerConnection
+                    .remoteDescription
+            ){
+
+                try{
+
+                    await peerConnection
+                        .addIceCandidate(
+                            candidate
+                        );
+
+                }
+                catch(error){
+
+                    console.error(
+                        "Error agregando ICE:",
+                        error
+                    );
+
+                }
+
+            }
+            else{
+
+                pendingIceCandidates.push(
+                    candidate
+                );
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       SALIDA NORMAL DEL TUTOR
+
+       NO MUESTRA MENSAJE DE FINALIZACIÓN.
+    ===================================================== */
+
+    socket.on(
+        "user-left",
+        function(data){
+
+            if(
+                !currentVideoRoom
+            ){
+
+                return;
+
+            }
+
+
+            if(
+                data?.room
+                &&
+                String(data.room)
+                !==
+                String(
+                    currentVideoRoom
+                )
+            ){
+
+                return;
+
+            }
+
+
+            const remoteVideo =
+                document.getElementById(
+                    "remoteVideo"
+                );
+
+
+            const waiting =
+                document.getElementById(
+                    "remoteWaiting"
+                );
+
+
+            const status =
+                document.getElementById(
+                    "connectionStatus"
+                );
+
+
+            remoteVideo.srcObject =
+                null;
+
+
+            waiting.classList.remove(
+                "hidden"
+            );
+
+
+            const title =
+                waiting.querySelector(
+                    "h3"
+                );
+
+
+            const text =
+                waiting.querySelector(
+                    "p"
+                );
+
+
+            if(title){
+
+                title.textContent =
+                    "Esperando al Tutor";
+
+            }
+
+
+            if(text){
+
+                text.textContent =
+                    "La imagen aparecerá cuando el Tutor entre a la misma videoconsulta.";
+
+            }
+
+
+            status.textContent =
+                "Esperando al Tutor...";
+
+
+            if(peerConnection){
+
+                peerConnection.close();
+
+                peerConnection =
+                    null;
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       EL TUTOR PRESIONÓ FINALIZAR
+
+       ESTE ES EL ÚNICO LUGAR QUE MUESTRA EL MENSAJE.
+    ===================================================== */
+
+    socket.on(
+        "video-room-ended",
+        async function(data){
+
+            if(
+                !currentVideoRoom
+            ){
+
+                return;
+
+            }
+
+
+            if(
+                data?.room
+                &&
+                String(data.room)
+                !==
+                String(
+                    currentVideoRoom
+                )
+            ){
+
+                return;
+
+            }
+
+
+            console.log(
+                "El Tutor finalizó la videoconsulta.",
+                data
+            );
+
+
+            showCallEndedMessage(
+                "El Tutor finalizó la videoconsulta."
+            );
+
+
+            closeVeterinarianVideoCall(
+                false
+            );
+
+
+            try{
+
+                await loadTelemedicine();
+
+                renderConsultations();
+
+            }
+            catch(error){
+
+                console.error(
+                    "No fue posible actualizar Telemedicina:",
+                    error
+                );
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   ENTRAR A SALA
+========================================================= */
+
+function joinVideoRoom(
+    consultationId
+){
+
+    prepareVideoSocket();
+
+
+    if(!socket){
+
+        return;
+
+    }
+
+
+    currentVideoRoom =
+        "teleconsulta-"
+        +
+        String(
+            consultationId
+        );
+
+
+    pendingIceCandidates =
+        [];
+
+
+    createPeerConnection();
+
+
+    const enterRoom =
+        function(){
+
+            socket.emit(
+                "join-video-room",
+                {
+                    room:
+                        currentVideoRoom
+                }
+            );
+
+
+            console.log(
+                "Veterinario entró a sala:",
+                currentVideoRoom
+            );
+
+        };
+
+
+    if(socket.connected){
+
+        enterRoom();
+
+    }
+    else{
+
+        socket.once(
+            "connect",
+            enterRoom
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   ABRIR VIDEOCONSULTA
+========================================================= */
+
+async function openVideoCall(
+    id
+){
+
+    const consultation =
+        consultations.find(
+            item =>
+                String(item.id)
+                ===
+                String(id)
+        );
+
+
+    if(!consultation){
+
+        alert(
+            "No se encontró la teleconsulta."
+        );
+
+        return;
+
+    }
+
+
+    if(
+        consultation.estado
+        !==
+        "Confirmada"
+    ){
+
+        alert(
+            "La teleconsulta debe estar confirmada."
+        );
+
+        return;
+
+    }
+
+
+    currentVideoConsultationId =
+        consultation.id;
+
+
+    veterinarianCallStartedAt =
+        null;
+
+
+    const modal =
+        document.getElementById(
+            "videoCallModal"
+        );
+
+
+    const waiting =
+        document.getElementById(
+            "remoteWaiting"
+        );
+
+
+    const status =
+        document.getElementById(
+            "connectionStatus"
+        );
+
+
+    const remoteVideo =
+        document.getElementById(
+            "remoteVideo"
+        );
+
+
+    remoteVideo.srcObject =
+        null;
+
+
+    document.getElementById(
+        "callPetName"
+    ).textContent =
+        selectedPet;
+
+
+    document.getElementById(
+        "callReason"
+    ).textContent =
+        consultation.motivo
+        ||
+        "Consulta veterinaria";
+
+
+    waiting.classList.remove(
+        "hidden"
+    );
+
+
+    const title =
+        waiting.querySelector(
+            "h3"
+        );
+
+
+    const text =
+        waiting.querySelector(
+            "p"
+        );
+
+
+    if(title){
+
+        title.textContent =
+            "Esperando al Tutor";
+
+    }
+
+
+    if(text){
+
+        text.textContent =
+            "La imagen aparecerá cuando el Tutor entre a la misma videoconsulta.";
+
+    }
+
+
+    status.textContent =
+        "Preparando cámara...";
+
+
+    modal.classList.add(
+        "active"
+    );
+
+
+    try{
+
+        await startVeterinarianMedia();
+
+
+        joinVideoRoom(
+            consultation.id
+        );
+
+
+        /*
+        IMPORTANTE:
+        AQUÍ NO SE MUESTRA NINGÚN MENSAJE DE SALIDA.
+        */
+
+        status.textContent =
+            "Esperando al Tutor...";
+
+    }
+    catch(error){
+
+        console.error(
+            "No fue posible iniciar la videoconsulta:",
+            error
+        );
+
+
+        modal.classList.remove(
+            "active"
+        );
+
+
+        stopVeterinarianMedia();
+
+
+        currentVideoRoom =
+            null;
+
+
+        currentVideoConsultationId =
+            null;
+
+
+        veterinarianCallStartedAt =
+            null;
+
+    }
+
+}
+
+
+/* =========================================================
+   MICRÓFONO
+========================================================= */
+
+function toggleVeterinarianMicrophone(){
+
+    if(!telemedicineStream){
+
+        return;
+
+    }
+
+
+    const tracks =
+        telemedicineStream
+            .getAudioTracks();
+
+
+    if(!tracks.length){
+
+        return;
+
+    }
+
+
+    microphoneEnabled =
+        !microphoneEnabled;
+
+
+    tracks.forEach(
+        function(track){
+
+            track.enabled =
+                microphoneEnabled;
+
+        }
+    );
+
+
+    updateMediaButtons();
+
+}
+
+
+/* =========================================================
+   CÁMARA
+========================================================= */
+
+function toggleVeterinarianCamera(){
+
+    if(!telemedicineStream){
+
+        return;
+
+    }
+
+
+    const tracks =
+        telemedicineStream
+            .getVideoTracks();
+
+
+    if(!tracks.length){
+
+        return;
+
+    }
+
+
+    cameraEnabled =
+        !cameraEnabled;
+
+
+    tracks.forEach(
+        function(track){
+
+            track.enabled =
+                cameraEnabled;
+
+        }
+    );
+
+
+    updateMediaButtons();
+
+}
+
+
+/* =========================================================
+   ACTUALIZAR BOTONES
+========================================================= */
+
+function updateMediaButtons(){
+
+    const mic =
+        document.getElementById(
+            "microphoneButton"
+        );
+
+
+    const camera =
+        document.getElementById(
+            "cameraButton"
+        );
+
+
+    mic.classList.toggle(
+        "off",
+        !microphoneEnabled
+    );
+
+
+    mic.innerHTML = `
+
+        <span class="material-symbols-outlined">
+
+            ${
+                microphoneEnabled
+                ?
+                "mic"
+                :
+                "mic_off"
+            }
+
+        </span>
+
+    `;
+
+
+    camera.classList.toggle(
+        "off",
+        !cameraEnabled
+    );
+
+
+    camera.innerHTML = `
+
+        <span class="material-symbols-outlined">
+
+            ${
+                cameraEnabled
+                ?
+                "videocam"
+                :
+                "videocam_off"
+            }
+
+        </span>
+
+    `;
+
+}
+
+
+/* =========================================================
+   DURACIÓN
+========================================================= */
+
+function getVeterinarianCallSeconds(){
+
+    if(
+        !veterinarianCallStartedAt
+    ){
+
+        return 0;
+
+    }
+
+
+    return Math.max(
+        0,
+        Math.floor(
+            (
+                Date.now()
+                -
+                veterinarianCallStartedAt
+            )
+            /
+            1000
+        )
+    );
+
+}
+
+
+function formatVeterinarianDuration(
+    totalSeconds
+){
+
+    const minutes =
+        Math.floor(
+            totalSeconds / 60
+        );
+
+
+    const seconds =
+        totalSeconds % 60;
+
+
+    return (
+        String(minutes)
+            .padStart(
+                2,
+                "0"
+            )
+        +
+        ":"
+        +
+        String(seconds)
+            .padStart(
+                2,
+                "0"
+            )
+    );
+
+}
+
+
+/* =========================================================
+   FINALIZAR DESDE VETERINARIO
+========================================================= */
+
+async function finishVeterinarianVideoCall(){
+
+    if(
+        !currentVideoConsultationId
+    ){
+
+        closeVeterinarianVideoCall();
+
+        return;
+
+    }
+
+
+    const consultation =
+        consultations.find(
+            item =>
+                String(item.id)
+                ===
+                String(
+                    currentVideoConsultationId
+                )
+        );
+
+
+    if(!consultation){
+
+        closeVeterinarianVideoCall();
+
+        return;
+
+    }
+
+
+    const confirmed =
+        confirm(
+            "¿Deseas finalizar esta videoconsulta?"
+        );
+
+
+    if(!confirmed){
+
+        return;
+
+    }
+
+
+    const durationSeconds =
+        getVeterinarianCallSeconds();
+
+
+    const previous = {
+
+        estado:
+            consultation.estado,
+
+        duracionSegundos:
+            consultation.duracionSegundos,
+
+        duracionTexto:
+            consultation.duracionTexto,
+
+        finalizadaEn:
+            consultation.finalizadaEn
+
+    };
+
+
+    consultation.estado =
+        "Completada";
+
+
+    consultation.duracionSegundos =
+        durationSeconds;
+
+
+    consultation.duracionTexto =
+        formatVeterinarianDuration(
+            durationSeconds
+        );
+
+
+    consultation.finalizadaEn =
+        new Date()
+            .toISOString();
+
+
+    try{
+
+        /* GUARDAR UNA SOLA VEZ */
+
+        await saveTelemedicine();
+
+
+        /* AVISAR AL TUTOR */
+
+        if(
+            socket
+            &&
+            socket.connected
+            &&
+            currentVideoRoom
+        ){
+
+            socket.emit(
+                "end-video-room",
+                {
+
+                    room:
+                        currentVideoRoom,
+
+                    consultation_id:
+                        consultation.id,
+
+                    duration_seconds:
+                        durationSeconds
+
+                }
+            );
+
+        }
+
+
+        /* CERRAR VETERINARIO */
+
+        closeVeterinarianVideoCall(
+            false
+        );
+
+
+        renderConsultations();
+
+
+        showCallEndedMessage(
+            "Videoconsulta finalizada correctamente."
+        );
+
+    }
+    catch(error){
+
+        consultation.estado =
+            previous.estado;
+
+
+        restoreProperty(
+            consultation,
+            "duracionSegundos",
+            previous.duracionSegundos
+        );
+
+
+        restoreProperty(
+            consultation,
+            "duracionTexto",
+            previous.duracionTexto
+        );
+
+
+        restoreProperty(
+            consultation,
+            "finalizadaEn",
+            previous.finalizadaEn
+        );
+
+
+        console.error(
+            "No fue posible finalizar la videoconsulta:",
+            error
+        );
+
+
+        alert(
+            "No fue posible guardar la finalización de la videoconsulta."
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   CERRAR VIDEOLLAMADA
+========================================================= */
+
+function closeVeterinarianVideoCall(
+    notifyRoom = true
+){
+
+    if(
+        notifyRoom
+        &&
+        socket
+        &&
+        socket.connected
+        &&
+        currentVideoRoom
+    ){
+
+        socket.emit(
+            "leave-video-room",
+            {
+                room:
+                    currentVideoRoom
+            }
+        );
+
+    }
+
+
+    if(peerConnection){
+
+        peerConnection.close();
+
+        peerConnection =
+            null;
+
+    }
+
+
+    stopVeterinarianMedia();
+
+
+    const remoteVideo =
+        document.getElementById(
+            "remoteVideo"
+        );
+
+
+    if(remoteVideo){
+
+        remoteVideo.srcObject =
+            null;
+
+    }
+
+
+    const modal =
+        document.getElementById(
+            "videoCallModal"
+        );
+
+
+    if(modal){
+
+        modal.classList.remove(
+            "active"
+        );
+
+    }
+
+
+    pendingIceCandidates =
+        [];
+
+
+    currentVideoRoom =
+        null;
+
+
+    currentVideoConsultationId =
+        null;
+
+
+    veterinarianCallStartedAt =
+        null;
+
+}
+
+
+/* =========================================================
+   RESTAURAR PROPIEDAD
+========================================================= */
+
+function restoreProperty(
+    object,
+    property,
+    value
+){
+
+    if(
+        value ===
+        undefined
+    ){
+
+        delete object[
+            property
+        ];
+
+    }
+    else{
+
+        object[
+            property
+        ] =
+            value;
+
+    }
+
+}
+
+
+/* =========================================================
+   NAVEGACIÓN
+========================================================= */
+
+function patientUrl(
+    page
+){
+
+    return (
+        page
+        +
+        "?mascota_id="
+        +
+        encodeURIComponent(
+            selectedPetId
+        )
+        +
+        "&mascota="
+        +
+        encodeURIComponent(
+            selectedPet
+        )
+    );
+
+}
+
+
+function openPatientProfile(){
+
+    location.href =
+        patientUrl(
+            "perfil-paciente.html"
+        );
+
+}
+
+
+function openAgenda(){
+
+    location.href =
+        patientUrl(
+            "agenda.html"
+        );
+
+}
+
+
+function openConsultations(){
+
+    location.href =
+        patientUrl(
+            "consultas.html"
+        );
+
+}
+
+
+function openTreatments(){
+
+    location.href =
+        patientUrl(
+            "tratamientos.html"
+        );
+
+}
+
+
+function openVaccines(){
+
+    location.href =
+        patientUrl(
+            "vacunas.html"
+        );
+
+}
+
+
+function openStudies(){
+
+    location.href =
+        patientUrl(
+            "estudios.html"
+        );
+
+}
+
+
+function openRecipes(){
+
+    location.href =
+        patientUrl(
+            "recetas.html"
+        );
+
+}
+
+
+/* =========================================================
+   FORMULARIO
+========================================================= */
+
+function clearForm(){
+
+    document.getElementById(
+        "consultationTime"
+    ).value =
+        "";
+
+
+    document.getElementById(
+        "consultationType"
+    ).value =
+        "Consulta general";
+
+
+    document.getElementById(
+        "attentionLevel"
+    ).value =
+        "Normal";
+
+
+    document.getElementById(
+        "clinic"
+    ).value =
+        "";
+
+
+    document.getElementById(
+        "consultationReason"
+    ).value =
+        "";
+
+
+    document.getElementById(
+        "symptoms"
+    ).value =
+        "";
+
+
+    document.getElementById(
+        "additionalInfo"
+    ).value =
+        "";
+
+}
+
+
+function setToday(){
+
+    document.getElementById(
+        "consultationDate"
+    ).value =
+        new Date()
+            .toISOString()
+            .split(
+                "T"
+            )[0];
+
+}
+
+
+/* =========================================================
+   FECHA
+========================================================= */
+
+function formatDate(
+    date
+){
+
+    if(!date){
+
+        return "Sin fecha";
+
+    }
+
+
+    const parts =
+        String(date)
+            .split("-");
+
+
+    if(
+        parts.length !==
+        3
+    ){
+
+        return date;
+
+    }
+
+
+    return (
+        parts[2]
+        +
+        "/"
+        +
+        parts[1]
+        +
+        "/"
+        +
+        parts[0]
+    );
+
+}
+
+
+/* =========================================================
+   ESCAPAR HTML
+========================================================= */
+
+function escapeHTML(
+    value
+){
+
+    return String(
+        value
+        ??
+        ""
+    )
+    .replace(
+        /[&<>"']/g,
+        function(character){
+
+            return ({
+
+                "&":
+                    "&amp;",
+
+                "<":
+                    "&lt;",
+
+                ">":
+                    "&gt;",
+
+                '"':
+                    "&quot;",
+
+                "'":
+                    "&#039;"
+
+            })[
+                character
+            ];
+
+        }
+    );
+
+}
+
+</script>
+
+</body>
+</html>

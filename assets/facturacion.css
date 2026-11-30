@@ -1,0 +1,341 @@
+
+:root {
+    --huella-naranja: #dd9242;
+    --huella-naranja-oscuro: #bd742b;
+    --huella-fondo: #f7f5f1;
+    --huella-texto: #343434;
+    --huella-secundario: #777;
+    --huella-borde: #e9e3dc;
+    --huella-blanco: #fff;
+    --huella-sombra: 0 5px 20px rgba(60, 45, 30, .07);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--huella-fondo);
+    color: var(--huella-texto);
+    font-family: Arial, sans-serif;
+}
+
+.facturacion-container {
+    width: min(1200px, 94%);
+    margin: 0 auto;
+    padding: 35px 0;
+}
+
+.facturacion-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.facturacion-eyebrow {
+    color: var(--huella-naranja-oscuro);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.facturacion-header h1 {
+    margin: 8px 0;
+    font-size: clamp(28px, 4vw, 38px);
+}
+
+.facturacion-header p,
+.panel-heading p {
+    margin: 0;
+    color: var(--huella-secundario);
+    line-height: 1.5;
+}
+
+.btn-volver,
+.btn-actualizar,
+.btn-registrar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 17px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.btn-volver {
+    background: var(--huella-blanco);
+    color: var(--huella-texto);
+    border: 1px solid var(--huella-borde);
+}
+
+.btn-volver:hover,
+.btn-actualizar:hover {
+    border-color: var(--huella-naranja);
+    transform: translateY(-2px);
+}
+
+.facturacion-resumen {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.resumen-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+    background: var(--huella-blanco);
+    border: 1px solid var(--huella-borde);
+    border-radius: 16px;
+    box-shadow: var(--huella-sombra);
+}
+
+.resumen-card > .material-symbols-outlined {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    background: #fff0df;
+    color: var(--huella-naranja-oscuro);
+    font-size: 27px;
+}
+
+.resumen-card p {
+    margin: 0 0 7px;
+    color: var(--huella-secundario);
+    font-size: 13px;
+}
+
+.resumen-card strong {
+    font-size: 24px;
+}
+
+.facturacion-panel {
+    margin-bottom: 25px;
+    padding: 25px;
+    background: var(--huella-blanco);
+    border: 1px solid var(--huella-borde);
+    border-radius: 16px;
+    box-shadow: var(--huella-sombra);
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.panel-heading h2 {
+    margin: 0 0 7px;
+    font-size: 21px;
+}
+
+.btn-actualizar {
+    background: #fff0df;
+    color: var(--huella-naranja-oscuro);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group-full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid var(--huella-borde);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--huella-texto);
+    font: inherit;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--huella-naranja);
+    box-shadow: 0 0 0 3px rgba(221, 146, 66, .15);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.calculo-factura {
+    display: flex;
+    justify-content: flex-end;
+    gap: 35px;
+    margin: 22px 0;
+    padding: 17px;
+    background: #fff8f0;
+    border-radius: 10px;
+}
+
+.calculo-factura div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.calculo-factura span {
+    color: var(--huella-secundario);
+    font-size: 13px;
+}
+
+.calculo-factura strong {
+    font-size: 20px;
+}
+
+#totalCalculado {
+    color: var(--huella-naranja-oscuro);
+}
+
+.btn-registrar {
+    background: var(--huella-naranja);
+    color: #fff;
+}
+
+.btn-registrar:hover {
+    background: var(--huella-naranja-oscuro);
+    transform: translateY(-2px);
+}
+
+.btn-registrar:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.mensaje-factura {
+    margin: 12px 0;
+    font-size: 13px;
+}
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla-facturas {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+}
+
+.tabla-facturas th,
+.tabla-facturas td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--huella-borde);
+    text-align: left;
+    font-size: 13px;
+}
+
+.tabla-facturas th {
+    background: #fff8f0;
+    color: #79532e;
+    font-weight: 700;
+}
+
+.tabla-facturas td {
+    color: #555;
+}
+
+.tabla-facturas button {
+    margin: 2px;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 7px;
+    background: #fff0df;
+    color: #8b5722;
+    cursor: pointer;
+}
+
+.tabla-facturas button:hover {
+    background: #f5dfc6;
+}
+
+.facturacion-footer {
+    padding: 15px;
+    color: var(--huella-secundario);
+    text-align: center;
+    font-size: 13px;
+}
+
+.facturacion-footer p {
+    margin-bottom: 0;
+    font-size: 12px;
+}
+
+@media (max-width: 700px) {
+    .facturacion-container {
+        padding: 22px 0;
+    }
+
+    .facturacion-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .facturacion-resumen {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group-full {
+        grid-column: auto;
+    }
+
+    .facturacion-panel {
+        padding: 17px;
+    }
+
+    .panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .calculo-factura {
+        justify-content: space-between;
+        gap: 15px;
+    }
+
+    .btn-registrar {
+        width: 100%;
+    }
+}

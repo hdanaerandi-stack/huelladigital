@@ -1386,4 +1386,307 @@ class PerfilProveedor(db.Model):
                     else None
                 )
 
-        }      
+        }
+
+
+# ============================================================
+# MODULO DE FACTURACION
+# ============================================================
+
+class FacturaInterna(db.Model):
+
+    __tablename__ = "facturas_internas"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    usuario_id = db.Column(
+        db.Integer,
+        db.ForeignKey("usuarios.id"),
+        nullable=False,
+        index=True
+    )
+
+    folio = db.Column(
+        db.String(60),
+        unique=True,
+        nullable=False
+    )
+
+    cliente_nombre = db.Column(
+        db.String(150),
+        nullable=False
+    )
+
+    cliente_rfc = db.Column(db.String(13))
+    codigo_postal = db.Column(db.String(5))
+    regimen_fiscal = db.Column(db.String(10))
+    uso_cfdi = db.Column(db.String(10))
+
+    concepto = db.Column(
+        db.String(500),
+        nullable=False
+    )
+
+    subtotal = db.Column(
+        db.Numeric(12, 2),
+        nullable=False
+    )
+
+    iva = db.Column(
+        db.Numeric(12, 2),
+        nullable=False
+    )
+
+    total = db.Column(
+        db.Numeric(12, 2),
+        nullable=False
+    )
+
+    estado = db.Column(
+        db.String(20),
+        nullable=False,
+        default="Pendiente"
+    )
+
+    creado_en = db.Column(
+        db.DateTime,
+        nullable=False,
+        default=datetime.utcnow
+    )
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "usuario_id": self.usuario_id,
+            "folio": self.folio,
+            "cliente_nombre": self.cliente_nombre,
+            "cliente_rfc": self.cliente_rfc,
+            "codigo_postal": self.codigo_postal,
+            "regimen_fiscal": self.regimen_fiscal,
+            "uso_cfdi": self.uso_cfdi,
+            "concepto": self.concepto,
+            "subtotal": str(self.subtotal),
+            "iva": str(self.iva),
+            "total": str(self.total),
+            "estado": self.estado,
+            "creado_en": (
+                self.creado_en.isoformat()
+                if self.creado_en else None
+            )
+        }
+
+
+# ============================================================
+# MODULO DE REDES SOCIALES - CUENTAS
+# ============================================================
+
+class CuentaSocial(db.Model):
+
+    __tablename__ = "cuentas_sociales"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    usuario_id = db.Column(
+        db.Integer,
+        db.ForeignKey("usuarios.id"),
+        nullable=False,
+        index=True
+    )
+
+    plataforma = db.Column(
+        db.String(40),
+        nullable=False
+    )
+
+    nombre_cuenta = db.Column(
+        db.String(120),
+        nullable=False
+    )
+
+    identificador = db.Column(db.String(150))
+
+    seguidores = db.Column(
+        db.Integer,
+        nullable=False,
+        default=0
+    )
+
+    estado_conexion = db.Column(
+        db.String(50),
+        nullable=False,
+        default="Registro manual"
+    )
+
+    creado_en = db.Column(
+        db.DateTime,
+        nullable=False,
+        default=datetime.utcnow
+    )
+
+    actualizado_en = db.Column(
+        db.DateTime,
+        nullable=False,
+        default=datetime.utcnow,
+        onupdate=datetime.utcnow
+    )
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "usuario_id": self.usuario_id,
+            "plataforma": self.plataforma,
+            "nombre_cuenta": self.nombre_cuenta,
+            "identificador": self.identificador,
+            "seguidores": self.seguidores,
+            "estado_conexion": self.estado_conexion,
+            "creado_en": (
+                self.creado_en.isoformat()
+                if self.creado_en else None
+            ),
+            "actualizado_en": (
+                self.actualizado_en.isoformat()
+                if self.actualizado_en else None
+            )
+        }
+
+
+# ============================================================
+# MODULO DE REDES SOCIALES - PUBLICACIONES
+# ============================================================
+
+class PublicacionSocial(db.Model):
+
+    __tablename__ = "publicaciones_sociales"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    usuario_id = db.Column(
+        db.Integer,
+        db.ForeignKey("usuarios.id"),
+        nullable=False,
+        index=True
+    )
+
+    plataforma = db.Column(
+        db.String(40),
+        nullable=False
+    )
+
+    contenido = db.Column(
+        db.Text,
+        nullable=False
+    )
+
+    estado = db.Column(
+        db.String(30),
+        nullable=False,
+        default="Borrador"
+    )
+
+    programada_para = db.Column(
+        db.DateTime,
+        nullable=True
+    )
+
+    creada_en = db.Column(
+        db.DateTime,
+        nullable=False,
+        default=datetime.utcnow
+    )
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "usuario_id": self.usuario_id,
+            "plataforma": self.plataforma,
+            "contenido": self.contenido,
+            "estado": self.estado,
+            "programada_para": (
+                self.programada_para.isoformat()
+                if self.programada_para else None
+            ),
+            "creada_en": (
+                self.creada_en.isoformat()
+                if self.creada_en else None
+            )
+        }
+
+
+# ============================================================
+# CREDENCIALES BIOMETRICAS WEBAUTHN / PASSKEYS
+# ============================================================
+
+class Passkey(db.Model):
+
+    __tablename__ = "passkeys"
+
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    usuario_id = db.Column(
+        db.Integer,
+        db.ForeignKey("usuarios.id"),
+        nullable=False,
+        index=True
+    )
+
+    credential_id = db.Column(
+        db.String(1024),
+        nullable=False,
+        unique=True
+    )
+
+    public_key = db.Column(
+        db.Text,
+        nullable=False
+    )
+
+    sign_count = db.Column(
+        db.Integer,
+        nullable=False,
+        default=0
+    )
+
+    nombre_dispositivo = db.Column(
+        db.String(120),
+        nullable=False,
+        default="Mi dispositivo"
+    )
+
+    creado_en = db.Column(
+        db.DateTime,
+        nullable=False,
+        default=datetime.utcnow
+    )
+
+    ultimo_uso = db.Column(
+        db.DateTime,
+        nullable=True
+    )
+
+    activo = db.Column(
+        db.Boolean,
+        nullable=False,
+        default=True
+    )
+
+    def to_dict(self):
+
+        return {
+            "id": self.id,
+            "usuario_id": self.usuario_id,
+            "nombre_dispositivo": self.nombre_dispositivo,
+            "creado_en": (
+                self.creado_en.isoformat()
+                if self.creado_en
+                else None
+            ),
+            "ultimo_uso": (
+                self.ultimo_uso.isoformat()
+                if self.ultimo_uso
+                else None
+            ),
+            "activo": self.activo
+        }

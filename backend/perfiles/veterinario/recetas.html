@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>Huella | Recetas Veterinarias</title>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    rel="stylesheet"
+>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+>
+
+<link
+    href="../../assets/huella-ui.css?v=26"
+    rel="stylesheet"
+>
+
+<link
+    href="../../assets/dueno-theme-force.css?v=30"
+    rel="stylesheet"
+>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:"Plus Jakarta Sans",sans-serif;
+    background:#f4f8fa;
+    color:#172126;
+}
+
+button,
+input,
+textarea{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+
+/* SIDEBAR */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:275px;
+    height:100vh;
+    background:#eef3f5;
+    border-right:1px solid #dfe7e9;
+    padding:25px 18px;
+    overflow-y:auto;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:25px;
+}
+
+.logo{
+    width:47px;
+    height:47px;
+    border-radius:50%;
+    background:#00303c;
+    color:#ffd89a;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.logo span{
+    font-size:28px;
+}
+
+.brand h2{
+    font-family:"Playfair Display",serif;
+    color:#00303c;
+}
+
+.brand small{
+    color:#946500;
+    font-size:9px;
+    font-weight:700;
+}
+
+.role{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    background:#073d49;
+    color:white;
+    padding:7px 12px;
+    border-radius:20px;
+    font-size:10px;
+    font-weight:700;
+    margin-bottom:28px;
+}
+
+.role-dot{
+    width:7px;
+    height:7px;
+    background:#70d6a8;
+    border-radius:50%;
+}
+
+.menu-title{
+    font-size:9px;
+    font-weight:700;
+    color:#7b878b;
+    margin:15px 0 8px;
+}
+
+.menu{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:#59666a;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:11px 12px;
+    border-radius:10px;
+    font-size:10px;
+    font-weight:600;
+}
+
+.menu a:hover,
+.menu a.active{
+    background:white;
+    color:#00303c;
+}
+
+.menu a span{
+    font-size:21px;
+}
+
+
+/* MAIN */
+
+.main{
+    margin-left:275px;
+    min-height:100vh;
+}
+
+.topbar{
+    height:82px;
+    background:white;
+    border-bottom:1px solid #e6ecee;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 28px;
+}
+
+.back{
+    border:0;
+    background:#edf3f4;
+    color:#00303c;
+    padding:10px 14px;
+    border-radius:9px;
+    font-weight:700;
+}
+
+.status{
+    background:#dff6e9;
+    color:#176342;
+    padding:7px 11px;
+    border-radius:20px;
+    font-size:9px;
+    font-weight:700;
+}
+
+.content{
+    padding:30px;
+}
+
+.eyebrow{
+    display:inline-block;
+    background:#073d49;
+    color:white;
+    padding:6px 11px;
+    border-radius:20px;
+    font-size:9px;
+    font-weight:700;
+}
+
+.title{
+    font-family:"Playfair Display",serif;
+    color:#00303c;
+    font-size:40px;
+    margin-top:10px;
+}
+
+.subtitle{
+    color:#687377;
+    font-size:11px;
+    margin-top:6px;
+}
+
+
+/* HERO */
+
+.hero{
+    margin-top:22px;
+    padding:24px;
+    background:#00303c;
+    color:white;
+    border-radius:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.hero h2{
+    font-family:"Playfair Display",serif;
+    font-size:26px;
+}
+
+.hero p{
+    color:#c7dadd;
+    font-size:10px;
+    margin-top:6px;
+}
+
+.hero-icon{
+    width:70px;
+    height:70px;
+    border-radius:18px;
+    background:#ffffff12;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#ffd27d;
+}
+
+.hero-icon span{
+    font-size:38px;
+}
+
+
+/* TOOLBAR */
+
+.toolbar{
+    margin-top:20px;
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+}
+
+.search{
+    flex:1;
+    max-width:480px;
+    background:white;
+    border:1px solid #dfe7e9;
+    border-radius:11px;
+    padding:0 12px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.search input{
+    width:100%;
+    border:0;
+    outline:none;
+    padding:12px 0;
+    background:transparent;
+}
+
+.primary{
+    border:0;
+    border-radius:9px;
+    padding:11px 15px;
+    background:#00303c;
+    color:white;
+    font-weight:700;
+}
+
+
+/* RECETAS */
+
+.recipes{
+    margin-top:18px;
+    display:grid;
+    grid-template-columns:
+        repeat(auto-fill,minmax(320px,1fr));
+    gap:14px;
+}
+
+.recipe{
+    background:white;
+    border-radius:16px;
+    padding:20px;
+    box-shadow:0 3px 14px rgba(0,35,45,.04);
+}
+
+.recipe-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.recipe-icon{
+    width:45px;
+    height:45px;
+    border-radius:12px;
+    background:#edf6f7;
+    color:#07505e;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.recipe h3{
+    color:#00303c;
+    margin-top:13px;
+}
+
+.recipe-date{
+    color:#899397;
+    font-size:9px;
+}
+
+.info{
+    background:#f7f9fa;
+    padding:11px;
+    border-radius:9px;
+    margin-top:8px;
+}
+
+.info small{
+    display:block;
+    color:#899397;
+    font-size:7px;
+    font-weight:700;
+}
+
+.info strong{
+    display:block;
+    color:#354247;
+    font-size:9px;
+    margin-top:4px;
+    white-space:pre-wrap;
+}
+
+.vet{
+    border-top:1px solid #e6ecee;
+    margin-top:13px;
+    padding-top:12px;
+    font-size:9px;
+    color:#687377;
+}
+
+.empty{
+    grid-column:1/-1;
+    background:white;
+    border-radius:16px;
+    padding:40px;
+    text-align:center;
+    color:#899397;
+}
+
+
+/* MODAL */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,30,40,.65);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:100;
+}
+
+.modal.active{
+    display:flex;
+}
+
+.modal-box{
+    width:100%;
+    max-width:650px;
+    background:white;
+    border-radius:20px;
+    padding:24px;
+}
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.modal-header h2{
+    font-family:"Playfair Display",serif;
+    color:#00303c;
+}
+
+.close{
+    width:36px;
+    height:36px;
+    border:0;
+    border-radius:50%;
+    background:#edf3f4;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.group.full{
+    grid-column:1/-1;
+}
+
+.group label{
+    display:block;
+    font-size:8px;
+    font-weight:700;
+    color:#5f6c70;
+    margin-bottom:5px;
+}
+
+.group input,
+.group textarea{
+    width:100%;
+    border:1px solid #dce5e7;
+    border-radius:9px;
+    padding:11px;
+    outline:none;
+}
+
+.group textarea{
+    min-height:90px;
+    resize:vertical;
+}
+
+.readonly{
+    background:#f4f7f8;
+}
+
+.modal-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:8px;
+    margin-top:18px;
+}
+
+.cancel{
+    background:white;
+    color:#00303c;
+    border:1px solid #dce5e7;
+    padding:10px 14px;
+    border-radius:9px;
+    font-weight:700;
+}
+
+.save{
+    border:0;
+    background:#00303c;
+    color:white;
+    padding:10px 14px;
+    border-radius:9px;
+    font-weight:700;
+}
+
+@media(max-width:800px){
+
+    .sidebar{
+        width:75px;
+        padding:20px 10px;
+    }
+
+    .brand div:last-child,
+    .role,
+    .menu-title,
+    .menu a div{
+        display:none;
+    }
+
+    .menu a{
+        justify-content:center;
+    }
+
+    .main{
+        margin-left:75px;
+    }
+
+    .content{
+        padding:20px 15px;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .group.full{
+        grid-column:auto;
+    }
+
+}
+
+</style>
+
+<script src="../../assets/huella-ui.js?v=26"></script>
+
+</head>
+
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <div class="logo">
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+        </div>
+
+        <div>
+            <h2>Huella</h2>
+            <small>Digital</small>
+        </div>
+
+    </div>
+
+
+    <div class="role">
+
+        <span class="role-dot"></span>
+
+        Veterinario
+
+    </div>
+
+
+    <div class="menu-title">
+        PACIENTE
+    </div>
+
+
+    <nav class="menu">
+
+        <a href="../veterinario.html">
+
+            <span class="material-symbols-outlined">
+                dashboard
+            </span>
+
+            <div>Panel clínico</div>
+
+        </a>
+
+
+        <a href="#" onclick="openPatientProfile();return false;">
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+            <div>Perfil del paciente</div>
+
+        </a>
+
+
+        <a href="#" onclick="openConsultations();return false;">
+
+            <span class="material-symbols-outlined">
+                clinical_notes
+            </span>
+
+            <div>Consultas</div>
+
+        </a>
+
+
+        <a href="#" onclick="openTreatments();return false;">
+
+            <span class="material-symbols-outlined">
+                medication
+            </span>
+
+            <div>Tratamientos</div>
+
+        </a>
+
+
+        <a href="#" onclick="openVaccines();return false;">
+
+            <span class="material-symbols-outlined">
+                vaccines
+            </span>
+
+            <div>Vacunas</div>
+
+        </a>
+
+
+        <a href="#" onclick="openStudies();return false;">
+
+            <span class="material-symbols-outlined">
+                radiology
+            </span>
+
+            <div>Estudios</div>
+
+        </a>
+
+
+        <a class="active" href="#">
+
+            <span class="material-symbols-outlined">
+                prescriptions
+            </span>
+
+            <div>Recetas</div>
+
+        </a>
+
+    </nav>
+
+</aside>
+
+
+<main class="main">
+
+    <header class="topbar">
+
+        <button
+            class="back"
+            onclick="openPatientProfile()"
+        >
+            ← Perfil del paciente
+        </button>
+
+
+        <div class="status">
+            ● Expediente conectado
+        </div>
+
+    </header>
+
+
+    <section class="content">
+
+        <span class="eyebrow">
+            SALUD · RECETAS
+        </span>
+
+
+        <h1
+            class="title"
+            id="pageTitle"
+        >
+            Recetas
+        </h1>
+
+
+        <p class="subtitle">
+
+            Prescripciones veterinarias
+            vinculadas al expediente del paciente.
+
+        </p>
+
+
+        <section class="hero">
+
+            <div>
+
+                <h2 id="petName">
+                    Paciente
+                </h2>
+
+                <p id="petDescription">
+                    Cargando información...
+                </p>
+
+            </div>
+
+
+            <div class="hero-icon">
+
+                <span class="material-symbols-outlined">
+                    prescriptions
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <div class="toolbar">
+
+            <div class="search">
+
+                <span class="material-symbols-outlined">
+                    search
+                </span>
+
+                <input
+                    id="search"
+                    placeholder="Buscar diagnóstico o tratamiento..."
+                    oninput="renderRecipes()"
+                >
+
+            </div>
+
+
+            <button
+                class="primary"
+                onclick="openRecipeModal()"
+            >
+                + Nueva receta
+            </button>
+
+        </div>
+
+
+        <div
+            class="recipes"
+            id="recipeList"
+        ></div>
+
+    </section>
+
+</main>
+
+
+<!-- MODAL -->
+
+<div
+    class="modal"
+    id="recipeModal"
+>
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <h2>
+                Nueva receta
+            </h2>
+
+            <button
+                class="close"
+                onclick="closeRecipeModal()"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="form-grid">
+
+            <div class="group">
+
+                <label>
+                    FECHA
+                </label>
+
+                <input
+                    id="recipeDate"
+                    type="date"
+                >
+
+            </div>
+
+
+            <div class="group">
+
+                <label>
+                    VETERINARIO
+                </label>
+
+                <input
+                    class="readonly"
+                    id="recipeVet"
+                    readonly
+                >
+
+            </div>
+
+
+            <div class="group">
+
+                <label>
+                    CÉDULA PROFESIONAL
+                </label>
+
+                <input
+                    class="readonly"
+                    id="recipeLicense"
+                    readonly
+                >
+
+            </div>
+
+
+            <div class="group">
+
+                <label>
+                    TUTOR
+                </label>
+
+                <input
+                    class="readonly"
+                    id="recipeOwner"
+                    readonly
+                >
+
+            </div>
+
+
+            <div class="group full">
+
+                <label>
+                    DIAGNÓSTICO *
+                </label>
+
+                <textarea
+                    id="recipeDiagnosis"
+                    placeholder="Diagnóstico registrado"
+                ></textarea>
+
+            </div>
+
+
+            <div class="group full">
+
+                <label>
+                    MEDICAMENTO / TRATAMIENTO *
+                </label>
+
+                <textarea
+                    id="recipeMedication"
+                    placeholder="Tratamiento indicado"
+                ></textarea>
+
+            </div>
+
+
+            <div class="group full">
+
+                <label>
+                    INDICACIONES *
+                </label>
+
+                <textarea
+                    id="recipeInstructions"
+                    placeholder="Indicaciones para el tutor"
+                ></textarea>
+
+            </div>
+
+        </div>
+
+
+        <div class="modal-actions">
+
+            <button
+                class="cancel"
+                onclick="closeRecipeModal()"
+            >
+                Cancelar
+            </button>
+
+
+            <button
+                class="save"
+                onclick="saveRecipe()"
+            >
+                Guardar receta
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   CONTEXTO
+========================================================= */
+
+const params =
+    new URLSearchParams(
+        window.location.search
+    );
+
+
+const selectedPetId =
+    Number(
+        params.get(
+            "mascota_id"
+        )
+    );
+
+
+let selectedPet =
+    params.get(
+        "mascota"
+    ) || "";
+
+
+let patient = null;
+
+let vetUser = null;
+
+let recipes = [];
+
+
+/* =========================================================
+   INICIO
+========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    async function(){
+
+        try{
+
+            if(
+                !Number.isInteger(selectedPetId)
+                ||
+                selectedPetId <= 0
+            ){
+
+                throw new Error(
+                    "No se encontró el ID del paciente."
+                );
+
+            }
+
+
+            await loadPatient();
+
+            await loadVetSession();
+
+            await loadRecipes();
+
+
+            renderPatient();
+
+            renderRecipes();
+
+            setToday();
+
+        }
+        catch(error){
+
+            console.error(error);
+
+            alert(
+                error.message ||
+                "No fue posible cargar las recetas."
+            );
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   PACIENTE
+========================================================= */
+
+async function loadPatient(){
+
+    const response =
+        await fetch(
+            "/api/veterinario/pacientes/"
+            +
+            selectedPetId,
+            {
+                credentials:
+                    "same-origin"
+            }
+        );
+
+
+    const data =
+        await response.json();
+
+
+    if(
+        !response.ok ||
+        data.ok === false
+    ){
+
+        throw new Error(
+            data.mensaje ||
+            "No fue posible cargar el paciente."
+        );
+
+    }
+
+
+    patient =
+        data.paciente || {};
+
+
+    selectedPet =
+        patient.nombre ||
+        selectedPet ||
+        "Paciente";
+
+}
+
+
+/* =========================================================
+   SESIÓN DEL VETERINARIO
+========================================================= */
+
+async function loadVetSession(){
+
+    const response =
+        await fetch(
+            "/api/sesion",
+            {
+                credentials:
+                    "same-origin"
+            }
+        );
+
+
+    const data =
+        await response.json();
+
+
+    if(
+        !response.ok ||
+        data.ok === false
+    ){
+
+        throw new Error(
+            "No fue posible cargar la sesión del veterinario."
+        );
+
+    }
+
+
+    vetUser =
+        data.usuario || {};
+
+}
+
+
+/* =========================================================
+   CARGAR RECETAS SQLITE
+========================================================= */
+
+async function loadRecipes(){
+
+    const response =
+        await fetch(
+            "/api/veterinario/pacientes/"
+            +
+            selectedPetId
+            +
+            "/modulos/recetas",
+            {
+                credentials:
+                    "same-origin"
+            }
+        );
+
+
+    const data =
+        await response.json();
+
+
+    if(
+        !response.ok ||
+        data.ok === false
+    ){
+
+        throw new Error(
+            data.mensaje ||
+            "No fue posible cargar las recetas."
+        );
+
+    }
+
+
+    recipes =
+        Array.isArray(data.datos)
+        ?
+        data.datos
+        :
+        [];
+
+}
+
+
+/* =========================================================
+   RENDER PACIENTE
+========================================================= */
+
+function renderPatient(){
+
+    document.getElementById(
+        "pageTitle"
+    ).textContent =
+        "Recetas · "
+        +
+        selectedPet;
+
+
+    document.getElementById(
+        "petName"
+    ).textContent =
+        selectedPet;
+
+
+    const species =
+        patient.especie ||
+        patient.species ||
+        "Sin especie";
+
+
+    const breed =
+        patient.raza ||
+        patient.breed ||
+        "Sin raza";
+
+
+    const huella =
+        patient.huella_id ||
+        patient.huellaId ||
+        "";
+
+
+    document.getElementById(
+        "petDescription"
+    ).textContent =
+        species
+        +
+        " · "
+        +
+        breed
+        +
+        (
+            huella
+            ?
+            " · " + huella
+            :
+            ""
+        );
+
+}
+
+
+/* =========================================================
+   MOSTRAR RECETAS
+========================================================= */
+
+function renderRecipes(){
+
+    const container =
+        document.getElementById(
+            "recipeList"
+        );
+
+
+    const search =
+        (
+            document.getElementById(
+                "search"
+            )?.value || ""
+        )
+        .trim()
+        .toLowerCase();
+
+
+    const filtered =
+        recipes
+        .filter(
+            recipe => {
+
+                return (
+                    String(
+                        recipe.diagnosis || ""
+                    )
+                    +
+                    " "
+                    +
+                    String(
+                        recipe.medication || ""
+                    )
+                )
+                .toLowerCase()
+                .includes(search);
+
+            }
+        )
+        .sort(
+            (a,b) =>
+                String(b.date || "")
+                .localeCompare(
+                    String(a.date || "")
+                )
+        );
+
+
+    if(
+        filtered.length === 0
+    ){
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                No hay recetas registradas
+                para ${escapeHTML(selectedPet)}.
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+        filtered.map(
+            recipe => `
+
+                <article class="recipe">
+
+                    <div class="recipe-top">
+
+                        <div class="recipe-icon">
+
+                            <span class="material-symbols-outlined">
+                                prescriptions
+                            </span>
+
+                        </div>
+
+
+                        <span class="recipe-date">
+
+                            ${escapeHTML(
+                                formatDate(
+                                    recipe.date
+                                )
+                            )}
+
+                        </span>
+
+                    </div>
+
+
+                    <h3>
+                        ${escapeHTML(
+                            recipe.diagnosis ||
+                            "Receta veterinaria"
+                        )}
+                    </h3>
+
+
+                    <div class="info">
+
+                        <small>
+                            TRATAMIENTO
+                        </small>
+
+                        <strong>
+                            ${escapeHTML(
+                                recipe.medication ||
+                                "Sin registrar"
+                            )}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info">
+
+                        <small>
+                            INDICACIONES
+                        </small>
+
+                        <strong>
+                            ${escapeHTML(
+                                recipe.instructions ||
+                                "Sin registrar"
+                            )}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="vet">
+
+                        <strong>
+                            ${escapeHTML(
+                                recipe.vet ||
+                                "Veterinario"
+                            )}
+                        </strong>
+
+                        <br>
+
+                        Cédula:
+                        ${escapeHTML(
+                            recipe.license ||
+                            "No registrada"
+                        )}
+
+                    </div>
+
+                </article>
+
+            `
+        )
+        .join("");
+
+}
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+function openRecipeModal(){
+
+    clearForm();
+
+    setToday();
+
+
+    document.getElementById(
+        "recipeVet"
+    ).value =
+        vetUser?.nombre ||
+        "Veterinario";
+
+
+    document.getElementById(
+        "recipeLicense"
+    ).value =
+        vetUser?.cedula_profesional ||
+        "No registrada";
+
+
+    document.getElementById(
+        "recipeOwner"
+    ).value =
+        patient?.propietario?.nombre ||
+        "Tutor";
+
+
+    document.getElementById(
+        "recipeModal"
+    ).classList.add(
+        "active"
+    );
+
+}
+
+
+function closeRecipeModal(){
+
+    document.getElementById(
+        "recipeModal"
+    ).classList.remove(
+        "active"
+    );
+
+}
+
+
+/* =========================================================
+   GUARDAR RECETA
+========================================================= */
+
+async function saveRecipe(){
+
+    const date =
+        document.getElementById(
+            "recipeDate"
+        ).value;
+
+
+    const diagnosis =
+        document.getElementById(
+            "recipeDiagnosis"
+        ).value.trim();
+
+
+    const medication =
+        document.getElementById(
+            "recipeMedication"
+        ).value.trim();
+
+
+    const instructions =
+        document.getElementById(
+            "recipeInstructions"
+        ).value.trim();
+
+
+    if(
+        !date ||
+        !diagnosis ||
+        !medication ||
+        !instructions
+    ){
+
+        alert(
+            "Completa la fecha, diagnóstico, tratamiento e indicaciones."
+        );
+
+        return;
+
+    }
+
+
+    const recipe = {
+
+        id:
+            Date.now(),
+
+        pet:
+            selectedPet,
+
+        owner:
+            patient?.propietario?.nombre ||
+            "Tutor",
+
+        date:
+            date,
+
+        diagnosis:
+            diagnosis,
+
+        medication:
+            medication,
+
+        instructions:
+            instructions,
+
+        vet:
+            vetUser?.nombre ||
+            "Veterinario",
+
+        license:
+            vetUser?.cedula_profesional ||
+            "No registrada"
+
+    };
+
+
+    recipes.unshift(
+        recipe
+    );
+
+
+    try{
+
+        await saveRecipes();
+
+        closeRecipeModal();
+
+        renderRecipes();
+
+        alert(
+            "Receta guardada correctamente."
+        );
+
+    }
+    catch(error){
+
+        recipes =
+            recipes.filter(
+                item =>
+                    item.id !==
+                    recipe.id
+            );
+
+
+        console.error(error);
+
+
+        alert(
+            error.message ||
+            "No fue posible guardar la receta."
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   GUARDAR SQLITE
+========================================================= */
+
+async function saveRecipes(){
+
+    const response =
+        await fetch(
+            "/api/veterinario/pacientes/"
+            +
+            selectedPetId
+            +
+            "/modulos/recetas",
+            {
+                method:
+                    "PUT",
+
+                credentials:
+                    "same-origin",
+
+                headers: {
+                    "Content-Type":
+                        "application/json"
+                },
+
+                body:
+                    JSON.stringify({
+                        datos:
+                            recipes
+                    })
+            }
+        );
+
+
+    const data =
+        await response.json();
+
+
+    if(
+        !response.ok ||
+        data.ok === false
+    ){
+
+        throw new Error(
+            data.mensaje ||
+            "No fue posible guardar la receta."
+        );
+
+    }
+
+
+    return data;
+
+}
+
+
+/* =========================================================
+   NAVEGACIÓN
+========================================================= */
+
+function patientUrl(page){
+
+    return (
+        page
+        +
+        "?mascota_id="
+        +
+        encodeURIComponent(
+            selectedPetId
+        )
+        +
+        "&mascota="
+        +
+        encodeURIComponent(
+            selectedPet
+        )
+    );
+
+}
+
+
+function openPatientProfile(){
+    location.href =
+        patientUrl(
+            "perfil-paciente.html"
+        );
+}
+
+
+function openConsultations(){
+    location.href =
+        patientUrl(
+            "consultas.html"
+        );
+}
+
+
+function openTreatments(){
+    location.href =
+        patientUrl(
+            "tratamientos.html"
+        );
+}
+
+
+function openVaccines(){
+    location.href =
+        patientUrl(
+            "vacunas.html"
+        );
+}
+
+
+function openStudies(){
+    location.href =
+        patientUrl(
+            "estudios.html"
+        );
+}
+
+
+/* =========================================================
+   UTILIDADES
+========================================================= */
+
+function clearForm(){
+
+    document.getElementById(
+        "recipeDiagnosis"
+    ).value = "";
+
+    document.getElementById(
+        "recipeMedication"
+    ).value = "";
+
+    document.getElementById(
+        "recipeInstructions"
+    ).value = "";
+
+}
+
+
+function setToday(){
+
+    document.getElementById(
+        "recipeDate"
+    ).value =
+        new Date()
+        .toISOString()
+        .split("T")[0];
+
+}
+
+
+function formatDate(date){
+
+    if(!date){
+        return "Sin fecha";
+    }
+
+    const parts =
+        String(date)
+        .split("-");
+
+    if(parts.length !== 3){
+        return date;
+    }
+
+    return (
+        parts[2]
+        +
+        "/"
+        +
+        parts[1]
+        +
+        "/"
+        +
+        parts[0]
+    );
+
+}
+
+
+function escapeHTML(value){
+
+    return String(
+        value ?? ""
+    )
+    .replace(
+        /[&<>"']/g,
+        character => ({
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#039;"
+        })[character]
+    );
+
+}
+
+</script>
+
+</body>
+</html>

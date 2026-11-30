@@ -1,0 +1,4667 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+
+<title>Huella | Administración de Pedidos</title>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    rel="stylesheet"
+/>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+/>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:"Plus Jakarta Sans",sans-serif;
+    background:#f4f8fa;
+    color:#172126;
+}
+
+button,
+input,
+select{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:270px;
+    height:100vh;
+
+    background:#eef3f5;
+
+    border-right:
+        1px solid #dfe7e9;
+
+    padding:
+        25px 18px;
+
+    overflow-y:auto;
+
+    z-index:30;
+}
+
+
+.brand{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:25px;
+}
+
+
+.brand-logo{
+
+    width:46px;
+    height:46px;
+
+    border-radius:50%;
+
+    background:#00303c;
+
+    color:#ffd89a;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+}
+
+
+.brand-logo span{
+
+    font-size:28px;
+}
+
+
+.brand h2{
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    color:#00303c;
+
+    font-size:25px;
+}
+
+
+.brand small{
+
+    color:#946500;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+}
+
+
+.role{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    background:#073d49;
+
+    color:white;
+
+    padding:
+        7px 12px;
+
+    border-radius:20px;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    margin-bottom:28px;
+}
+
+
+.dot{
+
+    width:7px;
+    height:7px;
+
+    background:#ffd27d;
+
+    border-radius:50%;
+}
+
+
+.menu-title{
+
+    color:#687377;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    margin:
+        18px 0 10px;
+}
+
+
+.menu{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:6px;
+}
+
+
+.menu a{
+
+    text-decoration:none;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    color:#59666a;
+
+    transition:.2s;
+}
+
+
+.menu a:hover,
+.menu a.active{
+
+    background:white;
+
+    color:#00303c;
+
+    box-shadow:
+        0 4px 15px
+        rgba(0,40,50,.05);
+}
+
+
+.logout{
+
+    margin-top:25px;
+
+    border:0;
+
+    width:100%;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    background:#fff3f3;
+
+    color:#9c3535;
+
+    font-weight:700;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:8px;
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.main{
+
+    margin-left:270px;
+
+    min-height:100vh;
+}
+
+
+.topbar{
+
+    height:82px;
+
+    background:white;
+
+    border-bottom:
+        1px solid #e6ecee;
+
+    padding:
+        0 30px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:20;
+}
+
+
+.topbar small{
+
+    color:#8a9699;
+
+    font-size:10px;
+}
+
+
+.topbar strong{
+
+    display:block;
+
+    color:#00303c;
+
+    margin-top:3px;
+}
+
+
+.back-button{
+
+    border:0;
+
+    background:#edf5f6;
+
+    color:#00303c;
+
+    width:42px;
+    height:42px;
+
+    border-radius:12px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.content{
+
+    padding:30px;
+
+    max-width:1500px;
+
+    margin:auto;
+}
+
+
+.eyebrow{
+
+    display:inline-block;
+
+    background:#073d49;
+
+    color:white;
+
+    padding:
+        6px 11px;
+
+    border-radius:20px;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    margin-bottom:10px;
+}
+
+
+.title{
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    color:#00303c;
+
+    font-size:40px;
+}
+
+
+.subtitle{
+
+    color:#687377;
+
+    margin-top:7px;
+
+    line-height:1.6;
+}
+
+
+/* =========================================================
+   STATS
+========================================================= */
+
+.stats{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:15px;
+
+    margin-top:25px;
+}
+
+
+.stat{
+
+    background:white;
+
+    border:
+        1px solid #e7edef;
+
+    border-radius:17px;
+
+    padding:20px;
+}
+
+
+.stat-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+}
+
+
+.stat small{
+
+    color:#7c888c;
+
+    font-size:9px;
+
+    font-weight:700;
+}
+
+
+.stat strong{
+
+    display:block;
+
+    margin-top:10px;
+
+    color:#00303c;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size:27px;
+}
+
+
+.stat-icon{
+
+    width:42px;
+    height:42px;
+
+    border-radius:12px;
+
+    background:#edf5f6;
+
+    color:#07505e;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+}
+
+
+/* =========================================================
+   TOOLBAR
+========================================================= */
+
+.toolbar{
+
+    margin-top:25px;
+
+    background:white;
+
+    border:
+        1px solid #e7edef;
+
+    border-radius:17px;
+
+    padding:17px;
+
+    display:flex;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+}
+
+
+.search-box{
+
+    flex:1;
+
+    min-width:250px;
+
+    position:relative;
+}
+
+
+.search-box span{
+
+    position:absolute;
+
+    left:13px;
+
+    top:50%;
+
+    transform:
+        translateY(-50%);
+
+    color:#859195;
+}
+
+
+.search-box input{
+
+    width:100%;
+
+    height:44px;
+
+    border:
+        1px solid #dfe7e9;
+
+    border-radius:11px;
+
+    padding:
+        0 15px 0 43px;
+
+    outline:none;
+}
+
+
+.filter{
+
+    height:44px;
+
+    border:
+        1px solid #dfe7e9;
+
+    border-radius:11px;
+
+    background:white;
+
+    padding:
+        0 13px;
+
+    outline:none;
+}
+
+
+.refresh{
+
+    height:44px;
+
+    border:0;
+
+    border-radius:11px;
+
+    background:#00303c;
+
+    color:white;
+
+    padding:
+        0 17px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    font-weight:700;
+}
+
+
+.results{
+
+    margin-top:18px;
+
+    color:#778488;
+
+    font-size:10px;
+}
+
+
+/* =========================================================
+   PEDIDOS
+========================================================= */
+
+.order-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+    margin-top:14px;
+}
+
+
+.order-card{
+
+    background:white;
+
+    border:
+        1px solid #e7edef;
+
+    border-radius:18px;
+
+    padding:20px;
+}
+
+
+.order-header{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    justify-content:space-between;
+
+    gap:15px;
+}
+
+
+.order-number{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+}
+
+
+.order-icon{
+
+    width:45px;
+    height:45px;
+
+    min-width:45px;
+
+    border-radius:12px;
+
+    background:#edf5f6;
+
+    color:#07505e;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+}
+
+
+.order-number h3{
+
+    color:#00303c;
+
+    font-size:15px;
+}
+
+
+.order-number p{
+
+    color:#839094;
+
+    font-size:9px;
+
+    margin-top:4px;
+}
+
+
+.badge{
+
+    padding:
+        6px 10px;
+
+    border-radius:20px;
+
+    font-size:8px;
+
+    font-weight:700;
+}
+
+
+.pending{
+
+    background:#fff3d8;
+
+    color:#805b00;
+}
+
+
+.preparing{
+
+    background:#e9f1ff;
+
+    color:#355b9a;
+}
+
+
+.shipped{
+
+    background:#e9e7ff;
+
+    color:#554b9b;
+}
+
+
+.completed{
+
+    background:#dcf5e8;
+
+    color:#176342;
+}
+
+
+.cancelled{
+
+    background:#fde5e5;
+
+    color:#9d3535;
+}
+
+
+.order-info{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(5,1fr);
+
+    gap:9px;
+
+    margin-top:18px;
+}
+
+
+.info{
+
+    background:#f7f9fa;
+
+    border-radius:10px;
+
+    padding:11px;
+}
+
+
+.info small{
+
+    display:block;
+
+    color:#8a9699;
+
+    font-size:8px;
+
+    font-weight:700;
+}
+
+
+.info strong{
+
+    display:block;
+
+    margin-top:4px;
+
+    color:#354448;
+
+    font-size:10px;
+
+    word-break:break-word;
+}
+
+
+.order-products{
+
+    margin-top:13px;
+
+    background:#f7f9fa;
+
+    padding:12px;
+
+    border-radius:10px;
+}
+
+
+.order-products small{
+
+    color:#8a9699;
+
+    font-size:8px;
+
+    font-weight:700;
+}
+
+
+.order-products p{
+
+    margin-top:5px;
+
+    color:#46565a;
+
+    font-size:10px;
+
+    line-height:1.6;
+}
+
+
+.actions{
+
+    display:flex;
+
+    gap:8px;
+
+    margin-top:15px;
+}
+
+
+.actions button{
+
+    border:0;
+
+    padding:
+        10px 14px;
+
+    border-radius:10px;
+
+    font-size:9px;
+
+    font-weight:700;
+}
+
+
+.view-btn{
+
+    background:#00303c;
+
+    color:white;
+}
+
+
+.next-btn{
+
+    background:#edf5f6;
+
+    color:#07505e;
+}
+
+
+.cancel-btn{
+
+    background:#fff0f0;
+
+    color:#a03939;
+}
+
+
+.empty{
+
+    background:white;
+
+    border:
+        1px solid #e7edef;
+
+    border-radius:18px;
+
+    padding:
+        50px 20px;
+
+    text-align:center;
+
+    color:#859195;
+}
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+        rgba(0,35,45,.55);
+
+    display:none;
+
+    align-items:center;
+
+    justify-content:center;
+
+    z-index:100;
+
+    padding:20px;
+}
+
+
+.modal.show{
+
+    display:flex;
+}
+
+
+.modal-card{
+
+    width:100%;
+
+    max-width:700px;
+
+    max-height:90vh;
+
+    overflow-y:auto;
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:25px;
+}
+
+
+.modal-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:15px;
+}
+
+
+.modal-header h2{
+
+    color:#00303c;
+
+    font-family:
+        "Playfair Display",
+        serif;
+}
+
+
+.close{
+
+    border:0;
+
+    width:38px;
+    height:38px;
+
+    border-radius:10px;
+
+    background:#edf5f6;
+
+    color:#00303c;
+}
+
+
+.detail-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:11px;
+
+    margin-top:22px;
+}
+
+
+.detail{
+
+    background:#f6f9fa;
+
+    border-radius:11px;
+
+    padding:13px;
+}
+
+
+.detail small{
+
+    display:block;
+
+    color:#879397;
+
+    font-size:8px;
+
+    font-weight:700;
+}
+
+
+.detail strong{
+
+    display:block;
+
+    margin-top:5px;
+
+    color:#354448;
+
+    font-size:11px;
+
+    word-break:break-word;
+}
+
+
+.full{
+
+    grid-column:
+        1/-1;
+}
+
+
+.product-detail{
+
+    margin-top:8px;
+
+    padding:10px;
+
+    border-radius:9px;
+
+    background:white;
+
+    border:
+        1px solid #e7edef;
+}
+
+
+.product-detail strong{
+
+    color:#00303c;
+}
+
+
+.modal-actions{
+
+    display:flex;
+
+    gap:10px;
+
+    margin-top:20px;
+}
+
+
+.modal-actions button{
+
+    flex:1;
+
+    border:0;
+
+    border-radius:11px;
+
+    padding:12px;
+
+    font-weight:700;
+}
+
+
+.primary{
+
+    background:#00303c;
+
+    color:white;
+}
+
+
+.secondary{
+
+    background:#edf2f3;
+
+    color:#425156;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1100px){
+
+    .stats{
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+
+    .order-info{
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+}
+
+
+@media(max-width:700px){
+
+    .sidebar{
+
+        width:75px;
+
+        padding:
+            20px 10px;
+    }
+
+
+    .brand-text,
+    .role,
+    .menu-title,
+    .menu a div,
+    .logout div{
+
+        display:none;
+    }
+
+
+    .brand,
+    .menu a{
+
+        justify-content:center;
+    }
+
+
+    .main{
+
+        margin-left:75px;
+    }
+
+
+    .content{
+
+        padding:
+            20px 14px;
+    }
+
+
+    .stats,
+    .order-info,
+    .detail-grid{
+
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .full{
+
+        grid-column:auto;
+    }
+
+
+    .title{
+
+        font-size:30px;
+    }
+
+
+    .order-header{
+
+        flex-direction:column;
+    }
+
+}
+
+</style>
+
+
+<!-- =========================================================
+     APARIENCIA GLOBAL HUELLA
+========================================================= -->
+
+<link
+    href="../../assets/huella-ui.css?v=26"
+    rel="stylesheet"
+/>
+
+<script
+    src="../../assets/huella-ui.js?v=26"
+></script>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside class="sidebar">
+
+
+    <div class="brand">
+
+
+        <div class="brand-logo">
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+        </div>
+
+
+        <div class="brand-text">
+
+            <h2>
+                Huella
+            </h2>
+
+            <small>
+               Digital
+            </small>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="role">
+
+        <span class="dot"></span>
+
+        Administrador
+
+    </div>
+
+
+    <div class="menu-title">
+
+        ADMINISTRACIÓN
+
+    </div>
+
+
+    <nav class="menu">
+
+
+        <a href="../administrador.html">
+
+            <span class="material-symbols-outlined">
+                dashboard
+            </span>
+
+            <div>
+                Inicio
+            </div>
+
+        </a>
+
+
+        <a href="usuarios.html">
+
+            <span class="material-symbols-outlined">
+                group
+            </span>
+
+            <div>
+                Usuarios
+            </div>
+
+        </a>
+
+
+        <a href="mascotas.html">
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+            <div>
+                Mascotas
+            </div>
+
+        </a>
+
+
+        <a href="veterinarios.html">
+
+            <span class="material-symbols-outlined">
+                stethoscope
+            </span>
+
+            <div>
+                Veterinarios
+            </div>
+
+        </a>
+
+
+        <a href="proveedores.html">
+
+            <span class="material-symbols-outlined">
+                storefront
+            </span>
+
+            <div>
+                Proveedores
+            </div>
+
+        </a>
+
+
+        <a href="productos.html">
+
+            <span class="material-symbols-outlined">
+                inventory_2
+            </span>
+
+            <div>
+                Productos
+            </div>
+
+        </a>
+
+
+        <a
+            class="active"
+            href="pedidos.html"
+        >
+
+            <span class="material-symbols-outlined">
+                package_2
+            </span>
+
+            <div>
+                Pedidos
+            </div>
+
+        </a>
+
+
+        <a href="reportes.html">
+
+            <span class="material-symbols-outlined">
+                monitoring
+            </span>
+
+            <div>
+                Reportes
+            </div>
+
+        </a>
+
+
+        <button
+            class="huella-settings-trigger"
+            onclick="
+                window.location.href=
+                'ajustes.html'
+            "
+            type="button"
+        >
+
+            <span class="material-symbols-outlined">
+                settings
+            </span>
+
+            <span>
+                Ajustes
+            </span>
+
+        </button>
+
+
+    </nav>
+
+
+    <button
+        class="logout"
+        onclick="logout()"
+        type="button"
+    >
+
+        <span class="material-symbols-outlined">
+            logout
+        </span>
+
+        <div>
+            Cerrar sesión
+        </div>
+
+    </button>
+
+
+</aside>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="main">
+
+
+    <header class="topbar">
+
+
+        <div>
+
+            <small>
+                ADMINISTRACIÓN
+            </small>
+
+            <strong>
+                Supervisión de pedidos
+            </strong>
+
+        </div>
+
+
+        <button
+            class="back-button"
+            onclick="
+                window.location.href=
+                '../administrador.html'
+            "
+            type="button"
+        >
+
+            <span class="material-symbols-outlined">
+                arrow_back
+            </span>
+
+        </button>
+
+
+    </header>
+
+
+    <div class="content">
+
+
+        <div class="eyebrow">
+
+            PEDIDOS HUELLA
+
+        </div>
+
+
+        <h1 class="title">
+
+            Pedidos
+
+        </h1>
+
+
+        <p class="subtitle">
+
+            Consulta y supervisa los pedidos realizados dentro de Huella,
+            desde su recepción hasta su entrega o cancelación.
+
+        </p>
+
+
+        <!-- =================================================
+             ESTADÍSTICAS
+        ================================================== -->
+
+        <section class="stats">
+
+
+            <article class="stat">
+
+
+                <div class="stat-top">
+
+                    <small>
+                        TOTAL PEDIDOS
+                    </small>
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            package_2
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <strong id="totalOrders">
+                    0
+                </strong>
+
+
+            </article>
+
+
+            <article class="stat">
+
+
+                <div class="stat-top">
+
+                    <small>
+                        PENDIENTES
+                    </small>
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            schedule
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <strong id="pendingOrders">
+                    0
+                </strong>
+
+
+            </article>
+
+
+            <article class="stat">
+
+
+                <div class="stat-top">
+
+                    <small>
+                        COMPLETADOS
+                    </small>
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            check_circle
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <strong id="completedOrders">
+                    0
+                </strong>
+
+
+            </article>
+
+
+            <article class="stat">
+
+
+                <div class="stat-top">
+
+                    <small>
+                        VENTAS COMPLETADAS
+                    </small>
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            payments
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <strong id="salesTotal">
+                    $0.00
+                </strong>
+
+
+            </article>
+
+
+        </section>
+
+
+        <!-- =================================================
+             FILTROS
+        ================================================== -->
+
+        <section class="toolbar">
+
+
+            <div class="search-box">
+
+
+                <span class="material-symbols-outlined">
+                    search
+                </span>
+
+
+                <input
+                    id="searchInput"
+                    oninput="renderOrders()"
+                    placeholder="Buscar pedido, cliente, mascota o producto..."
+                    type="text"
+                >
+
+
+            </div>
+
+
+            <select
+                class="filter"
+                id="statusFilter"
+                onchange="renderOrders()"
+            >
+
+                <option value="Todos">
+                    Todos los estados
+                </option>
+
+                <option value="Pendiente">
+                    Pendiente
+                </option>
+
+                <option value="Preparando">
+                    Preparando
+                </option>
+
+                <option value="Enviado">
+                    Enviado
+                </option>
+
+                <option value="Completado">
+                    Completado
+                </option>
+
+                <option value="Cancelado">
+                    Cancelado
+                </option>
+
+            </select>
+
+
+            <button
+                class="refresh"
+                onclick="loadOrders()"
+                type="button"
+            >
+
+                <span class="material-symbols-outlined">
+                    refresh
+                </span>
+
+                Actualizar
+
+            </button>
+
+
+        </section>
+
+
+        <div
+            class="results"
+            id="resultsText"
+        >
+
+            0 pedidos encontrados
+
+        </div>
+
+
+        <section
+            class="order-list"
+            id="orderList"
+        ></section>
+
+
+    </div>
+
+
+</main>
+
+
+<!-- =========================================================
+     MODAL
+========================================================= -->
+
+<div
+    class="modal"
+    id="orderModal"
+    onclick="closeModalBackground(event)"
+>
+
+
+    <div class="modal-card">
+
+
+        <div class="modal-header">
+
+
+            <div>
+
+
+                <small
+                    style="
+                        color:#879397;
+                    "
+                >
+                    INFORMACIÓN DEL PEDIDO
+                </small>
+
+
+                <h2 id="modalTitle">
+
+                    Detalle del pedido
+
+                </h2>
+
+
+            </div>
+
+
+            <button
+                class="close"
+                onclick="closeModal()"
+                type="button"
+            >
+
+                <span class="material-symbols-outlined">
+                    close
+                </span>
+
+            </button>
+
+
+        </div>
+
+
+        <div id="modalContent"></div>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+/* ============================================================
+   HUELLA · ADMINISTRADOR · PEDIDOS REALES SQLITE
+============================================================ */
+
+let orders = [];
+
+
+let orderSummary = {
+
+    total:
+        0,
+
+    pendientes:
+        0,
+
+    preparando:
+        0,
+
+    enviados:
+        0,
+
+    completados:
+        0,
+
+    cancelados:
+        0,
+
+    ventas_completadas:
+        0
+
+};
+
+
+let loadingOrders =
+    false;
+
+
+/* ============================================================
+   INICIO
+============================================================ */
+
+document.addEventListener(
+
+    "DOMContentLoaded",
+
+    async function(){
+
+        await loadOrders();
+
+    }
+
+);
+
+
+/* ============================================================
+   CARGAR PEDIDOS REALES
+============================================================ */
+
+async function loadOrders(){
+
+
+    if(loadingOrders){
+
+        return;
+
+    }
+
+
+    loadingOrders =
+        true;
+
+
+    const container =
+        document.getElementById(
+            "orderList"
+        );
+
+
+    if(container){
+
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                <span
+                    class="material-symbols-outlined"
+                    style="
+                        font-size:45px;
+                    "
+                >
+                    sync
+                </span>
+
+                <p
+                    style="
+                        margin-top:10px;
+                    "
+                >
+                    Consultando pedidos en SQLite...
+                </p>
+
+            </div>
+
+        `;
+
+
+    }
+
+
+    try{
+
+
+        const response =
+            await fetch(
+
+                "/api/administrador/pedidos",
+
+                {
+
+                    method:
+                        "GET",
+
+                    credentials:
+                        "same-origin",
+
+                    headers:{
+
+                        "Accept":
+                            "application/json"
+
+                    }
+
+                }
+
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(
+            !response.ok
+            ||
+            data.ok === false
+        ){
+
+
+            throw new Error(
+
+                data.mensaje
+
+                ||
+
+                "No fue posible cargar los pedidos."
+
+            );
+
+
+        }
+
+
+        orders =
+            Array.isArray(
+                data.pedidos
+            )
+
+            ?
+
+            data.pedidos
+
+            .map(
+                normalizeOrder
+            )
+
+            .sort(
+
+                function(a,b){
+
+
+                    return (
+
+                        getTimestamp(
+                            b.fecha
+                        )
+
+                        -
+
+                        getTimestamp(
+                            a.fecha
+                        )
+
+                    );
+
+
+                }
+
+            )
+
+            :
+
+            [];
+
+
+        orderSummary =
+
+            data.resumen
+
+            &&
+
+            typeof data.resumen ===
+            "object"
+
+            ?
+
+            data.resumen
+
+            :
+
+            buildSummaryFromOrders();
+
+
+        updateStatistics();
+
+        renderOrders();
+
+
+        console.log(
+
+            "PEDIDOS REALES ADMINISTRADOR:",
+
+            orders
+
+        );
+
+
+    }
+    catch(error){
+
+
+        console.error(
+
+            "ERROR CARGANDO PEDIDOS:",
+
+            error
+
+        );
+
+
+        orders =
+            [];
+
+
+        orderSummary = {
+
+            total:
+                0,
+
+            pendientes:
+                0,
+
+            preparando:
+                0,
+
+            enviados:
+                0,
+
+            completados:
+                0,
+
+            cancelados:
+                0,
+
+            ventas_completadas:
+                0
+
+        };
+
+
+        updateStatistics();
+
+        renderOrders();
+
+
+        alert(
+
+            error.message
+
+            ||
+
+            "No fue posible cargar los pedidos."
+
+        );
+
+
+    }
+    finally{
+
+
+        loadingOrders =
+            false;
+
+
+    }
+
+
+}
+
+
+/* ============================================================
+   NORMALIZAR PEDIDO
+============================================================ */
+
+function normalizeOrder(order){
+
+
+    const products =
+
+        Array.isArray(
+            order.productosDetalle
+        )
+
+        ?
+
+        order.productosDetalle
+
+        :
+
+        Array.isArray(
+            order.productos
+        )
+
+        ?
+
+        order.productos
+
+        :
+
+        [];
+
+
+    return {
+
+
+        id:
+
+            Number(
+
+                order.id
+
+                ||
+
+                order.pedido_id
+
+                ||
+
+                0
+
+            ),
+
+
+        numeroPedido:
+
+            order.numeroPedido
+
+            ||
+
+            order.numero
+
+            ||
+
+            "PED-"
+            +
+            String(
+                order.id
+                ||
+                ""
+            ),
+
+
+        cliente:
+
+            order.cliente
+
+            ||
+
+            order.cliente_nombre
+
+            ||
+
+            order.comprador
+
+            ||
+
+            "Cliente",
+
+
+        comprador:
+
+            order.comprador
+
+            ||
+
+            "",
+
+
+        compradorId:
+
+            order.comprador_id
+
+            ||
+
+            null,
+
+
+        mascota:
+
+            order.mascota
+
+            ||
+
+            "Sin especificar",
+
+
+        mascotaId:
+
+            order.mascota_id
+
+            ||
+
+            null,
+
+
+        correo:
+
+            order.correo
+
+            ||
+
+            "Sin registrar",
+
+
+        telefono:
+
+            order.telefono
+
+            ||
+
+            "Sin registrar",
+
+
+        direccion:
+
+            order.direccion
+
+            ||
+
+            "Sin registrar",
+
+
+        metodoPago:
+
+            order.metodoPago
+
+            ||
+
+            order.metodo_pago
+
+            ||
+
+            "Sin registrar",
+
+
+        tipoEntrega:
+
+            order.tipoEntrega
+
+            ||
+
+            order.tipo_entrega
+
+            ||
+
+            "Sin registrar",
+
+
+        notas:
+
+            order.notas
+
+            ||
+
+            "",
+
+
+        fecha:
+
+            order.fecha
+
+            ||
+
+            order.creado_en
+
+            ||
+
+            "",
+
+
+        actualizadoEn:
+
+            order.actualizado_en
+
+            ||
+
+            "",
+
+
+        estado:
+
+            normalizeStatus(
+                order.estado
+            ),
+
+
+        subtotal:
+
+            Number(
+
+                order.subtotal
+
+                ||
+
+                0
+
+            ),
+
+
+        envio:
+
+            Number(
+
+                order.envio
+
+                ||
+
+                0
+
+            ),
+
+
+        total:
+
+            Number(
+
+                order.total
+
+                ||
+
+                0
+
+            ),
+
+
+        productosDetalle:
+
+            products.map(
+                normalizeProductDetail
+            ),
+
+
+        productosTexto:
+
+            getProductsText(
+                products
+            )
+
+
+    };
+
+
+}
+
+
+/* ============================================================
+   NORMALIZAR PRODUCTO DEL PEDIDO
+============================================================ */
+
+function normalizeProductDetail(item){
+
+
+    if(
+        typeof item ===
+        "string"
+    ){
+
+
+        return {
+
+            nombre:
+                item,
+
+            cantidad:
+                1,
+
+            precio:
+                0,
+
+            subtotal:
+                0,
+
+            proveedor:
+                ""
+
+        };
+
+
+    }
+
+
+    return {
+
+
+        id:
+
+            item.id
+
+            ||
+
+            item.detalle_id
+
+            ||
+
+            null,
+
+
+        productoId:
+
+            item.producto_id
+
+            ||
+
+            null,
+
+
+        proveedorId:
+
+            item.proveedor_id
+
+            ||
+
+            null,
+
+
+        proveedor:
+
+            item.proveedor
+
+            ||
+
+            "Proveedor Huella",
+
+
+        nombre:
+
+            item.nombre
+
+            ||
+
+            item.nombre_producto
+
+            ||
+
+            item.producto
+
+            ||
+
+            "Producto",
+
+
+        cantidad:
+
+            Math.max(
+
+                1,
+
+                Number(
+
+                    item.cantidad
+
+                    ||
+
+                    1
+
+                )
+
+            ),
+
+
+        precio:
+
+            Number(
+
+                item.precio
+
+                ??
+
+                item.precio_unitario
+
+                ??
+
+                0
+
+            ),
+
+
+        subtotal:
+
+            Number(
+
+                item.subtotal
+
+                ??
+
+                (
+
+                    Number(
+
+                        item.precio
+
+                        ??
+
+                        item.precio_unitario
+
+                        ??
+
+                        0
+
+                    )
+
+                    *
+
+                    Math.max(
+
+                        1,
+
+                        Number(
+
+                            item.cantidad
+
+                            ||
+
+                            1
+
+                        )
+
+                    )
+
+                )
+
+            )
+
+
+    };
+
+
+}
+
+
+/* ============================================================
+   TEXTO DE PRODUCTOS
+============================================================ */
+
+function getProductsText(items){
+
+
+    if(
+        !Array.isArray(
+            items
+        )
+        ||
+        items.length ===
+        0
+    ){
+
+
+        return (
+            "Sin detalle de productos"
+        );
+
+
+    }
+
+
+    return items
+
+        .map(
+
+            function(item){
+
+
+                if(
+                    typeof item ===
+                    "string"
+                ){
+
+
+                    return item;
+
+
+                }
+
+
+                const name =
+
+                    item.nombre
+
+                    ||
+
+                    item.nombre_producto
+
+                    ||
+
+                    item.producto
+
+                    ||
+
+                    "Producto";
+
+
+                const quantity =
+
+                    Math.max(
+
+                        1,
+
+                        Number(
+
+                            item.cantidad
+
+                            ||
+
+                            1
+
+                        )
+
+                    );
+
+
+                return (
+
+                    name
+
+                    +
+
+                    " × "
+
+                    +
+
+                    quantity
+
+                );
+
+
+            }
+
+        )
+
+        .join(
+            ", "
+        );
+
+
+}
+
+
+/* ============================================================
+   RESUMEN LOCAL DE RESPALDO
+============================================================ */
+
+function buildSummaryFromOrders(){
+
+
+    const summary = {
+
+        total:
+            orders.length,
+
+        pendientes:
+            0,
+
+        preparando:
+            0,
+
+        enviados:
+            0,
+
+        completados:
+            0,
+
+        cancelados:
+            0,
+
+        ventas_completadas:
+            0
+
+    };
+
+
+    orders.forEach(
+
+        function(order){
+
+
+            if(
+                order.estado ===
+                "Pendiente"
+            ){
+
+
+                summary.pendientes +=
+                    1;
+
+
+            }
+            else if(
+                order.estado ===
+                "Preparando"
+            ){
+
+
+                summary.preparando +=
+                    1;
+
+
+            }
+            else if(
+                order.estado ===
+                "Enviado"
+            ){
+
+
+                summary.enviados +=
+                    1;
+
+
+            }
+            else if(
+                order.estado ===
+                "Completado"
+            ){
+
+
+                summary.completados +=
+                    1;
+
+
+                summary.ventas_completadas +=
+                    Number(
+                        order.total
+                        ||
+                        0
+                    );
+
+
+            }
+            else if(
+                order.estado ===
+                "Cancelado"
+            ){
+
+
+                summary.cancelados +=
+                    1;
+
+
+            }
+
+
+        }
+
+    );
+
+
+    return summary;
+
+
+}
+
+
+/* ============================================================
+   ESTADÍSTICAS
+============================================================ */
+
+function updateStatistics(){
+
+
+    setText(
+
+        "totalOrders",
+
+        Number(
+
+            orderSummary.total
+
+            ??
+
+            orders.length
+
+        )
+
+    );
+
+
+    setText(
+
+        "pendingOrders",
+
+        Number(
+
+            orderSummary.pendientes
+
+            ||
+
+            0
+
+        )
+
+    );
+
+
+    setText(
+
+        "completedOrders",
+
+        Number(
+
+            orderSummary.completados
+
+            ||
+
+            0
+
+        )
+
+    );
+
+
+    setText(
+
+        "salesTotal",
+
+        formatMoney(
+
+            orderSummary.ventas_completadas
+
+            ||
+
+            0
+
+        )
+
+    );
+
+
+}
+
+
+/* ============================================================
+   RENDER
+============================================================ */
+
+function renderOrders(){
+
+
+    const container =
+        document.getElementById(
+            "orderList"
+        );
+
+
+    if(!container){
+
+        return;
+
+    }
+
+
+    const searchInput =
+        document.getElementById(
+            "searchInput"
+        );
+
+
+    const statusInput =
+        document.getElementById(
+            "statusFilter"
+        );
+
+
+    const search =
+        String(
+
+            searchInput
+
+            ?
+
+            searchInput.value
+
+            :
+
+            ""
+
+        )
+        .trim()
+        .toLowerCase();
+
+
+    const status =
+
+        statusInput
+
+        ?
+
+        statusInput.value
+
+        :
+
+        "Todos";
+
+
+    const filtered =
+        orders.filter(
+
+            function(order){
+
+
+                const searchable =
+                    [
+
+                        order.numeroPedido,
+
+                        order.cliente,
+
+                        order.comprador,
+
+                        order.mascota,
+
+                        order.correo,
+
+                        order.telefono,
+
+                        order.productosTexto,
+
+                        order.metodoPago,
+
+                        order.tipoEntrega
+
+                    ]
+                    .join(" ")
+                    .toLowerCase();
+
+
+                const matchesSearch =
+
+                    !search
+
+                    ||
+
+                    searchable.includes(
+                        search
+                    );
+
+
+                const matchesStatus =
+
+                    status ===
+                    "Todos"
+
+                    ||
+
+                    order.estado ===
+                    status;
+
+
+                return (
+
+                    matchesSearch
+
+                    &&
+
+                    matchesStatus
+
+                );
+
+
+            }
+
+        );
+
+
+    setText(
+
+        "resultsText",
+
+        filtered.length
+
+        +
+
+        (
+
+            filtered.length ===
+            1
+
+            ?
+
+            " pedido encontrado"
+
+            :
+
+            " pedidos encontrados"
+
+        )
+
+    );
+
+
+    if(
+        filtered.length ===
+        0
+    ){
+
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                <span
+                    class="material-symbols-outlined"
+                    style="
+                        font-size:45px;
+                    "
+                >
+                    package_2
+                </span>
+
+                <p
+                    style="
+                        margin-top:10px;
+                    "
+                >
+                    No se encontraron pedidos.
+                </p>
+
+            </div>
+
+        `;
+
+
+        return;
+
+
+    }
+
+
+    container.innerHTML =
+        filtered
+
+        .map(
+
+            function(order){
+
+
+                return `
+
+                    <article class="order-card">
+
+
+                        <div class="order-header">
+
+
+                            <div class="order-number">
+
+
+                                <div class="order-icon">
+
+                                    <span
+                                        class="material-symbols-outlined"
+                                    >
+                                        package_2
+                                    </span>
+
+                                </div>
+
+
+                                <div>
+
+
+                                    <h3>
+
+                                        ${escapeHTML(
+                                            order.numeroPedido
+                                        )}
+
+                                    </h3>
+
+
+                                    <p>
+
+                                        ${escapeHTML(
+
+                                            formatDate(
+                                                order.fecha
+                                            )
+
+                                        )}
+
+                                    </p>
+
+
+                                </div>
+
+
+                            </div>
+
+
+                            <span
+                                class="
+                                    badge
+                                    ${getStatusClass(order.estado)}
+                                "
+                            >
+
+                                ${escapeHTML(
+                                    order.estado
+                                )}
+
+                            </span>
+
+
+                        </div>
+
+
+                        <div class="order-info">
+
+
+                            <div class="info">
+
+                                <small>
+                                    CLIENTE
+                                </small>
+
+                                <strong>
+
+                                    ${escapeHTML(
+                                        order.cliente
+                                    )}
+
+                                </strong>
+
+                            </div>
+
+
+                            <div class="info">
+
+                                <small>
+                                    MASCOTA
+                                </small>
+
+                                <strong>
+
+                                    ${escapeHTML(
+                                        order.mascota
+                                    )}
+
+                                </strong>
+
+                            </div>
+
+
+                            <div class="info">
+
+                                <small>
+                                    TOTAL
+                                </small>
+
+                                <strong>
+
+                                    ${formatMoney(
+                                        order.total
+                                    )}
+
+                                </strong>
+
+                            </div>
+
+
+                            <div class="info">
+
+                                <small>
+                                    TELÉFONO
+                                </small>
+
+                                <strong>
+
+                                    ${escapeHTML(
+                                        order.telefono
+                                    )}
+
+                                </strong>
+
+                            </div>
+
+
+                            <div class="info">
+
+                                <small>
+                                    ESTADO
+                                </small>
+
+                                <strong>
+
+                                    ${escapeHTML(
+                                        order.estado
+                                    )}
+
+                                </strong>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="order-products">
+
+                            <small>
+                                PRODUCTOS
+                            </small>
+
+                            <p>
+
+                                ${escapeHTML(
+                                    order.productosTexto
+                                )}
+
+                            </p>
+
+                        </div>
+
+
+                        <div class="actions">
+
+
+                            <button
+                                class="view-btn"
+                                type="button"
+                                onclick="
+                                    viewOrder(
+                                        ${Number(order.id)}
+                                    )
+                                "
+                            >
+
+                                Ver detalle
+
+                            </button>
+
+
+                            ${getActionButtons(order)}
+
+
+                        </div>
+
+
+                    </article>
+
+                `;
+
+
+            }
+
+        )
+
+        .join("");
+
+
+}
+
+
+/* ============================================================
+   BOTONES DE ESTADO
+============================================================ */
+
+function getActionButtons(order){
+
+
+    if(
+        order.estado ===
+        "Pendiente"
+    ){
+
+
+        return `
+
+            <button
+                class="next-btn"
+                type="button"
+                onclick="
+                    changeStatus(
+                        ${Number(order.id)},
+                        'Preparando'
+                    )
+                "
+            >
+                Preparar
+            </button>
+
+
+            <button
+                class="cancel-btn"
+                type="button"
+                onclick="
+                    changeStatus(
+                        ${Number(order.id)},
+                        'Cancelado'
+                    )
+                "
+            >
+                Cancelar
+            </button>
+
+        `;
+
+
+    }
+
+
+    if(
+        order.estado ===
+        "Preparando"
+    ){
+
+
+        return `
+
+            <button
+                class="next-btn"
+                type="button"
+                onclick="
+                    changeStatus(
+                        ${Number(order.id)},
+                        'Enviado'
+                    )
+                "
+            >
+                Marcar enviado
+            </button>
+
+
+            <button
+                class="cancel-btn"
+                type="button"
+                onclick="
+                    changeStatus(
+                        ${Number(order.id)},
+                        'Cancelado'
+                    )
+                "
+            >
+                Cancelar
+            </button>
+
+        `;
+
+
+    }
+
+
+    if(
+        order.estado ===
+        "Enviado"
+    ){
+
+
+        return `
+
+            <button
+                class="next-btn"
+                type="button"
+                onclick="
+                    changeStatus(
+                        ${Number(order.id)},
+                        'Completado'
+                    )
+                "
+            >
+                Completar
+            </button>
+
+        `;
+
+
+    }
+
+
+    if(
+        order.estado ===
+        "Cancelado"
+    ){
+
+
+        return `
+
+            <button
+                class="next-btn"
+                type="button"
+                onclick="
+                    changeStatus(
+                        ${Number(order.id)},
+                        'Pendiente'
+                    )
+                "
+            >
+                Reactivar
+            </button>
+
+        `;
+
+
+    }
+
+
+    return "";
+
+
+}
+
+
+/* ============================================================
+   CAMBIAR ESTADO REAL EN SQLITE
+============================================================ */
+
+async function changeStatus(
+    id,
+    newStatus
+){
+
+
+    const order =
+        findOrder(
+            id
+        );
+
+
+    if(!order){
+
+        return;
+
+    }
+
+
+    const message =
+
+        newStatus ===
+        "Cancelado"
+
+        ?
+
+        `¿Deseas cancelar el pedido ${order.numeroPedido}? El inventario correspondiente será devuelto.`
+
+        :
+
+        newStatus ===
+        "Pendiente"
+
+        ?
+
+        `¿Deseas reactivar el pedido ${order.numeroPedido}? Se volverá a reservar el inventario.`
+
+        :
+
+        `¿Cambiar el pedido ${order.numeroPedido} a "${newStatus}"?`;
+
+
+    if(
+        !confirm(
+            message
+        )
+    ){
+
+        return;
+
+    }
+
+
+    try{
+
+
+        const response =
+            await fetch(
+
+                "/api/administrador/pedidos/"
+
+                +
+
+                encodeURIComponent(
+                    order.id
+                )
+
+                +
+
+                "/estado",
+
+                {
+
+                    method:
+                        "PATCH",
+
+                    credentials:
+                        "same-origin",
+
+                    headers:{
+
+                        "Content-Type":
+                            "application/json",
+
+                        "Accept":
+                            "application/json"
+
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            estado:
+                                newStatus
+
+                        })
+
+                }
+
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(
+            !response.ok
+            ||
+            data.ok === false
+        ){
+
+
+            throw new Error(
+
+                data.mensaje
+
+                ||
+
+                "No fue posible actualizar el pedido."
+
+            );
+
+
+        }
+
+
+        closeModal();
+
+
+        await loadOrders();
+
+
+        alert(
+
+            data.mensaje
+
+            ||
+
+            "Estado actualizado correctamente."
+
+        );
+
+
+    }
+    catch(error){
+
+
+        alert(
+
+            error.message
+
+            ||
+
+            "No fue posible actualizar el pedido."
+
+        );
+
+
+    }
+
+
+}
+
+
+/* ============================================================
+   DETALLE
+============================================================ */
+
+function viewOrder(id){
+
+
+    const order =
+        findOrder(
+            id
+        );
+
+
+    if(!order){
+
+        return;
+
+    }
+
+
+    setText(
+
+        "modalTitle",
+
+        order.numeroPedido
+
+    );
+
+
+    const productsHTML =
+        renderProductsDetail(
+            order
+        );
+
+
+    document.getElementById(
+        "modalContent"
+    ).innerHTML = `
+
+
+        <div class="detail-grid">
+
+
+            <div class="detail">
+
+                <small>
+                    CLIENTE
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+                        order.cliente
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    MASCOTA
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+                        order.mascota
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    CORREO
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+                        order.correo
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    TELÉFONO
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+                        order.telefono
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    FECHA
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+
+                        formatDate(
+                            order.fecha
+                        )
+
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    ESTADO
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+                        order.estado
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    MÉTODO DE PAGO
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+                        order.metodoPago
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    TIPO DE ENTREGA
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+                        order.tipoEntrega
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail full">
+
+                <small>
+                    DIRECCIÓN DE ENTREGA
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+                        order.direccion
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail full">
+
+                <small>
+                    PRODUCTOS
+                </small>
+
+                ${productsHTML}
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    SUBTOTAL
+                </small>
+
+                <strong>
+
+                    ${formatMoney(
+                        order.subtotal
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    ENVÍO
+                </small>
+
+                <strong>
+
+                    ${formatMoney(
+                        order.envio
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail full">
+
+                <small>
+                    TOTAL
+                </small>
+
+                <strong
+                    style="
+                        font-size:17px;
+                        color:#00303c;
+                    "
+                >
+
+                    ${formatMoney(
+                        order.total
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail full">
+
+                <small>
+                    NOTAS
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+
+                        order.notas
+
+                        ||
+
+                        "Sin notas"
+
+                    )}
+
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="modal-actions">
+
+
+            <button
+                class="secondary"
+                type="button"
+                onclick="closeModal()"
+            >
+                Cerrar
+            </button>
+
+
+            ${getModalActionButton(order)}
+
+
+        </div>
+
+    `;
+
+
+    document
+        .getElementById(
+            "orderModal"
+        )
+        .classList
+        .add(
+            "show"
+        );
+
+
+}
+
+
+/* ============================================================
+   ACCIÓN DEL MODAL
+============================================================ */
+
+function getModalActionButton(order){
+
+
+    if(
+        order.estado ===
+        "Pendiente"
+    ){
+
+
+        return `
+
+            <button
+                class="primary"
+                type="button"
+                onclick="
+                    changeStatus(
+                        ${Number(order.id)},
+                        'Preparando'
+                    )
+                "
+            >
+                Preparar pedido
+            </button>
+
+        `;
+
+
+    }
+
+
+    if(
+        order.estado ===
+        "Preparando"
+    ){
+
+
+        return `
+
+            <button
+                class="primary"
+                type="button"
+                onclick="
+                    changeStatus(
+                        ${Number(order.id)},
+                        'Enviado'
+                    )
+                "
+            >
+                Marcar enviado
+            </button>
+
+        `;
+
+
+    }
+
+
+    if(
+        order.estado ===
+        "Enviado"
+    ){
+
+
+        return `
+
+            <button
+                class="primary"
+                type="button"
+                onclick="
+                    changeStatus(
+                        ${Number(order.id)},
+                        'Completado'
+                    )
+                "
+            >
+                Completar pedido
+            </button>
+
+        `;
+
+
+    }
+
+
+    if(
+        order.estado ===
+        "Cancelado"
+    ){
+
+
+        return `
+
+            <button
+                class="primary"
+                type="button"
+                onclick="
+                    changeStatus(
+                        ${Number(order.id)},
+                        'Pendiente'
+                    )
+                "
+            >
+                Reactivar pedido
+            </button>
+
+        `;
+
+
+    }
+
+
+    return "";
+
+
+}
+
+
+/* ============================================================
+   DETALLE DE PRODUCTOS
+============================================================ */
+
+function renderProductsDetail(order){
+
+
+    const items =
+        order.productosDetalle;
+
+
+    if(
+        !Array.isArray(
+            items
+        )
+        ||
+        items.length ===
+        0
+    ){
+
+
+        return `
+
+            <strong>
+
+                ${escapeHTML(
+                    order.productosTexto
+                )}
+
+            </strong>
+
+        `;
+
+
+    }
+
+
+    return items
+
+        .map(
+
+            function(item){
+
+
+                return `
+
+                    <div class="product-detail">
+
+
+                        <strong>
+
+                            ${escapeHTML(
+                                item.nombre
+                            )}
+
+                        </strong>
+
+
+                        <div
+                            style="
+                                margin-top:4px;
+                                font-size:9px;
+                                color:#718084;
+                            "
+                        >
+
+                            Cantidad:
+
+                            ${item.cantidad}
+
+
+                            ·
+
+
+                            Precio unitario:
+
+                            ${formatMoney(
+                                item.precio
+                            )}
+
+
+                            ·
+
+
+                            Subtotal:
+
+                            ${formatMoney(
+                                item.subtotal
+                            )}
+
+
+                            ${
+                                item.proveedor
+
+                                ?
+
+                                " · Proveedor: "
+
+                                +
+
+                                escapeHTML(
+                                    item.proveedor
+                                )
+
+                                :
+
+                                ""
+                            }
+
+                        </div>
+
+
+                    </div>
+
+                `;
+
+
+            }
+
+        )
+
+        .join("");
+
+
+}
+
+
+/* ============================================================
+   BUSCAR PEDIDO
+============================================================ */
+
+function findOrder(id){
+
+
+    return orders.find(
+
+        function(order){
+
+
+            return (
+
+                Number(
+                    order.id
+                )
+
+                ===
+
+                Number(
+                    id
+                )
+
+            );
+
+
+        }
+
+    );
+
+
+}
+
+
+/* ============================================================
+   ESTADOS
+============================================================ */
+
+function normalizeStatus(value){
+
+
+    const status =
+        String(
+
+            value
+
+            ||
+
+            "Pendiente"
+
+        )
+        .trim()
+        .toLowerCase();
+
+
+    if(
+        status ===
+        "preparando"
+    ){
+
+
+        return "Preparando";
+
+
+    }
+
+
+    if(
+        status ===
+        "enviado"
+    ){
+
+
+        return "Enviado";
+
+
+    }
+
+
+    if(
+        status ===
+        "completado"
+
+        ||
+
+        status ===
+        "entregado"
+    ){
+
+
+        return "Completado";
+
+
+    }
+
+
+    if(
+        status ===
+        "cancelado"
+    ){
+
+
+        return "Cancelado";
+
+
+    }
+
+
+    return "Pendiente";
+
+
+}
+
+
+function getStatusClass(status){
+
+
+    if(
+        status ===
+        "Preparando"
+    ){
+
+
+        return "preparing";
+
+
+    }
+
+
+    if(
+        status ===
+        "Enviado"
+    ){
+
+
+        return "shipped";
+
+
+    }
+
+
+    if(
+        status ===
+        "Completado"
+    ){
+
+
+        return "completed";
+
+
+    }
+
+
+    if(
+        status ===
+        "Cancelado"
+    ){
+
+
+        return "cancelled";
+
+
+    }
+
+
+    return "pending";
+
+
+}
+
+
+/* ============================================================
+   FECHAS
+============================================================ */
+
+function getTimestamp(value){
+
+
+    if(!value){
+
+        return 0;
+
+    }
+
+
+    const timestamp =
+        new Date(
+            value
+        )
+        .getTime();
+
+
+    return Number.isNaN(
+        timestamp
+    )
+
+    ?
+
+    0
+
+    :
+
+    timestamp;
+
+
+}
+
+
+function formatDate(value){
+
+
+    if(!value){
+
+        return "Sin fecha";
+
+    }
+
+
+    const date =
+        new Date(
+            value
+        );
+
+
+    if(
+        !Number.isNaN(
+            date.getTime()
+        )
+    ){
+
+
+        return date.toLocaleString(
+
+            "es-MX",
+
+            {
+
+                dateStyle:
+                    "medium",
+
+                timeStyle:
+                    "short"
+
+            }
+
+        );
+
+
+    }
+
+
+    return String(
+        value
+    );
+
+
+}
+
+
+/* ============================================================
+   DINERO
+============================================================ */
+
+function formatMoney(value){
+
+
+    return new Intl.NumberFormat(
+
+        "es-MX",
+
+        {
+
+            style:
+                "currency",
+
+            currency:
+                "MXN"
+
+        }
+
+    )
+    .format(
+
+        Number(
+
+            value
+
+            ||
+
+            0
+
+        )
+
+    );
+
+
+}
+
+
+/* ============================================================
+   MODAL
+============================================================ */
+
+function closeModal(){
+
+
+    const modal =
+        document.getElementById(
+            "orderModal"
+        );
+
+
+    if(modal){
+
+
+        modal
+            .classList
+            .remove(
+                "show"
+            );
+
+
+    }
+
+
+}
+
+
+function closeModalBackground(event){
+
+
+    if(
+        event.target.id ===
+        "orderModal"
+    ){
+
+
+        closeModal();
+
+
+    }
+
+
+}
+
+
+/* ============================================================
+   UTILIDADES
+============================================================ */
+
+function setText(
+    id,
+    value
+){
+
+
+    const element =
+        document.getElementById(
+            id
+        );
+
+
+    if(element){
+
+
+        element.textContent =
+            value;
+
+
+    }
+
+
+}
+
+
+function escapeHTML(value){
+
+
+    return String(
+
+        value
+
+        ??
+
+        ""
+
+    )
+
+    .replaceAll(
+        "&",
+        "&amp;"
+    )
+
+    .replaceAll(
+        "<",
+        "&lt;"
+    )
+
+    .replaceAll(
+        ">",
+        "&gt;"
+    )
+
+    .replaceAll(
+        '"',
+        "&quot;"
+    )
+
+    .replaceAll(
+        "'",
+        "&#039;"
+    );
+
+
+}
+
+
+/* ============================================================
+   ACTUALIZAR AL REGRESAR
+============================================================ */
+
+window.addEventListener(
+
+    "focus",
+
+    async function(){
+
+
+        await loadOrders();
+
+
+    }
+
+);
+
+
+/* ============================================================
+   LOGOUT REAL
+============================================================ */
+
+async function logout(){
+
+
+    if(
+        !confirm(
+            "¿Deseas cerrar la sesión de administrador?"
+        )
+    ){
+
+
+        return;
+
+
+    }
+
+
+    try{
+
+
+        await fetch(
+
+            "/api/logout",
+
+            {
+
+                method:
+                    "POST",
+
+                credentials:
+                    "same-origin"
+
+            }
+
+        );
+
+
+    }
+    catch(error){
+
+
+        console.error(
+
+            "ERROR CERRANDO SESIÓN:",
+
+            error
+
+        );
+
+
+    }
+
+
+    localStorage.removeItem(
+        "huella_sesion"
+    );
+
+
+    localStorage.removeItem(
+        "huella_usuario_actual"
+    );
+
+
+    localStorage.removeItem(
+        "huellaSession"
+    );
+
+
+    window.location.href =
+        "../../index.html";
+
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

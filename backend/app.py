@@ -63,7 +63,25 @@ from models import (
     Pedido,
     DetallePedido,
     PerfilProveedor,
-    VerificacionVeterinario
+    VerificacionVeterinario,
+    Passkey,
+)
+
+
+from webauthn import (
+    generate_registration_options,
+    verify_registration_response,
+    generate_authentication_options,
+    verify_authentication_response,
+    options_to_json,
+)
+from webauthn.helpers import bytes_to_base64url, base64url_to_bytes
+from webauthn.helpers.structs import (
+    AuthenticatorSelectionCriteria,
+    AuthenticatorAttachment,
+    ResidentKeyRequirement,
+    UserVerificationRequirement,
+    PublicKeyCredentialDescriptor,
 )
 
 
@@ -319,6 +337,23 @@ app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024
 
 db.init_app(app)
+
+# ============================================================
+# MODULOS DE FACTURACION Y REDES SOCIALES
+# ============================================================
+
+from modulos.facturacion import facturacion_bp
+from modulos.redes_sociales import redes_bp
+
+app.register_blueprint(facturacion_bp)
+app.register_blueprint(redes_bp)
+
+# ============================================================
+# CREAR TABLAS NUEVAS SIN ELIMINAR DATOS EXISTENTES
+# ============================================================
+
+with app.app_context():
+    db.create_all()
 
 # ============================================================
 # NORMALIZAR TELÃ‰FONO MÃ‰XICO
@@ -2202,6 +2237,22 @@ def consultar_sesion():
 
     })
 
+# ============================================================
+# CERRAR SESIÓN
+# ============================================================
+
+@app.route(
+    "/api/logout",
+    methods=["POST"]
+)
+def cerrar_sesion():
+
+    session.clear()
+
+    return jsonify({
+        "ok": True,
+        "mensaje": "Sesión cerrada correctamente"
+    }), 200
 
     # ========================================================
     # CREAR SESIÃ“N
@@ -20195,6 +20246,409 @@ def crear_video_ia():
         }), 500
     
 # ============================================================
+
+
+# ============================================================
+# AUTENTICACIÓN Y ADMINISTRACIÓN DE PASSKEYS
+# ============================================================
+
+def _passkey_configuracion():
+    rp_id = os.environ.get("WEBAUTHN_RP_ID", "").strip()
+    origin = os.environ.get("WEBAUTHN_ORIGIN", "").strip().rstrip("/")
+    if not rp_id or not origin:
+        raise RuntimeError("Falta configurar la configuración WebAuthn.")
+    return rp_id, origin
+
+
+def _passkey_origen_valido():
+    try:
+        _, esperado = _passkey_configuracion()
+    except RuntimeError:
+        return False
+    origen = request.headers.get("Origin", "").strip().rstrip("/")
+    return bool(origen) and secrets.compare_digest(origen, esperado)
+
+
+def _passkey_usuario_actual():
+    usuario_id = session.get("usuario_id")
+    if not usuario_id:
+        return None
+    usuario = db.session.get(Usuario, usuario_id)
+    if not usuario or not usuario.activo:
+        return None
+    return usuario
+
+
+@app.route("/seguridad-acceso")
+def pagina_seguridad_acceso():
+    usuario = _passkey_usuario_actual()
+
+    if not usuario:
+        return redirect("/login")
+
+    return send_from_directory(
+        str(BACKEND_DIR),
+        "seguridad-acceso.html"
+    )
+
+
+@app.route("/api/passkeys/registro/opciones", methods=["POST"])
+def passkey_registro_opciones():
+    if not _passkey_origen_valido():
+        return jsonify({"ok": False, "mensaje": "Origen no autorizado."}), 403
+
+    usuario = _passkey_usuario_actual()
+    if not usuario:
+        return jsonify({"ok": False, "mensaje": "Inicia sesión para registrar una Passkey."}), 401
+
+    try:
+        rp_id, _ = _passkey_configuracion()
+        existentes = Passkey.query.filter_by(
+            usuario_id=usuario.id, activo=True
+        ).all()
+
+        excluir = [
+            PublicKeyCredentialDescriptor(
+                id=base64url_to_bytes(item.credential_id)
+            )
+            for item in existentes
+        ]
+
+        opciones = generate_registration_options(
+            rp_id=rp_id,
+            rp_name="Huella Digital",
+            user_id=str(usuario.id).encode("utf-8"),
+            user_name=usuario.correo,
+            user_display_name=usuario.nombre or usuario.correo,
+            authenticator_selection=AuthenticatorSelectionCriteria(
+                authenticator_attachment=AuthenticatorAttachment.PLATFORM,
+                resident_key=ResidentKeyRequirement.PREFERRED,
+                user_verification=UserVerificationRequirement.REQUIRED,
+            ),
+            exclude_credentials=excluir,
+            timeout=60000,
+        )
+
+        session["passkey_reg_challenge"] = bytes_to_base64url(opciones.challenge)
+        session["passkey_reg_created"] = datetime.utcnow().timestamp()
+
+        return jsonify({
+            "ok": True,
+            "opciones": json.loads(options_to_json(opciones))
+        })
+
+    except Exception as error:
+        print("ERROR PASSKEY REGISTRO OPCIONES:", error)
+        return jsonify({
+            "ok": False,
+            "mensaje": "No se pudieron preparar las opciones de registro."
+        }), 500
+
+
+@app.route("/api/passkeys/registro/verificar", methods=["POST"])
+def passkey_registro_verificar():
+    if not _passkey_origen_valido():
+        return jsonify({"ok": False, "mensaje": "Origen no autorizado."}), 403
+
+    usuario = _passkey_usuario_actual()
+    if not usuario:
+        return jsonify({"ok": False, "mensaje": "Inicia sesión para registrar una Passkey."}), 401
+
+    challenge = session.pop("passkey_reg_challenge", None)
+    creado = session.pop("passkey_reg_created", None)
+
+    if not challenge or not creado:
+        return jsonify({"ok": False, "mensaje": "No existe un registro pendiente."}), 400
+
+    if datetime.utcnow().timestamp() - float(creado) > 300:
+        return jsonify({"ok": False, "mensaje": "El registro expiró. Inténtalo nuevamente."}), 400
+
+    datos = request.get_json(silent=True) or {}
+    credencial = datos.get("credencial")
+
+    if not isinstance(credencial, dict):
+        return jsonify({"ok": False, "mensaje": "La respuesta de la Passkey no es válida."}), 400
+
+    try:
+        rp_id, expected_origin = _passkey_configuracion()
+
+        verificada = verify_registration_response(
+            credential=credencial,
+            expected_challenge=base64url_to_bytes(challenge),
+            expected_rp_id=rp_id,
+            expected_origin=expected_origin,
+            require_user_verification=True,
+        )
+
+        credential_id = bytes_to_base64url(verificada.credential_id)
+
+        if Passkey.query.filter_by(credential_id=credential_id).first():
+            return jsonify({
+                "ok": False,
+                "mensaje": "Esta Passkey ya está registrada."
+            }), 409
+
+        nombre = str(
+            datos.get("nombre_dispositivo") or "Mi dispositivo"
+        ).strip()[:120] or "Mi dispositivo"
+
+        passkey = Passkey(
+            usuario_id=usuario.id,
+            credential_id=credential_id,
+            public_key=bytes_to_base64url(verificada.credential_public_key),
+            sign_count=verificada.sign_count,
+            nombre_dispositivo=nombre,
+            activo=True,
+        )
+
+        db.session.add(passkey)
+        db.session.commit()
+
+        return jsonify({
+            "ok": True,
+            "mensaje": "Passkey registrada correctamente.",
+            "passkey": passkey.to_dict()
+        }), 201
+
+    except Exception as error:
+        db.session.rollback()
+        print("ERROR PASSKEY REGISTRO VERIFICACIÓN:", error)
+        return jsonify({
+            "ok": False,
+            "mensaje": "No se pudo verificar el registro de la Passkey."
+        }), 400
+
+
+
+
+# ============================================================
+# INICIO DE SESIÓN CON PASSKEY
+# ============================================================
+
+@app.route("/api/passkeys/login/opciones", methods=["POST"])
+def passkey_login_opciones():
+    if not _passkey_origen_valido():
+        return jsonify({"ok": False, "mensaje": "Origen no autorizado."}), 403
+
+    datos = request.get_json(silent=True) or {}
+    correo = str(datos.get("correo") or "").strip().lower()
+
+    if not correo:
+        return jsonify({
+            "ok": False,
+            "mensaje": "No se pudo iniciar con Passkey. Verifica el correo o utiliza tu contraseña."
+        }), 400
+
+    usuario = Usuario.query.filter_by(correo=correo).first()
+
+    if not usuario or not usuario.activo:
+        return jsonify({
+            "ok": False,
+            "mensaje": "No se pudo iniciar con Passkey. Verifica el correo o utiliza tu contraseña."
+        }), 400
+
+    passkeys = Passkey.query.filter_by(
+        usuario_id=usuario.id,
+        activo=True
+    ).all()
+
+    if not passkeys:
+        return jsonify({
+            "ok": False,
+            "mensaje": "No se pudo iniciar con Passkey. Verifica el correo o utiliza tu contraseña."
+        }), 400
+
+    try:
+        rp_id, _ = _passkey_configuracion()
+
+        permitidas = [
+            PublicKeyCredentialDescriptor(
+                id=base64url_to_bytes(item.credential_id)
+            )
+            for item in passkeys
+        ]
+
+        opciones = generate_authentication_options(
+            rp_id=rp_id,
+            allow_credentials=permitidas,
+            user_verification=UserVerificationRequirement.REQUIRED,
+            timeout=60000,
+        )
+
+        session["passkey_login_challenge"] = bytes_to_base64url(opciones.challenge)
+        session["passkey_login_usuario_id"] = usuario.id
+        session["passkey_login_created"] = datetime.utcnow().timestamp()
+
+        return jsonify({
+            "ok": True,
+            "opciones": json.loads(options_to_json(opciones))
+        })
+
+    except Exception as error:
+        print("ERROR PASSKEY LOGIN OPCIONES:", error)
+        return jsonify({
+            "ok": False,
+            "mensaje": "No se pudo preparar el inicio de sesión con Passkey."
+        }), 500
+
+
+@app.route("/api/passkeys/login/verificar", methods=["POST"])
+def passkey_login_verificar():
+    if not _passkey_origen_valido():
+        return jsonify({"ok": False, "mensaje": "Origen no autorizado."}), 403
+
+    challenge = session.pop("passkey_login_challenge", None)
+    usuario_id = session.pop("passkey_login_usuario_id", None)
+    creado = session.pop("passkey_login_created", None)
+
+    if not challenge or not usuario_id or not creado:
+        return jsonify({
+            "ok": False,
+            "mensaje": "No existe un inicio de sesión Passkey pendiente."
+        }), 400
+
+    try:
+        if datetime.utcnow().timestamp() - float(creado) > 300:
+            return jsonify({
+                "ok": False,
+                "mensaje": "La solicitud expiró. Inténtalo nuevamente."
+            }), 400
+
+        datos = request.get_json(silent=True) or {}
+        credencial = datos.get("credencial")
+
+        if not isinstance(credencial, dict):
+            return jsonify({
+                "ok": False,
+                "mensaje": "La respuesta de autenticación no es válida."
+            }), 400
+
+        usuario = db.session.get(Usuario, usuario_id)
+
+        if not usuario or not usuario.activo:
+            return jsonify({
+                "ok": False,
+                "mensaje": "No se pudo completar el inicio de sesión."
+            }), 401
+
+        identificador = credencial.get("rawId") or credencial.get("id")
+
+        if not identificador:
+            return jsonify({
+                "ok": False,
+                "mensaje": "La credencial no contiene un identificador válido."
+            }), 400
+
+        passkey = Passkey.query.filter_by(
+            usuario_id=usuario.id,
+            credential_id=identificador,
+            activo=True
+        ).first()
+
+        if not passkey:
+            return jsonify({
+                "ok": False,
+                "mensaje": "No se pudo completar el inicio de sesión."
+            }), 401
+
+        rp_id, expected_origin = _passkey_configuracion()
+
+        verificada = verify_authentication_response(
+            credential=credencial,
+            expected_challenge=base64url_to_bytes(challenge),
+            expected_rp_id=rp_id,
+            expected_origin=expected_origin,
+            credential_public_key=base64url_to_bytes(passkey.public_key),
+            credential_current_sign_count=passkey.sign_count,
+            require_user_verification=True,
+        )
+
+        if bytes_to_base64url(verificada.credential_id) != passkey.credential_id:
+            return jsonify({
+                "ok": False,
+                "mensaje": "La credencial no corresponde a esta cuenta."
+            }), 401
+
+        passkey.sign_count = verificada.new_sign_count
+        passkey.ultimo_uso = datetime.utcnow()
+
+        db.session.commit()
+
+        session.clear()
+        session["usuario_id"] = usuario.id
+        session["nombre"] = usuario.nombre
+        session["correo"] = usuario.correo
+        session["rol"] = usuario.rol
+
+        return jsonify({
+            "ok": True,
+            "mensaje": "Inicio de sesión con Passkey correcto.",
+            "usuario": usuario.to_dict(),
+            "rol": usuario.rol
+        }), 200
+
+    except Exception as error:
+        db.session.rollback()
+        print("ERROR PASSKEY LOGIN VERIFICACIÓN:", error)
+        return jsonify({
+            "ok": False,
+            "mensaje": "No se pudo verificar la autenticación con Passkey."
+        }), 400
+
+@app.route("/api/passkeys", methods=["GET"])
+def passkey_listar():
+    usuario = _passkey_usuario_actual()
+
+    if not usuario:
+        return jsonify({
+            "ok": False,
+            "mensaje": "Inicia sesión para consultar tus Passkeys."
+        }), 401
+
+    passkeys = Passkey.query.filter_by(
+        usuario_id=usuario.id,
+        activo=True
+    ).order_by(Passkey.creado_en.desc()).all()
+
+    return jsonify({
+        "ok": True,
+        "passkeys": [item.to_dict() for item in passkeys]
+    })
+
+
+@app.route("/api/passkeys/<int:passkey_id>", methods=["DELETE"])
+def passkey_desactivar(passkey_id):
+    if not _passkey_origen_valido():
+        return jsonify({"ok": False, "mensaje": "Origen no autorizado."}), 403
+
+    usuario = _passkey_usuario_actual()
+
+    if not usuario:
+        return jsonify({
+            "ok": False,
+            "mensaje": "Inicia sesión para administrar tus Passkeys."
+        }), 401
+
+    passkey = Passkey.query.filter_by(
+        id=passkey_id,
+        usuario_id=usuario.id,
+        activo=True
+    ).first()
+
+    if not passkey:
+        return jsonify({
+            "ok": False,
+            "mensaje": "No se encontró esa Passkey en tu cuenta."
+        }), 404
+
+    passkey.activo = False
+    db.session.commit()
+
+    return jsonify({
+        "ok": True,
+        "mensaje": "Passkey desactivada correctamente."
+    })
+
 # ============================================================
 # SERVIR FOTOGRAFIAS DE MASCOTAS
 # ============================================================

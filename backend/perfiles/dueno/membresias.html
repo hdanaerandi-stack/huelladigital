@@ -1,0 +1,3950 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Huella | Membresías
+    </title>
+
+
+    <!-- ICONOS -->
+    <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    >
+
+
+    <!-- FUENTES -->
+    <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    >
+
+
+    <!-- TEMAS -->
+    <link
+        rel="stylesheet"
+        href="../../assets/huella-ui.css?v=30"
+    >
+
+    <script
+        src="../../assets/huella-ui.js?v=30"
+    ></script>
+
+    <link
+        rel="stylesheet"
+        href="../../assets/dueno-modulos-tema.css?v=30"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../../assets/dueno-theme-force.css?v=30"
+    >
+
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+
+body{
+
+    font-family:
+        "Plus Jakarta Sans",
+        sans-serif;
+
+    background:#f4f8fa;
+
+    color:#172126;
+
+}
+
+
+button,
+select{
+
+    font:inherit;
+
+}
+
+
+button{
+
+    cursor:pointer;
+
+}
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.sidebar{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    z-index:50;
+
+    width:270px;
+    height:100vh;
+
+    padding:25px 18px;
+
+    overflow-y:auto;
+
+    background:#eef3f5;
+
+    border-right:
+        1px solid #dfe7e9;
+
+}
+
+
+.brand{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:25px;
+
+}
+
+
+.brand-logo{
+
+    width:48px;
+    height:48px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:#00303c;
+
+    color:#ffd89a;
+
+}
+
+
+.brand h2{
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    color:#00303c;
+
+    font-size:26px;
+
+}
+
+
+.brand small{
+
+    display:block;
+
+    color:#946500;
+
+    font-size:10px;
+
+    font-weight:800;
+
+}
+
+
+.role{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    margin-bottom:27px;
+
+    padding:8px 13px;
+
+    border-radius:999px;
+
+    background:#073d49;
+
+    color:white;
+
+    font-size:12px;
+
+    font-weight:800;
+
+}
+
+
+.dot{
+
+    width:7px;
+    height:7px;
+
+    border-radius:50%;
+
+    background:#ffd27d;
+
+}
+
+
+.menu-title{
+
+    margin-bottom:10px;
+
+    color:#687377;
+
+    font-size:11px;
+
+    font-weight:800;
+
+}
+
+
+.menu{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:6px;
+
+}
+
+
+.menu a,
+.huella-settings-trigger{
+
+    width:100%;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:12px;
+
+    border:0;
+
+    border-radius:10px;
+
+    background:transparent;
+
+    color:#59666a;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+}
+
+
+.menu a:hover,
+.menu a.active,
+.huella-settings-trigger:hover{
+
+    background:white;
+
+    color:#00303c;
+
+}
+
+
+.menu a span{
+
+    font-size:22px;
+
+}
+
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.main{
+
+    margin-left:270px;
+
+    min-height:100vh;
+
+}
+
+
+/* =====================================================
+   TOPBAR
+===================================================== */
+
+.topbar{
+
+    min-height:82px;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:30;
+
+    padding:15px 28px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .97
+        );
+
+    border-bottom:
+        1px solid #e6ecee;
+
+}
+
+
+.back{
+
+    border:0;
+
+    padding:11px 15px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    border-radius:10px;
+
+    background:#edf3f4;
+
+    color:#00303c;
+
+    font-weight:800;
+
+}
+
+
+/* =====================================================
+   CONTENIDO
+===================================================== */
+
+.content{
+
+    max-width:1550px;
+
+    margin:auto;
+
+    padding:32px;
+
+}
+
+
+.eyebrow{
+
+    display:inline-block;
+
+    padding:7px 13px;
+
+    border-radius:999px;
+
+    background:#073d49;
+
+    color:white;
+
+    font-size:11px;
+
+    font-weight:800;
+
+}
+
+
+.title{
+
+    margin-top:10px;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    color:#00303c;
+
+    font-size:
+        clamp(
+            38px,
+            5vw,
+            52px
+        );
+
+}
+
+
+.subtitle{
+
+    margin-top:9px;
+
+    color:#687377;
+
+    line-height:1.7;
+
+}
+
+
+/* =====================================================
+   PLAN ACTUAL
+===================================================== */
+
+.current{
+
+    margin-top:24px;
+
+    padding:22px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:20px;
+
+    border-radius:20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #00303c,
+            #075263
+        );
+
+    color:white;
+
+}
+
+
+.current small{
+
+    color:#ffd27d;
+
+    font-size:10px;
+
+    font-weight:800;
+
+}
+
+
+.current strong{
+
+    display:block;
+
+    margin-top:5px;
+
+    font-size:22px;
+
+}
+
+
+.current-info{
+
+    color:#d9e4e6;
+
+    font-size:12px;
+
+    line-height:1.6;
+
+    text-align:right;
+
+}
+
+
+/* =====================================================
+   BENEFICIOS ACTUALES
+===================================================== */
+
+.active-benefits{
+
+    display:none;
+
+    margin-top:15px;
+
+    padding:20px;
+
+    border:
+        1px solid #dce7e9;
+
+    border-radius:17px;
+
+    background:white;
+
+}
+
+
+.active-benefits.show{
+
+    display:block;
+
+}
+
+
+.active-benefits h3{
+
+    color:#00303c;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size:21px;
+
+}
+
+
+.active-benefits-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(
+                220px,
+                1fr
+            )
+        );
+
+    gap:9px;
+
+    margin-top:14px;
+
+}
+
+
+.active-benefit{
+
+    padding:10px 12px;
+
+    border-radius:10px;
+
+    background:#eef7f3;
+
+    color:#286148;
+
+    font-size:11px;
+
+    font-weight:700;
+
+}
+
+
+/* =====================================================
+   PLANES
+===================================================== */
+
+.plans{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            5,
+            minmax(
+                225px,
+                1fr
+            )
+        );
+
+    gap:14px;
+
+    margin-top:22px;
+
+    padding-bottom:8px;
+
+    overflow-x:auto;
+
+}
+
+
+.plan{
+
+    min-width:225px;
+
+    min-height:520px;
+
+    position:relative;
+
+    padding:21px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    border:
+        1px solid #e3eaec;
+
+    border-radius:20px;
+
+    background:white;
+
+}
+
+
+.plan.recommended{
+
+    border:
+        2px solid #0a6877;
+
+    box-shadow:
+        0 16px 40px
+        rgba(
+            0,
+            63,
+            77,
+            .12
+        );
+
+}
+
+
+.plan.active-plan{
+
+    border:
+        2px solid #19865b;
+
+}
+
+
+.recommended-tag{
+
+    position:absolute;
+
+    right:14px;
+
+    top:14px;
+
+    padding:6px 9px;
+
+    border-radius:20px;
+
+    background:#e4f7ef;
+
+    color:#176342;
+
+    font-size:9px;
+
+    font-weight:900;
+
+}
+
+
+.active-tag{
+
+    position:absolute;
+
+    right:14px;
+
+    top:45px;
+
+    padding:6px 9px;
+
+    border-radius:20px;
+
+    background:#00303c;
+
+    color:white;
+
+    font-size:9px;
+
+    font-weight:900;
+
+}
+
+
+.plan-icon{
+
+    width:48px;
+
+    height:48px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:14px;
+
+    background:#edf6f7;
+
+    color:#07515e;
+
+}
+
+
+.plan h2{
+
+    margin-top:15px;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    color:#00303c;
+
+    font-size:24px;
+
+}
+
+
+.price{
+
+    margin-top:10px;
+
+    color:#00303c;
+
+    font-size:29px;
+
+    font-weight:900;
+
+}
+
+
+.price small{
+
+    color:#7a858a;
+
+    font-size:11px;
+
+}
+
+
+.duration{
+
+    margin-top:5px;
+
+    color:#96680c;
+
+    font-size:11px;
+
+    font-weight:800;
+
+}
+
+
+.plan ul{
+
+    flex:1;
+
+    display:grid;
+
+    gap:9px;
+
+    margin:18px 0;
+
+    list-style:none;
+
+}
+
+
+.plan li{
+
+    position:relative;
+
+    padding-left:20px;
+
+    color:#58666b;
+
+    font-size:12px;
+
+    line-height:1.4;
+
+}
+
+
+.plan li::before{
+
+    content:"✓";
+
+    position:absolute;
+
+    left:0;
+
+    color:#19865b;
+
+    font-weight:900;
+
+}
+
+
+.choose{
+
+    border:0;
+
+    padding:12px;
+
+    border-radius:11px;
+
+    background:#073d49;
+
+    color:white;
+
+    font-weight:800;
+
+}
+
+
+.plan.recommended .choose{
+
+    background:#a67517;
+
+}
+
+
+.choose:disabled{
+
+    background:#8ea0a5;
+
+    cursor:not-allowed;
+
+}
+
+
+/* =====================================================
+   PAGOS
+===================================================== */
+
+.payments{
+
+    margin-top:22px;
+
+    padding:20px;
+
+    border:
+        1px solid #e3eaec;
+
+    border-radius:18px;
+
+    background:white;
+
+}
+
+
+.payments h3{
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    color:#00303c;
+
+    font-size:22px;
+
+}
+
+
+.payment-row{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:9px;
+
+    margin-top:13px;
+
+}
+
+
+.payment-chip{
+
+    padding:9px 12px;
+
+    border-radius:10px;
+
+    background:#f1f5f6;
+
+    color:#4f5e63;
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+
+
+.payment-notice{
+
+    margin-top:13px;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    background:#fff7e5;
+
+    color:#7d5b13;
+
+    font-size:11px;
+
+    line-height:1.6;
+
+}
+
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:99999;
+
+    padding:20px;
+
+    display:none;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:
+        rgba(
+            0,
+            28,
+            38,
+            .65
+        );
+
+    backdrop-filter:
+        blur(5px);
+
+}
+
+
+.modal.active{
+
+    display:flex;
+
+}
+
+
+.modal-box{
+
+    width:
+        min(
+            650px,
+            100%
+        );
+
+    max-height:90vh;
+
+    overflow-y:auto;
+
+    padding:26px;
+
+    border-radius:22px;
+
+    background:white;
+
+}
+
+
+.modal-box h2{
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    color:#00303c;
+
+    font-size:29px;
+
+}
+
+
+.modal-info{
+
+    margin-top:7px;
+
+    color:#748084;
+
+    font-size:13px;
+
+}
+
+
+.summary-box{
+
+    margin-top:17px;
+
+    padding:15px;
+
+    border-radius:13px;
+
+    background:#f6f9fa;
+
+}
+
+
+.summary-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:15px;
+
+    padding:7px 0;
+
+    font-size:12px;
+
+}
+
+
+.summary-row span{
+
+    color:#748084;
+
+}
+
+
+.summary-row strong{
+
+    color:#00303c;
+
+    text-align:right;
+
+}
+
+
+.modal-features{
+
+    margin-top:16px;
+
+}
+
+
+.modal-features h4{
+
+    color:#00303c;
+
+}
+
+
+.modal-features ul{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            2,
+            1fr
+        );
+
+    gap:8px;
+
+    margin-top:10px;
+
+    list-style:none;
+
+}
+
+
+.modal-features li{
+
+    padding:8px 10px;
+
+    border-radius:9px;
+
+    background:#eef7f3;
+
+    color:#286148;
+
+    font-size:11px;
+
+}
+
+
+.field{
+
+    margin-top:18px;
+
+}
+
+
+.field label{
+
+    display:block;
+
+    margin-bottom:7px;
+
+    color:#687377;
+
+    font-size:10px;
+
+    font-weight:800;
+
+}
+
+
+.field select{
+
+    width:100%;
+
+    padding:12px;
+
+    border:
+        1px solid #dfe7e9;
+
+    border-radius:10px;
+
+    background:white;
+
+}
+
+
+.payment-detail{
+
+    margin-top:12px;
+
+    padding:13px;
+
+    border-radius:11px;
+
+    background:#edf6f7;
+
+    color:#4e666d;
+
+    font-size:11px;
+
+    line-height:1.6;
+
+}
+
+
+.payment-loading{
+
+    display:none;
+
+    margin-top:14px;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    background:#eaf5ef;
+
+    color:#286148;
+
+    font-size:11px;
+
+    font-weight:700;
+
+}
+
+
+.payment-loading.show{
+
+    display:block;
+
+}
+
+
+.modal-actions{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    gap:9px;
+
+    margin-top:20px;
+
+}
+
+
+.btn{
+
+    border:0;
+
+    padding:11px 15px;
+
+    border-radius:10px;
+
+    font-weight:800;
+
+}
+
+
+.btn.gray{
+
+    background:#edf3f5;
+
+    color:#00303c;
+
+}
+
+
+.btn.primary{
+
+    background:#073d49;
+
+    color:white;
+
+}
+
+
+/* =====================================================
+   RECIBO
+===================================================== */
+
+.receipt{
+
+    display:none;
+
+    margin-top:20px;
+
+    padding:20px;
+
+    border:
+        1px solid #d6e8df;
+
+    border-radius:17px;
+
+    background:#f3fbf6;
+
+}
+
+
+.receipt.show{
+
+    display:block;
+
+}
+
+
+.receipt h3{
+
+    color:#176342;
+
+}
+
+
+.receipt p{
+
+    margin-top:6px;
+
+    color:#567066;
+
+    font-size:11px;
+
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:900px){
+
+    .sidebar{
+
+        position:relative;
+
+        width:100%;
+
+        height:auto;
+
+    }
+
+
+    .main{
+
+        margin-left:0;
+
+    }
+
+
+    .content{
+
+        padding:20px;
+
+    }
+
+
+    .current{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+
+    .current-info{
+
+        text-align:left;
+
+    }
+
+}
+
+
+@media(max-width:600px){
+
+    .modal-features ul{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside class="sidebar">
+
+
+    <div class="brand">
+
+
+        <div class="brand-logo">
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+        </div>
+
+
+        <div>
+
+            <h2>
+                Huella
+            </h2>
+
+            <small>
+                Digital
+            </small>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="role">
+
+        <span class="dot"></span>
+
+        Dueño / Tutor
+
+    </div>
+
+
+    <div class="menu-title">
+
+        PERFIL DE MASCOTA
+
+    </div>
+
+
+    <nav class="menu">
+
+
+        <a href="../dueno.html">
+
+            <span class="material-symbols-outlined">
+                home
+            </span>
+
+            Inicio
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goProfile(); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+            Perfil
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('expediente.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                clinical_notes
+            </span>
+
+            Expediente
+
+        </a>
+
+        <a
+    href="#"
+    onclick="goPage('consultas.html'); return false;"
+>
+
+    <span class="material-symbols-outlined">
+        medical_information
+    </span>
+
+    <div>
+        Consultas
+    </div>
+
+</a>
+
+
+<a
+    href="#"
+    onclick="goPage('tratamientos.html'); return false;"
+>
+
+    <span class="material-symbols-outlined">
+        medication
+    </span>
+
+    <div>
+        Tratamientos
+    </div>
+
+</a>
+
+
+        <a
+            href="#"
+            onclick="goPage('vacunas.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                vaccines
+            </span>
+
+            Vacunas
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('citas.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                calendar_month
+            </span>
+
+            Citas
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('telemedicina.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                video_call
+            </span>
+
+            Telemedicina
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('estudios.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                radiology
+            </span>
+
+            Estudios
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('gps.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                location_on
+            </span>
+
+            GPS
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('recetas.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                prescriptions
+            </span>
+
+            Recetas
+
+        </a>
+
+
+        <a
+            class="active"
+            href="#"
+        >
+
+            <span class="material-symbols-outlined">
+                workspace_premium
+            </span>
+
+            Membresías
+
+        </a>
+
+
+        <button
+            class="huella-settings-trigger"
+            type="button"
+            onclick="goPage('ajustes.html')"
+        >
+
+            <span class="material-symbols-outlined">
+                settings
+            </span>
+
+            <span>
+                Ajustes
+            </span>
+
+        </button>
+
+
+    </nav>
+
+
+</aside>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="main">
+
+
+    <header class="topbar">
+
+
+        <button
+            class="back"
+            type="button"
+            onclick="goProfile()"
+        >
+
+            <span class="material-symbols-outlined">
+                arrow_back
+            </span>
+
+            Perfil de mascota
+
+        </button>
+
+
+        <strong>
+
+            Planes Huella 🐾
+
+        </strong>
+
+
+    </header>
+
+
+    <section class="content">
+
+
+        <span class="eyebrow">
+
+            MEMBRESÍAS HUELLA
+
+        </span>
+
+
+        <h1 class="title">
+
+            Elige el plan que necesitas
+
+        </h1>
+
+
+        <p class="subtitle">
+
+            Cada plan activa automáticamente las
+            funciones y límites que incluye.
+
+        </p>
+
+
+        <!-- =================================================
+             PLAN ACTUAL
+        ================================================== -->
+
+        <section
+            class="current"
+            id="currentPlan"
+        >
+
+
+            <div>
+
+                <small>
+                    PLAN ACTUAL
+                </small>
+
+                <strong id="currentPlanName">
+
+                    Sin membresía activa
+
+                </strong>
+
+            </div>
+
+
+            <div
+                class="current-info"
+                id="currentExpiry"
+            >
+
+                Elige un plan para comenzar
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             BENEFICIOS ACTIVOS
+        ================================================== -->
+
+        <section
+            class="active-benefits"
+            id="activeBenefits"
+        >
+
+            <h3>
+                Beneficios activos
+            </h3>
+
+
+            <div
+                class="active-benefits-grid"
+                id="activeBenefitsGrid"
+            ></div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             PLANES
+        ================================================== -->
+
+        <section
+            class="plans"
+            id="plans"
+        ></section>
+
+
+        <!-- =================================================
+             PAGOS
+        ================================================== -->
+
+        <section class="payments">
+
+
+            <h3>
+                Métodos de pago
+            </h3>
+
+
+            <div class="payment-row">
+
+                <span class="payment-chip">
+                    💳 Crédito
+                </span>
+
+                <span class="payment-chip">
+                    💳 Débito
+                </span>
+
+                <span class="payment-chip">
+                    PayPal
+                </span>
+
+                <span class="payment-chip">
+                    Google Pay
+                </span>
+
+                <span class="payment-chip">
+                    Apple Pay
+                </span>
+
+            </div>
+
+
+            <div class="payment-notice">
+
+                Modo sandbox del proyecto:
+                el flujo de contratación funciona y genera
+                una referencia de pago, pero no solicita ni
+                almacena números reales de tarjetas.
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             ÚLTIMO RECIBO
+        ================================================== -->
+
+        <section
+            class="receipt"
+            id="receipt"
+        >
+
+
+            <h3>
+                ✓ Contratación realizada
+            </h3>
+
+
+            <p id="receiptText"></p>
+
+
+        </section>
+
+
+    </section>
+
+
+</main>
+
+
+<!-- =========================================================
+     MODAL
+========================================================= -->
+
+<div
+    class="modal"
+    id="modal"
+>
+
+
+    <div class="modal-box">
+
+
+        <h2 id="modalTitle">
+
+            Contratar plan
+
+        </h2>
+
+
+        <p
+            class="modal-info"
+            id="modalInfo"
+        ></p>
+
+
+        <div class="summary-box">
+
+
+            <div class="summary-row">
+
+                <span>
+                    Plan
+                </span>
+
+                <strong id="summaryPlan">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Precio
+                </span>
+
+                <strong id="summaryPrice">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Vigencia
+                </span>
+
+                <strong id="summaryDuration">
+                    -
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="modal-features">
+
+
+            <h4>
+                Incluye:
+            </h4>
+
+
+            <ul id="modalFeatures"></ul>
+
+
+        </div>
+
+
+        <div class="field">
+
+
+            <label for="payment">
+
+                MÉTODO DE PAGO
+
+            </label>
+
+
+            <select
+                id="payment"
+                onchange="updatePaymentInfo()"
+            >
+
+                <option value="credito">
+                    Tarjeta de crédito
+                </option>
+
+                <option value="debito">
+                    Tarjeta de débito
+                </option>
+
+                <option value="paypal">
+                    PayPal
+                </option>
+
+                <option value="google_pay">
+                    Google Pay
+                </option>
+
+                <option value="apple_pay">
+                    Apple Pay
+                </option>
+
+            </select>
+
+
+        </div>
+
+
+        <div
+            class="payment-detail"
+            id="paymentDetail"
+        ></div>
+
+
+        <div
+            class="payment-loading"
+            id="paymentLoading"
+        >
+
+            Procesando pago seguro...
+
+        </div>
+
+
+        <div class="modal-actions">
+
+
+            <button
+                class="btn gray"
+                type="button"
+                onclick="closeModal()"
+            >
+
+                Cancelar
+
+            </button>
+
+
+            <button
+                class="btn primary"
+                id="confirmButton"
+                type="button"
+                onclick="confirmPlan()"
+            >
+
+                Confirmar pago
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+/* ============================================================
+   PLANES
+============================================================ */
+
+const plans = [
+
+    /* ========================================================
+       PLAN BÁSICO
+    ======================================================== */
+
+    {
+        id:
+            "basico",
+
+        name:
+            "Plan Básico",
+
+        price:
+            49,
+
+        days:
+            30,
+
+        duration:
+            "1 mes",
+
+        icon:
+            "pets",
+
+        maxPets:
+            1,
+
+        features:[
+
+            "1 mascota",
+
+            "Expediente básico",
+
+            "Vacunas",
+
+            "Citas",
+
+            "Recordatorios",
+
+            "Consulta de información"
+
+        ],
+
+        permissions:{
+
+            expediente:
+                true,
+
+            vacunas:
+                true,
+
+            citas:
+                true,
+
+            telemedicina:
+                false,
+
+            recordatorios:
+                true,
+
+            documentos:
+                false,
+
+            gps:
+                false,
+
+            geocercas:
+                false,
+
+            historialGps:
+                false,
+
+            reportes:
+                false,
+
+            accesoFamiliar:
+                false,
+
+            veterinario:
+                false,
+
+            soportePrioritario:
+                false
+
+        }
+
+    },
+
+
+    /* ========================================================
+       PLAN ESENCIAL
+    ======================================================== */
+
+    {
+        id:
+            "esencial",
+
+        name:
+            "Plan Esencial",
+
+        price:
+            79,
+
+        days:
+            45,
+
+        duration:
+            "1 mes y medio",
+
+        icon:
+            "favorite",
+
+        maxPets:
+            2,
+
+        features:[
+
+            "Hasta 2 mascotas",
+
+            "Expediente completo",
+
+            "Vacunas y desparasitación",
+
+            "Calendario de citas",
+
+            "Seguimiento de peso",
+
+            "Almacenamiento de documentos"
+
+        ],
+
+        permissions:{
+
+            expediente:
+                true,
+
+            vacunas:
+                true,
+
+            citas:
+                true,
+
+            telemedicina:
+                false,
+
+            recordatorios:
+                true,
+
+            documentos:
+                true,
+
+            gps:
+                false,
+
+            geocercas:
+                false,
+
+            historialGps:
+                false,
+
+            reportes:
+                false,
+
+            accesoFamiliar:
+                false,
+
+            veterinario:
+                false,
+
+            soportePrioritario:
+                false
+
+        }
+
+    },
+
+
+    /* ========================================================
+       HUELLA PLUS
+    ======================================================== */
+
+    {
+        id:
+            "plus",
+
+        name:
+            "Huella Plus",
+
+        price:
+            149,
+
+        days:
+            60,
+
+        duration:
+            "2 meses",
+
+        icon:
+            "location_on",
+
+        recommended:
+            true,
+
+        maxPets:
+            5,
+
+        features:[
+
+            "Hasta 5 mascotas",
+
+            "Todo el Plan Esencial",
+
+            "GPS compatible",
+
+            "Mapa de ubicación",
+
+            "Geocercas",
+
+            "Historial de ubicaciones",
+
+            "Notificaciones personalizadas"
+
+        ],
+
+        permissions:{
+
+            expediente:
+                true,
+
+            vacunas:
+                true,
+
+            citas:
+                true,
+
+            telemedicina:
+                false,
+
+            recordatorios:
+                true,
+
+            documentos:
+                true,
+
+            gps:
+                true,
+
+            geocercas:
+                true,
+
+            historialGps:
+                true,
+
+            reportes:
+                false,
+
+            accesoFamiliar:
+                false,
+
+            veterinario:
+                false,
+
+            soportePrioritario:
+                false
+
+        }
+
+    },
+
+
+    /* ========================================================
+       PLAN PREMIUM
+    ======================================================== */
+
+    {
+        id:
+            "premium",
+
+        name:
+            "Plan Premium",
+
+        price:
+            249,
+
+        days:
+            75,
+
+        duration:
+            "2 meses y medio",
+
+        icon:
+            "shield",
+
+        maxPets:
+            10,
+
+        features:[
+
+            "Hasta 10 mascotas",
+
+            "GPS compatible",
+
+            "Geocercas ilimitadas",
+
+            "Historial de recorridos",
+
+            "Reportes de salud",
+
+            "Telemedicina veterinaria",
+
+            "Vinculación veterinaria",
+
+            "Acceso familiar",
+
+            "Mayor almacenamiento"
+
+        ],
+
+        permissions:{
+
+            expediente:
+                true,
+
+            vacunas:
+                true,
+
+            citas:
+                true,
+
+            telemedicina:
+                true,
+
+            recordatorios:
+                true,
+
+            documentos:
+                true,
+
+            gps:
+                true,
+
+            geocercas:
+                true,
+
+            historialGps:
+                true,
+
+            reportes:
+                true,
+
+            accesoFamiliar:
+                true,
+
+            veterinario:
+                true,
+
+            soportePrioritario:
+                false
+
+        }
+
+    },
+
+
+    /* ========================================================
+       HUELLA PRO
+    ======================================================== */
+
+    {
+        id:
+            "pro",
+
+        name:
+            "Huella Pro",
+
+        price:
+            349,
+
+        days:
+            90,
+
+        duration:
+            "3 meses",
+
+        icon:
+            "workspace_premium",
+
+        maxPets:
+            -1,
+
+        features:[
+
+            "Mascotas ilimitadas",
+
+            "Todas las funciones",
+
+            "GPS y geocercas",
+
+            "Telemedicina veterinaria",
+
+            "Alertas prioritarias",
+
+            "Reportes descargables",
+
+            "Gestión veterinaria completa",
+
+            "Acceso familiar",
+
+            "Soporte prioritario"
+
+        ],
+
+        permissions:{
+
+            expediente:
+                true,
+
+            vacunas:
+                true,
+
+            citas:
+                true,
+
+            telemedicina:
+                true,
+
+            recordatorios:
+                true,
+
+            documentos:
+                true,
+
+            gps:
+                true,
+
+            geocercas:
+                true,
+
+            historialGps:
+                true,
+
+            reportes:
+                true,
+
+            accesoFamiliar:
+                true,
+
+            veterinario:
+                true,
+
+            soportePrioritario:
+                true
+
+        }
+
+    }
+
+];
+
+
+/* ============================================================
+   CONFIGURACIÓN
+============================================================ */
+
+let selectedPlan =
+    null;
+
+
+const MEMBERSHIP_KEY =
+    "huella_membresia";
+
+
+/* ============================================================
+   INICIO
+============================================================ */
+
+/* ============================================================
+   CARGAR MEMBRESÍA REAL DESDE FLASK / SQLITE
+============================================================ */
+
+async function cargarMembresiaServidor(){
+
+    try{
+
+        const response = await fetch(
+
+            "/api/membresia",
+
+            {
+                method: "GET",
+                credentials: "same-origin"
+            }
+
+        );
+
+
+        if(response.status === 401){
+
+            localStorage.removeItem(
+                MEMBERSHIP_KEY
+            );
+
+            localStorage.removeItem(
+                "huella_permisos_membresia"
+            );
+
+            return null;
+
+        }
+
+
+        const data = await response.json();
+
+
+        if(
+            !response.ok
+            ||
+            data.ok === false
+        ){
+
+            throw new Error(
+                data.mensaje
+                ||
+                "No fue posible consultar la membresía."
+            );
+
+        }
+
+
+        if(!data.membresia){
+
+            localStorage.removeItem(
+                MEMBERSHIP_KEY
+            );
+
+            localStorage.removeItem(
+                "huella_permisos_membresia"
+            );
+
+            return null;
+
+        }
+
+
+        const serverMembership =
+            data.membresia;
+
+
+        /* =====================================================
+           BUSCAR DATOS VISUALES DEL PLAN
+        ===================================================== */
+
+        const localPlan =
+            plans.find(
+
+                plan =>
+                    plan.id ===
+                    serverMembership.id
+
+            );
+
+
+        const membership = {
+
+            ...serverMembership,
+
+            duration:
+                localPlan
+                    ? localPlan.duration
+                    : "",
+
+            features:
+                localPlan
+                    ? [...localPlan.features]
+                    : (
+                        serverMembership.features
+                        ||
+                        []
+                    )
+
+        };
+
+
+        /* =====================================================
+           ACTUALIZAR LOCALSTORAGE DESDE SQLITE
+        ===================================================== */
+
+        localStorage.setItem(
+
+            MEMBERSHIP_KEY,
+
+            JSON.stringify(
+                membership
+            )
+
+        );
+
+
+        localStorage.setItem(
+
+            "huella_permisos_membresia",
+
+            JSON.stringify({
+
+                plan:
+                    membership.id,
+
+                expiry:
+                    membership.expiry,
+
+                maxPets:
+                    membership.maxPets,
+
+                permissions:
+                    membership.permissions
+                    ||
+                    {}
+
+            })
+
+        );
+
+
+        return membership;
+
+    }
+    catch(error){
+
+        console.error(
+            "Error cargando membresía:",
+            error
+        );
+
+        return null;
+
+    }
+
+}
+
+
+/* ============================================================
+   INICIO
+============================================================ */
+
+document.addEventListener(
+
+    "DOMContentLoaded",
+
+    async function(){
+
+        await cargarMembresiaServidor();
+
+        renderPlans();
+
+        renderCurrent();
+
+        updatePaymentInfo();
+
+    }
+
+);
+
+
+/* ============================================================
+   MOSTRAR PLANES
+============================================================ */
+
+function renderPlans(){
+
+    const current =
+        getMembership();
+
+
+    const container =
+        document.getElementById(
+            "plans"
+        );
+
+
+    container.innerHTML =
+        plans.map(
+            function(plan){
+
+                const active =
+
+                    current &&
+                    current.status ===
+                    "Activa" &&
+                    current.id ===
+                    plan.id;
+
+
+                return `
+
+                    <article
+                        class="
+                            plan
+                            ${plan.recommended ? "recommended" : ""}
+                            ${active ? "active-plan" : ""}
+                        "
+                    >
+
+
+                        ${
+                            plan.recommended
+
+                            ?
+
+                            `
+                                <span class="recommended-tag">
+                                    RECOMENDADO
+                                </span>
+                            `
+
+                            :
+
+                            ""
+                        }
+
+
+                        ${
+                            active
+
+                            ?
+
+                            `
+                                <span class="active-tag">
+                                    PLAN ACTUAL
+                                </span>
+                            `
+
+                            :
+
+                            ""
+                        }
+
+
+                        <div class="plan-icon">
+
+                            <span class="material-symbols-outlined">
+
+                                ${plan.icon}
+
+                            </span>
+
+                        </div>
+
+
+                        <h2>
+
+                            ${plan.name}
+
+                        </h2>
+
+
+                        <div class="price">
+
+                            $${plan.price}
+
+                            <small>
+                                MXN
+                            </small>
+
+                        </div>
+
+
+                        <div class="duration">
+
+                            Vigencia:
+                            ${plan.duration}
+
+                        </div>
+
+
+                        <ul>
+
+                            ${
+                                plan.features
+
+                                .map(
+                                    feature => `
+
+                                        <li>
+
+                                            ${feature}
+
+                                        </li>
+
+                                    `
+                                )
+
+                                .join("")
+                            }
+
+                        </ul>
+
+
+                        <button
+                            class="choose"
+                            type="button"
+
+                            ${active ? "disabled" : ""}
+
+                            onclick="selectPlan('${plan.id}')"
+                        >
+
+                            ${
+                                active
+
+                                ?
+
+                                "Plan actual"
+
+                                :
+
+                                "Elegir plan"
+                            }
+
+                        </button>
+
+
+                    </article>
+
+                `;
+
+            }
+        )
+
+        .join("");
+
+}
+
+
+/* ============================================================
+   SELECCIONAR PLAN
+============================================================ */
+
+function selectPlan(
+    id
+){
+
+    selectedPlan =
+        plans.find(
+            plan =>
+                plan.id ===
+                id
+        );
+
+
+    if(!selectedPlan){
+
+        return;
+
+    }
+
+
+    document.getElementById(
+        "modalTitle"
+    ).textContent =
+
+        "Contratar " +
+        selectedPlan.name;
+
+
+    document.getElementById(
+        "modalInfo"
+    ).textContent =
+
+        "Revisa los beneficios y selecciona el método de pago.";
+
+
+    document.getElementById(
+        "summaryPlan"
+    ).textContent =
+        selectedPlan.name;
+
+
+    document.getElementById(
+        "summaryPrice"
+    ).textContent =
+
+        "$" +
+        selectedPlan.price +
+        " MXN";
+
+
+    document.getElementById(
+        "summaryDuration"
+    ).textContent =
+        selectedPlan.duration;
+
+
+    document.getElementById(
+        "modalFeatures"
+    ).innerHTML =
+
+        selectedPlan.features
+
+        .map(
+            feature => `
+
+                <li>
+                    ✓ ${feature}
+                </li>
+
+            `
+        )
+
+        .join("");
+
+
+    document.getElementById(
+        "modal"
+    )
+    .classList.add(
+        "active"
+    );
+
+
+    updatePaymentInfo();
+
+}
+
+
+/* ============================================================
+   CERRAR MODAL
+============================================================ */
+
+function closeModal(){
+
+    document.getElementById(
+        "modal"
+    )
+    .classList.remove(
+        "active"
+    );
+
+
+    document.getElementById(
+        "paymentLoading"
+    )
+    .classList.remove(
+        "show"
+    );
+
+
+    document.getElementById(
+        "confirmButton"
+    ).disabled =
+        false;
+
+}
+
+
+/* ============================================================
+   INFORMACIÓN MÉTODO DE PAGO
+============================================================ */
+
+function updatePaymentInfo(){
+
+    const payment =
+        document.getElementById(
+            "payment"
+        ).value;
+
+
+    const messages = {
+
+        credito:
+            "Tarjeta de crédito seleccionada. En producción se abrirá un checkout seguro del proveedor de pagos; Huella no debe almacenar el número de tarjeta ni el CVV.",
+
+        debito:
+            "Tarjeta de débito seleccionada. En producción el pago se procesa mediante un proveedor seguro externo.",
+
+        paypal:
+            "PayPal seleccionado. En una integración real se redirige al usuario a PayPal para autorizar el pago.",
+
+        google_pay:
+            "Google Pay seleccionado. La disponibilidad real depende del dispositivo, navegador y proveedor de pagos configurado.",
+
+        apple_pay:
+            "Apple Pay seleccionado. La disponibilidad real depende del dispositivo, navegador y configuración del comercio."
+
+    };
+
+
+    document.getElementById(
+        "paymentDetail"
+    ).textContent =
+
+        messages[payment] ||
+        "";
+
+}
+
+
+/* ============================================================
+   CONFIRMAR PAGO SANDBOX
+============================================================ */
+
+async function confirmPlan(){
+
+    if(!selectedPlan){
+
+        return;
+
+    }
+
+
+    const payment =
+        document.getElementById(
+            "payment"
+        ).value;
+
+
+    const button =
+        document.getElementById(
+            "confirmButton"
+        );
+
+
+    const loading =
+        document.getElementById(
+            "paymentLoading"
+        );
+
+
+    button.disabled =
+        true;
+
+
+    loading.classList.add(
+        "show"
+    );
+
+
+    loading.textContent =
+        "Procesando pago de prueba...";
+
+
+    try{
+
+        /* =====================================================
+           ENVIAR PLAN AL BACKEND FLASK
+        ===================================================== */
+
+        const response =
+            await fetch(
+
+                "/api/membresia/activar",
+
+                {
+
+                    method:
+                        "POST",
+
+                    credentials:
+                        "same-origin",
+
+                    headers:{
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            plan_id:
+                                selectedPlan.id,
+
+                            metodo_pago:
+                                payment
+
+                        })
+
+                }
+
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(
+            !response.ok
+            ||
+            data.ok === false
+        ){
+
+            throw new Error(
+
+                data.mensaje
+                ||
+                "No fue posible activar la membresía."
+
+            );
+
+        }
+
+
+        /* =====================================================
+           MEMBRESÍA DEVUELTA POR FLASK
+        ===================================================== */
+
+        const serverMembership =
+            data.membresia;
+
+
+        if(!serverMembership){
+
+            throw new Error(
+                "El servidor no devolvió la membresía."
+            );
+
+        }
+
+
+        /* =====================================================
+           AGREGAR DATOS VISUALES DEL PLAN
+        ===================================================== */
+
+        const membership = {
+
+            ...serverMembership,
+
+            duration:
+                selectedPlan.duration,
+
+            features:
+                [
+                    ...selectedPlan.features
+                ],
+
+            paymentMethodName:
+                getPaymentName(
+                    payment
+                )
+
+        };
+
+
+        /* =====================================================
+           GUARDAR COPIA LOCAL PARA LA INTERFAZ
+        ===================================================== */
+
+        localStorage.setItem(
+
+            MEMBERSHIP_KEY,
+
+            JSON.stringify(
+                membership
+            )
+
+        );
+
+
+        localStorage.setItem(
+
+            "huella_permisos_membresia",
+
+            JSON.stringify({
+
+                plan:
+                    membership.id,
+
+                expiry:
+                    membership.expiry,
+
+                maxPets:
+                    membership.maxPets,
+
+                permissions:
+                    membership.permissions
+
+            })
+
+        );
+
+
+        /* =====================================================
+           CERRAR Y ACTUALIZAR
+        ===================================================== */
+
+        closeModal();
+
+
+        renderCurrent();
+
+
+        renderPlans();
+
+
+        showReceipt(
+            membership
+        );
+
+
+        alert(
+
+            "Pago de prueba aprobado.\n\n"
+
+            +
+
+            membership.name
+
+            +
+
+            " quedó activado correctamente."
+
+        );
+
+    }
+    catch(error){
+
+        console.error(
+            "Error activando membresía:",
+            error
+        );
+
+
+        alert(
+
+            error.message
+
+            ||
+
+            "No fue posible activar la membresía."
+
+        );
+
+    }
+    finally{
+
+        button.disabled =
+            false;
+
+
+        loading.classList.remove(
+            "show"
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   MOSTRAR PLAN ACTUAL
+============================================================ */
+
+function renderCurrent(){
+
+    const membership =
+        getMembership();
+
+
+    const name =
+        document.getElementById(
+            "currentPlanName"
+        );
+
+
+    const expiry =
+        document.getElementById(
+            "currentExpiry"
+        );
+
+
+    const benefits =
+        document.getElementById(
+            "activeBenefits"
+        );
+
+
+    const benefitsGrid =
+        document.getElementById(
+            "activeBenefitsGrid"
+        );
+
+
+    if(!membership){
+
+        name.textContent =
+            "Sin membresía activa";
+
+
+        expiry.textContent =
+            "Elige un plan para comenzar";
+
+
+        benefits.classList.remove(
+            "show"
+        );
+
+
+        return;
+
+    }
+
+
+    const expiryDate =
+        new Date(
+            membership.expiry
+        );
+
+
+    /*
+        Revisar si venció.
+    */
+
+    if(
+        expiryDate.getTime() <
+        Date.now()
+    ){
+
+        membership.status =
+            "Vencida";
+
+
+        localStorage.setItem(
+
+            MEMBERSHIP_KEY,
+
+            JSON.stringify(
+                membership
+            )
+
+        );
+
+    }
+
+
+    name.textContent =
+
+        membership.name
+
+        +
+
+        " · $"
+
+        +
+
+        membership.price
+
+        +
+
+        " MXN";
+
+
+    expiry.innerHTML =
+
+        `
+            Estado:
+            <strong>
+                ${membership.status}
+            </strong>
+
+            <br>
+
+            Vigente hasta
+            ${expiryDate.toLocaleDateString(
+                "es-MX",
+                {
+                    day:
+                        "2-digit",
+
+                    month:
+                        "long",
+
+                    year:
+                        "numeric"
+                }
+            )}
+
+            <br>
+
+            Pago:
+            ${membership.paymentMethodName || "No registrado"}
+        `;
+
+
+    if(
+        membership.status ===
+        "Activa"
+    ){
+
+        benefits.classList.add(
+            "show"
+        );
+
+
+        benefitsGrid.innerHTML =
+
+            (
+                membership.features ||
+                []
+            )
+
+            .map(
+                feature => `
+
+                    <div class="active-benefit">
+
+                        ✓ ${feature}
+
+                    </div>
+
+                `
+            )
+
+            .join("");
+
+    }
+    else{
+
+        benefits.classList.remove(
+            "show"
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   OBTENER MEMBRESÍA
+============================================================ */
+
+function getMembership(){
+
+    try{
+
+        const data =
+            JSON.parse(
+
+                localStorage.getItem(
+                    MEMBERSHIP_KEY
+                )
+
+                ||
+
+                "null"
+
+            );
+
+
+        if(!data){
+
+            return null;
+
+        }
+
+
+        return data;
+
+    }
+    catch(error){
+
+        return null;
+
+    }
+
+}
+
+
+/* ============================================================
+   MOSTRAR RECIBO
+============================================================ */
+
+function showReceipt(
+    membership
+){
+
+    const receipt =
+        document.getElementById(
+            "receipt"
+        );
+
+
+    document.getElementById(
+        "receiptText"
+    ).innerHTML =
+
+        `
+            Plan:
+            <strong>
+                ${membership.name}
+            </strong>
+
+            ·
+
+            Método:
+            <strong>
+                ${membership.paymentMethodName}
+            </strong>
+
+            ·
+
+            Referencia:
+            <strong>
+                ${membership.paymentReference}
+            </strong>
+
+            ·
+
+            Total:
+            <strong>
+                $${membership.price} MXN
+            </strong>
+        `;
+
+
+    receipt.classList.add(
+        "show"
+    );
+
+}
+
+
+/* ============================================================
+   REFERENCIA DE PAGO
+============================================================ */
+
+function createPaymentReference(){
+
+    return (
+
+        "HUE-"
+
+        +
+
+        Date.now()
+
+        +
+
+        "-"
+
+        +
+
+        Math.floor(
+            Math.random() *
+            9000 +
+            1000
+        )
+
+    );
+
+}
+
+
+/* ============================================================
+   NOMBRE MÉTODO
+============================================================ */
+
+function getPaymentName(
+    value
+){
+
+    const names = {
+
+        credito:
+            "Tarjeta de crédito",
+
+        debito:
+            "Tarjeta de débito",
+
+        paypal:
+            "PayPal",
+
+        google_pay:
+            "Google Pay",
+
+        apple_pay:
+            "Apple Pay"
+
+    };
+
+
+    return (
+
+        names[value] ||
+        value
+
+    );
+
+}
+
+
+/* ============================================================
+   ESPERA
+============================================================ */
+
+function wait(
+    milliseconds
+){
+
+    return new Promise(
+
+        resolve =>
+
+            setTimeout(
+                resolve,
+                milliseconds
+            )
+
+    );
+
+}
+
+
+/* ============================================================
+   COMPROBAR PERMISO DE PLAN
+============================================================ */
+
+function hasPlanFeature(
+    feature
+){
+
+    const membership =
+        getMembership();
+
+
+    if(
+        !membership
+        ||
+        membership.status !==
+        "Activa"
+    ){
+
+        return false;
+
+    }
+
+
+    const expiry =
+        new Date(
+            membership.expiry
+        );
+
+
+    if(
+        expiry.getTime() <
+        Date.now()
+    ){
+
+        return false;
+
+    }
+
+
+    return (
+
+        membership.permissions
+
+        &&
+
+        membership.permissions[
+            feature
+        ] ===
+        true
+
+    );
+
+}
+
+
+/* ============================================================
+   LÍMITE DE MASCOTAS
+============================================================ */
+
+function getPetLimit(){
+
+    const membership =
+        getMembership();
+
+
+    if(
+        !membership
+        ||
+        membership.status !==
+        "Activa"
+    ){
+
+        return 0;
+
+    }
+
+
+    return Number(
+        membership.maxPets
+    );
+
+}
+
+
+/* ============================================================
+   NAVEGACIÓN
+============================================================ */
+
+function getPetContext(){
+
+    const params =
+        new URLSearchParams(
+            window.location.search
+        );
+
+
+    const id =
+
+        params.get(
+            "mascota_id"
+        )
+
+        ||
+
+        localStorage.getItem(
+            "huella_mascota_activa_id"
+        );
+
+
+    const name =
+
+        params.get(
+            "mascota"
+        )
+
+        ||
+
+        localStorage.getItem(
+            "huella_mascota_activa"
+        )
+
+        ||
+
+        "Mascota";
+
+
+    return {
+        id,
+        name
+    };
+
+}
+
+
+function goProfile(){
+
+    const pet =
+        getPetContext();
+
+
+    if(!pet.id){
+
+        window.location.href =
+            "perfil-mascota.html";
+
+
+        return;
+
+    }
+
+
+    window.location.href =
+
+        "perfil-mascota.html"
+
+        +
+
+        "?mascota_id="
+
+        +
+
+        encodeURIComponent(
+            pet.id
+        )
+
+        +
+
+        "&mascota="
+
+        +
+
+        encodeURIComponent(
+            pet.name
+        );
+
+}
+
+/* ============================================================
+   NAVEGACIÓN CON MASCOTA ACTIVA
+============================================================ */
+
+function getPetContext(){
+
+    const params =
+        new URLSearchParams(
+            window.location.search
+        );
+
+
+    const id =
+        params.get("mascota_id")
+        ||
+        localStorage.getItem(
+            "huella_mascota_activa_id"
+        );
+
+
+    const name =
+        params.get("mascota")
+        ||
+        localStorage.getItem(
+            "huella_mascota_activa"
+        )
+        ||
+        "Mascota";
+
+
+    return {
+        id,
+        name
+    };
+
+}
+
+
+/* ============================================================
+   IR AL PERFIL
+============================================================ */
+
+function goProfile(){
+
+    const pet =
+        getPetContext();
+
+
+    if(!pet.id){
+
+        alert(
+            "Primero selecciona una mascota desde el inicio."
+        );
+
+        window.location.href =
+            "../dueno.html";
+
+        return;
+
+    }
+
+
+    window.location.href =
+        "perfil-mascota.html"
+        +
+        "?mascota_id="
+        +
+        encodeURIComponent(
+            pet.id
+        )
+        +
+        "&mascota="
+        +
+        encodeURIComponent(
+            pet.name
+        );
+
+}
+
+
+/* ============================================================
+   IR A UN MÓDULO
+============================================================ */
+
+function goPage(page){
+
+    const pet =
+        getPetContext();
+
+
+    if(!pet.id){
+
+        alert(
+            "Primero selecciona una mascota desde el inicio."
+        );
+
+        window.location.href =
+            "../dueno.html";
+
+        return;
+
+    }
+
+
+    window.location.href =
+        page
+        +
+        "?mascota_id="
+        +
+        encodeURIComponent(
+            pet.id
+        )
+        +
+        "&mascota="
+        +
+        encodeURIComponent(
+            pet.name
+        );
+
+}
+
+
+    window.location.href =
+
+        page
+
+        +
+
+        "?mascota_id="
+
+        +
+
+        encodeURIComponent(
+            pet.id
+        )
+
+        +
+
+        "&mascota="
+
+        +
+
+        encodeURIComponent(
+            pet.name
+        );
+
+
+
+
+/* ============================================================
+   CERRAR MODAL AFUERA
+============================================================ */
+
+document.getElementById(
+    "modal"
+)
+.addEventListener(
+
+    "click",
+
+    function(event){
+
+        if(
+            event.target ===
+            this
+        ){
+
+            closeModal();
+
+        }
+
+    }
+
+);
+
+</script>
+
+
+</body>
+
+</html>

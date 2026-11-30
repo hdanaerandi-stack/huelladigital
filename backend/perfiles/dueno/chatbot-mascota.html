@@ -1,0 +1,6217 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>Huella | Asistente IA</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    rel="stylesheet"
+>
+
+
+<style>
+
+/* ============================================================
+   VARIABLES
+============================================================ */
+
+:root{
+
+    --primary:#07515c;
+    --primary-dark:#043d46;
+    --primary-light:#0a7180;
+    --primary-soft:#dff5f8;
+
+    --green:#16c76b;
+
+    --red:#d94a4a;
+    --red-soft:#fff1f1;
+
+    --background:#edf6f8;
+
+    --surface:#ffffff;
+    --surface-soft:#f7fbfc;
+
+    --text:#173f49;
+    --dark:#102c34;
+    --muted:#71898f;
+
+    --border:#cddfe3;
+    --border-light:#e2ecee;
+
+    --shadow:
+        0 10px 28px
+        rgba(5,77,89,.09);
+
+}
+
+
+/* ============================================================
+   RESET
+============================================================ */
+
+*{
+
+    box-sizing:border-box;
+
+    margin:0;
+
+    padding:0;
+
+}
+
+
+html{
+
+    width:100%;
+
+    height:100%;
+
+    min-width:1180px;
+
+}
+
+
+body{
+
+    width:100%;
+
+    height:100%;
+
+    min-width:1180px;
+
+    overflow-x:auto;
+
+    overflow-y:hidden;
+
+    background:
+
+        radial-gradient(
+            circle at 3% 30%,
+            rgba(55,191,211,.07),
+            transparent 18%
+        ),
+
+        radial-gradient(
+            circle at 97% 23%,
+            rgba(55,191,211,.07),
+            transparent 18%
+        ),
+
+        var(--background);
+
+    color:var(--text);
+
+    font-family:
+        "Inter",
+        sans-serif;
+
+}
+
+
+button,
+input{
+
+    font-family:inherit;
+
+}
+
+
+button{
+
+    cursor:pointer;
+
+}
+
+
+button:disabled{
+
+    opacity:.6;
+
+    cursor:not-allowed;
+
+}
+
+
+a{
+
+    color:inherit;
+
+    text-decoration:none;
+
+}
+
+
+img{
+
+    display:block;
+
+    max-width:100%;
+
+}
+
+
+/* ============================================================
+   APP
+============================================================ */
+
+.app{
+
+    width:100%;
+
+    min-width:1180px;
+
+    height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+
+/* ============================================================
+   NAVBAR
+============================================================ */
+
+.navbar{
+
+    width:100%;
+
+    min-width:1180px;
+
+    height:60px;
+
+    flex:0 0 60px;
+
+    padding:
+        0 26px;
+
+    display:flex;
+
+    flex-direction:row;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:18px;
+
+    background:
+        rgba(255,255,255,.98);
+
+    border-bottom:
+        1px solid
+        var(--border-light);
+
+    box-shadow:
+        0 2px 9px
+        rgba(4,63,74,.035);
+
+    z-index:100;
+
+}
+
+
+/* ============================================================
+   LOGO
+============================================================ */
+
+.brand{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    flex:0 0 auto;
+
+}
+
+
+.brand-icon{
+
+    color:
+        var(--primary);
+
+    font-size:32px;
+
+}
+
+
+.brand-name{
+
+    color:
+        var(--primary-dark);
+
+    font-family:
+        "Space Grotesk",
+        sans-serif;
+
+    font-size:27px;
+
+    font-weight:700;
+
+}
+
+
+/* ============================================================
+   MENÚ
+============================================================ */
+
+.nav-menu{
+
+    flex:1;
+
+    display:flex;
+
+    flex-direction:row;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:7px;
+
+}
+
+
+.nav-link{
+
+    min-height:39px;
+
+    padding:
+        0 13px;
+
+    border:none;
+
+    border-radius:9px;
+
+    background:transparent;
+
+    color:
+        var(--text);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:6px;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    white-space:nowrap;
+
+    transition:.2s;
+
+}
+
+
+.nav-link span{
+
+    font-size:20px;
+
+}
+
+
+.nav-link:hover{
+
+    background:#eef8f9;
+
+}
+
+
+.nav-link.active{
+
+    color:
+        var(--primary);
+
+    background:
+        var(--primary-soft);
+
+}
+
+
+/* ============================================================
+   USUARIO
+============================================================ */
+
+.nav-user{
+
+    display:flex;
+
+    flex-direction:row;
+
+    align-items:center;
+
+    gap:8px;
+
+    flex:0 0 auto;
+
+}
+
+
+.nav-user-avatar{
+
+    width:38px;
+
+    height:38px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:
+        var(--primary);
+
+    color:#ffffff;
+
+    font-size:12px;
+
+    font-weight:800;
+
+}
+
+
+.nav-user-name{
+
+    max-width:160px;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+    white-space:nowrap;
+
+    color:
+        var(--dark);
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+
+
+/* ============================================================
+   PÁGINA
+============================================================ */
+
+.page{
+
+    width:
+        calc(100% - 24px);
+
+    min-width:1150px;
+
+    max-width:1700px;
+
+    height:
+        calc(100vh - 60px);
+
+    margin:
+        0 auto;
+
+    padding:
+        9px 0 11px;
+
+    display:grid;
+
+    grid-template-rows:
+        96px
+        minmax(0,1fr);
+
+    gap:11px;
+
+    overflow:hidden;
+
+}
+
+
+/* ============================================================
+   HERO
+============================================================ */
+
+.hero{
+
+    width:100%;
+
+    min-width:0;
+
+    min-height:96px;
+
+    padding:
+        12px 25px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    display:flex;
+
+    flex-direction:row;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:18px;
+
+    border-radius:17px;
+
+    color:#ffffff;
+
+    background:
+
+        linear-gradient(
+            110deg,
+            #044852,
+            #076c79
+        );
+
+    box-shadow:
+        0 12px 27px
+        rgba(4,63,74,.14);
+
+}
+
+
+.hero::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:260px;
+
+    height:260px;
+
+    right:-70px;
+
+    top:-170px;
+
+    border-radius:50%;
+
+    background:
+        rgba(255,255,255,.05);
+
+}
+
+
+/* ============================================================
+   MASCOTA
+============================================================ */
+
+.pet-header{
+
+    position:relative;
+
+    z-index:2;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+
+.real-avatar{
+
+    width:65px;
+
+    height:65px;
+
+    flex:0 0 65px;
+
+    overflow:hidden;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:
+        rgba(255,255,255,.13);
+
+    border:
+        3px solid
+        #72ded9;
+
+}
+
+
+.real-avatar img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    display:none;
+
+}
+
+
+.real-avatar span{
+
+    color:#d8f0f2;
+
+    font-size:32px;
+
+}
+
+
+.pet-title small{
+
+    display:block;
+
+    color:#addce0;
+
+    font-family:
+        "JetBrains Mono",
+        monospace;
+
+    font-size:9px;
+
+    font-weight:600;
+
+}
+
+
+.pet-title h1{
+
+    margin-top:2px;
+
+    font-family:
+        "Space Grotesk",
+        sans-serif;
+
+    font-size:34px;
+
+    line-height:1;
+
+}
+
+
+.pet-title p{
+
+    margin-top:6px;
+
+    color:#d7e9eb;
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+
+/* ============================================================
+   STATUS HERO
+============================================================ */
+
+.hero-status{
+
+    min-width:300px;
+
+    position:relative;
+
+    z-index:2;
+
+    padding:
+        12px 17px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.18);
+
+    border-radius:13px;
+
+    background:
+        rgba(255,255,255,.08);
+
+}
+
+
+.hero-status-title{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    color:#dcffef;
+
+    font-size:13px;
+
+    font-weight:800;
+
+}
+
+
+.status-dot{
+
+    width:9px;
+
+    height:9px;
+
+    border-radius:50%;
+
+    background:#1cdc72;
+
+    box-shadow:
+        0 0 10px
+        rgba(28,220,114,.7);
+
+}
+
+
+.hero-status small{
+
+    display:block;
+
+    margin-top:6px;
+
+    color:#d3e8ea;
+
+    font-size:11px;
+
+}
+
+
+/* ============================================================
+   WORKSPACE
+   SIEMPRE HORIZONTAL
+============================================================ */
+
+.workspace{
+
+    width:100%;
+
+    min-width:0;
+
+    min-height:0;
+
+    display:grid;
+
+    grid-template-columns:
+        400px
+        minmax(700px,1fr);
+
+    grid-template-rows:
+        minmax(0,1fr);
+
+    gap:11px;
+
+}
+
+
+/* ============================================================
+   PANEL PERSONAJE
+============================================================ */
+
+.character-panel{
+
+    width:400px;
+
+    min-width:400px;
+
+    max-width:400px;
+
+    min-height:0;
+
+    height:100%;
+
+    overflow:hidden;
+
+    display:flex;
+
+    flex-direction:column;
+
+    border:
+        1px solid
+        #c9e3e8;
+
+    border-radius:17px;
+
+    background:
+
+        linear-gradient(
+            160deg,
+            #e3f8fb,
+            #f8fdfe
+        );
+
+    box-shadow:
+        var(--shadow);
+
+}
+
+
+/* ============================================================
+   CABECERA PERSONAJE
+============================================================ */
+
+.character-header{
+
+    flex:0 0 auto;
+
+    padding:
+        13px 16px 5px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:9px;
+
+    position:relative;
+
+    z-index:5;
+
+}
+
+
+.character-header small{
+
+    display:block;
+
+    color:#718d94;
+
+    font-family:
+        "JetBrains Mono",
+        monospace;
+
+    font-size:9px;
+
+}
+
+
+.character-header h2{
+
+    margin-top:3px;
+
+    color:
+        var(--primary);
+
+    font-family:
+        "Space Grotesk",
+        sans-serif;
+
+    font-size:24px;
+
+}
+
+
+/* ============================================================
+   VOZ
+============================================================ */
+
+.voice-btn{
+
+    min-height:40px;
+
+    padding:
+        0 12px;
+
+    border:
+        2px solid
+        var(--primary);
+
+    border-radius:10px;
+
+    background:#ffffff;
+
+    color:
+        var(--primary);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:5px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+
+
+.voice-btn span{
+
+    font-size:20px;
+
+}
+
+
+.voice-btn.off{
+
+    border-color:#6d7e82;
+
+    color:#6d7e82;
+
+}
+
+
+/* ============================================================
+   ESCENARIO
+============================================================ */
+
+.character-stage{
+
+    flex:1;
+
+    min-height:0;
+
+    position:relative;
+
+    overflow:hidden;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+/* ============================================================
+   RESPLANDOR
+============================================================ */
+
+.character-glow{
+
+    width:320px;
+
+    height:320px;
+
+    position:absolute;
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(55,191,211,.27),
+            rgba(55,191,211,.07) 55%,
+            transparent 72%
+        );
+
+    animation:
+        glowPulse
+        2.8s
+        ease-in-out
+        infinite;
+
+}
+
+
+/* ============================================================
+   ANILLOS
+============================================================ */
+
+.tech-ring{
+
+    width:305px;
+
+    height:305px;
+
+    position:absolute;
+
+    border-radius:50%;
+
+    border:
+        2px solid
+        rgba(55,191,211,.32);
+
+    animation:
+        rotateRing
+        17s
+        linear
+        infinite;
+
+}
+
+
+.tech-ring::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:28px;
+
+    border-radius:50%;
+
+    border:
+        2px dashed
+        rgba(55,191,211,.29);
+
+}
+
+
+.tech-ring::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:61px;
+
+    border-radius:50%;
+
+    border:
+        1px dashed
+        rgba(55,191,211,.25);
+
+}
+
+
+@keyframes rotateRing{
+
+    to{
+
+        transform:
+            rotate(360deg);
+
+    }
+
+}
+
+
+@keyframes glowPulse{
+
+    0%,
+    100%{
+
+        transform:
+            scale(.93);
+
+        opacity:.6;
+
+    }
+
+    50%{
+
+        transform:
+            scale(1.07);
+
+        opacity:1;
+
+    }
+
+}
+
+
+/* ============================================================
+   PERSONAJE
+============================================================ */
+
+.character-img{
+
+    width:285px;
+
+    max-width:80%;
+
+    max-height:88%;
+
+    position:relative;
+
+    z-index:3;
+
+    object-fit:contain;
+
+    filter:
+        drop-shadow(
+            0 18px 17px
+            rgba(7,63,73,.20)
+        );
+
+    transform-origin:
+        center bottom;
+
+    animation:
+        idleFloat
+        2.6s
+        ease-in-out
+        infinite;
+
+}
+
+
+@keyframes idleFloat{
+
+    0%,
+    100%{
+
+        transform:
+            translateY(3px)
+            rotate(-1deg);
+
+    }
+
+    50%{
+
+        transform:
+            translateY(-13px)
+            rotate(1deg)
+            scale(1.02);
+
+    }
+
+}
+
+
+/* ============================================================
+   PENSANDO
+============================================================ */
+
+.character-stage.thinking
+.character-img{
+
+    animation:
+        thinkingMove
+        .6s
+        ease-in-out
+        infinite alternate;
+
+}
+
+
+.character-stage.thinking
+.tech-ring{
+
+    animation-duration:7s;
+
+}
+
+
+@keyframes thinkingMove{
+
+    from{
+
+        transform:
+            translateY(-4px)
+            rotate(-2deg);
+
+    }
+
+    to{
+
+        transform:
+            translateY(-15px)
+            rotate(2deg);
+
+    }
+
+}
+
+
+/* ============================================================
+   HABLANDO
+============================================================ */
+
+.character-stage.speaking
+.character-img{
+
+    animation:
+        talkingMove
+        .27s
+        ease-in-out
+        infinite alternate;
+
+}
+
+
+.character-stage.speaking
+.tech-ring{
+
+    animation-duration:3.5s;
+
+    border-color:
+        rgba(19,172,197,.60);
+
+}
+
+
+.character-stage.speaking
+.character-glow{
+
+    animation:
+        speakingGlow
+        .7s
+        ease-in-out
+        infinite alternate;
+
+}
+
+
+.character-stage.speaking::before,
+.character-stage.speaking::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:260px;
+
+    height:260px;
+
+    border-radius:50%;
+
+    border:
+        2px solid
+        rgba(44,190,214,.32);
+
+    z-index:1;
+
+    animation:
+        soundPulse
+        1.15s
+        ease-out
+        infinite;
+
+}
+
+
+.character-stage.speaking::after{
+
+    animation-delay:.48s;
+
+}
+
+
+@keyframes talkingMove{
+
+    from{
+
+        transform:
+            translateY(-5px)
+            rotate(-2deg)
+            scale(1);
+
+    }
+
+    to{
+
+        transform:
+            translateY(-15px)
+            rotate(2deg)
+            scale(1.045);
+
+    }
+
+}
+
+
+@keyframes speakingGlow{
+
+    from{
+
+        transform:
+            scale(.93);
+
+        opacity:.55;
+
+    }
+
+    to{
+
+        transform:
+            scale(1.10);
+
+        opacity:1;
+
+    }
+
+}
+
+
+@keyframes soundPulse{
+
+    0%{
+
+        transform:
+            scale(.72);
+
+        opacity:.60;
+
+    }
+
+    100%{
+
+        transform:
+            scale(1.28);
+
+        opacity:0;
+
+    }
+
+}
+
+
+/* ============================================================
+   ONDAS
+============================================================ */
+
+.voice-waves{
+
+    height:33px;
+
+    position:absolute;
+
+    bottom:7px;
+
+    z-index:7;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:4px;
+
+    opacity:0;
+
+}
+
+
+.character-stage.speaking
+.voice-waves{
+
+    opacity:1;
+
+}
+
+
+.voice-waves span{
+
+    width:5px;
+
+    height:8px;
+
+    border-radius:10px;
+
+    background:
+        var(--primary);
+
+    animation:
+        voiceWave
+        .34s
+        infinite alternate;
+
+}
+
+
+.voice-waves span:nth-child(2){
+
+    animation-delay:.05s;
+
+}
+
+
+.voice-waves span:nth-child(3){
+
+    animation-delay:.10s;
+
+}
+
+
+.voice-waves span:nth-child(4){
+
+    animation-delay:.15s;
+
+}
+
+
+.voice-waves span:nth-child(5){
+
+    animation-delay:.20s;
+
+}
+
+
+@keyframes voiceWave{
+
+    from{
+
+        height:8px;
+
+    }
+
+    to{
+
+        height:30px;
+
+    }
+
+}
+
+
+/* ============================================================
+   ESTADO PERSONAJE
+============================================================ */
+
+.character-status-wrap{
+
+    flex:0 0 auto;
+
+    padding:
+        0 16px 8px;
+
+}
+
+
+.character-status{
+
+    min-height:38px;
+
+    padding:
+        0 11px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:7px;
+
+    border:
+        1px solid
+        #a8d4dc;
+
+    border-radius:999px;
+
+    background:
+        rgba(255,255,255,.95);
+
+    color:
+        var(--primary);
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+
+
+.character-status-dot{
+
+    width:8px;
+
+    height:8px;
+
+    border-radius:50%;
+
+    background:#16c75b;
+
+}
+
+
+/* ============================================================
+   SELECTOR
+============================================================ */
+
+.character-selector{
+
+    flex:0 0 auto;
+
+    padding:
+        8px 14px 11px;
+
+    background:
+        rgba(255,255,255,.86);
+
+    border-top:
+        1px solid
+        rgba(5,80,91,.06);
+
+}
+
+
+.selector-title{
+
+    margin-bottom:7px;
+
+    text-align:center;
+
+    color:#748b91;
+
+    font-size:10px;
+
+}
+
+
+.avatar-buttons{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:7px;
+
+}
+
+
+.avatar-btn{
+
+    min-height:60px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:10px;
+
+    background:#ffffff;
+
+    color:
+        var(--primary);
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:3px;
+
+    font-size:11px;
+
+    font-weight:800;
+
+    transition:.18s;
+
+}
+
+
+.avatar-btn:hover{
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 6px 16px
+        rgba(7,81,92,.09);
+
+}
+
+
+.avatar-btn span:first-child{
+
+    font-size:26px;
+
+}
+
+
+.avatar-btn.active{
+
+    background:
+        var(--primary);
+
+    border-color:
+        var(--primary);
+
+    color:#ffffff;
+
+}
+
+
+/* ============================================================
+   CHAT
+============================================================ */
+
+.chat-panel{
+
+    width:100%;
+
+    min-width:700px;
+
+    min-height:0;
+
+    height:100%;
+
+    overflow:hidden;
+
+    display:flex;
+
+    flex-direction:column;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:17px;
+
+    background:
+        var(--surface);
+
+    box-shadow:
+        var(--shadow);
+
+}
+
+
+/* ============================================================
+   CABECERA CHAT
+============================================================ */
+
+.chat-header{
+
+    min-height:68px;
+
+    flex:0 0 68px;
+
+    padding:
+        0 18px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:13px;
+
+    border-bottom:
+        1px solid
+        var(--border);
+
+}
+
+
+.chat-title{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+
+.chat-icon{
+
+    width:43px;
+
+    height:43px;
+
+    border-radius:10px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:#dff4f7;
+
+    color:
+        var(--primary);
+
+}
+
+
+.chat-icon span{
+
+    font-size:24px;
+
+}
+
+
+.chat-title strong{
+
+    display:block;
+
+    color:
+        var(--dark);
+
+    font-size:17px;
+
+}
+
+
+.chat-title small{
+
+    display:block;
+
+    margin-top:3px;
+
+    color:
+        var(--muted);
+
+    font-size:12px;
+
+}
+
+
+/* ============================================================
+   ACCIONES CABECERA
+============================================================ */
+
+.chat-header-actions{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+
+}
+
+
+.header-action{
+
+    height:37px;
+
+    padding:
+        0 10px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:9px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:5px;
+
+    background:#ffffff;
+
+    color:
+        var(--primary);
+
+    font-size:11px;
+
+    font-weight:700;
+
+    white-space:nowrap;
+
+}
+
+
+.header-action span{
+
+    font-size:18px;
+
+}
+
+
+.header-action:hover{
+
+    background:
+        var(--primary-soft);
+
+}
+
+
+.header-action.delete{
+
+    color:#b63535;
+
+    border-color:#f0c6c6;
+
+}
+
+
+.header-action.delete:hover{
+
+    background:
+        var(--red-soft);
+
+}
+
+
+.online-badge{
+
+    padding:
+        7px 11px;
+
+    border-radius:999px;
+
+    background:#d8fbea;
+
+    color:#09874f;
+
+    font-size:10px;
+
+    font-weight:800;
+
+}
+
+
+/* ============================================================
+   MENSAJES
+============================================================ */
+
+.messages{
+
+    flex:1;
+
+    min-height:0;
+
+    overflow-y:auto;
+
+    overflow-x:hidden;
+
+    padding:
+        15px 21px 17px;
+
+    background:
+
+        linear-gradient(
+            rgba(249,253,254,.97),
+            rgba(249,253,254,.97)
+        );
+
+    scrollbar-width:thin;
+
+    scrollbar-color:
+        #b7d8dd
+        transparent;
+
+}
+
+
+.messages::-webkit-scrollbar{
+
+    width:7px;
+
+}
+
+
+.messages::-webkit-scrollbar-thumb{
+
+    background:#b7d8dd;
+
+    border-radius:20px;
+
+}
+
+
+/* ============================================================
+   MENSAJE
+============================================================ */
+
+.message-row{
+
+    width:100%;
+
+    margin-bottom:14px;
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:9px;
+
+}
+
+
+.message-row.user{
+
+    justify-content:flex-end;
+
+}
+
+
+.chat-avatar{
+
+    width:37px;
+
+    height:37px;
+
+    flex:0 0 37px;
+
+    overflow:hidden;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:#e0f5f8;
+
+}
+
+
+.chat-avatar img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:contain;
+
+}
+
+
+/* ============================================================
+   BURBUJAS
+============================================================ */
+
+.bubble{
+
+    max-width:72%;
+
+    padding:
+        11px 14px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:
+        6px 15px 15px 15px;
+
+    background:#ffffff;
+
+    color:#2d555e;
+
+    box-shadow:
+        0 3px 10px
+        rgba(5,80,92,.04);
+
+    font-size:15px;
+
+    line-height:1.5;
+
+    white-space:pre-line;
+
+    word-break:break-word;
+
+}
+
+
+.message-row.user
+.bubble{
+
+    max-width:55%;
+
+    padding:
+        11px 15px;
+
+    border:none;
+
+    border-radius:
+        15px 6px 15px 15px;
+
+    background:
+        var(--primary);
+
+    color:#ffffff;
+
+    font-size:15px;
+
+    line-height:1.45;
+
+}
+
+
+.message-time{
+
+    display:block;
+
+    margin-top:5px;
+
+    color:inherit;
+
+    opacity:.48;
+
+    font-family:
+        "JetBrains Mono",
+        monospace;
+
+    font-size:9px;
+
+}
+
+
+/* ============================================================
+   CHAT VACÍO
+============================================================ */
+
+.empty-chat{
+
+    width:100%;
+
+    height:100%;
+
+    min-height:250px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:8px;
+
+    text-align:center;
+
+    color:
+        var(--muted);
+
+}
+
+
+.empty-chat span{
+
+    color:
+        var(--primary-light);
+
+    font-size:48px;
+
+}
+
+
+.empty-chat strong{
+
+    color:
+        var(--primary);
+
+    font-size:17px;
+
+}
+
+
+.empty-chat p{
+
+    font-size:12px;
+
+}
+
+
+/* ============================================================
+   PENSANDO
+============================================================ */
+
+.typing{
+
+    flex:0 0 auto;
+
+    display:none;
+
+    padding:
+        8px 20px;
+
+    align-items:center;
+
+    gap:6px;
+
+    border-top:
+        1px solid
+        var(--border-light);
+
+    background:#f7fbfc;
+
+    color:
+        var(--muted);
+
+    font-size:11px;
+
+}
+
+
+.typing.active{
+
+    display:flex;
+
+}
+
+
+.typing-dots{
+
+    display:flex;
+
+    gap:3px;
+
+}
+
+
+.typing-dots span{
+
+    width:6px;
+
+    height:6px;
+
+    border-radius:50%;
+
+    background:
+        var(--primary);
+
+    animation:
+        typingDot
+        .7s
+        infinite alternate;
+
+}
+
+
+.typing-dots span:nth-child(2){
+
+    animation-delay:.12s;
+
+}
+
+
+.typing-dots span:nth-child(3){
+
+    animation-delay:.24s;
+
+}
+
+
+@keyframes typingDot{
+
+    to{
+
+        transform:
+            translateY(-3px);
+
+        opacity:.3;
+
+    }
+
+}
+
+
+/* ============================================================
+   ZONA INFERIOR
+============================================================ */
+
+.chat-bottom{
+
+    flex:0 0 auto;
+
+    border-top:
+        1px solid
+        var(--border);
+
+    background:#ffffff;
+
+}
+
+
+/* ============================================================
+   BOTONES RÁPIDOS
+============================================================ */
+
+.quick-actions{
+
+    min-height:48px;
+
+    padding:
+        7px 13px;
+
+    display:flex;
+
+    flex-direction:row;
+
+    flex-wrap:nowrap;
+
+    align-items:center;
+
+    gap:7px;
+
+    overflow-x:auto;
+
+    scrollbar-width:none;
+
+}
+
+
+.quick-actions::-webkit-scrollbar{
+
+    display:none;
+
+}
+
+
+.quick-btn{
+
+    min-height:34px;
+
+    flex:0 0 auto;
+
+    padding:
+        0 12px;
+
+    border:
+        1px solid
+        #9bcfd8;
+
+    border-radius:999px;
+
+    background:#f4fcfd;
+
+    color:
+        var(--primary);
+
+    font-size:11px;
+
+    font-weight:700;
+
+    white-space:nowrap;
+
+}
+
+
+.quick-btn:hover{
+
+    background:#ddf5f8;
+
+}
+
+
+/* ============================================================
+   INPUT
+============================================================ */
+
+.composer{
+
+    padding:
+        0 13px 11px;
+
+    display:grid;
+
+    grid-template-columns:
+        46px
+        minmax(0,1fr)
+        48px;
+
+    gap:8px;
+
+    align-items:center;
+
+}
+
+
+.mic-btn{
+
+    width:46px;
+
+    height:46px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#dcf3f7;
+
+    color:
+        var(--primary);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+.mic-btn span{
+
+    font-size:22px;
+
+}
+
+
+.mic-btn.listening{
+
+    background:#ffe1e1;
+
+    color:#dc2626;
+
+    animation:
+        micPulse
+        .7s
+        infinite alternate;
+
+}
+
+
+@keyframes micPulse{
+
+    to{
+
+        transform:
+            scale(1.08);
+
+    }
+
+}
+
+
+.composer input{
+
+    width:100%;
+
+    min-width:0;
+
+    height:46px;
+
+    padding:
+        0 15px;
+
+    outline:none;
+
+    border:
+        1px solid
+        #94cad3;
+
+    border-radius:10px;
+
+    background:#ffffff;
+
+    color:
+        var(--dark);
+
+    font-size:14px;
+
+}
+
+
+.composer input::placeholder{
+
+    color:#91a5aa;
+
+    font-size:13px;
+
+}
+
+
+.composer input:focus{
+
+    border-color:
+        var(--primary-light);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(8,113,129,.07);
+
+}
+
+
+.send-btn{
+
+    width:48px;
+
+    height:46px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:
+        var(--primary);
+
+    color:#ffffff;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+.send-btn span{
+
+    font-size:22px;
+
+}
+
+
+.send-btn:hover{
+
+    background:
+        var(--primary-dark);
+
+}
+
+
+/* ============================================================
+   PANTALLA DE LAPTOP MENOS ALTA
+============================================================ */
+
+@media(max-height:800px){
+
+    .navbar{
+
+        height:56px;
+
+        flex-basis:56px;
+
+    }
+
+
+    .page{
+
+        height:
+            calc(100vh - 56px);
+
+        grid-template-rows:
+            86px
+            minmax(0,1fr);
+
+        padding-top:7px;
+
+    }
+
+
+    .hero{
+
+        min-height:86px;
+
+        padding:
+            9px 22px;
+
+    }
+
+
+    .real-avatar{
+
+        width:58px;
+
+        height:58px;
+
+        flex-basis:58px;
+
+    }
+
+
+    .pet-title h1{
+
+        font-size:31px;
+
+    }
+
+
+    .pet-title p{
+
+        font-size:13px;
+
+    }
+
+
+    .hero-status{
+
+        padding:
+            9px 15px;
+
+    }
+
+
+    .character-img{
+
+        width:250px;
+
+    }
+
+
+    .tech-ring{
+
+        width:270px;
+
+        height:270px;
+
+    }
+
+
+    .character-glow{
+
+        width:280px;
+
+        height:280px;
+
+    }
+
+
+    .avatar-btn{
+
+        min-height:52px;
+
+    }
+
+
+    .bubble,
+    .message-row.user
+    .bubble{
+
+        font-size:14px;
+
+    }
+
+
+    .chat-header{
+
+        min-height:62px;
+
+        flex-basis:62px;
+
+    }
+
+
+    .quick-actions{
+
+        min-height:44px;
+
+        padding-top:5px;
+
+        padding-bottom:5px;
+
+    }
+
+
+    .composer{
+
+        padding-bottom:8px;
+
+    }
+
+}
+
+
+/* ============================================================
+   SIEMPRE HORIZONTAL
+============================================================ */
+
+@media(max-width:1180px){
+
+    html,
+    body{
+
+        min-width:1180px;
+
+    }
+
+
+    body{
+
+        overflow-x:auto;
+
+        overflow-y:hidden;
+
+    }
+
+
+    .app{
+
+        min-width:1180px;
+
+        height:100vh;
+
+    }
+
+
+    .navbar{
+
+        min-width:1180px;
+
+        flex-direction:row;
+
+    }
+
+
+    .nav-menu{
+
+        display:flex;
+
+        flex-direction:row;
+
+    }
+
+
+    .nav-user-name{
+
+        display:block;
+
+    }
+
+
+    .page{
+
+        min-width:1150px;
+
+    }
+
+
+    .hero{
+
+        flex-direction:row;
+
+    }
+
+
+    .workspace{
+
+        grid-template-columns:
+            400px
+            minmax(700px,1fr);
+
+    }
+
+
+    .character-panel{
+
+        width:400px;
+
+        min-width:400px;
+
+        max-width:400px;
+
+    }
+
+
+    .chat-panel{
+
+        min-width:700px;
+
+    }
+
+
+    .avatar-buttons{
+
+        grid-template-columns:
+            repeat(4,1fr);
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+<header class="navbar">
+
+
+<a
+    href="/perfiles/dueno.html"
+    class="brand"
+>
+
+    <span
+        class="material-symbols-outlined brand-icon"
+    >
+        pets
+    </span>
+
+    <span class="brand-name">
+        Huella
+    </span>
+
+</a>
+
+
+
+<nav class="nav-menu">
+
+
+<button
+    class="nav-link"
+    type="button"
+    onclick="window.location.href='/perfiles/dueno.html'"
+>
+
+    <span class="material-symbols-outlined">
+        home
+    </span>
+
+    Inicio
+
+</button>
+
+
+<button
+    class="nav-link"
+    type="button"
+    onclick="window.location.href='/perfiles/dueno.html'"
+>
+
+    <span class="material-symbols-outlined">
+        pets
+    </span>
+
+    Mascotas
+
+</button>
+
+
+<button
+    class="nav-link active"
+    type="button"
+>
+
+    <span class="material-symbols-outlined">
+        smart_toy
+    </span>
+
+    Asistente IA
+
+</button>
+
+
+<button
+    class="nav-link"
+    type="button"
+    onclick="goModule('expediente.html')"
+>
+
+    <span class="material-symbols-outlined">
+        health_and_safety
+    </span>
+
+    Salud
+
+</button>
+
+
+<button
+    class="nav-link"
+    type="button"
+    onclick="goModule('citas.html')"
+>
+
+    <span class="material-symbols-outlined">
+        calendar_month
+    </span>
+
+    Citas
+
+</button>
+
+
+</nav>
+
+
+
+<div class="nav-user">
+
+
+    <div
+        class="nav-user-avatar"
+        id="userAvatar"
+    >
+        U
+    </div>
+
+
+    <span
+        class="nav-user-name"
+        id="userName"
+    >
+        Usuario
+    </span>
+
+
+    <button
+        class="nav-link"
+        type="button"
+        onclick="goBack()"
+        title="Regresar"
+    >
+
+        <span class="material-symbols-outlined">
+            arrow_back
+        </span>
+
+    </button>
+
+
+</div>
+
+
+</header>
+
+
+<!-- =========================================================
+     CONTENIDO
+========================================================= -->
+
+<main class="page">
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section class="hero">
+
+
+<div class="pet-header">
+
+
+    <div class="real-avatar">
+
+
+        <img
+            id="realPetImage"
+            src=""
+            alt="Mascota"
+        >
+
+
+        <span
+            id="realPetPlaceholder"
+            class="material-symbols-outlined"
+        >
+            pets
+        </span>
+
+
+    </div>
+
+
+    <div class="pet-title">
+
+
+        <small>
+            ASISTENTE PERSONAL HUELLA
+        </small>
+
+
+        <h1 id="petNameTitle">
+            Mascota
+        </h1>
+
+
+        <p id="petDescription">
+            Cargando información...
+        </p>
+
+
+    </div>
+
+
+</div>
+
+
+<div class="hero-status">
+
+
+    <div class="hero-status-title">
+
+        <span class="status-dot"></span>
+
+        ASISTENTE ACTIVO
+
+    </div>
+
+
+    <small id="healthSummaryTop">
+        Consultando información...
+    </small>
+
+
+</div>
+
+
+</section>
+
+
+<!-- =========================================================
+     WORKSPACE
+========================================================= -->
+
+<section class="workspace">
+
+
+<!-- =========================================================
+     PERSONAJE
+========================================================= -->
+
+<aside class="character-panel">
+
+
+<div class="character-header">
+
+
+    <div>
+
+        <small>
+            PERSONAJE DIGITAL
+        </small>
+
+        <h2 id="characterName">
+            Mascota Digital
+        </h2>
+
+    </div>
+
+
+    <button
+        type="button"
+        class="voice-btn"
+        id="voiceButton"
+        onclick="toggleVoice()"
+    >
+
+        <span class="material-symbols-outlined">
+            volume_off
+        </span>
+
+        <span id="voiceText">
+            Silenciado
+        </span>
+
+    </button>
+
+
+</div>
+
+
+<div
+    class="character-stage"
+    id="characterStage"
+>
+
+
+    <div class="character-glow"></div>
+
+
+    <div class="tech-ring"></div>
+
+
+    <img
+        id="characterImage"
+        class="character-img"
+        src="/assets/chatbot/perrito.png?v=300"
+        alt="Asistente Huella"
+        onerror="characterImageError(this)"
+    >
+
+
+    <div class="voice-waves">
+
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+
+
+</div>
+
+
+<div class="character-status-wrap">
+
+
+    <div class="character-status">
+
+        <span class="character-status-dot"></span>
+
+        <span id="characterStatusText">
+            Asistente listo
+        </span>
+
+    </div>
+
+
+</div>
+
+
+<div class="character-selector">
+
+
+    <div class="selector-title">
+        Puedes cambiar el personaje del asistente
+    </div>
+
+
+    <div class="avatar-buttons">
+
+
+        <button
+            class="avatar-btn"
+            id="avatar-perro"
+            type="button"
+            onclick="selectAvatar('perro')"
+        >
+
+            <span>🐶</span>
+
+            <span>
+                Perrito
+            </span>
+
+        </button>
+
+
+        <button
+            class="avatar-btn"
+            id="avatar-gato"
+            type="button"
+            onclick="selectAvatar('gato')"
+        >
+
+            <span>🐱</span>
+
+            <span>
+                Gatito
+            </span>
+
+        </button>
+
+
+        <button
+            class="avatar-btn"
+            id="avatar-conejo"
+            type="button"
+            onclick="selectAvatar('conejo')"
+        >
+
+            <span>🐰</span>
+
+            <span>
+                Conejito
+            </span>
+
+        </button>
+
+
+        <button
+            class="avatar-btn"
+            id="avatar-zorro"
+            type="button"
+            onclick="selectAvatar('zorro')"
+        >
+
+            <span>🦊</span>
+
+            <span>
+                Zorro
+            </span>
+
+        </button>
+
+
+    </div>
+
+
+</div>
+
+
+</aside>
+
+
+<!-- =========================================================
+     CHAT
+========================================================= -->
+
+<section class="chat-panel">
+
+
+<div class="chat-header">
+
+
+    <div class="chat-title">
+
+
+        <div class="chat-icon">
+
+            <span class="material-symbols-outlined">
+                smart_toy
+            </span>
+
+        </div>
+
+
+        <div>
+
+            <strong id="chatName">
+                Asistente Huella
+            </strong>
+
+            <small>
+                IA · datos reales de la mascota
+            </small>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="chat-header-actions">
+
+
+        <button
+            type="button"
+            class="header-action"
+            onclick="newConversation()"
+        >
+
+            <span class="material-symbols-outlined">
+                add_comment
+            </span>
+
+            Nuevo chat
+
+        </button>
+
+
+        <button
+            type="button"
+            class="header-action delete"
+            onclick="clearConversation()"
+        >
+
+            <span class="material-symbols-outlined">
+                delete
+            </span>
+
+            Borrar
+
+        </button>
+
+
+        <span class="online-badge">
+            EN LÍNEA
+        </span>
+
+
+    </div>
+
+
+</div>
+
+
+<div
+    class="messages"
+    id="messages"
+>
+</div>
+
+
+<div
+    class="typing"
+    id="typing"
+>
+
+    Huella IA está pensando
+
+    <span class="typing-dots">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </span>
+
+</div>
+
+
+<div class="chat-bottom">
+
+
+<div class="quick-actions">
+
+
+    <button
+        class="quick-btn"
+        type="button"
+        onclick="quickQuestion('¿Cuándo me toca mi próxima vacuna?')"
+    >
+        💉 Próxima vacuna
+    </button>
+
+
+    <button
+        class="quick-btn"
+        type="button"
+        onclick="quickQuestion('¿Cuándo es mi próxima cita?')"
+    >
+        📅 Próxima cita
+    </button>
+
+
+    <button
+        class="quick-btn"
+        type="button"
+        onclick="quickQuestion('¿Qué tratamientos tengo?')"
+    >
+        💊 Tratamientos
+    </button>
+
+
+    <button
+        class="quick-btn"
+        type="button"
+        onclick="quickQuestion('Dame un resumen de la salud de mi mascota')"
+    >
+        ❤️ Mi salud
+    </button>
+
+
+    <button
+        class="quick-btn"
+        type="button"
+        onclick="quickQuestion('Dime todos los datos registrados de mi mascota')"
+    >
+        🐾 Mis datos
+    </button>
+
+
+    <button
+        class="quick-btn"
+        type="button"
+        onclick="quickQuestion('¿Quién es mi veterinario vinculado?')"
+    >
+        🩺 Veterinario
+    </button>
+
+
+</div>
+
+
+<div class="composer">
+
+
+    <button
+        type="button"
+        class="mic-btn"
+        id="micButton"
+        onclick="startVoiceRecognition()"
+        title="Hablar"
+    >
+
+        <span class="material-symbols-outlined">
+            mic
+        </span>
+
+    </button>
+
+
+    <input
+        type="text"
+        id="messageInput"
+        autocomplete="off"
+        placeholder="Pregúntale cualquier cosa al asistente..."
+    >
+
+
+    <button
+        type="button"
+        class="send-btn"
+        id="sendButton"
+        onclick="sendMessage()"
+        title="Enviar"
+    >
+
+        <span class="material-symbols-outlined">
+            send
+        </span>
+
+    </button>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+</section>
+
+
+</main>
+
+
+</div>
+
+
+<script>
+
+/* ============================================================
+   VARIABLES
+============================================================ */
+
+let currentUser = null;
+
+let currentPet = null;
+
+let currentVeterinarian = null;
+
+let currentAvatar = "perro";
+
+let recognition = null;
+
+let isListening = false;
+
+let conversation = [];
+
+
+/* ============================================================
+   VOZ
+============================================================ */
+
+const VOICE_KEY =
+    "huella_asistente_voz";
+
+
+let voiceEnabled =
+    localStorage.getItem(
+        VOICE_KEY
+    ) === "true";
+
+
+/* ============================================================
+   DATOS SALUD
+============================================================ */
+
+let healthData = {
+
+    vacunas:[],
+
+    citas:[],
+
+    tratamientos:[],
+
+    estudios:[],
+
+    expediente:{}
+
+};
+
+
+/* ============================================================
+   PERSONAJES
+============================================================ */
+
+const avatarSources = {
+
+    perro:
+        "/assets/chatbot/perrito.png?v=300",
+
+    gato:
+        "/assets/chatbot/gatito.png?v=300",
+
+    conejo:
+        "/assets/chatbot/conejito.png?v=300",
+
+    zorro:
+        "/assets/chatbot/zorro.png?v=300"
+
+};
+
+
+const PHOTO_KEY =
+    "huella_mascota_fotos";
+
+
+/* ============================================================
+   SHORTCUT
+============================================================ */
+
+function $(id){
+
+    return document.getElementById(
+        id
+    );
+
+}
+
+
+/* ============================================================
+   NORMALIZAR
+============================================================ */
+
+function normalizeText(value){
+
+    return String(
+        value || ""
+    )
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(
+        /[\u0300-\u036f]/g,
+        ""
+    )
+    .trim();
+
+}
+
+
+/* ============================================================
+   MASCOTA
+============================================================ */
+
+function petId(){
+
+    return (
+        currentPet?.id
+        ||
+        currentPet?.mascota_id
+        ||
+        null
+    );
+
+}
+
+
+function petName(){
+
+    return (
+        currentPet?.nombre
+        ||
+        currentPet?.name
+        ||
+        "Mascota"
+    );
+
+}
+
+
+/* ============================================================
+   FOTOS
+============================================================ */
+
+function readPhotos(){
+
+    try{
+
+        return JSON.parse(
+            localStorage.getItem(
+                PHOTO_KEY
+            )
+            ||
+            "{}"
+        );
+
+    }
+    catch(error){
+
+        return {};
+
+    }
+
+}
+
+
+function getRealPetPhoto(){
+
+    const direct =
+
+        currentPet?.foto
+        ||
+        currentPet?.photo
+        ||
+        currentPet?.imagen
+        ||
+        "";
+
+
+    if(direct){
+
+        return direct;
+
+    }
+
+
+    const photos =
+        readPhotos();
+
+
+    const id =
+        String(
+            petId() || ""
+        );
+
+
+    return (
+        photos["id:" + id]
+        ||
+        photos[petName()]
+        ||
+        ""
+    );
+
+}
+
+
+function renderRealPhoto(){
+
+    const image =
+        $("realPetImage");
+
+
+    const placeholder =
+        $("realPetPlaceholder");
+
+
+    const photo =
+        getRealPetPhoto();
+
+
+    if(photo){
+
+        image.src =
+            photo;
+
+
+        image.style.display =
+            "block";
+
+
+        placeholder.style.display =
+            "none";
+
+    }
+    else{
+
+        image.style.display =
+            "none";
+
+
+        placeholder.style.display =
+            "block";
+
+    }
+
+}
+
+
+/* ============================================================
+   SESIÓN
+============================================================ */
+
+async function loadSession(){
+
+    const response =
+        await fetch(
+            "/api/sesion",
+            {
+                credentials:"same-origin",
+                cache:"no-store"
+            }
+        );
+
+
+    if(!response.ok){
+
+        window.location.href =
+            "/login";
+
+
+        return false;
+
+    }
+
+
+    const data =
+        await response.json();
+
+
+    currentUser =
+        data.usuario
+        ||
+        {};
+
+
+    let role =
+        String(
+            data.rol
+            ||
+            currentUser.rol
+            ||
+            ""
+        )
+        .toLowerCase();
+
+
+    if(
+        role ===
+        "dueño"
+    ){
+
+        role =
+            "dueno";
+
+    }
+
+
+    if(
+        role !==
+        "dueno"
+    ){
+
+        alert(
+            "El Asistente IA pertenece al perfil Dueño / Tutor."
+        );
+
+
+        window.location.href =
+            "/";
+
+
+        return false;
+
+    }
+
+
+    renderUser();
+
+
+    return true;
+
+}
+
+
+/* ============================================================
+   USUARIO
+============================================================ */
+
+function renderUser(){
+
+    const name =
+        currentUser?.nombre
+        ||
+        currentUser?.name
+        ||
+        "Usuario";
+
+
+    $("userName").textContent =
+        name;
+
+
+    const words =
+        String(name)
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+
+
+    let initials =
+        "U";
+
+
+    if(words.length){
+
+        initials =
+            words
+            .slice(0,2)
+            .map(
+                word =>
+                    word
+                    .charAt(0)
+                    .toUpperCase()
+            )
+            .join("");
+
+    }
+
+
+    $("userAvatar").textContent =
+        initials;
+
+}
+
+
+/* ============================================================
+   CARGAR MASCOTA
+============================================================ */
+
+async function loadPet(){
+
+    const response =
+        await fetch(
+            "/api/mascotas",
+            {
+                credentials:"same-origin",
+                cache:"no-store"
+            }
+        );
+
+
+    const data =
+        await response.json();
+
+
+    if(
+        !response.ok
+        ||
+        data.ok === false
+    ){
+
+        throw new Error(
+            data.mensaje
+            ||
+            "No fue posible cargar las mascotas."
+        );
+
+    }
+
+
+    const pets =
+        Array.isArray(
+            data.mascotas
+        )
+        ?
+        data.mascotas
+        :
+        [];
+
+
+    if(
+        pets.length === 0
+    ){
+
+        throw new Error(
+            "No tienes mascotas registradas."
+        );
+
+    }
+
+
+    const params =
+        new URLSearchParams(
+            window.location.search
+        );
+
+
+    const wantedId =
+
+        params.get(
+            "mascota_id"
+        )
+
+        ||
+
+        localStorage.getItem(
+            "huella_mascota_activa_id"
+        );
+
+
+    let selected =
+        null;
+
+
+    if(wantedId){
+
+        selected =
+            pets.find(
+                pet =>
+
+                    String(
+                        pet.id
+                        ||
+                        pet.mascota_id
+                    )
+
+                    ===
+
+                    String(
+                        wantedId
+                    )
+            );
+
+    }
+
+
+    if(!selected){
+
+        selected =
+            pets[0];
+
+    }
+
+
+    currentPet =
+        selected;
+
+
+    localStorage.setItem(
+        "huella_mascota_activa_id",
+        String(
+            petId()
+        )
+    );
+
+
+    localStorage.setItem(
+        "huella_mascota_activa",
+        petName()
+    );
+
+}
+
+
+/* ============================================================
+   OBTENER MÓDULO
+============================================================ */
+
+async function getModule(
+    moduleName
+){
+
+    const id =
+        petId();
+
+
+    if(!id){
+
+        return null;
+
+    }
+
+
+    try{
+
+        const response =
+            await fetch(
+                "/api/mascotas/"
+                +
+                encodeURIComponent(id)
+                +
+                "/modulos/"
+                +
+                encodeURIComponent(moduleName),
+                {
+                    credentials:"same-origin",
+                    cache:"no-store"
+                }
+            );
+
+
+        if(!response.ok){
+
+            return null;
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        if(
+            data.ok === false
+            ||
+            data.existe === false
+        ){
+
+            return null;
+
+        }
+
+
+        return data.datos;
+
+    }
+    catch(error){
+
+        console.warn(
+            "Módulo:",
+            moduleName,
+            error
+        );
+
+
+        return null;
+
+    }
+
+}
+
+
+/* ============================================================
+   SALUD
+============================================================ */
+
+async function loadHealthData(){
+
+    const [
+        vaccines,
+        appointments,
+        treatments,
+        studies,
+        record
+    ] =
+        await Promise.all([
+
+            getModule("vacunas"),
+
+            getModule("citas"),
+
+            getModule("tratamientos"),
+
+            getModule("estudios"),
+
+            getModule("expediente")
+
+        ]);
+
+
+    healthData.vacunas =
+        Array.isArray(vaccines)
+        ?
+        vaccines
+        :
+        [];
+
+
+    healthData.citas =
+        Array.isArray(appointments)
+        ?
+        appointments
+        :
+        [];
+
+
+    healthData.tratamientos =
+        Array.isArray(treatments)
+        ?
+        treatments
+        :
+        [];
+
+
+    healthData.estudios =
+        Array.isArray(studies)
+        ?
+        studies
+        :
+        [];
+
+
+    healthData.expediente =
+        record
+        &&
+        typeof record === "object"
+        ?
+        record
+        :
+        {};
+
+
+    if(
+        healthData.tratamientos.length === 0
+        &&
+        Array.isArray(
+            healthData.expediente.tratamientos
+        )
+    ){
+
+        healthData.tratamientos =
+            healthData.expediente.tratamientos;
+
+    }
+
+}
+
+
+/* ============================================================
+   VETERINARIO
+============================================================ */
+
+async function loadVeterinarian(){
+
+    currentVeterinarian =
+        null;
+
+
+    try{
+
+        const response =
+            await fetch(
+                "/api/dueno/mascotas/"
+                +
+                encodeURIComponent(
+                    petId()
+                )
+                +
+                "/veterinario-activo",
+                {
+                    credentials:"same-origin",
+                    cache:"no-store"
+                }
+            );
+
+
+        if(!response.ok){
+
+            return;
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        if(
+            data.vinculado
+            &&
+            data.veterinario
+        ){
+
+            currentVeterinarian =
+                data.veterinario;
+
+        }
+
+    }
+    catch(error){
+
+        console.warn(
+            "Veterinario:",
+            error
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   AVATAR AUTOMÁTICO
+============================================================ */
+
+function autoAvatar(){
+
+    const species =
+        normalizeText(
+            currentPet?.especie
+            ||
+            currentPet?.species
+            ||
+            ""
+        );
+
+
+    if(
+        species.includes("gato")
+        ||
+        species.includes("felino")
+    ){
+
+        return "gato";
+
+    }
+
+
+    if(
+        species.includes("conejo")
+    ){
+
+        return "conejo";
+
+    }
+
+
+    if(
+        species.includes("zorro")
+    ){
+
+        return "zorro";
+
+    }
+
+
+    return "perro";
+
+}
+
+
+/* ============================================================
+   STORAGE PERSONAJE
+============================================================ */
+
+function avatarStorageKey(){
+
+    return (
+        "huella_chat_avatar_"
+        +
+        String(
+            petId() || "0"
+        )
+    );
+
+}
+
+
+/* ============================================================
+   CONFIGURAR AVATAR
+============================================================ */
+
+function configureAvatar(){
+
+    const saved =
+        localStorage.getItem(
+            avatarStorageKey()
+        );
+
+
+    if(
+        saved
+        &&
+        avatarSources[saved]
+    ){
+
+        currentAvatar =
+            saved;
+
+    }
+    else{
+
+        currentAvatar =
+            autoAvatar();
+
+    }
+
+
+    renderAvatar();
+
+}
+
+
+/* ============================================================
+   RENDER AVATAR
+============================================================ */
+
+function renderAvatar(){
+
+    $("characterImage").src =
+        avatarSources[
+            currentAvatar
+        ];
+
+
+    [
+        "perro",
+        "gato",
+        "conejo",
+        "zorro"
+    ]
+    .forEach(
+        animal => {
+
+            const button =
+                $(
+                    "avatar-"
+                    +
+                    animal
+                );
+
+
+            if(!button){
+
+                return;
+
+            }
+
+
+            button.classList.toggle(
+                "active",
+                animal === currentAvatar
+            );
+
+        }
+    );
+
+
+    document
+        .querySelectorAll(
+            ".chat-avatar img"
+        )
+        .forEach(
+            image => {
+
+                image.src =
+                    avatarSources[
+                        currentAvatar
+                    ];
+
+            }
+        );
+
+}
+
+
+/* ============================================================
+   CAMBIAR PERSONAJE
+============================================================ */
+
+function selectAvatar(
+    animal
+){
+
+    if(
+        !avatarSources[animal]
+    ){
+
+        return;
+
+    }
+
+
+    currentAvatar =
+        animal;
+
+
+    localStorage.setItem(
+        avatarStorageKey(),
+        animal
+    );
+
+
+    renderAvatar();
+
+
+    setCharacterStatus(
+        "Personaje cambiado"
+    );
+
+
+    setTimeout(
+        () => {
+
+            setCharacterStatus(
+                "Asistente listo"
+            );
+
+        },
+        1000
+    );
+
+}
+
+
+/* ============================================================
+   ERROR IMAGEN
+============================================================ */
+
+function characterImageError(
+    image
+){
+
+    console.error(
+        "No se encontró:",
+        image.src
+    );
+
+
+    setCharacterStatus(
+        "No pude cargar el personaje"
+    );
+
+}
+
+
+/* ============================================================
+   ESTADO
+============================================================ */
+
+function setCharacterStatus(
+    text
+){
+
+    $("characterStatusText").textContent =
+        text;
+
+}
+
+
+/* ============================================================
+   RENDER GENERAL
+============================================================ */
+
+function renderGeneralData(){
+
+    const species =
+        currentPet?.especie
+        ||
+        currentPet?.species
+        ||
+        "Mascota";
+
+
+    const breed =
+        currentPet?.raza
+        ||
+        currentPet?.breed
+        ||
+        "Sin raza registrada";
+
+
+    $("petNameTitle").textContent =
+        petName();
+
+
+    $("petDescription").textContent =
+        species
+        +
+        " · "
+        +
+        breed;
+
+
+    $("characterName").textContent =
+        petName()
+        +
+        " Digital";
+
+
+    $("chatName").textContent =
+        "Asistente de "
+        +
+        petName();
+
+
+    const consultations =
+        Array.isArray(
+            healthData.expediente?.consultas
+        )
+        ?
+        healthData.expediente.consultas.length
+        :
+        0;
+
+
+    $("healthSummaryTop").textContent =
+
+        healthData.vacunas.length
+        +
+        " vacunas · "
+        +
+        consultations
+        +
+        " consultas · "
+        +
+        healthData.tratamientos.length
+        +
+        " tratamientos";
+
+
+    document.title =
+        "Huella | Asistente de "
+        +
+        petName();
+
+
+    renderRealPhoto();
+
+}
+
+
+/* ============================================================
+   CHAT STORAGE
+============================================================ */
+
+function conversationKey(){
+
+    return (
+        "huella_chat_mascota_"
+        +
+        String(
+            petId() || "0"
+        )
+    );
+
+}
+
+
+function saveConversation(){
+
+    try{
+
+        localStorage.setItem(
+            conversationKey(),
+            JSON.stringify(
+                conversation.slice(-70)
+            )
+        );
+
+    }
+    catch(error){
+
+        console.warn(
+            error
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   BIENVENIDA
+============================================================ */
+
+function welcomeMessage(){
+
+    return (
+        "¡Hola! 👋 Soy el asistente digital de "
+        +
+        petName()
+        +
+        ".\n\n"
+        +
+        "Puedo consultar los datos registrados en Huella sobre vacunas, consultas, citas, tratamientos, estudios y más.\n\n"
+        +
+        "También puedes hacerme preguntas generales como a un asistente de inteligencia artificial.\n\n"
+        +
+        "Puedes escribirme o utilizar el micrófono para hablar conmigo."
+    );
+
+}
+
+
+/* ============================================================
+   CARGAR CONVERSACIÓN
+============================================================ */
+
+function loadConversation(){
+
+    try{
+
+        const saved =
+            JSON.parse(
+                localStorage.getItem(
+                    conversationKey()
+                )
+                ||
+                "[]"
+            );
+
+
+        conversation =
+            Array.isArray(saved)
+            ?
+            saved
+            :
+            [];
+
+    }
+    catch(error){
+
+        conversation =
+            [];
+
+    }
+
+
+    if(
+        conversation.length === 0
+    ){
+
+        conversation.push({
+
+            role:"bot",
+
+            text:
+                welcomeMessage(),
+
+            time:
+                new Date()
+                .toISOString()
+
+        });
+
+
+        saveConversation();
+
+    }
+
+
+    renderConversation();
+
+}
+
+
+/* ============================================================
+   NUEVO CHAT
+============================================================ */
+
+function newConversation(){
+
+    window.speechSynthesis
+        ?.cancel();
+
+
+    $("characterStage")
+        .classList
+        .remove(
+            "speaking",
+            "thinking"
+        );
+
+
+    conversation = [
+
+        {
+
+            role:"bot",
+
+            text:
+                welcomeMessage(),
+
+            time:
+                new Date()
+                .toISOString()
+
+        }
+
+    ];
+
+
+    saveConversation();
+
+
+    renderConversation();
+
+
+    setCharacterStatus(
+        "Nuevo chat iniciado"
+    );
+
+
+    setTimeout(
+        () => {
+
+            setCharacterStatus(
+                "Asistente listo"
+            );
+
+        },
+        1100
+    );
+
+
+    $("messageInput").value =
+        "";
+
+
+    $("messageInput").focus();
+
+}
+
+
+/* ============================================================
+   BORRAR CHAT
+============================================================ */
+
+function clearConversation(){
+
+    const accepted =
+        confirm(
+            "¿Quieres borrar toda la conversación de "
+            +
+            petName()
+            +
+            "?"
+        );
+
+
+    if(!accepted){
+
+        return;
+
+    }
+
+
+    window.speechSynthesis
+        ?.cancel();
+
+
+    localStorage.removeItem(
+        conversationKey()
+    );
+
+
+    conversation =
+        [];
+
+
+    $("messages").innerHTML = `
+
+        <div class="empty-chat">
+
+            <span class="material-symbols-outlined">
+                chat_bubble
+            </span>
+
+            <strong>
+                Conversación borrada
+            </strong>
+
+            <p>
+                Escribe una pregunta para comenzar un nuevo chat.
+            </p>
+
+        </div>
+
+    `;
+
+
+    $("characterStage")
+        .classList
+        .remove(
+            "speaking",
+            "thinking"
+        );
+
+
+    setCharacterStatus(
+        "Conversación borrada"
+    );
+
+
+    $("messageInput").value =
+        "";
+
+
+    $("messageInput").focus();
+
+}
+
+
+/* ============================================================
+   RENDER CONVERSACIÓN
+============================================================ */
+
+function renderConversation(){
+
+    $("messages").innerHTML =
+        "";
+
+
+    if(
+        conversation.length === 0
+    ){
+
+        $("messages").innerHTML = `
+
+            <div class="empty-chat">
+
+                <span class="material-symbols-outlined">
+                    smart_toy
+                </span>
+
+                <strong>
+                    Huella IA
+                </strong>
+
+                <p>
+                    Escribe una pregunta para comenzar.
+                </p>
+
+            </div>
+
+        `;
+
+
+        return;
+
+    }
+
+
+    conversation.forEach(
+        message => {
+
+            renderMessage(
+                message
+            );
+
+        }
+    );
+
+
+    scrollBottom();
+
+}
+
+
+/* ============================================================
+   RENDER MENSAJE
+============================================================ */
+
+function renderMessage(
+    message
+){
+
+    const empty =
+        $("messages")
+        .querySelector(
+            ".empty-chat"
+        );
+
+
+    if(empty){
+
+        $("messages").innerHTML =
+            "";
+
+    }
+
+
+    const row =
+        document.createElement(
+            "div"
+        );
+
+
+    row.className =
+        "message-row "
+        +
+        (
+            message.role === "user"
+            ?
+            "user"
+            :
+            "bot"
+        );
+
+
+    if(
+        message.role === "bot"
+    ){
+
+        const avatar =
+            document.createElement(
+                "div"
+            );
+
+
+        avatar.className =
+            "chat-avatar";
+
+
+        const image =
+            document.createElement(
+                "img"
+            );
+
+
+        image.src =
+            avatarSources[
+                currentAvatar
+            ];
+
+
+        image.alt =
+            "Huella IA";
+
+
+        avatar.appendChild(
+            image
+        );
+
+
+        row.appendChild(
+            avatar
+        );
+
+    }
+
+
+    const bubble =
+        document.createElement(
+            "div"
+        );
+
+
+    bubble.className =
+        "bubble";
+
+
+    const text =
+        document.createElement(
+            "div"
+        );
+
+
+    text.textContent =
+        message.text;
+
+
+    bubble.appendChild(
+        text
+    );
+
+
+    const time =
+        document.createElement(
+            "span"
+        );
+
+
+    time.className =
+        "message-time";
+
+
+    const date =
+        new Date(
+            message.time
+            ||
+            Date.now()
+        );
+
+
+    time.textContent =
+        date.toLocaleTimeString(
+            "es-MX",
+            {
+                hour:"2-digit",
+                minute:"2-digit"
+            }
+        );
+
+
+    bubble.appendChild(
+        time
+    );
+
+
+    row.appendChild(
+        bubble
+    );
+
+
+    $("messages").appendChild(
+        row
+    );
+
+}
+
+
+/* ============================================================
+   AGREGAR MENSAJE
+============================================================ */
+
+function addMessage(
+    role,
+    text
+){
+
+    const message = {
+
+        role:role,
+
+        text:text,
+
+        time:
+            new Date()
+            .toISOString()
+
+    };
+
+
+    conversation.push(
+        message
+    );
+
+
+    renderMessage(
+        message
+    );
+
+
+    saveConversation();
+
+
+    scrollBottom();
+
+}
+
+
+/* ============================================================
+   SCROLL
+============================================================ */
+
+function scrollBottom(){
+
+    requestAnimationFrame(
+        () => {
+
+            $("messages").scrollTop =
+                $("messages").scrollHeight;
+
+        }
+    );
+
+}
+
+
+/* ============================================================
+   CONTEXTO IA
+============================================================ */
+
+function buildAssistantContext(){
+
+    const consultations =
+        Array.isArray(
+            healthData.expediente?.consultas
+        )
+        ?
+        healthData.expediente.consultas
+        :
+        [];
+
+
+    return {
+
+        mascota:{
+
+            id:
+                petId(),
+
+            nombre:
+                petName(),
+
+            especie:
+                currentPet?.especie
+                ||
+                currentPet?.species
+                ||
+                null,
+
+            raza:
+                currentPet?.raza
+                ||
+                currentPet?.breed
+                ||
+                null,
+
+            sexo:
+                currentPet?.sexo
+                ||
+                currentPet?.sex
+                ||
+                null,
+
+            edad:
+                currentPet?.edad
+                ??
+                currentPet?.age
+                ??
+                null,
+
+            peso:
+                currentPet?.peso
+                ??
+                currentPet?.weight
+                ??
+                null,
+
+            microchip:
+                currentPet?.microchip
+                ||
+                null,
+
+            esterilizacion:
+                currentPet?.esterilizacion
+                ||
+                currentPet?.sterilization
+                ||
+                null
+
+        },
+
+
+        propietario:{
+
+            nombre:
+                currentUser?.nombre
+                ||
+                null
+
+        },
+
+
+        veterinario:
+            currentVeterinarian
+            ||
+            null,
+
+
+        vacunas:
+            healthData.vacunas,
+
+
+        citas:
+            healthData.citas,
+
+
+        tratamientos:
+            healthData.tratamientos,
+
+
+        estudios:
+            healthData.estudios,
+
+
+        consultas:
+            consultations
+
+    };
+
+}
+
+
+/* ============================================================
+   CONSULTAR IA
+============================================================ */
+
+async function askArtificialIntelligence(
+    question
+){
+
+    const previousConversation =
+        conversation
+        .slice(0,-1)
+        .slice(-12);
+
+
+    const response =
+        await fetch(
+            "/api/chatbot-mascota/ia",
+            {
+
+                method:"POST",
+
+                credentials:"same-origin",
+
+                cache:"no-store",
+
+                headers:{
+
+                    "Content-Type":
+                        "application/json",
+
+                    "Accept":
+                        "application/json"
+
+                },
+
+                body:
+                    JSON.stringify({
+
+                        pregunta:
+                            question,
+
+                        contexto:
+                            buildAssistantContext(),
+
+                        historial:
+                            previousConversation
+
+                    })
+
+            }
+        );
+
+
+    const contentType =
+        response.headers.get(
+            "content-type"
+        )
+        ||
+        "";
+
+
+    if(
+        !contentType.includes(
+            "application/json"
+        )
+    ){
+
+        throw new Error(
+            "La ruta de Huella IA no está disponible."
+        );
+
+    }
+
+
+    const data =
+        await response.json();
+
+
+    if(
+        !response.ok
+        ||
+        data.ok === false
+    ){
+
+        throw new Error(
+            data.mensaje
+            ||
+            "No fue posible consultar Huella IA."
+        );
+
+    }
+
+
+    return data.respuesta;
+
+}
+
+
+/* ============================================================
+   RESPALDO LOCAL
+============================================================ */
+
+function generateLocalAnswer(
+    question
+){
+
+    const text =
+        normalizeText(
+            question
+        );
+
+
+    if(
+        text.includes(
+            "tratamiento"
+        )
+    ){
+
+        if(
+            healthData.tratamientos.length === 0
+        ){
+
+            return (
+                "No encuentro tratamientos registrados actualmente para "
+                +
+                petName()
+                +
+                "."
+            );
+
+        }
+
+
+        return (
+            petName()
+            +
+            " tiene "
+            +
+            healthData.tratamientos.length
+            +
+            " tratamiento(s) registrado(s)."
+        );
+
+    }
+
+
+    if(
+        text.includes(
+            "vacuna"
+        )
+    ){
+
+        return (
+            petName()
+            +
+            " tiene "
+            +
+            healthData.vacunas.length
+            +
+            " vacuna(s) registrada(s) en Huella."
+        );
+
+    }
+
+
+    if(
+        text.includes(
+            "cita"
+        )
+    ){
+
+        if(
+            healthData.citas.length === 0
+        ){
+
+            return (
+                "No encuentro citas registradas actualmente para "
+                +
+                petName()
+                +
+                "."
+            );
+
+        }
+
+
+        return (
+            petName()
+            +
+            " tiene "
+            +
+            healthData.citas.length
+            +
+            " cita(s) registrada(s)."
+        );
+
+    }
+
+
+    if(
+        text.includes(
+            "salud"
+        )
+        ||
+        text.includes(
+            "resumen"
+        )
+    ){
+
+        const consultations =
+            Array.isArray(
+                healthData.expediente?.consultas
+            )
+            ?
+            healthData.expediente.consultas.length
+            :
+            0;
+
+
+        return (
+            "Resumen de "
+            +
+            petName()
+            +
+            ":\n\n"
+            +
+            "Vacunas: "
+            +
+            healthData.vacunas.length
+            +
+            "\nConsultas: "
+            +
+            consultations
+            +
+            "\nTratamientos: "
+            +
+            healthData.tratamientos.length
+            +
+            "\nEstudios: "
+            +
+            healthData.estudios.length
+            +
+            "\nCitas: "
+            +
+            healthData.citas.length
+        );
+
+    }
+
+
+    return (
+        "No puedo conectarme con Huella IA en este momento. "
+        +
+        "Comprueba que Ollama esté iniciado e inténtalo nuevamente."
+    );
+
+}
+
+
+/* ============================================================
+   PROCESAR PREGUNTA
+============================================================ */
+
+async function processQuestion(
+    question
+){
+
+    const text =
+        String(
+            question
+            ||
+            ""
+        )
+        .trim();
+
+
+    if(!text){
+
+        return;
+
+    }
+
+
+    const sendButton =
+        $("sendButton");
+
+
+    sendButton.disabled =
+        true;
+
+
+    addMessage(
+        "user",
+        text
+    );
+
+
+    $("messageInput").value =
+        "";
+
+
+    $("typing")
+        .classList
+        .add(
+            "active"
+        );
+
+
+    $("characterStage")
+        .classList
+        .remove(
+            "speaking"
+        );
+
+
+    $("characterStage")
+        .classList
+        .add(
+            "thinking"
+        );
+
+
+    setCharacterStatus(
+        "Huella IA está pensando..."
+    );
+
+
+    let answer;
+
+
+    try{
+
+        answer =
+            await askArtificialIntelligence(
+                text
+            );
+
+    }
+    catch(error){
+
+        console.warn(
+            "Huella IA:",
+            error
+        );
+
+
+        answer =
+            generateLocalAnswer(
+                text
+            );
+
+    }
+
+
+    $("typing")
+        .classList
+        .remove(
+            "active"
+        );
+
+
+    $("characterStage")
+        .classList
+        .remove(
+            "thinking"
+        );
+
+
+    addMessage(
+        "bot",
+        answer
+    );
+
+
+    speak(
+        answer
+    );
+
+
+    sendButton.disabled =
+        false;
+
+
+    $("messageInput").focus();
+
+}
+
+
+/* ============================================================
+   ENVIAR
+============================================================ */
+
+function sendMessage(){
+
+    processQuestion(
+        $("messageInput").value
+    );
+
+}
+
+
+/* ============================================================
+   BOTONES RÁPIDOS
+============================================================ */
+
+function quickQuestion(
+    question
+){
+
+    processQuestion(
+        question
+    );
+
+}
+
+
+/* ============================================================
+   ENTER
+============================================================ */
+
+$("messageInput")
+.addEventListener(
+    "keydown",
+    function(event){
+
+        if(
+            event.key ===
+            "Enter"
+        ){
+
+            event.preventDefault();
+
+
+            sendMessage();
+
+        }
+
+    }
+);
+
+
+/* ============================================================
+   VOZ
+============================================================ */
+
+function getBestSpanishVoice(){
+
+    if(
+        !(
+            "speechSynthesis"
+            in
+            window
+        )
+    ){
+
+        return null;
+
+    }
+
+
+    const voices =
+        window.speechSynthesis
+        .getVoices();
+
+
+    let voice =
+        voices.find(
+            item => {
+
+                const language =
+                    String(
+                        item.lang || ""
+                    )
+                    .toLowerCase();
+
+
+                const name =
+                    String(
+                        item.name || ""
+                    )
+                    .toLowerCase();
+
+
+                return (
+                    language.startsWith(
+                        "es-mx"
+                    )
+                    &&
+                    (
+                        name.includes(
+                            "natural"
+                        )
+                        ||
+                        name.includes(
+                            "online"
+                        )
+                    )
+                );
+
+            }
+        );
+
+
+    if(voice){
+
+        return voice;
+
+    }
+
+
+    voice =
+        voices.find(
+            item =>
+
+                String(
+                    item.lang || ""
+                )
+                .toLowerCase()
+                .startsWith(
+                    "es-mx"
+                )
+        );
+
+
+    if(voice){
+
+        return voice;
+
+    }
+
+
+    return (
+
+        voices.find(
+            item =>
+
+                String(
+                    item.lang || ""
+                )
+                .toLowerCase()
+                .startsWith(
+                    "es"
+                )
+        )
+
+        ||
+
+        null
+
+    );
+
+}
+
+
+/* ============================================================
+   HABLAR
+============================================================ */
+
+function speak(
+    text
+){
+
+    if(
+        !voiceEnabled
+        ||
+        !(
+            "speechSynthesis"
+            in
+            window
+        )
+    ){
+
+        setCharacterStatus(
+            "Asistente listo"
+        );
+
+
+        return;
+
+    }
+
+
+    window.speechSynthesis.cancel();
+
+
+    const cleanText =
+        String(text)
+        .replace(
+            /[*#_`]/g,
+            ""
+        )
+        .replace(
+            /[🐾💉📅💊🩺🔬❤️✅⚠️]/g,
+            ""
+        );
+
+
+    const utterance =
+        new SpeechSynthesisUtterance(
+            cleanText
+        );
+
+
+    utterance.lang =
+        "es-MX";
+
+
+    utterance.rate =
+        .96;
+
+
+    utterance.pitch =
+        1;
+
+
+    utterance.volume =
+        1;
+
+
+    const voice =
+        getBestSpanishVoice();
+
+
+    if(voice){
+
+        utterance.voice =
+            voice;
+
+    }
+
+
+    utterance.onstart =
+        function(){
+
+            $("characterStage")
+                .classList
+                .remove(
+                    "thinking"
+                );
+
+
+            $("characterStage")
+                .classList
+                .add(
+                    "speaking"
+                );
+
+
+            setCharacterStatus(
+                "Huella IA está hablando..."
+            );
+
+        };
+
+
+    utterance.onend =
+        function(){
+
+            $("characterStage")
+                .classList
+                .remove(
+                    "speaking"
+                );
+
+
+            setCharacterStatus(
+                "Asistente listo"
+            );
+
+        };
+
+
+    utterance.onerror =
+        function(){
+
+            $("characterStage")
+                .classList
+                .remove(
+                    "speaking"
+                );
+
+
+            setCharacterStatus(
+                "Asistente listo"
+            );
+
+        };
+
+
+    window.speechSynthesis.speak(
+        utterance
+    );
+
+}
+
+
+/* ============================================================
+   BOTÓN VOZ
+============================================================ */
+
+function renderVoiceButton(){
+
+    const button =
+        $("voiceButton");
+
+
+    const icon =
+        button.querySelector(
+            ".material-symbols-outlined"
+        );
+
+
+    if(
+        voiceEnabled
+    ){
+
+        button.classList.remove(
+            "off"
+        );
+
+
+        icon.textContent =
+            "volume_up";
+
+
+        $("voiceText").textContent =
+            "Voz activada";
+
+    }
+    else{
+
+        button.classList.add(
+            "off"
+        );
+
+
+        icon.textContent =
+            "volume_off";
+
+
+        $("voiceText").textContent =
+            "Silenciado";
+
+    }
+
+}
+
+
+/* ============================================================
+   ACTIVAR / SILENCIAR
+============================================================ */
+
+function toggleVoice(){
+
+    voiceEnabled =
+        !voiceEnabled;
+
+
+    localStorage.setItem(
+        VOICE_KEY,
+        String(
+            voiceEnabled
+        )
+    );
+
+
+    if(
+        !voiceEnabled
+    ){
+
+        window.speechSynthesis
+            ?.cancel();
+
+
+        $("characterStage")
+            .classList
+            .remove(
+                "speaking"
+            );
+
+
+        setCharacterStatus(
+            "Voz desactivada"
+        );
+
+    }
+    else{
+
+        setCharacterStatus(
+            "Voz activada"
+        );
+
+
+        setTimeout(
+            () => {
+
+                setCharacterStatus(
+                    "Asistente listo"
+                );
+
+            },
+            1000
+        );
+
+    }
+
+
+    renderVoiceButton();
+
+}
+
+
+/* ============================================================
+   RECONOCIMIENTO DE VOZ
+============================================================ */
+
+function configureRecognition(){
+
+    const SpeechRecognition =
+
+        window.SpeechRecognition
+
+        ||
+
+        window.webkitSpeechRecognition;
+
+
+    if(!SpeechRecognition){
+
+        recognition =
+            null;
+
+
+        return;
+
+    }
+
+
+    recognition =
+        new SpeechRecognition();
+
+
+    recognition.lang =
+        "es-MX";
+
+
+    recognition.continuous =
+        false;
+
+
+    recognition.interimResults =
+        false;
+
+
+    recognition.maxAlternatives =
+        1;
+
+
+    recognition.onstart =
+        function(){
+
+            isListening =
+                true;
+
+
+            $("micButton")
+                .classList
+                .add(
+                    "listening"
+                );
+
+
+            setCharacterStatus(
+                "Te estoy escuchando..."
+            );
+
+        };
+
+
+    recognition.onend =
+        function(){
+
+            isListening =
+                false;
+
+
+            $("micButton")
+                .classList
+                .remove(
+                    "listening"
+                );
+
+        };
+
+
+    recognition.onerror =
+        function(event){
+
+            console.warn(
+                "Micrófono:",
+                event.error
+            );
+
+
+            isListening =
+                false;
+
+
+            $("micButton")
+                .classList
+                .remove(
+                    "listening"
+                );
+
+
+            setCharacterStatus(
+                "Asistente listo"
+            );
+
+        };
+
+
+    recognition.onresult =
+        function(event){
+
+            const text =
+                event.results[0][0]
+                .transcript;
+
+
+            $("messageInput").value =
+                text;
+
+
+            processQuestion(
+                text
+            );
+
+        };
+
+}
+
+
+/* ============================================================
+   MICRÓFONO
+============================================================ */
+
+function startVoiceRecognition(){
+
+    if(!recognition){
+
+        alert(
+            "El reconocimiento de voz no está disponible en este navegador."
+        );
+
+
+        return;
+
+    }
+
+
+    if(isListening){
+
+        recognition.stop();
+
+
+        return;
+
+    }
+
+
+    try{
+
+        window.speechSynthesis
+            ?.cancel();
+
+
+        recognition.start();
+
+    }
+    catch(error){
+
+        console.warn(
+            error
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   NAVEGAR
+============================================================ */
+
+function goModule(
+    page
+){
+
+    window.location.href =
+
+        "/perfiles/dueno/"
+
+        +
+
+        page
+
+        +
+
+        "?mascota_id="
+
+        +
+
+        encodeURIComponent(
+            petId()
+        )
+
+        +
+
+        "&mascota="
+
+        +
+
+        encodeURIComponent(
+            petName()
+        );
+
+}
+
+
+/* ============================================================
+   REGRESAR
+============================================================ */
+
+function goBack(){
+
+    window.speechSynthesis
+        ?.cancel();
+
+
+    const id =
+        petId()
+        ||
+        localStorage.getItem(
+            "huella_mascota_activa_id"
+        );
+
+
+    const name =
+        petName()
+        ||
+        localStorage.getItem(
+            "huella_mascota_activa"
+        )
+        ||
+        "";
+
+
+    if(id){
+
+        window.location.href =
+
+            "/perfiles/dueno/perfil-mascota.html"
+
+            +
+
+            "?mascota_id="
+
+            +
+
+            encodeURIComponent(
+                id
+            )
+
+            +
+
+            "&mascota="
+
+            +
+
+            encodeURIComponent(
+                name
+            );
+
+
+        return;
+
+    }
+
+
+    window.location.href =
+        "/perfiles/dueno.html";
+
+}
+
+
+/* ============================================================
+   INICIO
+============================================================ */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    async function(){
+
+        try{
+
+            const sessionOk =
+                await loadSession();
+
+
+            if(!sessionOk){
+
+                return;
+
+            }
+
+
+            await loadPet();
+
+
+            await Promise.all([
+
+                loadHealthData(),
+
+                loadVeterinarian()
+
+            ]);
+
+
+            configureAvatar();
+
+
+            renderGeneralData();
+
+
+            configureRecognition();
+
+
+            renderVoiceButton();
+
+
+            loadConversation();
+
+
+            setCharacterStatus(
+                "Asistente listo"
+            );
+
+
+            $("messageInput").focus();
+
+        }
+        catch(error){
+
+            console.error(
+                error
+            );
+
+
+            alert(
+                error.message
+                ||
+                "No fue posible iniciar Huella IA."
+            );
+
+        }
+
+    }
+);
+
+
+/* ============================================================
+   SALIR
+============================================================ */
+
+window.addEventListener(
+    "beforeunload",
+    function(){
+
+        window.speechSynthesis
+            ?.cancel();
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

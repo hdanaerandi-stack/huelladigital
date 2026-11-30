@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#00303c">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Seguridad y acceso | Huella Digital</title>
+
+<style>
+:root {
+    --primary: #00303c;
+    --primary-dark: #073d49;
+    --background: #f4f8fa;
+    --surface: #ffffff;
+    --text: #172126;
+    --muted: #758085;
+    --border: #e2e8ea;
+    --success: #237a50;
+    --danger: #b43d3d;
+    --shadow: 0 8px 28px rgba(0,0,0,.06);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 28px 18px 50px;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.container {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: var(--primary);
+    color: white;
+    font-size: 25px;
+}
+
+.brand h1 {
+    margin: 0;
+    font-family: "Playfair Display", serif;
+    color: #00303c;
+    font-size: 20px;
+}
+
+.brand p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.back-button {
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--text);
+    border-radius: 10px;
+    padding: 11px 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.intro {
+    margin-bottom: 22px;
+}
+
+.intro h2 {
+    margin: 0 0 9px;
+    font-size: 27px;
+}
+
+.intro p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+}
+
+.card h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0 0 20px;
+}
+
+.device-form {
+    display: flex;
+    gap: 12px;
+    align-items: end;
+    flex-wrap: wrap;
+}
+
+.field {
+    flex: 1;
+    min-width: 220px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.field input {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+}
+
+.field input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0,48,60,.12);
+}
+
+.primary-button {
+    min-height: 46px;
+    padding: 0 19px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--primary);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.primary-button:hover:not(:disabled) {
+    background: var(--primary-dark);
+}
+
+.primary-button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.notice {
+    display: none;
+    margin: 17px 0 0;
+    padding: 13px 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.notice.visible {
+    display: block;
+}
+
+.notice.success {
+    background: #eaf5ee;
+    color: var(--success);
+}
+
+.notice.error {
+    background: #fff0ef;
+    color: var(--danger);
+}
+
+.notice.info {
+    background: #eef3f5;
+    color: #00303c;
+}
+
+.device-list {
+    display: grid;
+    gap: 12px;
+}
+
+.device {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.device-info {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.device-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #e5edef;
+    color: var(--primary-dark);
+    border-radius: 12px;
+    font-size: 21px;
+}
+
+.device-name {
+    font-weight: 700;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.device-meta {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.remove-button {
+    flex-shrink: 0;
+    padding: 9px 12px;
+    border: 1px solid #edcccc;
+    border-radius: 9px;
+    color: var(--danger);
+    background: white;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.remove-button:hover {
+    background: #fff2f1;
+}
+
+.empty {
+    padding: 25px 15px;
+    text-align: center;
+    color: var(--muted);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.security-note {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 12px;
+    background: #eef3f5;
+    color: #00303c;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.security-note strong {
+    display: block;
+    margin-bottom: 3px;
+}
+
+.footer {
+    margin-top: 25px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 18px 13px 35px;
+    }
+
+    .header {
+        align-items: flex-start;
+    }
+
+    .brand h1 {
+        font-size: 17px;
+    }
+
+    .intro h2 {
+        font-size: 23px;
+    }
+
+    .card {
+        padding: 19px;
+    }
+
+    .device-form {
+        display: grid;
+    }
+
+    .primary-button {
+        width: 100%;
+    }
+
+    .device {
+        align-items: flex-start;
+    }
+
+    .device-info {
+        align-items: flex-start;
+    }
+
+    .remove-button {
+        padding: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+<main class="container">
+
+    <header class="header">
+        <div class="brand">
+            <div class="brand-icon" aria-hidden="true">🐾</div>
+            <div>
+                <h1>Huella Digital</h1>
+                <p>Tu compañero digital</p>
+            </div>
+        </div>
+
+        <button class="back-button" type="button"
+                onclick="history.back()">
+            ← Regresar
+        </button>
+    </header>
+
+    <section class="intro">
+        <h2>Seguridad y acceso</h2>
+        <p>
+            Administra las Passkeys vinculadas a tu cuenta.
+            Puedes registrar este dispositivo y consultar o
+            desactivar los métodos de acceso que hayas agregado.
+        </p>
+    </section>
+
+    <section class="card">
+        <h3>Registrar una Passkey</h3>
+        <p class="description">
+            Una Passkey permite iniciar sesión con el autenticador
+            integrado de tu dispositivo, como Face ID, Windows Hello,
+            reconocimiento facial, huella digital o PIN,
+            según las funciones disponibles.
+        </p>
+
+        <div class="device-form">
+            <div class="field">
+                <label for="deviceName">Nombre del dispositivo</label>
+                <input
+                    id="deviceName"
+                    type="text"
+                    maxlength="120"
+                    autocomplete="off"
+                    placeholder="Ej. Mi computadora personal"
+                    value="Mi dispositivo">
+            </div>
+
+            <button id="registerButton"
+                    class="primary-button"
+                    type="button">
+                Registrar Passkey
+            </button>
+        </div>
+
+        <div id="registerNotice" class="notice" role="status"
+             aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+        <h3>Mis dispositivos registrados</h3>
+        <p class="description">
+            Consulta los dispositivos autorizados para acceder
+            a tu cuenta de Huella Digital.
+        </p>
+
+        <div id="deviceList" class="device-list">
+            <div class="empty">Cargando dispositivos...</div>
+        </div>
+
+        <div id="listNotice" class="notice" role="status"
+             aria-live="polite"></div>
+    </section>
+
+    <aside class="security-note">
+        <span aria-hidden="true">🔐</span>
+        <div>
+            <strong>Protección de tu cuenta</strong>
+            La autenticación se verifica mediante el dispositivo
+            y el servidor. La información biométrica o el PIN
+            permanecen bajo el control del autenticador y no
+            se envían a Huella Digital.
+        </div>
+    </aside>
+
+    <footer class="footer">
+        Huella Digital · Seguridad y acceso
+    </footer>
+
+</main>
+
+<script>
+"use strict";
+
+const registerButton = document.getElementById("registerButton");
+const deviceNameInput = document.getElementById("deviceName");
+const deviceList = document.getElementById("deviceList");
+const registerNotice = document.getElementById("registerNotice");
+const listNotice = document.getElementById("listNotice");
+
+function mostrarAviso(elemento, mensaje, tipo) {
+    elemento.textContent = mensaje;
+    elemento.className = "notice visible " + tipo;
+}
+
+function ocultarAviso(elemento) {
+    elemento.textContent = "";
+    elemento.className = "notice";
+}
+
+function base64urlABytes(valor) {
+    const base64 = valor
+        .replace(/-/g, "+")
+        .replace(/_/g, "/");
+
+    const binario = atob(
+        base64 + "=".repeat((4 - base64.length % 4) % 4)
+    );
+
+    const bytes = new Uint8Array(binario.length);
+
+    for (let i = 0; i < binario.length; i++) {
+        bytes[i] = binario.charCodeAt(i);
+    }
+
+    return bytes;
+}
+
+function bytesABase64url(buffer) {
+    const bytes = new Uint8Array(buffer);
+    let binario = "";
+
+    for (let i = 0; i < bytes.length; i++) {
+        binario += String.fromCharCode(bytes[i]);
+    }
+
+    return btoa(binario)
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+        .replace(/=/g, "");
+}
+
+async function respuestaAPI(url, opciones = {}) {
+    const respuesta = await fetch(url, {
+        credentials: "same-origin",
+        ...opciones,
+        headers: {
+            ...(opciones.headers || {})
+        }
+    });
+
+    let datos;
+
+    try {
+        datos = await respuesta.json();
+    } catch {
+        throw new Error("El servidor devolvió una respuesta no válida.");
+    }
+
+    if (!respuesta.ok || datos.ok === false) {
+        throw new Error(
+            datos.mensaje || "No se pudo completar la operación."
+        );
+    }
+
+    return datos;
+}
+
+function fechaLegible(valor) {
+    if (!valor) {
+        return "Sin registros";
+    }
+
+    const fecha = new Date(valor);
+
+    if (Number.isNaN(fecha.getTime())) {
+        return "Fecha no disponible";
+    }
+
+    return fecha.toLocaleString("es-MX", {
+        dateStyle: "medium",
+        timeStyle: "short"
+    });
+}
+
+async function cargarPasskeys() {
+    deviceList.innerHTML =
+        '<div class="empty">Cargando dispositivos...</div>';
+
+    try {
+        const datos = await respuestaAPI("/api/passkeys");
+
+        deviceList.replaceChildren();
+
+        if (!Array.isArray(datos.passkeys) ||
+            datos.passkeys.length === 0) {
+            deviceList.innerHTML =
+                '<div class="empty">Todavía no tienes Passkeys registradas. ' +
+                'Puedes agregar una desde el apartado anterior.</div>';
+            return;
+        }
+
+        datos.passkeys.forEach((passkey) => {
+            const article = document.createElement("article");
+            article.className = "device";
+
+            const info = document.createElement("div");
+            info.className = "device-info";
+
+            const icon = document.createElement("div");
+            icon.className = "device-icon";
+            icon.textContent = "🔑";
+            icon.setAttribute("aria-hidden", "true");
+
+            const details = document.createElement("div");
+
+            const name = document.createElement("div");
+            name.className = "device-name";
+            name.textContent =
+                passkey.nombre_dispositivo || "Mi dispositivo";
+
+            const meta = document.createElement("div");
+            meta.className = "device-meta";
+            meta.textContent =
+                "Registrado: " + fechaLegible(passkey.creado_en) +
+                " · Último uso: " + fechaLegible(passkey.ultimo_uso);
+
+            details.append(name, meta);
+            info.append(icon, details);
+
+            const remove = document.createElement("button");
+            remove.className = "remove-button";
+            remove.type = "button";
+            remove.textContent = "Desactivar";
+
+            remove.addEventListener("click", () => {
+                desactivarPasskey(passkey.id, remove);
+            });
+
+            article.append(info, remove);
+            deviceList.append(article);
+        });
+
+    } catch (error) {
+        deviceList.innerHTML =
+            '<div class="empty">No fue posible cargar los dispositivos.</div>';
+
+        mostrarAviso(listNotice, error.message, "error");
+    }
+}
+
+async function registrarPasskey() {
+    ocultarAviso(registerNotice);
+
+    if (
+        !window.isSecureContext ||
+        !window.PublicKeyCredential ||
+        !navigator.credentials ||
+        typeof navigator.credentials.create !== "function"
+    ) {
+        mostrarAviso(
+            registerNotice,
+            "Este navegador o contexto no permite registrar Passkeys. " +
+            "Accede mediante la dirección local o HTTPS compatible.",
+            "error"
+        );
+        return;
+    }
+
+    const nombre = deviceNameInput.value.trim();
+
+    if (!nombre) {
+        mostrarAviso(
+            registerNotice,
+            "Escribe un nombre para identificar el dispositivo.",
+            "error"
+        );
+        deviceNameInput.focus();
+        return;
+    }
+
+    registerButton.disabled = true;
+    registerButton.textContent = "Preparando registro...";
+
+    try {
+        const resultado = await respuestaAPI(
+            "/api/passkeys/registro/opciones",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({})
+            }
+        );
+
+        const opciones = resultado.opciones;
+
+        opciones.challenge = base64urlABytes(opciones.challenge);
+
+        if (opciones.user && opciones.user.id) {
+            opciones.user.id = base64urlABytes(opciones.user.id);
+        }
+
+        if (Array.isArray(opciones.excludeCredentials)) {
+            opciones.excludeCredentials =
+                opciones.excludeCredentials.map(item => ({
+                    ...item,
+                    id: base64urlABytes(item.id)
+                }));
+        }
+
+        registerButton.textContent = "Confirma en tu dispositivo...";
+
+        const credencial = await navigator.credentials.create({
+            publicKey: opciones
+        });
+
+        if (!credencial) {
+            throw new Error("No se recibió una Passkey del dispositivo.");
+        }
+
+        const respuesta = credencial.response;
+
+        const credencialJSON = {
+            id: credencial.id,
+            rawId: bytesABase64url(credencial.rawId),
+            type: credencial.type,
+            response: {
+                attestationObject:
+                    bytesABase64url(respuesta.attestationObject),
+                clientDataJSON:
+                    bytesABase64url(respuesta.clientDataJSON),
+                transports:
+                    typeof respuesta.getTransports === "function"
+                        ? respuesta.getTransports()
+                        : []
+            },
+            clientExtensionResults:
+                credencial.getClientExtensionResults()
+        };
+
+        registerButton.textContent = "Verificando registro...";
+
+        const verificacion = await respuestaAPI(
+            "/api/passkeys/registro/verificar",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    credencial: credencialJSON,
+                    nombre_dispositivo: nombre
+                })
+            }
+        );
+
+        mostrarAviso(
+            registerNotice,
+            verificacion.mensaje ||
+                "Passkey registrada correctamente.",
+            "success"
+        );
+
+        await cargarPasskeys();
+
+    } catch (error) {
+        let mensaje = error.message;
+
+        if (error.name === "NotAllowedError") {
+            mensaje =
+                "El registro fue cancelado o no se completó en el dispositivo.";
+        } else if (error.name === "InvalidStateError") {
+            mensaje =
+                "Esta Passkey ya está registrada en el dispositivo.";
+        }
+
+        mostrarAviso(registerNotice, mensaje, "error");
+
+    } finally {
+        registerButton.disabled = false;
+        registerButton.textContent = "Registrar Passkey";
+    }
+}
+
+async function desactivarPasskey(id, boton) {
+    const confirmar = window.confirm(
+        "¿Deseas desactivar esta Passkey? " +
+        "Ya no podrá utilizarse para iniciar sesión."
+    );
+
+    if (!confirmar) {
+        return;
+    }
+
+    ocultarAviso(listNotice);
+    boton.disabled = true;
+    boton.textContent = "Desactivando...";
+
+    try {
+        const datos = await respuestaAPI(
+            "/api/passkeys/" + encodeURIComponent(id),
+            {
+                method: "DELETE"
+            }
+        );
+
+        mostrarAviso(
+            listNotice,
+            datos.mensaje || "Passkey desactivada correctamente.",
+            "success"
+        );
+
+        await cargarPasskeys();
+
+    } catch (error) {
+        mostrarAviso(listNotice, error.message, "error");
+        boton.disabled = false;
+        boton.textContent = "Desactivar";
+    }
+}
+
+registerButton.addEventListener("click", registrarPasskey);
+
+if (
+    !window.isSecureContext ||
+    !window.PublicKeyCredential ||
+    !navigator.credentials
+) {
+    registerButton.disabled = true;
+
+    mostrarAviso(
+        registerNotice,
+        "El navegador no ofrece compatibilidad con Passkeys en esta dirección.",
+        "info"
+    );
+}
+
+cargarPasskeys();
+</script>
+</body>
+</html>

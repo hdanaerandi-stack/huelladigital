@@ -1,0 +1,3653 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="utf-8"/>
+
+<meta
+    content="width=device-width, initial-scale=1.0"
+    name="viewport"
+/>
+
+<title>
+    Huella | Gestión de Usuarios
+</title>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    rel="stylesheet"
+/>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+/>
+
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+
+body{
+    font-family:"Plus Jakarta Sans",sans-serif;
+    background:#f4f8fa;
+    color:#172126;
+}
+
+
+button,
+input,
+select{
+    font:inherit;
+}
+
+
+button{
+    cursor:pointer;
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:270px;
+    height:100vh;
+
+    background:#eef3f5;
+
+    border-right:
+        1px solid #dfe7e9;
+
+    padding:
+        25px 18px;
+
+    overflow-y:auto;
+
+    z-index:30;
+
+}
+
+
+.brand{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:25px;
+
+}
+
+
+.brand-logo{
+
+    width:46px;
+    height:46px;
+
+    min-width:46px;
+
+    border-radius:50%;
+
+    background:#00303c;
+
+    color:#ffd89a;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+.brand-logo span{
+
+    font-size:28px;
+
+}
+
+
+.brand h2{
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    color:#00303c;
+
+    font-size:25px;
+
+}
+
+
+.brand small{
+
+    color:#946500;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+}
+
+
+.role{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    background:#073d49;
+
+    color:white;
+
+    padding:
+        7px 12px;
+
+    border-radius:20px;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    margin-bottom:28px;
+
+}
+
+
+.dot{
+
+    width:7px;
+    height:7px;
+
+    background:#ffd27d;
+
+    border-radius:50%;
+
+}
+
+
+.menu-title{
+
+    color:#687377;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    margin:
+        18px 0 10px;
+
+}
+
+
+.menu{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:6px;
+
+}
+
+
+.menu a{
+
+    text-decoration:none;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    color:#59666a;
+
+    transition:.2s;
+
+}
+
+
+.menu a:hover,
+.menu a.active{
+
+    background:white;
+
+    color:#00303c;
+
+    box-shadow:
+        0 4px 15px
+        rgba(0,40,50,.05);
+
+}
+
+
+.logout{
+
+    margin-top:25px;
+
+    border:0;
+
+    width:100%;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    background:#fff3f3;
+
+    color:#9c3535;
+
+    font-weight:700;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:8px;
+
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.main{
+
+    margin-left:270px;
+
+    min-height:100vh;
+
+}
+
+
+.topbar{
+
+    height:82px;
+
+    background:white;
+
+    border-bottom:
+        1px solid #e6ecee;
+
+    padding:
+        0 30px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:20;
+
+}
+
+
+.topbar small{
+
+    color:#8a9699;
+
+    font-size:10px;
+
+}
+
+
+.topbar strong{
+
+    display:block;
+
+    color:#00303c;
+
+    margin-top:3px;
+
+}
+
+
+.back-button{
+
+    border:0;
+
+    background:#edf5f6;
+
+    color:#00303c;
+
+    width:42px;
+    height:42px;
+
+    border-radius:12px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.content{
+
+    padding:30px;
+
+    max-width:1500px;
+
+    margin:auto;
+
+}
+
+
+.eyebrow{
+
+    display:inline-block;
+
+    background:#073d49;
+
+    color:white;
+
+    padding:
+        6px 11px;
+
+    border-radius:20px;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    margin-bottom:10px;
+
+}
+
+
+.title{
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    color:#00303c;
+
+    font-size:40px;
+
+}
+
+
+.subtitle{
+
+    color:#687377;
+
+    margin-top:7px;
+
+    line-height:1.6;
+
+}
+
+
+/* =========================================================
+   STATS
+========================================================= */
+
+.stats{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:15px;
+
+    margin-top:25px;
+
+}
+
+
+.stat{
+
+    background:white;
+
+    border:
+        1px solid #e7edef;
+
+    border-radius:17px;
+
+    padding:20px;
+
+}
+
+
+.stat-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+
+.stat-icon{
+
+    width:42px;
+    height:42px;
+
+    background:#edf5f6;
+
+    color:#07505e;
+
+    border-radius:12px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+.stat small{
+
+    color:#7c888c;
+
+    font-size:9px;
+
+    font-weight:700;
+
+}
+
+
+.stat strong{
+
+    display:block;
+
+    margin-top:10px;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    color:#00303c;
+
+    font-size:27px;
+
+}
+
+
+/* =========================================================
+   TOOLBAR
+========================================================= */
+
+.toolbar{
+
+    margin-top:25px;
+
+    background:white;
+
+    border:
+        1px solid #e7edef;
+
+    border-radius:17px;
+
+    padding:17px;
+
+    display:flex;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+
+    align-items:center;
+
+}
+
+
+.search-box{
+
+    flex:1;
+
+    min-width:240px;
+
+    position:relative;
+
+}
+
+
+.search-box span{
+
+    position:absolute;
+
+    left:13px;
+
+    top:50%;
+
+    transform:
+        translateY(-50%);
+
+    color:#859195;
+
+}
+
+
+.search-box input{
+
+    width:100%;
+
+    height:44px;
+
+    border:
+        1px solid #dfe7e9;
+
+    border-radius:11px;
+
+    outline:none;
+
+    padding:
+        0 15px 0 43px;
+
+}
+
+
+.search-box input:focus,
+.filter:focus{
+
+    border-color:#07505e;
+
+}
+
+
+.filter{
+
+    height:44px;
+
+    border:
+        1px solid #dfe7e9;
+
+    border-radius:11px;
+
+    padding:
+        0 13px;
+
+    outline:none;
+
+    background:white;
+
+    color:#425156;
+
+}
+
+
+.refresh{
+
+    height:44px;
+
+    border:0;
+
+    border-radius:11px;
+
+    background:#00303c;
+
+    color:white;
+
+    padding:
+        0 17px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    font-weight:700;
+
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.table-card{
+
+    background:white;
+
+    border:
+        1px solid #e7edef;
+
+    border-radius:18px;
+
+    margin-top:18px;
+
+    overflow:hidden;
+
+}
+
+
+.table-header{
+
+    padding:20px;
+
+    border-bottom:
+        1px solid #edf1f2;
+
+}
+
+
+.table-header h2{
+
+    color:#00303c;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+}
+
+
+.table-header p{
+
+    color:#849094;
+
+    font-size:10px;
+
+    margin-top:4px;
+
+}
+
+
+.table-wrapper{
+
+    overflow-x:auto;
+
+}
+
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    min-width:900px;
+
+}
+
+
+th{
+
+    text-align:left;
+
+    padding:
+        14px 18px;
+
+    color:#7a878a;
+
+    font-size:9px;
+
+    letter-spacing:.5px;
+
+    background:#f8fafb;
+
+}
+
+
+td{
+
+    padding:
+        15px 18px;
+
+    border-top:
+        1px solid #edf1f2;
+
+    font-size:11px;
+
+    color:#48575b;
+
+}
+
+
+.user{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:11px;
+
+}
+
+
+.avatar{
+
+    width:42px;
+    height:42px;
+
+    min-width:42px;
+
+    border-radius:50%;
+
+    background:#00303c;
+
+    color:white;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-weight:700;
+
+}
+
+
+.user strong{
+
+    display:block;
+
+    color:#00303c;
+
+}
+
+
+.user small{
+
+    color:#8b9699;
+
+    font-size:9px;
+
+}
+
+
+.badge{
+
+    display:inline-flex;
+
+    padding:
+        6px 10px;
+
+    border-radius:20px;
+
+    font-size:8px;
+
+    font-weight:700;
+
+}
+
+
+.badge-owner{
+
+    background:#edf5f6;
+
+    color:#07505e;
+
+}
+
+
+.badge-vet{
+
+    background:#f0ecff;
+
+    color:#5b46a3;
+
+}
+
+
+.badge-provider{
+
+    background:#fff3d8;
+
+    color:#815b00;
+
+}
+
+
+.badge-admin{
+
+    background:#e5eef7;
+
+    color:#234f78;
+
+}
+
+
+.active-status{
+
+    background:#dcf5e8;
+
+    color:#176342;
+
+}
+
+
+.inactive-status{
+
+    background:#fde5e5;
+
+    color:#9d3535;
+
+}
+
+
+.actions{
+
+    display:flex;
+
+    gap:6px;
+
+}
+
+
+.action{
+
+    border:0;
+
+    width:35px;
+    height:35px;
+
+    border-radius:9px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+.view{
+
+    background:#edf5f6;
+
+    color:#07505e;
+
+}
+
+
+.toggle{
+
+    background:#fff4dd;
+
+    color:#866000;
+
+}
+
+
+.empty{
+
+    padding:40px;
+
+    text-align:center;
+
+    color:#879397;
+
+}
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+        rgba(0,35,45,.55);
+
+    display:none;
+
+    align-items:center;
+
+    justify-content:center;
+
+    z-index:100;
+
+    padding:20px;
+
+}
+
+
+.modal.show{
+
+    display:flex;
+
+}
+
+
+.modal-card{
+
+    width:100%;
+
+    max-width:560px;
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    max-height:90vh;
+
+    overflow-y:auto;
+
+}
+
+
+.modal-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:15px;
+
+}
+
+
+.modal-header h2{
+
+    color:#00303c;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+}
+
+
+.close{
+
+    width:38px;
+    height:38px;
+
+    border:0;
+
+    border-radius:10px;
+
+    background:#edf5f6;
+
+    color:#00303c;
+
+}
+
+
+.detail-avatar{
+
+    width:75px;
+    height:75px;
+
+    margin:
+        20px auto 10px;
+
+    border-radius:50%;
+
+    background:#00303c;
+
+    color:white;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:24px;
+
+    font-weight:700;
+
+}
+
+
+.detail-name{
+
+    text-align:center;
+
+    color:#00303c;
+
+    font-size:20px;
+
+    font-weight:700;
+
+}
+
+
+.detail-role{
+
+    text-align:center;
+
+    color:#7f8b8e;
+
+    font-size:10px;
+
+    margin-top:5px;
+
+}
+
+
+.detail-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:12px;
+
+    margin-top:23px;
+
+}
+
+
+.detail{
+
+    background:#f6f9fa;
+
+    padding:13px;
+
+    border-radius:11px;
+
+}
+
+
+.detail small{
+
+    color:#879397;
+
+    font-size:8px;
+
+    font-weight:700;
+
+}
+
+
+.detail strong{
+
+    display:block;
+
+    margin-top:5px;
+
+    color:#354448;
+
+    font-size:11px;
+
+    word-break:break-word;
+
+}
+
+
+.modal-actions{
+
+    display:flex;
+
+    gap:10px;
+
+    margin-top:20px;
+
+}
+
+
+.modal-actions button{
+
+    flex:1;
+
+    border:0;
+
+    border-radius:11px;
+
+    padding:12px;
+
+    font-weight:700;
+
+}
+
+
+.primary{
+
+    background:#00303c;
+
+    color:white;
+
+}
+
+
+.secondary{
+
+    background:#edf2f3;
+
+    color:#425156;
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1050px){
+
+    .stats{
+
+        grid-template-columns:
+            repeat(2,1fr);
+
+    }
+
+}
+
+
+@media(max-width:700px){
+
+    .sidebar{
+
+        width:75px;
+
+        padding:
+            20px 10px;
+
+    }
+
+
+    .brand-text,
+    .role,
+    .menu-title,
+    .menu a div,
+    .logout div{
+
+        display:none;
+
+    }
+
+
+    .brand,
+    .menu a{
+
+        justify-content:center;
+
+    }
+
+
+    .main{
+
+        margin-left:75px;
+
+    }
+
+
+    .content{
+
+        padding:
+            20px 14px;
+
+    }
+
+
+    .stats{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .title{
+
+        font-size:30px;
+
+    }
+
+
+    .detail-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+</style>
+
+
+<!-- =========================================================
+     APARIENCIA GLOBAL
+========================================================= -->
+
+<link
+    href="../../assets/huella-ui.css?v=26"
+    rel="stylesheet"
+/>
+
+<script
+    src="../../assets/huella-ui.js?v=26"
+></script>
+
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside class="sidebar">
+
+
+    <div class="brand">
+
+
+        <div class="brand-logo">
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+        </div>
+
+
+        <div class="brand-text">
+
+            <h2>
+                Huella
+            </h2>
+
+            <small>
+                Digital
+            </small>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="role">
+
+        <span class="dot"></span>
+
+        Administrador
+
+    </div>
+
+
+    <div class="menu-title">
+
+        ADMINISTRACIÓN
+
+    </div>
+
+
+    <nav class="menu">
+
+
+        <a href="../administrador.html">
+
+            <span class="material-symbols-outlined">
+                dashboard
+            </span>
+
+            <div>
+                Inicio
+            </div>
+
+        </a>
+
+
+        <a
+            class="active"
+            href="usuarios.html"
+        >
+
+            <span class="material-symbols-outlined">
+                group
+            </span>
+
+            <div>
+                Usuarios
+            </div>
+
+        </a>
+
+
+        <a href="mascotas.html">
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+            <div>
+                Mascotas
+            </div>
+
+        </a>
+
+
+        <a href="veterinarios.html">
+
+            <span class="material-symbols-outlined">
+                stethoscope
+            </span>
+
+            <div>
+                Veterinarios
+            </div>
+
+        </a>
+
+
+        <a href="proveedores.html">
+
+            <span class="material-symbols-outlined">
+                storefront
+            </span>
+
+            <div>
+                Proveedores
+            </div>
+
+        </a>
+
+
+        <a href="productos.html">
+
+            <span class="material-symbols-outlined">
+                inventory_2
+            </span>
+
+            <div>
+                Productos
+            </div>
+
+        </a>
+
+
+        <a href="pedidos.html">
+
+            <span class="material-symbols-outlined">
+                package_2
+            </span>
+
+            <div>
+                Pedidos
+            </div>
+
+        </a>
+
+
+        <a href="reportes.html">
+
+            <span class="material-symbols-outlined">
+                monitoring
+            </span>
+
+            <div>
+                Reportes
+            </div>
+
+        </a>
+
+
+        <button
+            class="huella-settings-trigger"
+            onclick="
+                window.location.href=
+                'ajustes.html'
+            "
+            type="button"
+        >
+
+            <span class="material-symbols-outlined">
+                settings
+            </span>
+
+            <span>
+                Ajustes
+            </span>
+
+        </button>
+
+
+    </nav>
+
+
+    <button
+        class="logout"
+        onclick="logout()"
+        type="button"
+    >
+
+        <span class="material-symbols-outlined">
+            logout
+        </span>
+
+        <div>
+            Cerrar sesión
+        </div>
+
+    </button>
+
+
+</aside>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="main">
+
+
+    <!-- =====================================================
+         TOPBAR
+    ====================================================== -->
+
+    <header class="topbar">
+
+
+        <div>
+
+            <small>
+                ADMINISTRACIÓN
+            </small>
+
+            <strong>
+                Gestión de usuarios
+            </strong>
+
+        </div>
+
+
+        <button
+            class="back-button"
+            onclick="
+                window.location.href=
+                '../administrador.html'
+            "
+            title="Regresar"
+            type="button"
+        >
+
+            <span class="material-symbols-outlined">
+                arrow_back
+            </span>
+
+        </button>
+
+
+    </header>
+
+
+    <!-- =====================================================
+         CONTENT
+    ====================================================== -->
+
+    <div class="content">
+
+
+        <div class="eyebrow">
+
+            CONTROL DE CUENTAS
+
+        </div>
+
+
+        <h1 class="title">
+
+            Usuarios
+
+        </h1>
+
+
+        <p class="subtitle">
+
+            Consulta las cuentas de tutores,
+            veterinarios, proveedores y administradores
+            disponibles dentro de la plataforma Huella.
+
+        </p>
+
+
+        <!-- =================================================
+             ESTADÍSTICAS
+        ================================================== -->
+
+        <section class="stats">
+
+
+            <!-- TOTAL -->
+
+            <article class="stat">
+
+
+                <div class="stat-top">
+
+                    <small>
+                        TOTAL USUARIOS
+                    </small>
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            group
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <strong id="totalUsers">
+                    0
+                </strong>
+
+
+            </article>
+
+
+            <!-- TUTORES -->
+
+            <article class="stat">
+
+
+                <div class="stat-top">
+
+                    <small>
+                        TUTORES
+                    </small>
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            person
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <strong id="ownerCount">
+                    0
+                </strong>
+
+
+            </article>
+
+
+            <!-- VETERINARIOS -->
+
+            <article class="stat">
+
+
+                <div class="stat-top">
+
+                    <small>
+                        VETERINARIOS
+                    </small>
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            stethoscope
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <strong id="vetCount">
+                    0
+                </strong>
+
+
+            </article>
+
+
+            <!-- PROVEEDORES -->
+
+            <article class="stat">
+
+
+                <div class="stat-top">
+
+                    <small>
+                        PROVEEDORES
+                    </small>
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            storefront
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <strong id="providerCount">
+                    0
+                </strong>
+
+
+            </article>
+
+
+        </section>
+
+
+        <!-- =================================================
+             FILTROS
+        ================================================== -->
+
+        <section class="toolbar">
+
+
+            <div class="search-box">
+
+
+                <span class="material-symbols-outlined">
+                    search
+                </span>
+
+
+                <input
+                    id="searchInput"
+                    type="text"
+                    placeholder="Buscar por nombre, correo o teléfono..."
+                    oninput="renderUsers()"
+                >
+
+
+            </div>
+
+
+            <select
+                class="filter"
+                id="roleFilter"
+                onchange="renderUsers()"
+            >
+
+                <option value="Todos">
+                    Todos los roles
+                </option>
+
+                <option value="Tutor">
+                    Tutores
+                </option>
+
+                <option value="Veterinario">
+                    Veterinarios
+                </option>
+
+                <option value="Proveedor">
+                    Proveedores
+                </option>
+
+                <option value="Administrador">
+                    Administradores
+                </option>
+
+            </select>
+
+
+            <select
+                class="filter"
+                id="statusFilter"
+                onchange="renderUsers()"
+            >
+
+                <option value="Todos">
+                    Todos los estados
+                </option>
+
+                <option value="Activo">
+                    Activos
+                </option>
+
+                <option value="Inactivo">
+                    Inactivos
+                </option>
+
+            </select>
+
+
+            <button
+                class="refresh"
+                onclick="loadUsers()"
+                type="button"
+            >
+
+                <span class="material-symbols-outlined">
+                    refresh
+                </span>
+
+                Actualizar
+
+            </button>
+
+
+        </section>
+
+
+        <!-- =================================================
+             TABLA
+        ================================================== -->
+
+        <section class="table-card">
+
+
+            <div class="table-header">
+
+
+                <h2>
+                    Cuentas registradas
+                </h2>
+
+
+                <p id="resultsText">
+                    0 usuarios encontrados
+                </p>
+
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+
+                <table>
+
+
+                    <thead>
+
+
+                        <tr>
+
+
+                            <th>
+                                USUARIO
+                            </th>
+
+
+                            <th>
+                                ROL
+                            </th>
+
+
+                            <th>
+                                TELÉFONO
+                            </th>
+
+
+                            <th>
+                                ESTADO
+                            </th>
+
+
+                            <th>
+                                REGISTRO
+                            </th>
+
+
+                            <th>
+                                ACCIONES
+                            </th>
+
+
+                        </tr>
+
+
+                    </thead>
+
+
+                    <tbody id="usersTable"></tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+            <div
+                class="empty"
+                id="emptyState"
+                style="display:none;"
+            >
+
+                No se encontraron usuarios
+                con esos filtros.
+
+            </div>
+
+
+        </section>
+
+
+    </div>
+
+
+</main>
+
+
+<!-- =========================================================
+     MODAL
+========================================================= -->
+
+<div
+    class="modal"
+    id="userModal"
+    onclick="closeModalBackground(event)"
+>
+
+
+    <div class="modal-card">
+
+
+        <div class="modal-header">
+
+
+            <div>
+
+
+                <small
+                    style="
+                        color:#879397;
+                    "
+                >
+                    INFORMACIÓN DE LA CUENTA
+                </small>
+
+
+                <h2>
+                    Detalles del usuario
+                </h2>
+
+
+            </div>
+
+
+            <button
+                class="close"
+                onclick="closeModal()"
+                type="button"
+            >
+
+                <span class="material-symbols-outlined">
+                    close
+                </span>
+
+            </button>
+
+
+        </div>
+
+
+        <div id="modalContent"></div>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+/* ============================================================
+   HUELLA
+   ADMINISTRADOR · USUARIOS REALES SQLITE
+============================================================ */
+
+let users = [];
+
+let loadingUsers = false;
+
+
+/* ============================================================
+   INICIO
+============================================================ */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    async function(){
+
+        await loadUsers();
+
+    }
+);
+
+
+/* ============================================================
+   CARGAR USUARIOS REALES
+============================================================ */
+
+async function loadUsers(){
+
+    if(loadingUsers){
+
+        return;
+
+    }
+
+
+    loadingUsers =
+        true;
+
+
+    try{
+
+
+        const response =
+            await fetch(
+
+                "/api/administrador/usuarios",
+
+                {
+
+                    method:
+                        "GET",
+
+                    credentials:
+                        "same-origin",
+
+                    headers:{
+
+                        "Accept":
+                            "application/json"
+
+                    }
+
+                }
+
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(
+            !response.ok
+            ||
+            data.ok === false
+        ){
+
+            throw new Error(
+
+                data.mensaje
+
+                ||
+
+                "No fue posible cargar los usuarios."
+
+            );
+
+        }
+
+
+        users =
+            Array.isArray(
+                data.usuarios
+            )
+
+            ?
+
+            data.usuarios.map(
+                normalizeUser
+            )
+
+            :
+
+            [];
+
+
+        updateStatistics();
+
+        renderUsers();
+
+
+        console.log(
+            "USUARIOS REALES:",
+            users
+        );
+
+
+    }
+    catch(error){
+
+
+        console.error(
+            "ERROR USUARIOS:",
+            error
+        );
+
+
+        users = [];
+
+
+        updateStatistics();
+
+        renderUsers();
+
+
+        alert(
+
+            error.message
+
+            ||
+
+            "No fue posible cargar los usuarios."
+
+        );
+
+
+    }
+    finally{
+
+
+        loadingUsers =
+            false;
+
+
+    }
+
+}
+
+
+/* ============================================================
+   NORMALIZAR USUARIO
+============================================================ */
+
+function normalizeUser(user){
+
+
+    const rawRole =
+        String(
+
+            user.rol
+
+            ||
+
+            ""
+
+        )
+        .trim()
+        .toLowerCase();
+
+
+    let roleName =
+
+        user.rol_nombre
+
+        ||
+
+        "";
+
+
+    if(!roleName){
+
+
+        if(
+            rawRole ===
+            "dueno"
+        ){
+
+            roleName =
+                "Tutor";
+
+        }
+        else if(
+            rawRole ===
+            "veterinario"
+        ){
+
+            roleName =
+                "Veterinario";
+
+        }
+        else if(
+            rawRole ===
+            "proveedor"
+        ){
+
+            roleName =
+                "Proveedor";
+
+        }
+        else if(
+            rawRole ===
+            "administrador"
+        ){
+
+            roleName =
+                "Administrador";
+
+        }
+        else{
+
+            roleName =
+
+                user.rol
+
+                ||
+
+                "Usuario";
+
+        }
+
+    }
+
+
+    const active =
+        user.activo === true;
+
+
+    return {
+
+
+        id:
+            user.id,
+
+
+        nombre:
+            user.nombre
+            ||
+            "Usuario",
+
+
+        correo:
+            user.correo
+            ||
+            "Sin correo",
+
+
+        telefono:
+            user.telefono
+            ||
+            "Sin teléfono",
+
+
+        rol:
+            roleName,
+
+
+        rolOriginal:
+            rawRole,
+
+
+        estado:
+
+            active
+
+            ?
+
+            "Activo"
+
+            :
+
+            "Inactivo",
+
+
+        activo:
+            active,
+
+
+        fecha:
+            user.fecha_registro
+            ||
+            "",
+
+
+        cedula:
+            user.cedula_profesional
+            ||
+            "",
+
+
+        extra:
+            buildExtraInformation(
+                user,
+                roleName
+            )
+
+
+    };
+
+}
+
+
+/* ============================================================
+   INFORMACIÓN ADICIONAL
+============================================================ */
+
+function buildExtraInformation(
+    user,
+    roleName
+){
+
+
+    if(
+        roleName ===
+        "Veterinario"
+    ){
+
+
+        if(
+            user.cedula_profesional
+        ){
+
+            return (
+
+                "Cédula profesional: "
+
+                +
+
+                user.cedula_profesional
+
+            );
+
+        }
+
+
+        return (
+            "Veterinario registrado en Huella"
+        );
+
+    }
+
+
+    if(
+        roleName ===
+        "Proveedor"
+    ){
+
+        return (
+            "Proveedor / Comercio registrado en Huella"
+        );
+
+    }
+
+
+    if(
+        roleName ===
+        "Administrador"
+    ){
+
+        return (
+            "Cuenta con permisos administrativos"
+        );
+
+    }
+
+
+    return (
+        "Tutor / Propietario de mascota"
+    );
+
+}
+
+
+/* ============================================================
+   ESTADÍSTICAS
+============================================================ */
+
+function updateStatistics(){
+
+
+    setText(
+        "totalUsers",
+        users.length
+    );
+
+
+    setText(
+
+        "ownerCount",
+
+        users.filter(
+            user =>
+                user.rol ===
+                "Tutor"
+        ).length
+
+    );
+
+
+    setText(
+
+        "vetCount",
+
+        users.filter(
+            user =>
+                user.rol ===
+                "Veterinario"
+        ).length
+
+    );
+
+
+    setText(
+
+        "providerCount",
+
+        users.filter(
+            user =>
+                user.rol ===
+                "Proveedor"
+        ).length
+
+    );
+
+}
+
+
+/* ============================================================
+   RENDER USUARIOS
+============================================================ */
+
+function renderUsers(){
+
+
+    const table =
+        document.getElementById(
+            "usersTable"
+        );
+
+
+    const empty =
+        document.getElementById(
+            "emptyState"
+        );
+
+
+    if(
+        !table
+        ||
+        !empty
+    ){
+
+        return;
+
+    }
+
+
+    const searchInput =
+        document.getElementById(
+            "searchInput"
+        );
+
+
+    const roleInput =
+        document.getElementById(
+            "roleFilter"
+        );
+
+
+    const statusInput =
+        document.getElementById(
+            "statusFilter"
+        );
+
+
+    const search =
+        String(
+
+            searchInput
+
+            ?
+
+            searchInput.value
+
+            :
+
+            ""
+
+        )
+        .trim()
+        .toLowerCase();
+
+
+    const role =
+
+        roleInput
+
+        ?
+
+        roleInput.value
+
+        :
+
+        "Todos";
+
+
+    const status =
+
+        statusInput
+
+        ?
+
+        statusInput.value
+
+        :
+
+        "Todos";
+
+
+    const filtered =
+        users.filter(
+            user => {
+
+
+                const searchable =
+                    (
+
+                        user.nombre
+
+                        +
+
+                        " "
+
+                        +
+
+                        user.correo
+
+                        +
+
+                        " "
+
+                        +
+
+                        user.telefono
+
+                        +
+
+                        " "
+
+                        +
+
+                        user.rol
+
+                    )
+                    .toLowerCase();
+
+
+                const matchesSearch =
+
+                    !search
+
+                    ||
+
+                    searchable.includes(
+                        search
+                    );
+
+
+                const matchesRole =
+
+                    role ===
+                    "Todos"
+
+                    ||
+
+                    user.rol ===
+                    role;
+
+
+                const matchesStatus =
+
+                    status ===
+                    "Todos"
+
+                    ||
+
+                    user.estado ===
+                    status;
+
+
+                return (
+
+                    matchesSearch
+
+                    &&
+
+                    matchesRole
+
+                    &&
+
+                    matchesStatus
+
+                );
+
+            }
+        );
+
+
+    setText(
+
+        "resultsText",
+
+        filtered.length
+
+        +
+
+        (
+
+            filtered.length === 1
+
+            ?
+
+            " usuario encontrado"
+
+            :
+
+            " usuarios encontrados"
+
+        )
+
+    );
+
+
+    if(
+        filtered.length ===
+        0
+    ){
+
+        table.innerHTML =
+            "";
+
+
+        empty.style.display =
+            "block";
+
+
+        return;
+
+    }
+
+
+    empty.style.display =
+        "none";
+
+
+    table.innerHTML =
+        filtered.map(
+            user => {
+
+
+                const roleClass =
+                    getRoleClass(
+                        user.rol
+                    );
+
+
+                const statusClass =
+
+                    user.estado ===
+                    "Activo"
+
+                    ?
+
+                    "active-status"
+
+                    :
+
+                    "inactive-status";
+
+
+                const nextStatus =
+
+                    user.estado ===
+                    "Activo"
+
+                    ?
+
+                    "Desactivar"
+
+                    :
+
+                    "Activar";
+
+
+                return `
+
+                    <tr>
+
+
+                        <td>
+
+
+                            <div class="user">
+
+
+                                <div class="avatar">
+
+                                    ${escapeHTML(
+                                        getInitials(
+                                            user.nombre
+                                        )
+                                    )}
+
+                                </div>
+
+
+                                <div>
+
+
+                                    <strong>
+
+                                        ${escapeHTML(
+                                            user.nombre
+                                        )}
+
+                                    </strong>
+
+
+                                    <small>
+
+                                        ${escapeHTML(
+                                            user.correo
+                                        )}
+
+                                    </small>
+
+
+                                </div>
+
+
+                            </div>
+
+
+                        </td>
+
+
+                        <td>
+
+                            <span
+                                class="
+                                    badge
+                                    ${roleClass}
+                                "
+                            >
+
+                                ${escapeHTML(
+                                    user.rol
+                                )}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            ${escapeHTML(
+                                user.telefono
+                            )}
+
+                        </td>
+
+
+                        <td>
+
+                            <span
+                                class="
+                                    badge
+                                    ${statusClass}
+                                "
+                            >
+
+                                ${escapeHTML(
+                                    user.estado
+                                )}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            ${escapeHTML(
+                                formatDate(
+                                    user.fecha
+                                )
+                            )}
+
+                        </td>
+
+
+                        <td>
+
+
+                            <div class="actions">
+
+
+                                <button
+                                    class="action view"
+                                    type="button"
+                                    onclick="
+                                        viewUser(
+                                            ${Number(user.id)}
+                                        )
+                                    "
+                                    title="Ver usuario"
+                                >
+
+                                    <span
+                                        class="material-symbols-outlined"
+                                    >
+                                        visibility
+                                    </span>
+
+                                </button>
+
+
+                                <button
+                                    class="action toggle"
+                                    type="button"
+                                    onclick="
+                                        toggleUser(
+                                            ${Number(user.id)}
+                                        )
+                                    "
+                                    title="${nextStatus}"
+                                >
+
+                                    <span
+                                        class="material-symbols-outlined"
+                                    >
+
+                                        ${
+                                            user.estado ===
+                                            "Activo"
+
+                                            ?
+
+                                            "block"
+
+                                            :
+
+                                            "check_circle"
+                                        }
+
+                                    </span>
+
+                                </button>
+
+
+                            </div>
+
+
+                        </td>
+
+
+                    </tr>
+
+                `;
+
+
+            }
+        )
+        .join("");
+
+}
+
+
+/* ============================================================
+   VER USUARIO
+============================================================ */
+
+function viewUser(id){
+
+
+    const user =
+        users.find(
+            item =>
+
+                Number(
+                    item.id
+                )
+
+                ===
+
+                Number(
+                    id
+                )
+        );
+
+
+    if(!user){
+
+        return;
+
+    }
+
+
+    const container =
+        document.getElementById(
+            "modalContent"
+        );
+
+
+    if(!container){
+
+        return;
+
+    }
+
+
+    container.innerHTML = `
+
+
+        <div class="detail-avatar">
+
+            ${escapeHTML(
+                getInitials(
+                    user.nombre
+                )
+            )}
+
+        </div>
+
+
+        <div class="detail-name">
+
+            ${escapeHTML(
+                user.nombre
+            )}
+
+        </div>
+
+
+        <div class="detail-role">
+
+            ${escapeHTML(
+                user.rol
+            )}
+
+        </div>
+
+
+        <div class="detail-grid">
+
+
+            <div class="detail">
+
+                <small>
+                    ID DE USUARIO
+                </small>
+
+                <strong>
+
+                    #${escapeHTML(
+                        user.id
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    ROL
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+                        user.rol
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    CORREO
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+                        user.correo
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    TELÉFONO
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+                        user.telefono
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    ESTADO
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+                        user.estado
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    FECHA DE REGISTRO
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+                        formatDate(
+                            user.fecha
+                        )
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            ${
+                user.rol ===
+                "Veterinario"
+
+                ?
+
+                `
+
+                <div class="detail">
+
+                    <small>
+                        CÉDULA PROFESIONAL
+                    </small>
+
+                    <strong>
+
+                        ${escapeHTML(
+                            user.cedula
+                            ||
+                            "Sin registrar"
+                        )}
+
+                    </strong>
+
+                </div>
+
+                `
+
+                :
+
+                ""
+            }
+
+
+            <div
+                class="detail"
+                style="
+                    grid-column:1/-1;
+                "
+            >
+
+                <small>
+                    INFORMACIÓN ADICIONAL
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+                        user.extra
+                    )}
+
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="modal-actions">
+
+
+            <button
+                class="secondary"
+                type="button"
+                onclick="closeModal()"
+            >
+
+                Cerrar
+
+            </button>
+
+
+            <button
+                class="primary"
+                type="button"
+                onclick="
+                    toggleUser(
+                        ${Number(user.id)}
+                    )
+                "
+            >
+
+                ${
+                    user.estado ===
+                    "Activo"
+
+                    ?
+
+                    "Desactivar cuenta"
+
+                    :
+
+                    "Activar cuenta"
+                }
+
+            </button>
+
+
+        </div>
+
+    `;
+
+
+    document
+        .getElementById(
+            "userModal"
+        )
+        .classList
+        .add(
+            "show"
+        );
+
+}
+
+
+/* ============================================================
+   ACTIVAR / DESACTIVAR EN SQLITE
+============================================================ */
+
+async function toggleUser(id){
+
+
+    const user =
+        users.find(
+            item =>
+
+                Number(
+                    item.id
+                )
+
+                ===
+
+                Number(
+                    id
+                )
+        );
+
+
+    if(!user){
+
+        return;
+
+    }
+
+
+    const newActive =
+        !user.activo;
+
+
+    const action =
+
+        newActive
+
+        ?
+
+        "activar"
+
+        :
+
+        "desactivar";
+
+
+    const responseConfirm =
+        confirm(
+
+            `¿Deseas ${action} la cuenta de ${user.nombre}?`
+
+        );
+
+
+    if(!responseConfirm){
+
+        return;
+
+    }
+
+
+    try{
+
+
+        const response =
+            await fetch(
+
+                "/api/administrador/usuarios/"
+
+                +
+
+                encodeURIComponent(
+                    user.id
+                )
+
+                +
+
+                "/estado",
+
+                {
+
+                    method:
+                        "PATCH",
+
+                    credentials:
+                        "same-origin",
+
+                    headers:{
+
+                        "Content-Type":
+                            "application/json",
+
+                        "Accept":
+                            "application/json"
+
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            activo:
+                                newActive
+
+                        })
+
+                }
+
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(
+            !response.ok
+            ||
+            data.ok === false
+        ){
+
+            throw new Error(
+
+                data.mensaje
+
+                ||
+
+                "No fue posible actualizar el usuario."
+
+            );
+
+        }
+
+
+        closeModal();
+
+
+        await loadUsers();
+
+
+        alert(
+
+            data.mensaje
+
+            ||
+
+            "Estado actualizado correctamente."
+
+        );
+
+
+    }
+    catch(error){
+
+
+        alert(
+
+            error.message
+
+            ||
+
+            "No fue posible actualizar el estado."
+
+        );
+
+
+    }
+
+}
+
+
+/* ============================================================
+   MODAL
+============================================================ */
+
+function closeModal(){
+
+
+    const modal =
+        document.getElementById(
+            "userModal"
+        );
+
+
+    if(modal){
+
+
+        modal
+            .classList
+            .remove(
+                "show"
+            );
+
+
+    }
+
+}
+
+
+function closeModalBackground(event){
+
+
+    if(
+        event.target.id ===
+        "userModal"
+    ){
+
+        closeModal();
+
+    }
+
+}
+
+
+/* ============================================================
+   CLASE ROL
+============================================================ */
+
+function getRoleClass(role){
+
+
+    if(
+        role ===
+        "Veterinario"
+    ){
+
+        return "badge-vet";
+
+    }
+
+
+    if(
+        role ===
+        "Proveedor"
+    ){
+
+        return "badge-provider";
+
+    }
+
+
+    if(
+        role ===
+        "Administrador"
+    ){
+
+        return "badge-admin";
+
+    }
+
+
+    return "badge-owner";
+
+}
+
+
+/* ============================================================
+   INICIALES
+============================================================ */
+
+function getInitials(name){
+
+
+    const parts =
+        String(
+
+            name
+
+            ||
+
+            "U"
+
+        )
+        .trim()
+        .split(
+            /\s+/
+        )
+        .filter(
+            Boolean
+        );
+
+
+    if(
+        parts.length ===
+        0
+    ){
+
+        return "U";
+
+    }
+
+
+    if(
+        parts.length ===
+        1
+    ){
+
+        return parts[0]
+            .substring(
+                0,
+                2
+            )
+            .toUpperCase();
+
+    }
+
+
+    return (
+
+        parts[0][0]
+
+        +
+
+        parts[1][0]
+
+    )
+    .toUpperCase();
+
+}
+
+
+/* ============================================================
+   FECHA
+============================================================ */
+
+function formatDate(value){
+
+
+    if(!value){
+
+        return "Sin fecha";
+
+    }
+
+
+    const date =
+        new Date(
+            value
+        );
+
+
+    if(
+        Number.isNaN(
+            date.getTime()
+        )
+    ){
+
+        return String(
+            value
+        );
+
+    }
+
+
+    return new Intl.DateTimeFormat(
+
+        "es-MX",
+
+        {
+
+            day:
+                "2-digit",
+
+            month:
+                "short",
+
+            year:
+                "numeric"
+
+        }
+
+    )
+    .format(
+        date
+    );
+
+}
+
+
+/* ============================================================
+   UTILIDADES
+============================================================ */
+
+function setText(
+    id,
+    value
+){
+
+
+    const element =
+        document.getElementById(
+            id
+        );
+
+
+    if(element){
+
+        element.textContent =
+            value;
+
+    }
+
+}
+
+
+function escapeHTML(value){
+
+
+    return String(
+
+        value
+
+        ??
+
+        ""
+
+    )
+
+    .replaceAll(
+        "&",
+        "&amp;"
+    )
+
+    .replaceAll(
+        "<",
+        "&lt;"
+    )
+
+    .replaceAll(
+        ">",
+        "&gt;"
+    )
+
+    .replaceAll(
+        '"',
+        "&quot;"
+    )
+
+    .replaceAll(
+        "'",
+        "&#039;"
+    );
+
+}
+
+
+/* ============================================================
+   RECARGAR AL VOLVER
+============================================================ */
+
+window.addEventListener(
+
+    "focus",
+
+    async function(){
+
+        await loadUsers();
+
+    }
+
+);
+
+
+/* ============================================================
+   CERRAR SESIÓN
+============================================================ */
+
+function logout(){
+
+
+    const response =
+        confirm(
+            "¿Deseas cerrar la sesión de administrador?"
+        );
+
+
+    if(!response){
+
+        return;
+
+    }
+
+
+    localStorage.removeItem(
+        "huella_sesion"
+    );
+
+
+    localStorage.removeItem(
+        "huella_usuario_actual"
+    );
+
+
+    localStorage.removeItem(
+        "huellaSession"
+    );
+
+
+    window.location.href =
+        "../../index.html";
+
+}
+
+</script>
+
+
+</body>
+
+</html>

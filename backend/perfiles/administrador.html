@@ -1,0 +1,3279 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>
+    Huella | Administrador
+</title>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    rel="stylesheet"
+>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+>
+
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:"Plus Jakarta Sans",sans-serif;
+    background:#f4f8fa;
+    color:#172126;
+}
+
+button{
+    font:inherit;
+    cursor:pointer;
+}
+
+
+/* ============================================================
+   SIDEBAR
+============================================================ */
+
+.sidebar{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:270px;
+    height:100vh;
+
+    background:#eef3f5;
+
+    border-right:
+        1px solid #dfe7e9;
+
+    padding:
+        25px 18px;
+
+    overflow-y:auto;
+
+    z-index:30;
+
+}
+
+
+.brand{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:25px;
+
+}
+
+
+.brand-logo{
+
+    width:46px;
+    height:46px;
+
+    min-width:46px;
+
+    border-radius:50%;
+
+    background:#00303c;
+
+    color:#ffd89a;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+.brand-logo span{
+
+    font-size:28px;
+
+}
+
+
+.brand h2{
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    color:#00303c;
+
+    font-size:25px;
+
+}
+
+
+.brand small{
+
+    color:#946500;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+}
+
+
+.role{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    background:#073d49;
+
+    color:white;
+
+    padding:
+        7px 12px;
+
+    border-radius:20px;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    margin-bottom:28px;
+
+}
+
+
+.dot{
+
+    width:7px;
+    height:7px;
+
+    background:#ffd27d;
+
+    border-radius:50%;
+
+}
+
+
+.menu-title{
+
+    color:#687377;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    margin:
+        18px 0 10px;
+
+}
+
+
+.menu{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:6px;
+
+}
+
+
+.menu a{
+
+    text-decoration:none;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    color:#59666a;
+
+    transition:.2s;
+
+}
+
+
+.menu a:hover,
+.menu a.active{
+
+    background:white;
+
+    color:#00303c;
+
+    box-shadow:
+        0 4px 15px
+        rgba(0,40,50,.05);
+
+}
+
+
+.huella-settings-trigger{
+
+    border:0;
+
+    width:100%;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    color:#59666a;
+
+    background:transparent;
+
+    text-align:left;
+
+}
+
+
+.huella-settings-trigger:hover{
+
+    background:white;
+
+    color:#00303c;
+
+}
+
+
+.logout{
+
+    margin-top:25px;
+
+    border:0;
+
+    width:100%;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    background:#fff3f3;
+
+    color:#9c3535;
+
+    font-weight:700;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:8px;
+
+}
+
+
+/* ============================================================
+   MAIN
+============================================================ */
+
+.main{
+
+    margin-left:270px;
+
+    min-height:100vh;
+
+}
+
+
+.topbar{
+
+    height:82px;
+
+    background:white;
+
+    border-bottom:
+        1px solid #e6ecee;
+
+    padding:
+        0 30px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:20;
+
+}
+
+
+.top-title small{
+
+    color:#8a9699;
+
+    font-size:10px;
+
+}
+
+
+.top-title strong{
+
+    display:block;
+
+    color:#00303c;
+
+    margin-top:3px;
+
+}
+
+
+.admin-box{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+
+.admin-info{
+
+    text-align:right;
+
+}
+
+
+.admin-info strong{
+
+    display:block;
+
+    color:#00303c;
+
+    font-size:12px;
+
+}
+
+
+.admin-info small{
+
+    color:#879397;
+
+    font-size:9px;
+
+}
+
+
+.avatar{
+
+    width:43px;
+    height:43px;
+
+    border-radius:50%;
+
+    background:#00303c;
+
+    color:white;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+/* ============================================================
+   CONTENT
+============================================================ */
+
+.content{
+
+    padding:30px;
+
+    max-width:1500px;
+
+    margin:auto;
+
+}
+
+
+.eyebrow{
+
+    display:inline-block;
+
+    background:#073d49;
+
+    color:white;
+
+    padding:
+        6px 11px;
+
+    border-radius:20px;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    margin-bottom:10px;
+
+}
+
+
+.title{
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    color:#00303c;
+
+    font-size:42px;
+
+}
+
+
+.subtitle{
+
+    color:#687377;
+
+    margin-top:7px;
+
+    line-height:1.6;
+
+}
+
+
+/* ============================================================
+   ERROR
+============================================================ */
+
+.dashboard-error{
+
+    display:none;
+
+    margin-top:18px;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    background:#fff0f0;
+
+    color:#963c3c;
+
+    font-size:11px;
+
+}
+
+
+/* ============================================================
+   STATS
+============================================================ */
+
+.stats{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:15px;
+
+    margin-top:27px;
+
+}
+
+
+.stat{
+
+    background:white;
+
+    border:
+        1px solid #e7edef;
+
+    border-radius:17px;
+
+    padding:20px;
+
+    box-shadow:
+        0 4px 14px
+        rgba(0,35,45,.04);
+
+}
+
+
+.stat-top{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+}
+
+
+.stat-icon{
+
+    width:43px;
+    height:43px;
+
+    border-radius:12px;
+
+    background:#edf5f6;
+
+    color:#07505e;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+.stat small{
+
+    color:#7c888c;
+
+    font-size:9px;
+
+    font-weight:700;
+
+}
+
+
+.stat strong{
+
+    display:block;
+
+    margin-top:10px;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    color:#00303c;
+
+    font-size:28px;
+
+}
+
+
+.stat p{
+
+    margin-top:5px;
+
+    color:#859195;
+
+    font-size:8px;
+
+}
+
+
+/* ============================================================
+   MINI RESUMEN
+============================================================ */
+
+.mini-summary{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:12px;
+
+    margin-top:15px;
+
+}
+
+
+.mini-item{
+
+    background:#eef5f6;
+
+    border-radius:12px;
+
+    padding:13px;
+
+}
+
+
+.mini-item small{
+
+    display:block;
+
+    color:#788589;
+
+    font-size:8px;
+
+    font-weight:700;
+
+}
+
+
+.mini-item strong{
+
+    display:block;
+
+    color:#00303c;
+
+    margin-top:5px;
+
+    font-size:18px;
+
+}
+
+
+/* ============================================================
+   MODULES
+============================================================ */
+
+.section-title{
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    color:#00303c;
+
+    font-size:25px;
+
+    margin:
+        30px 0 15px;
+
+}
+
+
+.modules{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:15px;
+
+}
+
+
+.module{
+
+    border:
+        1px solid #e6edef;
+
+    background:white;
+
+    border-radius:17px;
+
+    padding:22px;
+
+    text-align:left;
+
+    transition:.2s;
+
+}
+
+
+.module:hover{
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 10px 25px
+        rgba(0,48,60,.08);
+
+}
+
+
+.module-icon{
+
+    width:48px;
+    height:48px;
+
+    border-radius:13px;
+
+    background:#edf5f6;
+
+    color:#07505e;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    margin-bottom:15px;
+
+}
+
+
+.module-icon span{
+
+    font-size:27px;
+
+}
+
+
+.module h3{
+
+    color:#00303c;
+
+    margin-bottom:7px;
+
+}
+
+
+.module p{
+
+    color:#788589;
+
+    font-size:10px;
+
+    line-height:1.6;
+
+}
+
+
+.module-footer{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-top:18px;
+
+    color:#07505e;
+
+    font-size:10px;
+
+    font-weight:700;
+
+}
+
+
+/* ============================================================
+   DASHBOARD GRID
+============================================================ */
+
+.dashboard-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:18px;
+
+    margin-top:15px;
+
+}
+
+
+.card{
+
+    background:white;
+
+    border:
+        1px solid #e7edef;
+
+    border-radius:18px;
+
+    padding:22px;
+
+    box-shadow:
+        0 4px 14px
+        rgba(0,35,45,.04);
+
+}
+
+
+.card-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:17px;
+
+}
+
+
+.card-header h3{
+
+    color:#00303c;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+}
+
+
+.card-header span{
+
+    color:#7c898c;
+
+    font-size:9px;
+
+}
+
+
+/* ============================================================
+   ACTIVITY
+============================================================ */
+
+.activity{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:
+        13px 0;
+
+    border-bottom:
+        1px solid #edf1f2;
+
+}
+
+
+.activity:last-child{
+
+    border-bottom:0;
+
+}
+
+
+.activity-icon{
+
+    width:40px;
+    height:40px;
+
+    min-width:40px;
+
+    border-radius:10px;
+
+    background:#edf5f6;
+
+    color:#07505e;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+.activity-info{
+
+    flex:1;
+
+}
+
+
+.activity-info strong{
+
+    display:block;
+
+    color:#00303c;
+
+    font-size:11px;
+
+}
+
+
+.activity-info p{
+
+    color:#7a878a;
+
+    font-size:9px;
+
+    margin-top:3px;
+
+}
+
+
+.activity-total{
+
+    color:#00303c;
+
+    font-size:11px;
+
+}
+
+
+/* ============================================================
+   STATUS
+============================================================ */
+
+.system-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:
+        13px 0;
+
+    border-bottom:
+        1px solid #edf1f2;
+
+}
+
+
+.system-item:last-child{
+
+    border-bottom:0;
+
+}
+
+
+.system-name{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    color:#445256;
+
+    font-size:11px;
+
+}
+
+
+.status{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    padding:
+        5px 9px;
+
+    border-radius:20px;
+
+    background:#dcf5e8;
+
+    color:#176342;
+
+    font-size:8px;
+
+    font-weight:700;
+
+}
+
+
+.status-dot{
+
+    width:6px;
+    height:6px;
+
+    border-radius:50%;
+
+    background:#2c9668;
+
+}
+
+
+.empty{
+
+    padding:25px;
+
+    text-align:center;
+
+    color:#859195;
+
+    font-size:10px;
+
+}
+
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media(max-width:1100px){
+
+    .stats,
+    .modules,
+    .mini-summary{
+
+        grid-template-columns:
+            repeat(2,1fr);
+
+    }
+
+}
+
+
+@media(max-width:850px){
+
+    .dashboard-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+
+@media(max-width:700px){
+
+    .sidebar{
+
+        width:75px;
+
+        padding:
+            20px 10px;
+
+    }
+
+
+    .brand-text,
+    .role,
+    .menu-title,
+    .menu a div,
+    .logout div,
+    .huella-settings-trigger span:last-child{
+
+        display:none;
+
+    }
+
+
+    .brand,
+    .menu a,
+    .huella-settings-trigger{
+
+        justify-content:center;
+
+    }
+
+
+    .main{
+
+        margin-left:75px;
+
+    }
+
+
+    .content{
+
+        padding:
+            20px 14px;
+
+    }
+
+
+    .title{
+
+        font-size:31px;
+
+    }
+
+
+    .stats,
+    .modules,
+    .mini-summary{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .admin-info{
+
+        display:none;
+
+    }
+
+}
+
+</style>
+
+
+<link
+    href="../assets/huella-ui.css?v=26"
+    rel="stylesheet"
+>
+
+<script
+    src="../assets/huella-ui.js?v=26"
+></script>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside class="sidebar">
+
+
+    <div class="brand">
+
+
+        <div class="brand-logo">
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+        </div>
+
+
+        <div class="brand-text">
+
+            <h2>
+                Huella
+            </h2>
+
+            <small>
+                Digital
+            </small>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="role">
+
+        <span class="dot"></span>
+
+        Administrador
+
+    </div>
+
+
+    <div class="menu-title">
+
+        ADMINISTRACIÓN
+
+    </div>
+
+
+    <nav class="menu">
+
+
+        <a
+            class="active"
+            href="#"
+        >
+
+            <span class="material-symbols-outlined">
+                dashboard
+            </span>
+
+            <div>
+                Inicio
+            </div>
+
+        </a>
+
+
+        <a href="administrador/usuarios.html">
+
+            <span class="material-symbols-outlined">
+                group
+            </span>
+
+            <div>
+                Usuarios
+            </div>
+
+        </a>
+
+
+        <a href="administrador/mascotas.html">
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+            <div>
+                Mascotas
+            </div>
+
+        </a>
+
+
+        <a href="administrador/veterinarios.html">
+
+            <span class="material-symbols-outlined">
+                stethoscope
+            </span>
+
+            <div>
+                Veterinarios
+            </div>
+
+        </a>
+
+
+        <a href="administrador/proveedores.html">
+
+            <span class="material-symbols-outlined">
+                storefront
+            </span>
+
+            <div>
+                Proveedores
+            </div>
+
+        </a>
+
+
+        <a href="administrador/productos.html">
+
+            <span class="material-symbols-outlined">
+                inventory_2
+            </span>
+
+            <div>
+                Productos
+            </div>
+
+        </a>
+
+
+        <a href="administrador/pedidos.html">
+
+            <span class="material-symbols-outlined">
+                package_2
+            </span>
+
+            <div>
+                Pedidos
+            </div>
+
+        </a>
+
+
+        <a href="administrador/reportes.html">
+
+            <span class="material-symbols-outlined">
+                monitoring
+            </span>
+
+            <div>
+                Reportes
+            </div>
+
+        </a>
+
+
+        <a href="/seguridad-acceso">
+
+            <span class="material-symbols-outlined">
+                passkey
+            </span>
+
+            <div>
+                Seguridad y acceso
+            </div>
+
+        </a>
+
+
+        <button
+            class="huella-settings-trigger"
+            type="button"
+            onclick="
+                window.location.href=
+                'administrador/ajustes.html'
+            "
+        >
+
+            <span class="material-symbols-outlined">
+                settings
+            </span>
+
+            <span>
+                Ajustes
+            </span>
+
+        </button>
+
+
+    </nav>
+
+
+    <button
+        class="logout"
+        type="button"
+        onclick="logout()"
+    >
+
+        <span class="material-symbols-outlined">
+            logout
+        </span>
+
+        <div>
+            Cerrar sesión
+        </div>
+
+    </button>
+
+
+</aside>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="main">
+
+
+    <!-- =====================================================
+         TOPBAR
+    ====================================================== -->
+
+    <header class="topbar">
+
+
+        <div class="top-title">
+
+            <small>
+                PANEL DE CONTROL
+            </small>
+
+            <strong>
+                Administración Huella
+            </strong>
+
+        </div>
+
+
+        <div class="admin-box">
+
+
+            <div class="admin-info">
+
+                <strong id="adminName">
+                    Administrador
+                </strong>
+
+                <small>
+                    Control total del sistema
+                </small>
+
+            </div>
+
+
+            <div class="avatar">
+
+                <span class="material-symbols-outlined">
+                    admin_panel_settings
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+    </header>
+
+
+    <!-- =====================================================
+         CONTENT
+    ====================================================== -->
+
+    <div class="content">
+
+
+        <div class="eyebrow">
+            ADMINISTRACIÓN GENERAL
+        </div>
+
+
+        <h1 class="title">
+            Panel Administrativo
+        </h1>
+
+
+        <p class="subtitle">
+
+            Supervisa los usuarios, mascotas,
+            veterinarios, proveedores, productos
+            y pedidos registrados dentro de Huella.
+
+        </p>
+
+
+        <div
+            class="dashboard-error"
+            id="dashboardError"
+        ></div>
+
+
+        <!-- =================================================
+             ESTADÍSTICAS PRINCIPALES
+        ================================================== -->
+
+        <section class="stats">
+
+
+            <!-- MASCOTAS -->
+
+            <article class="stat">
+
+
+                <div class="stat-top">
+
+                    <small>
+                        MASCOTAS
+                    </small>
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            pets
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <strong id="petCount">
+                    0
+                </strong>
+
+
+                <p>
+                    Registradas en SQLite
+                </p>
+
+
+            </article>
+
+
+            <!-- PRODUCTOS -->
+
+            <article class="stat">
+
+
+                <div class="stat-top">
+
+                    <small>
+                        PRODUCTOS
+                    </small>
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            inventory_2
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <strong id="productCount">
+                    0
+                </strong>
+
+
+                <p>
+                    Productos publicados
+                </p>
+
+
+            </article>
+
+
+            <!-- PEDIDOS -->
+
+            <article class="stat">
+
+
+                <div class="stat-top">
+
+                    <small>
+                        PEDIDOS
+                    </small>
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            package_2
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <strong id="orderCount">
+                    0
+                </strong>
+
+
+                <p>
+                    Pedidos registrados
+                </p>
+
+
+            </article>
+
+
+            <!-- VENTAS -->
+
+            <article class="stat">
+
+
+                <div class="stat-top">
+
+                    <small>
+                        VENTAS COMPLETADAS
+                    </small>
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            payments
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <strong id="salesTotal">
+                    $0.00
+                </strong>
+
+
+                <p>
+                    Ingresos confirmados
+                </p>
+
+
+            </article>
+
+
+        </section>
+
+
+        <!-- =================================================
+             USUARIOS / ROLES
+        ================================================== -->
+
+        <section class="mini-summary">
+
+
+            <div class="mini-item">
+
+                <small>
+                    USUARIOS
+                </small>
+
+                <strong id="userCount">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="mini-item">
+
+                <small>
+                    DUEÑOS / TUTORES
+                </small>
+
+                <strong id="ownerCount">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="mini-item">
+
+                <small>
+                    VETERINARIOS
+                </small>
+
+                <strong id="vetCount">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="mini-item">
+
+                <small>
+                    PROVEEDORES
+                </small>
+
+                <strong id="providerCount">
+                    0
+                </strong>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             MÓDULOS
+        ================================================== -->
+
+        <h2 class="section-title">
+            Gestión del sistema
+        </h2>
+
+
+        <section class="modules">
+
+
+            <!-- USUARIOS -->
+
+            <button
+                class="module"
+                type="button"
+                onclick="
+                    openModule(
+                        'administrador/usuarios.html'
+                    )
+                "
+            >
+
+                <div class="module-icon">
+
+                    <span class="material-symbols-outlined">
+                        group
+                    </span>
+
+                </div>
+
+
+                <h3>
+                    Usuarios
+                </h3>
+
+
+                <p>
+
+                    Consulta y administra
+                    las cuentas registradas
+                    en Huella.
+
+                </p>
+
+
+                <div class="module-footer">
+
+                    Administrar
+
+                    <span class="material-symbols-outlined">
+                        arrow_forward
+                    </span>
+
+                </div>
+
+
+            </button>
+
+
+            <!-- MASCOTAS -->
+
+            <button
+                class="module"
+                type="button"
+                onclick="
+                    openModule(
+                        'administrador/mascotas.html'
+                    )
+                "
+            >
+
+                <div class="module-icon">
+
+                    <span class="material-symbols-outlined">
+                        pets
+                    </span>
+
+                </div>
+
+
+                <h3>
+                    Mascotas
+                </h3>
+
+
+                <p>
+
+                    Supervisa las mascotas
+                    registradas por los tutores.
+
+                </p>
+
+
+                <div class="module-footer">
+
+                    Administrar
+
+                    <span class="material-symbols-outlined">
+                        arrow_forward
+                    </span>
+
+                </div>
+
+
+            </button>
+
+
+            <!-- VETERINARIOS -->
+
+            <button
+                class="module"
+                type="button"
+                onclick="
+                    openModule(
+                        'administrador/veterinarios.html'
+                    )
+                "
+            >
+
+                <div class="module-icon">
+
+                    <span class="material-symbols-outlined">
+                        stethoscope
+                    </span>
+
+                </div>
+
+
+                <h3>
+                    Veterinarios
+                </h3>
+
+
+                <p>
+
+                    Gestiona los profesionales
+                    veterinarios de la plataforma.
+
+                </p>
+
+
+                <div class="module-footer">
+
+                    Administrar
+
+                    <span class="material-symbols-outlined">
+                        arrow_forward
+                    </span>
+
+                </div>
+
+
+            </button>
+
+
+            <!-- PROVEEDORES -->
+
+            <button
+                class="module"
+                type="button"
+                onclick="
+                    openModule(
+                        'administrador/proveedores.html'
+                    )
+                "
+            >
+
+                <div class="module-icon">
+
+                    <span class="material-symbols-outlined">
+                        storefront
+                    </span>
+
+                </div>
+
+
+                <h3>
+                    Proveedores
+                </h3>
+
+
+                <p>
+
+                    Consulta los comercios
+                    registrados en Huella.
+
+                </p>
+
+
+                <div class="module-footer">
+
+                    Administrar
+
+                    <span class="material-symbols-outlined">
+                        arrow_forward
+                    </span>
+
+                </div>
+
+
+            </button>
+
+
+            <!-- PRODUCTOS -->
+
+            <button
+                class="module"
+                type="button"
+                onclick="
+                    openModule(
+                        'administrador/productos.html'
+                    )
+                "
+            >
+
+                <div class="module-icon">
+
+                    <span class="material-symbols-outlined">
+                        inventory_2
+                    </span>
+
+                </div>
+
+
+                <h3>
+                    Productos
+                </h3>
+
+
+                <p>
+
+                    Supervisa el catálogo
+                    publicado por los proveedores.
+
+                </p>
+
+
+                <div class="module-footer">
+
+                    Administrar
+
+                    <span class="material-symbols-outlined">
+                        arrow_forward
+                    </span>
+
+                </div>
+
+
+            </button>
+
+
+            <!-- PEDIDOS -->
+
+            <button
+                class="module"
+                type="button"
+                onclick="
+                    openModule(
+                        'administrador/pedidos.html'
+                    )
+                "
+            >
+
+                <div class="module-icon">
+
+                    <span class="material-symbols-outlined">
+                        package_2
+                    </span>
+
+                </div>
+
+
+                <h3>
+                    Pedidos
+                </h3>
+
+
+                <p>
+
+                    Consulta los pedidos
+                    generados desde Huella Market.
+
+                </p>
+
+
+                <div class="module-footer">
+
+                    Administrar
+
+                    <span class="material-symbols-outlined">
+                        arrow_forward
+                    </span>
+
+                </div>
+
+
+            </button>
+
+
+            <!-- REPORTES -->
+
+            <button
+                class="module"
+                type="button"
+                onclick="
+                    openModule(
+                        'administrador/reportes.html'
+                    )
+                "
+            >
+
+                <div class="module-icon">
+
+                    <span class="material-symbols-outlined">
+                        monitoring
+                    </span>
+
+                </div>
+
+
+                <h3>
+                    Reportes
+                </h3>
+
+
+                <p>
+
+                    Consulta estadísticas
+                    generales de operación.
+
+                </p>
+
+
+                <div class="module-footer">
+
+                    Consultar
+
+                    <span class="material-symbols-outlined">
+                        arrow_forward
+                    </span>
+
+                </div>
+
+
+            </button>
+
+
+            <!-- ACTUALIZAR -->
+
+            <button
+                class="module"
+                type="button"
+                onclick="
+                    refreshDashboard()
+                "
+            >
+
+                <div class="module-icon">
+
+                    <span class="material-symbols-outlined">
+                        sync
+                    </span>
+
+                </div>
+
+
+                <h3>
+                    Actualizar
+                </h3>
+
+
+                <p>
+
+                    Vuelve a consultar
+                    los datos reales de SQLite.
+
+                </p>
+
+
+                <div class="module-footer">
+
+                    Actualizar datos
+
+                    <span class="material-symbols-outlined">
+                        refresh
+                    </span>
+
+                </div>
+
+
+            </button>
+
+
+        </section>
+
+
+        <!-- =================================================
+             RESUMEN
+        ================================================== -->
+
+        <h2 class="section-title">
+            Resumen de actividad
+        </h2>
+
+
+        <section class="dashboard-grid">
+
+
+            <!-- =================================================
+                 PEDIDOS RECIENTES
+            ================================================== -->
+
+            <article class="card">
+
+
+                <div class="card-header">
+
+
+                    <h3>
+                        Pedidos recientes
+                    </h3>
+
+
+                    <span>
+                        ACTIVIDAD COMERCIAL
+                    </span>
+
+
+                </div>
+
+
+                <div id="recentOrders">
+
+                    <div class="empty">
+                        Cargando pedidos...
+                    </div>
+
+                </div>
+
+
+            </article>
+
+
+            <!-- =================================================
+                 ESTADO
+            ================================================== -->
+
+            <article class="card">
+
+
+                <div class="card-header">
+
+
+                    <h3>
+                        Estado del sistema
+                    </h3>
+
+
+                    <span>
+                        DATOS REALES
+                    </span>
+
+
+                </div>
+
+
+                <div class="system-item">
+
+
+                    <div class="system-name">
+
+                        <span class="material-symbols-outlined">
+                            group
+                        </span>
+
+                        Usuarios activos
+
+                    </div>
+
+
+                    <div class="status">
+
+                        <span class="status-dot"></span>
+
+                        <span id="activeUserCount">
+                            0
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="system-item">
+
+
+                    <div class="system-name">
+
+                        <span class="material-symbols-outlined">
+                            inventory
+                        </span>
+
+                        Productos con stock bajo
+
+                    </div>
+
+
+                    <div class="status">
+
+                        <span class="status-dot"></span>
+
+                        <span id="lowStockCount">
+                            0
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="system-item">
+
+
+                    <div class="system-name">
+
+                        <span class="material-symbols-outlined">
+                            pending_actions
+                        </span>
+
+                        Pedidos pendientes
+
+                    </div>
+
+
+                    <div class="status">
+
+                        <span class="status-dot"></span>
+
+                        <span id="pendingOrderCount">
+                            0
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="system-item">
+
+
+                    <div class="system-name">
+
+                        <span class="material-symbols-outlined">
+                            task_alt
+                        </span>
+
+                        Pedidos completados
+
+                    </div>
+
+
+                    <div class="status">
+
+                        <span class="status-dot"></span>
+
+                        <span id="completedOrderCount">
+                            0
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+            </article>
+
+
+        </section>
+
+
+    </div>
+
+
+</main>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+
+/* ============================================================
+   HUELLA · ADMINISTRADOR
+   DATOS REALES SQLITE
+============================================================ */
+
+
+let adminSummary = null;
+
+let dashboardLoading = false;
+
+
+/* ============================================================
+   INICIO
+============================================================ */
+
+document.addEventListener(
+
+    "DOMContentLoaded",
+
+    async function(){
+
+
+        await loadAdminSession();
+
+        await refreshDashboard();
+
+
+    }
+
+);
+
+
+/* ============================================================
+   SESIÓN
+============================================================ */
+
+async function loadAdminSession(){
+
+
+    try{
+
+
+        const response =
+            await fetch(
+
+                "/api/sesion",
+
+                {
+
+                    method:"GET",
+
+                    credentials:
+                        "same-origin",
+
+                    headers:{
+
+                        "Accept":
+                            "application/json"
+
+                    }
+
+                }
+
+            );
+
+
+        if(!response.ok){
+
+            return;
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        const user =
+            data.usuario
+            ||
+            {};
+
+
+        const name =
+
+            user.nombre
+
+            ||
+
+            "Administrador";
+
+
+        const element =
+            document.getElementById(
+                "adminName"
+            );
+
+
+        if(element){
+
+            element.textContent =
+                name;
+
+        }
+
+
+    }
+    catch(error){
+
+
+        console.warn(
+            "No se pudo cargar la sesión:",
+            error
+        );
+
+
+    }
+
+
+}
+
+
+/* ============================================================
+   CARGAR RESUMEN REAL
+============================================================ */
+
+async function refreshDashboard(){
+
+
+    if(dashboardLoading){
+
+        return;
+
+    }
+
+
+    dashboardLoading =
+        true;
+
+
+    hideDashboardError();
+
+
+    try{
+
+
+        const response =
+            await fetch(
+
+                "/api/administrador/resumen",
+
+                {
+
+                    method:"GET",
+
+                    credentials:
+                        "same-origin",
+
+                    headers:{
+
+                        "Accept":
+                            "application/json"
+
+                    }
+
+                }
+
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(
+
+            !response.ok
+
+            ||
+
+            data.ok === false
+
+        ){
+
+
+            throw new Error(
+
+                data.mensaje
+
+                ||
+
+                "No fue posible cargar el panel administrativo."
+
+            );
+
+
+        }
+
+
+        adminSummary =
+            data;
+
+
+        updateStatistics();
+
+        renderRecentOrders();
+
+
+        console.log(
+
+            "RESUMEN REAL ADMINISTRADOR:",
+
+            adminSummary
+
+        );
+
+
+    }
+    catch(error){
+
+
+        console.error(
+
+            "ERROR ADMINISTRADOR:",
+
+            error
+
+        );
+
+
+        showDashboardError(
+
+            error.message
+
+            ||
+
+            "No fue posible cargar los datos administrativos."
+
+        );
+
+
+    }
+    finally{
+
+
+        dashboardLoading =
+            false;
+
+
+    }
+
+
+}
+
+
+/* ============================================================
+   ESTADÍSTICAS
+============================================================ */
+
+function updateStatistics(){
+
+
+    if(!adminSummary){
+
+        return;
+
+    }
+
+
+    setText(
+
+        "petCount",
+
+        adminSummary.mascotas_total
+        ||
+        0
+
+    );
+
+
+    setText(
+
+        "productCount",
+
+        adminSummary.productos_total
+        ||
+        0
+
+    );
+
+
+    setText(
+
+        "orderCount",
+
+        adminSummary.pedidos_total
+        ||
+        0
+
+    );
+
+
+    setText(
+
+        "salesTotal",
+
+        formatMoney(
+
+            adminSummary.ventas_total
+            ||
+            0
+
+        )
+
+    );
+
+
+    setText(
+
+        "userCount",
+
+        adminSummary.usuarios_total
+        ||
+        0
+
+    );
+
+
+    setText(
+
+        "ownerCount",
+
+        adminSummary.duenos_total
+        ||
+        0
+
+    );
+
+
+    setText(
+
+        "vetCount",
+
+        adminSummary.veterinarios_total
+        ||
+        0
+
+    );
+
+
+    setText(
+
+        "providerCount",
+
+        adminSummary.proveedores_total
+        ||
+        0
+
+    );
+
+
+    setText(
+
+        "activeUserCount",
+
+        adminSummary.usuarios_activos
+        ||
+        0
+
+    );
+
+
+    setText(
+
+        "lowStockCount",
+
+        adminSummary.stock_bajo
+        ||
+        0
+
+    );
+
+
+    setText(
+
+        "pendingOrderCount",
+
+        adminSummary.pedidos_pendientes
+        ||
+        0
+
+    );
+
+
+    setText(
+
+        "completedOrderCount",
+
+        adminSummary.pedidos_completados
+        ||
+        0
+
+    );
+
+
+}
+
+
+/* ============================================================
+   PEDIDOS RECIENTES
+============================================================ */
+
+function renderRecentOrders(){
+
+
+    const container =
+        document.getElementById(
+            "recentOrders"
+        );
+
+
+    if(!container){
+
+        return;
+
+    }
+
+
+    const orders =
+        Array.isArray(
+            adminSummary?.pedidos_recientes
+        )
+
+        ?
+
+        adminSummary.pedidos_recientes
+
+        :
+
+        [];
+
+
+    if(
+
+        orders.length ===
+        0
+
+    ){
+
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                No hay pedidos registrados.
+
+            </div>
+
+        `;
+
+
+        return;
+
+
+    }
+
+
+    container.innerHTML =
+        orders.map(
+
+            function(order){
+
+
+                const number =
+
+                    order.numeroPedido
+
+                    ||
+
+                    order.numero
+
+                    ||
+
+                    order.id
+
+                    ||
+
+                    "Pedido";
+
+
+                const client =
+
+                    order.cliente
+
+                    ||
+
+                    "Cliente";
+
+
+                const pet =
+
+                    order.mascota
+
+                    ||
+
+                    "Sin mascota";
+
+
+                const status =
+                    normalizeStatus(
+                        order.estado
+                    );
+
+
+                return `
+
+                    <div class="activity">
+
+
+                        <div class="activity-icon">
+
+                            <span
+                                class="material-symbols-outlined"
+                            >
+                                package_2
+                            </span>
+
+                        </div>
+
+
+                        <div class="activity-info">
+
+
+                            <strong>
+
+                                ${escapeHTML(
+                                    number
+                                )}
+
+                            </strong>
+
+
+                            <p>
+
+                                ${escapeHTML(
+                                    client
+                                )}
+
+                                ·
+
+                                ${escapeHTML(
+                                    pet
+                                )}
+
+                                ·
+
+                                ${escapeHTML(
+                                    status
+                                )}
+
+                                ·
+
+                                ${escapeHTML(
+                                    formatDate(
+                                        order.fecha
+                                    )
+                                )}
+
+                            </p>
+
+
+                        </div>
+
+
+                        <strong class="activity-total">
+
+                            ${formatMoney(
+                                order.total
+                            )}
+
+                        </strong>
+
+
+                    </div>
+
+                `;
+
+
+            }
+
+        )
+        .join("");
+
+
+}
+
+
+/* ============================================================
+   ESTADO
+============================================================ */
+
+function normalizeStatus(status){
+
+
+    const value =
+        String(
+
+            status
+
+            ||
+
+            ""
+
+        )
+        .trim()
+        .toLowerCase();
+
+
+    if(
+
+        value === "completado"
+
+        ||
+
+        value === "entregado"
+
+    ){
+
+        return "Completado";
+
+    }
+
+
+    if(value === "preparando"){
+
+        return "Preparando";
+
+    }
+
+
+    if(value === "enviado"){
+
+        return "Enviado";
+
+    }
+
+
+    if(value === "cancelado"){
+
+        return "Cancelado";
+
+    }
+
+
+    return "Pendiente";
+
+
+}
+
+
+/* ============================================================
+   FECHA
+============================================================ */
+
+function formatDate(value){
+
+
+    if(!value){
+
+        return "Sin fecha";
+
+    }
+
+
+    const match =
+        String(
+            value
+        )
+        .match(
+            /^(\d{4})-(\d{2})-(\d{2})/
+        );
+
+
+    if(match){
+
+
+        return (
+
+            match[3]
+
+            +
+
+            "/"
+
+            +
+
+            match[2]
+
+            +
+
+            "/"
+
+            +
+
+            match[1]
+
+        );
+
+
+    }
+
+
+    const date =
+        new Date(
+            value
+        );
+
+
+    if(
+
+        Number.isNaN(
+            date.getTime()
+        )
+
+    ){
+
+        return String(
+            value
+        );
+
+    }
+
+
+    return date.toLocaleDateString(
+        "es-MX"
+    );
+
+
+}
+
+
+/* ============================================================
+   DINERO
+============================================================ */
+
+function formatMoney(value){
+
+
+    return new Intl.NumberFormat(
+
+        "es-MX",
+
+        {
+
+            style:
+                "currency",
+
+            currency:
+                "MXN"
+
+        }
+
+    )
+    .format(
+
+        Number(
+
+            value
+
+            ||
+
+            0
+
+        )
+
+    );
+
+
+}
+
+
+/* ============================================================
+   TEXTO
+============================================================ */
+
+function setText(
+    id,
+    value
+){
+
+
+    const element =
+        document.getElementById(
+            id
+        );
+
+
+    if(element){
+
+        element.textContent =
+            value;
+
+    }
+
+
+}
+
+
+/* ============================================================
+   ERROR
+============================================================ */
+
+function showDashboardError(message){
+
+
+    const element =
+        document.getElementById(
+            "dashboardError"
+        );
+
+
+    if(!element){
+
+        return;
+
+    }
+
+
+    element.textContent =
+        message;
+
+
+    element.style.display =
+        "block";
+
+
+}
+
+
+function hideDashboardError(){
+
+
+    const element =
+        document.getElementById(
+            "dashboardError"
+        );
+
+
+    if(!element){
+
+        return;
+
+    }
+
+
+    element.textContent =
+        "";
+
+
+    element.style.display =
+        "none";
+
+
+}
+
+
+/* ============================================================
+   ESCAPAR HTML
+============================================================ */
+
+function escapeHTML(value){
+
+
+    return String(
+
+        value
+
+        ??
+
+        ""
+
+    )
+
+    .replaceAll(
+        "&",
+        "&amp;"
+    )
+
+    .replaceAll(
+        "<",
+        "&lt;"
+    )
+
+    .replaceAll(
+        ">",
+        "&gt;"
+    )
+
+    .replaceAll(
+        '"',
+        "&quot;"
+    )
+
+    .replaceAll(
+        "'",
+        "&#039;"
+    );
+
+
+}
+
+
+/* ============================================================
+   ABRIR MÓDULO
+============================================================ */
+
+function openModule(page){
+
+
+    window.location.href =
+        page;
+
+
+}
+
+
+/* ============================================================
+   RECARGAR AL REGRESAR
+============================================================ */
+
+window.addEventListener(
+
+    "focus",
+
+    async function(){
+
+
+        await refreshDashboard();
+
+
+    }
+
+);
+
+
+/* ============================================================
+   CERRAR SESIÓN
+============================================================ */
+
+function logout(){
+
+
+    const response =
+        confirm(
+            "¿Deseas cerrar la sesión de administrador?"
+        );
+
+
+    if(!response){
+
+        return;
+
+    }
+
+
+    localStorage.removeItem(
+        "huella_sesion"
+    );
+
+
+    localStorage.removeItem(
+        "huella_usuario_actual"
+    );
+
+
+    localStorage.removeItem(
+        "huellaSession"
+    );
+
+
+    window.location.href =
+        "../index.html";
+
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

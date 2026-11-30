@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#dd9242">
+    <title>Redes sociales | Huella</title>
+
+    <link rel="stylesheet" href="/assets/huella-ui.css?v=30">
+    <link rel="stylesheet" href="/assets/redes-sociales.css?v=1">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+<body>
+
+<main class="redes-container">
+
+    <header class="redes-header">
+        <div>
+            <span class="redes-eyebrow">HUELLA DIGITAL</span>
+            <h1>Redes sociales</h1>
+            <p>Organiza tus cuentas, registra seguidores y prepara tus publicaciones.</p>
+        </div>
+
+        <a class="btn-volver-redes" href="/perfiles/dueno.html">
+            <span class="material-symbols-outlined">arrow_back</span>
+            Volver al portal
+        </a>
+    </header>
+
+    <section class="redes-resumen">
+        <article class="redes-resumen-card">
+            <span class="material-symbols-outlined">share</span>
+            <div>
+                <p>Cuentas registradas</p>
+                <strong id="totalCuentas">0</strong>
+            </div>
+        </article>
+
+        <article class="redes-resumen-card">
+            <span class="material-symbols-outlined">groups</span>
+            <div>
+                <p>Total de seguidores</p>
+                <strong id="totalSeguidores">0</strong>
+            </div>
+        </article>
+
+        <article class="redes-resumen-card">
+            <span class="material-symbols-outlined">post_add</span>
+            <div>
+                <p>Publicaciones</p>
+                <strong id="totalPublicaciones">0</strong>
+            </div>
+        </article>
+    </section>
+
+    <div class="redes-aviso">
+        <span class="material-symbols-outlined">info</span>
+        <p>
+            Las cuentas y métricas se administran manualmente.
+            Este módulo todavía no se conecta directamente con las plataformas.
+        </p>
+    </div>
+
+    <section class="redes-panel">
+        <div class="redes-panel-heading">
+            <div>
+                <h2>Registrar cuenta</h2>
+                <p>Agrega una red social para llevar su seguimiento.</p>
+            </div>
+        </div>
+
+        <form id="formCuentaSocial">
+            <div class="redes-form-grid">
+
+                <div class="redes-form-group">
+                    <label for="plataformaCuenta">Plataforma *</label>
+                    <select id="plataformaCuenta" name="plataforma" required>
+                        <option value="">Selecciona una plataforma</option>
+                        <option value="Facebook">Facebook</option>
+                        <option value="Instagram">Instagram</option>
+                        <option value="YouTube">YouTube</option>
+                        <option value="TikTok">TikTok</option>
+                        <option value="X">X</option>
+                        <option value="WhatsApp Business">WhatsApp Business</option>
+                        <option value="Pinterest">Pinterest</option>
+                        <option value="LinkedIn">LinkedIn</option>
+                    </select>
+                </div>
+
+                <div class="redes-form-group">
+                    <label for="nombreCuenta">Nombre de la cuenta *</label>
+                    <input id="nombreCuenta" name="nombre_cuenta"
+                        type="text" maxlength="150" required
+                        placeholder="Ej. Huella Digital">
+                </div>
+
+                <div class="redes-form-group">
+                    <label for="identificadorCuenta">Usuario o enlace</label>
+                    <input id="identificadorCuenta" name="identificador"
+                        type="text" maxlength="250"
+                        placeholder="@usuario o enlace">
+                </div>
+
+                <div class="redes-form-group">
+                    <label for="seguidoresCuenta">Seguidores actuales</label>
+                    <input id="seguidoresCuenta" name="seguidores"
+                        type="number" min="0" step="1" value="0">
+                </div>
+
+            </div>
+
+            <div id="mensajeCuenta" class="redes-mensaje"
+                role="status" aria-live="polite"></div>
+
+            <button type="submit" class="btn-redes-principal" id="btnGuardarCuenta">
+                <span class="material-symbols-outlined">add_circle</span>
+                Registrar cuenta
+            </button>
+        </form>
+    </section>
+
+    <section class="redes-panel">
+        <div class="redes-panel-heading">
+            <div>
+                <h2>Mis cuentas</h2>
+                <p>Consulta y actualiza los datos de tus redes sociales.</p>
+            </div>
+
+            <button type="button" class="btn-redes-secundario"
+                id="btnActualizarCuentas">
+                <span class="material-symbols-outlined">refresh</span>
+                Actualizar
+            </button>
+        </div>
+
+        <div id="listaCuentas" class="redes-cuentas-grid">
+            <p>Cargando cuentas...</p>
+        </div>
+    </section>
+
+    <section class="redes-panel">
+        <div class="redes-panel-heading">
+            <div>
+                <h2>Nueva publicación</h2>
+                <p>Prepara un borrador o registra una publicación programada.</p>
+            </div>
+        </div>
+
+        <form id="formPublicacion">
+            <div class="redes-form-grid">
+
+                <div class="redes-form-group">
+                    <label for="plataformaPublicacion">Plataforma *</label>
+                    <select id="plataformaPublicacion" name="plataforma" required>
+                        <option value="">Selecciona una plataforma</option>
+                        <option value="Facebook">Facebook</option>
+                        <option value="Instagram">Instagram</option>
+                        <option value="YouTube">YouTube</option>
+                        <option value="TikTok">TikTok</option>
+                        <option value="X">X</option>
+                        <option value="WhatsApp Business">WhatsApp Business</option>
+                        <option value="Pinterest">Pinterest</option>
+                        <option value="LinkedIn">LinkedIn</option>
+                    </select>
+                </div>
+
+                <div class="redes-form-group">
+                    <label for="fechaPublicacion">Fecha y hora de programación</label>
+                    <input id="fechaPublicacion" name="programada_para"
+                        type="datetime-local">
+                </div>
+
+                <div class="redes-form-group redes-form-full">
+                    <label for="contenidoPublicacion">Contenido *</label>
+                    <textarea id="contenidoPublicacion" name="contenido"
+                        rows="5" maxlength="5000" required
+                        placeholder="Escribe aquí el contenido de tu publicación..."></textarea>
+                </div>
+
+            </div>
+
+            <div id="mensajePublicacion" class="redes-mensaje"
+                role="status" aria-live="polite"></div>
+
+            <button type="submit" class="btn-redes-principal" id="btnGuardarPublicacion">
+                <span class="material-symbols-outlined">edit_square</span>
+                Guardar publicación
+            </button>
+        </form>
+    </section>
+
+    <section class="redes-panel">
+        <div class="redes-panel-heading">
+            <div>
+                <h2>Historial de publicaciones</h2>
+                <p>Consulta tus borradores y publicaciones programadas.</p>
+            </div>
+        </div>
+
+        <div class="redes-tabla-contenedor">
+            <table class="redes-tabla">
+                <thead>
+                    <tr>
+                        <th>Plataforma</th>
+                        <th>Contenido</th>
+                        <th>Estado</th>
+                        <th>Fecha programada</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="listaPublicaciones">
+                    <tr>
+                        <td colspan="5">Cargando publicaciones...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer class="redes-footer">
+        Huella Digital · Administración de redes sociales
+        <p>El registro de publicaciones no implica su envío automático a las plataformas.</p>
+    </footer>
+
+</main>
+
+<script src="/assets/redes-sociales.js?v=1"></script>
+</body>
+</html>

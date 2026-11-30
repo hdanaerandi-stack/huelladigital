@@ -755,6 +755,41 @@
 
 
         /* =====================================================
+           BOTÓN PASSKEY
+        ====================================================== */
+
+        .passkey-button {
+
+            width: 100%;
+            min-height: 48px;
+            margin-top: 12px;
+            border: 1px solid var(--primary);
+            border-radius: 11px;
+            background: transparent;
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+
+        }
+
+        .passkey-button:hover:not(:disabled) {
+
+            background: rgba(0, 52, 61, .08);
+            transform: translateY(-1px);
+
+        }
+
+        .passkey-button:disabled {
+
+            opacity: .55;
+            cursor: not-allowed;
+
+        }
+
+
+        /* =====================================================
            DIVISOR
         ====================================================== */
 
@@ -1896,6 +1931,15 @@
 
                 </button>
 
+                <button
+                    id="passkeyLoginButton"
+                    class="passkey-button"
+                    type="button"
+                    disabled
+                >
+                    <span aria-hidden="true">◉</span>
+                    Entrar con Passkey
+                </button>
 
             </form>
 
@@ -3508,6 +3552,305 @@
         }
 
     );
+
+
+
+    /* =========================================================
+       INICIO DE SESIÓN CON PASSKEY
+    ========================================================= */
+
+    const passkeyLoginButton =
+        document.getElementById("passkeyLoginButton");
+
+
+    function passkeyBase64urlToBytes(valor) {
+
+        const base64 =
+            valor.replace(/-/g, "+").replace(/_/g, "/");
+
+        const binario =
+            atob(base64 + "=".repeat((4 - base64.length % 4) % 4));
+
+        const bytes =
+            new Uint8Array(binario.length);
+
+        for (let i = 0; i < binario.length; i++) {
+            bytes[i] = binario.charCodeAt(i);
+        }
+
+        return bytes;
+
+    }
+
+
+    function passkeyBytesToBase64url(buffer) {
+
+        const bytes = new Uint8Array(buffer);
+        let binario = "";
+
+        for (let i = 0; i < bytes.length; i++) {
+            binario += String.fromCharCode(bytes[i]);
+        }
+
+        return btoa(binario)
+            .replace(/\+/g, "-")
+            .replace(/\//g, "_")
+            .replace(/=+$/g, "");
+
+    }
+
+
+    function passkeyObtenerDestino(rol) {
+
+        const destinos = {
+            dueno: "/perfiles/dueno.html",
+            dueño: "/perfiles/dueno.html",
+            veterinario: "/perfiles/veterinario.html",
+            proveedor: "/perfiles/proveedor.html",
+            administrador: "/perfiles/administrador.html"
+        };
+
+        return destinos[
+            String(rol || "").trim().toLowerCase()
+        ];
+
+    }
+
+
+    if (
+        window.PublicKeyCredential &&
+        navigator.credentials &&
+        typeof navigator.credentials.get === "function"
+    ) {
+
+        passkeyLoginButton.disabled = false;
+
+    } else {
+
+        passkeyLoginButton.disabled = true;
+
+        passkeyLoginButton.title =
+            "Este navegador o dispositivo no admite Passkeys.";
+
+    }
+
+
+    passkeyLoginButton.addEventListener(
+        "click",
+        async function () {
+
+            hideLoginMessage();
+
+            const correo =
+                emailInput.value.trim().toLowerCase();
+
+            if (!correo) {
+
+                showLoginMessage(
+                    "Primero ingresa el correo de tu cuenta.",
+                    "error"
+                );
+
+                emailInput.focus();
+                return;
+
+            }
+
+            if (
+                !window.PublicKeyCredential ||
+                !navigator.credentials
+            ) {
+
+                showLoginMessage(
+                    "Este dispositivo o navegador no admite Passkeys.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+            passkeyLoginButton.disabled = true;
+            passkeyLoginButton.textContent = "Verificando identidad...";
+
+            try {
+
+                const respuestaOpciones = await fetch(
+                    "/api/passkeys/login/opciones",
+                    {
+                        method: "POST",
+                        credentials: "same-origin",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            correo: correo
+                        })
+                    }
+                );
+
+                const datosOpciones =
+                    await respuestaOpciones.json();
+
+                if (!respuestaOpciones.ok || !datosOpciones.ok) {
+                    throw new Error(
+                        datosOpciones.mensaje ||
+                        "No se pudieron obtener las opciones de acceso."
+                    );
+                }
+
+                const opciones =
+                    datosOpciones.opciones;
+
+                opciones.challenge =
+                    passkeyBase64urlToBytes(opciones.challenge);
+
+                if (Array.isArray(opciones.allowCredentials)) {
+
+                    opciones.allowCredentials =
+                        opciones.allowCredentials.map(item => ({
+                            ...item,
+                            id: passkeyBase64urlToBytes(item.id)
+                        }));
+
+                }
+
+                const credencial =
+                    await navigator.credentials.get({
+                        publicKey: opciones
+                    });
+
+                if (!credencial) {
+                    throw new Error(
+                        "No se recibió una credencial del dispositivo."
+                    );
+                }
+
+                const respuesta =
+                    credencial.response;
+
+                const credencialJSON = {
+
+                    id: credencial.id,
+
+                    rawId: passkeyBytesToBase64url(
+                        credencial.rawId
+                    ),
+
+                    type: credencial.type,
+
+                    response: {
+
+                        authenticatorData:
+                            passkeyBytesToBase64url(
+                                respuesta.authenticatorData
+                            ),
+
+                        clientDataJSON:
+                            passkeyBytesToBase64url(
+                                respuesta.clientDataJSON
+                            ),
+
+                        signature:
+                            passkeyBytesToBase64url(
+                                respuesta.signature
+                            ),
+
+                        userHandle:
+                            respuesta.userHandle
+                                ? passkeyBytesToBase64url(
+                                    respuesta.userHandle
+                                )
+                                : null
+
+                    },
+
+                    clientExtensionResults:
+                        credencial.getClientExtensionResults()
+
+                };
+
+                const respuestaVerificacion =
+                    await fetch(
+                        "/api/passkeys/login/verificar",
+                        {
+                            method: "POST",
+                            credentials: "same-origin",
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify({
+                                credencial: credencialJSON
+                            })
+                        }
+                    );
+
+                const resultado =
+                    await respuestaVerificacion.json();
+
+                if (
+                    !respuestaVerificacion.ok ||
+                    !resultado.ok
+                ) {
+
+                    throw new Error(
+                        resultado.mensaje ||
+                        "No fue posible verificar la Passkey."
+                    );
+
+                }
+
+                const destino =
+                    passkeyObtenerDestino(
+                        resultado.rol ||
+                        resultado.usuario?.rol
+                    );
+
+                if (!destino) {
+                    throw new Error(
+                        "El tipo de perfil de la cuenta no es válido."
+                    );
+                }
+
+                showLoginMessage(
+                    resultado.mensaje ||
+                    "Identidad verificada correctamente.",
+                    "success"
+                );
+
+                setTimeout(function () {
+                    window.location.href = destino;
+                }, 350);
+
+            }
+            catch (error) {
+
+                let mensaje =
+                    error.message ||
+                    "No fue posible iniciar sesión con Passkey.";
+
+                if (error.name === "NotAllowedError") {
+                    mensaje =
+                        "No se completó la autenticación. Inténtalo nuevamente o utiliza tu contraseña.";
+                }
+
+                showLoginMessage(mensaje, "error");
+
+            }
+            finally {
+
+                passkeyLoginButton.disabled =
+                    !window.PublicKeyCredential ||
+                    !navigator.credentials;
+
+                passkeyLoginButton.innerHTML =
+                    '<span aria-hidden="true">◉</span> Entrar con Passkey';
+
+            }
+
+        }
+    );
+
 
 
 </script>

@@ -11,3 +11,5 @@ requests
 simple-websocket
 gunicorn
 PyMySQL
+
+webauthn==3.0.1

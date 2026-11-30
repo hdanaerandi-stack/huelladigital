@@ -1,0 +1,6196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Huella | Mis Pedidos</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="../../assets/huella-ui.css?v=26" rel="stylesheet">
+<script src="../../assets/huella-ui.js?v=26"></script>
+<link href="../../assets/dueno-modulos-tema.css?v=26" rel="stylesheet">
+<link href="../../assets/dueno-theme-force.css?v=18" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://js.stripe.com/v3/"></script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Plus Jakarta Sans",sans-serif;background:#f4f8fa;color:#172126}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+
+.sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:270px;
+    height:100vh;
+    background:#eef3f5;
+    border-right:1px solid #dfe7e9;
+    padding:25px 18px;
+    overflow-y:auto;
+    z-index:30;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:25px;
+}
+
+.brand-logo{
+    width:46px;
+    height:46px;
+    border-radius:50%;
+    background:#00303c;
+    color:#ffd89a;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.brand-logo span{font-size:28px}
+
+.brand h2{
+    font-family:"Playfair Display",serif;
+    color:#00303c;
+    font-size:25px;
+}
+
+.brand small{
+    color:#946500;
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:1px;
+}
+
+.role{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    background:#073d49;
+    color:#fff;
+    padding:7px 12px;
+    border-radius:20px;
+    font-size:10px;
+    font-weight:700;
+    margin-bottom:28px;
+}
+
+.dot{
+    width:7px;
+    height:7px;
+    background:#ffd27d;
+    border-radius:50%;
+}
+
+.menu-title{
+    color:#687377;
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:1px;
+    margin-bottom:10px;
+}
+
+.menu{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+}
+
+.menu a,
+.huella-settings-trigger{
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:11px 12px;
+    border-radius:10px;
+    color:#59666a;
+    border:0;
+    background:transparent;
+    width:100%;
+    text-align:left;
+    font-size:10px;
+    font-weight:600;
+}
+
+.menu a:hover,
+.menu a.active,
+.huella-settings-trigger:hover{
+    background:#fff;
+    color:#00303c;
+    box-shadow:0 4px 15px rgba(0,40,50,.05);
+}
+
+.main{
+    margin-left:270px;
+    min-height:100vh;
+}
+
+.topbar{
+    min-height:82px;
+    background:#fff;
+    border-bottom:1px solid #e6ecee;
+    padding:15px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;
+    top:0;
+    z-index:20;
+}
+
+.back{
+    border:0;
+    background:#edf3f4;
+    color:#00303c;
+    padding:10px 14px;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    gap:7px;
+    font-weight:700;
+}
+
+.avatar{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#00303c;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.content{
+    padding:30px;
+    max-width:1500px;
+    margin:auto;
+}
+
+.eyebrow{
+    display:inline-block;
+    background:#073d49;
+    color:#fff;
+    padding:6px 11px;
+    border-radius:20px;
+    font-size:9px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.title{
+    font-family:"Playfair Display",serif;
+    color:#00303c;
+    font-size:42px;
+}
+
+.subtitle{
+    color:#687377;
+    margin-top:7px;
+    font-size:11px;
+}
+
+.stats{
+    margin-top:25px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+}
+
+.stat{
+    background:#fff;
+    border-radius:16px;
+    padding:18px;
+    border:1px solid #e9eff0;
+}
+
+.stat-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.stat-icon{
+    width:40px;
+    height:40px;
+    border-radius:11px;
+    background:#edf5f6;
+    color:#07505e;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.stat small{
+    color:#7b878b;
+    font-size:8px;
+    font-weight:700;
+}
+
+.stat strong{
+    display:block;
+    margin-top:8px;
+    color:#00303c;
+    font-family:"Playfair Display",serif;
+    font-size:26px;
+}
+
+.error-box{
+    display:none;
+    background:#fff4f4;
+    border:1px solid #eccaca;
+    color:#923737;
+    border-radius:12px;
+    padding:12px 14px;
+    margin-top:15px;
+    font-size:10px;
+}
+
+.checkout-section{margin-top:25px}
+
+.section-title{
+    font-family:"Playfair Display",serif;
+    color:#00303c;
+    font-size:25px;
+    margin-bottom:15px;
+}
+
+.checkout-grid{
+    display:grid;
+    grid-template-columns:1.4fr .8fr;
+    gap:18px;
+}
+
+.card{
+    background:#fff;
+    border-radius:18px;
+    padding:22px;
+    border:1px solid #e8eeef;
+}
+
+.card h3{
+    color:#00303c;
+    font-family:"Playfair Display",serif;
+    margin-bottom:16px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:13px;
+}
+
+.field{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+.field.full{grid-column:1/-1}
+
+.field label{
+    color:#58666a;
+    font-size:8px;
+    font-weight:700;
+}
+
+.field input,
+.field select,
+.field textarea{
+    width:100%;
+    border:1px solid #dce5e7;
+    background:#fbfdfd;
+    border-radius:10px;
+    padding:11px;
+    outline:none;
+    color:#253337;
+}
+
+.field textarea{
+    resize:vertical;
+    min-height:80px;
+}
+
+.action-btn{
+    border:0;
+    border-radius:10px;
+    padding:11px;
+    background:#07505e;
+    color:#fff;
+    font-weight:700;
+}
+
+.action-btn.secondary{background:#00303c}
+
+.verification-status{
+    margin-top:7px;
+    font-size:9px;
+    color:#8b6415;
+}
+
+.payment-panel{
+    grid-column:1/-1;
+    display:none;
+    background:#f7fafb;
+    border:1px solid #dce5e7;
+    border-radius:12px;
+    padding:14px;
+}
+
+.payment-panel.active{display:block}
+
+.payment-panel strong{
+    color:#00303c;
+    font-size:11px;
+}
+
+.payment-panel p{
+    color:#718084;
+    font-size:9px;
+    line-height:1.5;
+    margin-top:5px;
+}
+
+.summary-item{
+    display:flex;
+    gap:10px;
+    padding:11px 0;
+    border-bottom:1px solid #edf1f2;
+}
+
+.summary-icon{
+    width:42px;
+    height:42px;
+    min-width:42px;
+    border-radius:10px;
+    background:#edf5f6;
+    color:#07505e;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+
+.summary-icon img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.summary-info{flex:1}
+
+.summary-info strong{
+    color:#00303c;
+    font-size:10px;
+}
+
+.summary-info small{
+    display:block;
+    color:#7b878b;
+    margin-top:3px;
+    font-size:8px;
+}
+
+.summary-price{
+    color:#00303c;
+    font-weight:700;
+    font-size:10px;
+}
+
+.total-row{
+    display:flex;
+    justify-content:space-between;
+    margin-top:10px;
+    color:#667377;
+    font-size:10px;
+}
+
+.total-row.final{
+    padding-top:12px;
+    border-top:1px solid #e5ebec;
+    color:#00303c;
+    font-weight:700;
+    font-size:15px;
+}
+
+.confirm-button{
+    width:100%;
+    margin-top:17px;
+    border:0;
+    background:#00303c;
+    color:#fff;
+    padding:13px;
+    border-radius:11px;
+    font-weight:700;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+}
+
+.confirm-button:disabled{
+    opacity:.45;
+    cursor:not-allowed;
+}
+
+.history{margin-top:30px}
+
+.orders{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+.order{
+    background:#fff;
+    border-radius:18px;
+    border:1px solid #e8eeef;
+    overflow:hidden;
+}
+
+.order-header{
+    padding:17px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #edf1f2;
+}
+
+.order-number{
+    color:#00303c;
+    font-weight:700;
+}
+
+.order-date{
+    color:#7b878b;
+    font-size:9px;
+    margin-top:4px;
+}
+
+.status{
+    padding:6px 10px;
+    border-radius:20px;
+    font-size:8px;
+    font-weight:700;
+}
+
+.pending{
+    background:#fff1c9;
+    color:#8b6415;
+}
+
+.preparing{
+    background:#dceef9;
+    color:#245c7a;
+}
+
+.sent{
+    background:#e5ddff;
+    color:#5a43a5;
+}
+
+.completed{
+    background:#d9f5e7;
+    color:#176342;
+}
+
+.cancelled{
+    background:#f7dddd;
+    color:#9a3434;
+}
+
+.order-body{padding:18px 20px}
+
+.order-product{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    font-size:10px;
+    color:#5e6c70;
+    padding:4px 0;
+}
+
+.order-total{
+    margin-top:15px;
+    padding-top:13px;
+    border-top:1px solid #edf1f2;
+    display:flex;
+    justify-content:space-between;
+}
+
+.order-total strong{
+    color:#00303c;
+    font-family:"Playfair Display",serif;
+    font-size:20px;
+}
+
+.order-data{
+    margin-top:14px;
+    background:#f7fafb;
+    border-radius:11px;
+    padding:12px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:8px;
+}
+
+.order-data div{
+    font-size:9px;
+    color:#6e7b7f;
+}
+
+.order-data strong{color:#00303c}
+
+.order-actions{
+    margin-top:14px;
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.ticket-button,
+.cancel-button{
+    border-radius:8px;
+    padding:8px 11px;
+    font-size:9px;
+    font-weight:700;
+}
+
+.ticket-button{
+    border:1px solid #b9d7dc;
+    background:#eef8fa;
+    color:#07505e;
+}
+
+.cancel-button{
+    border:1px solid #e6bcbc;
+    background:#fff6f6;
+    color:#9a3434;
+}
+
+.no-orders{
+    background:#fff;
+    border-radius:16px;
+    padding:45px;
+    text-align:center;
+    color:#758286;
+    border:1px solid #e8eeef;
+}
+
+.modal-overlay,
+.ticket-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,30,40,.68);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal-overlay{z-index:100}
+
+.ticket-overlay{z-index:500}
+
+.modal-overlay.active,
+.ticket-overlay.active{
+    display:flex;
+}
+
+.modal{
+    width:100%;
+    max-width:460px;
+    background:#fff;
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+}
+
+.modal-number{
+    margin-top:14px;
+    background:#f0f5f6;
+    color:#00303c;
+    padding:12px;
+    border-radius:10px;
+    font-weight:700;
+}
+
+.ticket-box{
+    width:100%;
+    max-width:650px;
+    max-height:94vh;
+    overflow:auto;
+    background:#fff;
+    border-radius:20px;
+    padding:22px;
+}
+
+.ticket-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:14px;
+}
+
+.ticket-brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.ticket-logo{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background:#00303c;
+    color:#ffd89a;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.ticket-close{
+    width:38px;
+    height:38px;
+    border:0;
+    border-radius:50%;
+    background:#edf3f4;
+}
+
+.ticket-receipt{
+    border:1px solid #dfe9eb;
+    border-radius:18px;
+    overflow:hidden;
+}
+
+.ticket-hero{
+    background:linear-gradient(135deg,#00303c,#0c5d6b);
+    color:#fff;
+    padding:20px;
+}
+
+.ticket-top{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+}
+
+.ticket-summary{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-top:16px;
+}
+
+.ticket-box-item{
+    background:rgba(255,255,255,.1);
+    border-radius:12px;
+    padding:10px;
+}
+
+.ticket-body{padding:18px}
+
+.ticket-info{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.ticket-info>div{
+    background:#f7fafb;
+    border:1px solid #e5edef;
+    border-radius:12px;
+    padding:11px;
+    font-size:9px;
+}
+
+.ticket-products{margin-top:18px}
+
+.ticket-product{
+    display:flex;
+    justify-content:space-between;
+    padding:9px 0;
+    border-bottom:1px solid #edf1f2;
+    font-size:9px;
+}
+
+.ticket-total-line{
+    display:flex;
+    justify-content:space-between;
+    padding:6px 0;
+    font-size:10px;
+}
+
+.ticket-total-line.final{
+    margin-top:6px;
+    padding-top:12px;
+    border-top:1px solid #dbe5e7;
+    font-size:19px;
+    font-weight:800;
+    color:#00303c;
+}
+
+.ticket-qr{
+    text-align:center;
+    margin-top:20px;
+    padding-top:18px;
+    border-top:1px dashed #cad7da;
+}
+
+.ticket-qr-code{
+    min-height:190px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-top:12px;
+}
+
+.ticket-warning{
+    display:none;
+    margin-top:10px;
+    background:#fff4d8;
+    border:1px solid #eed798;
+    color:#795e15;
+    border-radius:10px;
+    padding:10px;
+    font-size:8px;
+}
+
+.ticket-actions{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:9px;
+    margin-top:18px;
+}
+
+.ticket-actions button{
+    border:0;
+    border-radius:10px;
+    padding:11px;
+    font-size:9px;
+    font-weight:700;
+}
+
+.ticket-pdf{
+    background:#00303c;
+    color:#fff;
+}
+
+.ticket-secondary{
+    background:#edf5f6;
+    color:#00303c;
+}
+
+@media(max-width:1050px){
+    .stats{
+        grid-template-columns:repeat(2,1fr)
+    }
+
+    .checkout-grid{
+        grid-template-columns:1fr
+    }
+}
+
+@media(max-width:700px){
+
+    .sidebar{
+        width:75px;
+        padding:20px 10px;
+    }
+
+    .brand-text,
+    .role,
+    .menu-title,
+    .menu a div,
+    .huella-settings-trigger span:last-child{
+        display:none;
+    }
+
+    .main{
+        margin-left:75px;
+    }
+
+    .content{
+        padding:20px 14px;
+    }
+
+    .stats,
+    .form-grid,
+    .ticket-summary,
+    .ticket-info,
+    .ticket-actions{
+        grid-template-columns:1fr;
+    }
+
+    .field.full{
+        grid-column:auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+<div class="brand">
+
+    <div class="brand-logo">
+        <span class="material-symbols-outlined">
+            pets
+        </span>
+    </div>
+
+    <div class="brand-text">
+        <h2>Huella</h2>
+        <small>Digital</small>
+    </div>
+
+</div>
+
+<div class="role">
+    <span class="dot"></span>
+    Dueño / Tutor
+</div>
+
+<div class="menu-title">
+    MI MASCOTA
+</div>
+
+<nav class="menu">
+
+<a href="#" onclick="goProfile();return false;">
+    <span class="material-symbols-outlined">pets</span>
+    <div>Perfil</div>
+</a>
+
+<a href="#" onclick="goPage('expediente.html');return false;">
+    <span class="material-symbols-outlined">clinical_notes</span>
+    <div>Expediente</div>
+</a>
+
+<a href="#" onclick="goPage('consultas.html');return false;">
+    <span class="material-symbols-outlined">medical_information</span>
+    <div>Consultas</div>
+</a>
+
+<a href="#" onclick="goPage('tratamientos.html');return false;">
+    <span class="material-symbols-outlined">medication</span>
+    <div>Tratamientos</div>
+</a>
+
+<a href="#" onclick="goPage('vacunas.html');return false;">
+    <span class="material-symbols-outlined">vaccines</span>
+    <div>Vacunas</div>
+</a>
+
+<a href="#" onclick="goPage('citas.html');return false;">
+    <span class="material-symbols-outlined">calendar_month</span>
+    <div>Citas</div>
+</a>
+
+<a href="#" onclick="goPage('telemedicina.html');return false;">
+    <span class="material-symbols-outlined">video_call</span>
+    <div>Telemedicina</div>
+</a>
+
+<a href="#" onclick="goPage('estudios.html');return false;">
+    <span class="material-symbols-outlined">radiology</span>
+    <div>Estudios</div>
+</a>
+
+<a href="#" onclick="goPage('gps.html');return false;">
+    <span class="material-symbols-outlined">location_on</span>
+    <div>GPS</div>
+</a>
+
+<a href="#" onclick="goPage('geocercas.html');return false;">
+    <span class="material-symbols-outlined">shield</span>
+    <div>Geocercas</div>
+</a>
+
+<a href="#" onclick="goPage('recordatorios.html');return false;">
+    <span class="material-symbols-outlined">notifications_active</span>
+    <div>Recordatorios</div>
+</a>
+
+<a href="#" onclick="goPage('tienda.html');return false;">
+    <span class="material-symbols-outlined">storefront</span>
+    <div>Tienda</div>
+</a>
+
+<a href="#" class="active">
+    <span class="material-symbols-outlined">package_2</span>
+    <div>Mis pedidos</div>
+</a>
+
+<a href="#" onclick="goPage('recetas.html');return false;">
+    <span class="material-symbols-outlined">prescriptions</span>
+    <div>Recetas</div>
+</a>
+
+<a href="#" onclick="goPage('membresias.html');return false;">
+    <span class="material-symbols-outlined">workspace_premium</span>
+    <div>Membresías</div>
+</a>
+
+<button
+    class="huella-settings-trigger"
+    onclick="goPage('ajustes.html')"
+    type="button"
+>
+    <span class="material-symbols-outlined">
+        settings
+    </span>
+
+    <span>
+        Ajustes
+    </span>
+</button>
+
+</nav>
+
+</aside>
+
+
+<main class="main">
+
+<header class="topbar">
+
+<button
+    class="back"
+    onclick="goProfile()"
+>
+    <span class="material-symbols-outlined">
+        arrow_back
+    </span>
+
+    Perfil
+</button>
+
+<div class="avatar">
+
+    <span class="material-symbols-outlined">
+        person
+    </span>
+
+</div>
+
+</header>
+
+
+<div class="content">
+
+<div class="eyebrow">
+    COMERCIO · PEDIDOS
+</div>
+
+<h1 class="title">
+    Mis Pedidos
+</h1>
+
+<p class="subtitle">
+
+    Consulta las compras realizadas para
+
+    <strong id="petName">
+        tu mascota
+    </strong>.
+
+</p>
+
+<div
+    class="error-box"
+    id="ordersError"
+></div>
+
+
+<section class="stats">
+
+<article class="stat">
+
+    <div class="stat-top">
+
+        <small>
+            TOTAL PEDIDOS
+        </small>
+
+        <div class="stat-icon">
+            <span class="material-symbols-outlined">
+                package_2
+            </span>
+        </div>
+
+    </div>
+
+    <strong id="totalOrders">
+        0
+    </strong>
+
+</article>
+
+
+<article class="stat">
+
+    <div class="stat-top">
+
+        <small>
+            EN PROCESO
+        </small>
+
+        <div class="stat-icon">
+            <span class="material-symbols-outlined">
+                pending_actions
+            </span>
+        </div>
+
+    </div>
+
+    <strong id="processOrders">
+        0
+    </strong>
+
+</article>
+
+
+<article class="stat">
+
+    <div class="stat-top">
+
+        <small>
+            COMPLETADOS
+        </small>
+
+        <div class="stat-icon">
+            <span class="material-symbols-outlined">
+                check_circle
+            </span>
+        </div>
+
+    </div>
+
+    <strong id="completedOrders">
+        0
+    </strong>
+
+</article>
+
+
+<article class="stat">
+
+    <div class="stat-top">
+
+        <small>
+            TOTAL COMPRADO
+        </small>
+
+        <div class="stat-icon">
+            <span class="material-symbols-outlined">
+                payments
+            </span>
+        </div>
+
+    </div>
+
+    <strong id="totalSpent">
+        $0.00
+    </strong>
+
+</article>
+
+</section>
+
+
+<section
+    class="checkout-section"
+    id="checkoutSection"
+    style="display:none"
+>
+
+<h2 class="section-title">
+    Confirmar pedido
+</h2>
+
+
+<div class="checkout-grid">
+
+
+<article class="card">
+
+<h3>
+    Datos de entrega
+</h3>
+
+
+<div class="form-grid">
+
+
+<div class="field">
+
+    <label>
+        NOMBRE DEL CLIENTE *
+    </label>
+
+    <input
+        id="customerName"
+        type="text"
+        placeholder="Nombre completo"
+    >
+
+</div>
+
+
+<div class="field">
+
+    <label>
+        TELÉFONO *
+    </label>
+
+    <input
+        id="customerPhone"
+        type="tel"
+        inputmode="tel"
+        autocomplete="tel"
+        maxlength="15"
+        placeholder="55 1234 5678"
+        oninput="phoneInputChanged()"
+    >
+
+    <small
+        style="
+            color:#718084;
+            font-size:8px;
+        "
+    >
+        Número mexicano de 10 dígitos.
+    </small>
+
+</div>
+
+
+<div class="field">
+
+    <label>
+        VERIFICACIÓN
+    </label>
+
+    <button
+        type="button"
+        class="action-btn"
+        id="sendPhoneCodeButton"
+        onclick="sendPhoneVerificationCode()"
+    >
+        Enviar código SMS
+    </button>
+
+</div>
+
+
+<div
+    class="field full"
+    id="phoneVerificationBox"
+    style="display:none"
+>
+
+    <label>
+        CÓDIGO RECIBIDO POR SMS *
+    </label>
+
+
+    <div
+        style="
+            display:grid;
+            grid-template-columns:1fr auto;
+            gap:8px;
+        "
+    >
+
+        <input
+            id="phoneVerificationCode"
+            type="text"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            maxlength="10"
+            placeholder="Código SMS"
+        >
+
+        <button
+            type="button"
+            class="action-btn secondary"
+            onclick="verifyPhoneCode()"
+        >
+            Verificar
+        </button>
+
+    </div>
+
+
+    <div
+        class="verification-status"
+        id="phoneVerificationStatus"
+    >
+        Teléfono pendiente de verificación.
+    </div>
+
+</div>
+
+
+<div class="field full">
+
+    <label>
+        CORREO ELECTRÓNICO *
+    </label>
+
+    <input
+        id="customerEmail"
+        type="email"
+        placeholder="correo@ejemplo.com"
+    >
+
+</div>
+
+
+<div class="field full">
+
+    <label>
+        DIRECCIÓN DE ENTREGA *
+    </label>
+
+    <textarea
+        id="customerAddress"
+        placeholder="Calle, número, colonia, municipio, estado y código postal"
+    ></textarea>
+
+</div>
+
+
+<div class="field">
+
+    <label>
+        MÉTODO DE PAGO *
+    </label>
+
+    <select
+        id="paymentMethod"
+        onchange="changePaymentMethod()"
+    >
+
+        <option value="">
+            Selecciona un método
+        </option>
+
+        <option value="Tarjeta">
+            Tarjeta de crédito / débito
+        </option>
+
+        <option value="Efectivo contra entrega">
+            Efectivo contra entrega
+        </option>
+
+        <option value="Transferencia">
+            Transferencia bancaria
+        </option>
+
+    </select>
+
+</div>
+
+
+<div class="field">
+
+    <label>
+        TIPO DE ENTREGA
+    </label>
+
+    <select id="deliveryType">
+
+        <option value="Envío estándar">
+            Envío estándar
+        </option>
+
+        <option value="Envío express">
+            Envío express
+        </option>
+
+    </select>
+
+</div>
+
+
+<div
+    class="payment-panel"
+    id="cardPaymentBox"
+>
+
+    <strong>
+        Pago seguro con tarjeta
+    </strong>
+
+    <p>
+        La tarjeta se procesa con la pasarela de pago.
+        Huella no guarda el número completo ni el código
+        de seguridad.
+    </p>
+
+    <div
+        id="paymentElementLoading"
+        style="
+            margin-top:12px;
+            color:#718084;
+            font-size:9px;
+        "
+    >
+        Selecciona tarjeta para preparar el formulario seguro.
+    </div>
+
+    <div
+        id="payment-element"
+        style="margin-top:14px"
+    ></div>
+
+    <div
+        id="cardPaymentMessage"
+        style="
+            margin-top:10px;
+            font-size:9px;
+            color:#943c3c;
+        "
+    ></div>
+
+</div>
+
+
+<div
+    class="payment-panel"
+    id="cashPaymentBox"
+>
+
+    <strong>
+        Efectivo contra entrega
+    </strong>
+
+    <p>
+        El pago se realizará cuando recibas el pedido.
+    </p>
+
+</div>
+
+
+<div
+    class="payment-panel"
+    id="transferPaymentBox"
+>
+
+    <strong>
+        Transferencia bancaria
+    </strong>
+
+    <p>
+        El pedido se registrará utilizando
+        transferencia bancaria.
+    </p>
+
+</div>
+
+
+<div class="field full">
+
+    <label>
+        NOTAS
+    </label>
+
+    <textarea
+        id="orderNotes"
+        placeholder="Indicaciones adicionales para el pedido..."
+    ></textarea>
+
+</div>
+
+</div>
+
+</article>
+
+
+<article class="card">
+
+<h3>
+    Resumen de compra
+</h3>
+
+<div id="checkoutProducts"></div>
+
+<div class="total-row">
+
+    <span>
+        Subtotal
+    </span>
+
+    <strong id="subtotal">
+        $0.00
+    </strong>
+
+</div>
+
+
+<div class="total-row">
+
+    <span>
+        Envío
+    </span>
+
+    <strong id="shipping">
+        $0.00
+    </strong>
+
+</div>
+
+
+<div class="total-row final">
+
+    <span>
+        Total
+    </span>
+
+    <strong id="checkoutTotal">
+        $0.00
+    </strong>
+
+</div>
+
+
+<button
+    class="confirm-button"
+    id="confirmButton"
+    onclick="confirmOrder()"
+>
+
+    <span class="material-symbols-outlined">
+        shopping_bag
+    </span>
+
+    Confirmar pedido
+
+</button>
+
+</article>
+
+</div>
+
+</section>
+
+
+<section class="history">
+
+<h2 class="section-title">
+    Historial de pedidos
+</h2>
+
+<div
+    class="orders"
+    id="ordersContainer"
+></div>
+
+</section>
+
+</div>
+
+</main>
+
+
+<div
+    class="ticket-overlay"
+    id="ticketModal"
+    onclick="if(event.target===this)closeTicket()"
+>
+
+<div class="ticket-box">
+
+
+<div class="ticket-head">
+
+<div class="ticket-brand">
+
+<div class="ticket-logo">
+
+<span class="material-symbols-outlined">
+    pets
+</span>
+
+</div>
+
+<div>
+
+<h2>
+    Huella
+</h2>
+
+<small>
+    COMPROBANTE DIGITAL
+</small>
+
+</div>
+
+</div>
+
+
+<button
+    class="ticket-close"
+    onclick="closeTicket()"
+>
+
+<span class="material-symbols-outlined">
+    close
+</span>
+
+</button>
+
+</div>
+
+
+<div class="ticket-receipt">
+
+
+<div class="ticket-hero">
+
+
+<div class="ticket-top">
+
+<div>
+
+<small>
+    FOLIO
+</small>
+
+<div id="ticketNumber"></div>
+
+</div>
+
+
+<div id="ticketStatus"></div>
+
+</div>
+
+
+<div class="ticket-summary">
+
+
+<div class="ticket-box-item">
+
+<small>
+    MASCOTA
+</small>
+
+<div id="ticketPet"></div>
+
+</div>
+
+
+<div class="ticket-box-item">
+
+<small>
+    FECHA
+</small>
+
+<div id="ticketDate"></div>
+
+</div>
+
+
+<div class="ticket-box-item">
+
+<small>
+    TOTAL
+</small>
+
+<div id="ticketTotalTop"></div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="ticket-body">
+
+
+<div class="ticket-info">
+
+<div>
+    Cliente
+    <br>
+    <strong id="ticketClient"></strong>
+</div>
+
+<div>
+    Pago
+    <br>
+    <strong id="ticketPayment"></strong>
+</div>
+
+<div>
+    Entrega
+    <br>
+    <strong id="ticketDelivery"></strong>
+</div>
+
+<div>
+    Teléfono
+    <br>
+    <strong id="ticketPhone"></strong>
+</div>
+
+</div>
+
+
+<div class="ticket-products">
+
+<h3>
+    Productos
+</h3>
+
+<div id="ticketProducts"></div>
+
+</div>
+
+
+<div style="margin-top:15px">
+
+<div class="ticket-total-line">
+
+<span>
+    Subtotal
+</span>
+
+<strong id="ticketSubtotal"></strong>
+
+</div>
+
+
+<div class="ticket-total-line">
+
+<span>
+    Envío
+</span>
+
+<strong id="ticketShipping"></strong>
+
+</div>
+
+
+<div class="ticket-total-line final">
+
+<span>
+    Total
+</span>
+
+<strong id="ticketTotal"></strong>
+
+</div>
+
+</div>
+
+
+<div class="ticket-qr">
+
+<h3>
+    Código QR de la orden
+</h3>
+
+<p>
+    Escanéalo para abrir la orden desde Huella.
+</p>
+
+<div
+    class="ticket-qr-code"
+    id="ticketQRCode"
+></div>
+
+<div
+    id="ticketPublicUrl"
+    style="
+        font-size:7px;
+        color:#829095;
+        word-break:break-all;
+    "
+></div>
+
+
+<div
+    class="ticket-warning"
+    id="ticketQRWarning"
+>
+
+    El QR está usando localhost/127.0.0.1.
+    Configura HUELLA_PUBLIC_URL con la IP
+    de tu computadora o un dominio HTTPS.
+
+</div>
+
+</div>
+
+
+<div class="ticket-actions">
+
+<button
+    class="ticket-pdf"
+    onclick="downloadTicketPDF()"
+>
+    Guardar PDF
+</button>
+
+<button
+    class="ticket-secondary"
+    onclick="downloadTicketQR()"
+>
+    Guardar QR
+</button>
+
+<button
+    class="ticket-secondary"
+    onclick="openPublicOrder()"
+>
+    Abrir orden
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div
+    class="modal-overlay"
+    id="successModal"
+>
+
+<div class="modal">
+
+<h2>
+    ¡Pedido confirmado!
+</h2>
+
+<p>
+    Tu compra fue registrada correctamente.
+</p>
+
+<div
+    class="modal-number"
+    id="modalOrderNumber"
+>
+    HUE-000000
+</div>
+
+<button
+    class="action-btn"
+    onclick="closeSuccessModal()"
+>
+    Ver mis pedidos
+</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+const params =
+    new URLSearchParams(
+        window.location.search
+    );
+
+
+const selectedPet =
+    params.get(
+        "mascota"
+    )
+    ||
+    localStorage.getItem(
+        "huella_mascota_activa"
+    )
+    ||
+    "Mascota";
+
+
+const selectedPetId =
+    params.get(
+        "mascota_id"
+    )
+    ||
+    localStorage.getItem(
+        "huella_mascota_activa_id"
+    )
+    ||
+    "";
+
+
+const checkoutMode =
+    params.get(
+        "checkout"
+    )
+    ===
+    "1";
+
+
+const CART_KEY =
+    "huella_carrito_"
+    +
+    selectedPet;
+
+
+let cart = [];
+
+let ownerOrders = [];
+
+let isConfirming =
+    false;
+
+let currentTicketOrder =
+    null;
+
+let phoneVerified =
+    false;
+
+let verifiedPhone =
+    "";
+
+let stripeClient =
+    null;
+
+let stripeElements =
+    null;
+
+let stripePaymentElement =
+    null;
+
+let stripeClientSecret =
+    "";
+
+let stripePaymentIntentId =
+    "";
+
+let huellaPublicOrigin =
+    window.location.origin;
+
+
+/* ============================================================
+   INICIO
+============================================================ */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    async () => {
+
+        setText(
+            "petName",
+            selectedPet
+        );
+
+
+        await loadCheckoutConfiguration();
+
+
+        await loadData();
+
+
+        renderStatistics();
+
+        renderOrders();
+
+
+        if(checkoutMode){
+
+            document.getElementById(
+                "checkoutSection"
+            ).style.display =
+                "block";
+
+
+            renderCheckout();
+
+        }
+
+    }
+);
+
+
+/* ============================================================
+   CONFIGURACIÓN GENERAL
+============================================================ */
+
+async function loadCheckoutConfiguration(){
+
+    try{
+
+        const response =
+            await fetch(
+
+                "/api/checkout/config",
+
+                {
+
+                    credentials:
+                        "same-origin"
+
+                }
+
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(
+            !response.ok
+            ||
+            data.ok === false
+        ){
+
+            throw new Error(
+                data.mensaje
+                ||
+                "No se pudo cargar la configuración"
+            );
+
+        }
+
+
+        huellaPublicOrigin =
+            String(
+                data.public_url
+                ||
+                window.location.origin
+            )
+            .replace(
+                /\/$/,
+                ""
+            );
+
+
+        if(
+            data.stripe_publishable_key
+            &&
+            typeof Stripe !==
+            "undefined"
+        ){
+
+            stripeClient =
+                Stripe(
+                    data.stripe_publishable_key
+                );
+
+        }
+
+    }
+    catch(error){
+
+        console.warn(
+            "Checkout config:",
+            error
+        );
+
+
+        huellaPublicOrigin =
+            window.location.origin;
+
+    }
+
+}
+
+
+/* ============================================================
+   CARGAR PEDIDOS
+============================================================ */
+
+async function loadData(){
+
+    cart =
+        readArray(
+            CART_KEY
+        );
+
+
+    hideOrdersError();
+
+
+    try{
+
+        let url =
+            "/api/dueno/pedidos";
+
+
+        if(selectedPetId){
+
+            url +=
+                "?mascota_id="
+                +
+                encodeURIComponent(
+                    selectedPetId
+                );
+
+        }
+
+
+        const response =
+            await fetch(
+
+                url,
+
+                {
+
+                    credentials:
+                        "same-origin"
+
+                }
+
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(
+            !response.ok
+            ||
+            data.ok === false
+        ){
+
+            throw new Error(
+                data.mensaje
+                ||
+                "No fue posible cargar los pedidos"
+            );
+
+        }
+
+
+        ownerOrders =
+            (
+                Array.isArray(
+                    data.pedidos
+                )
+                ?
+                data.pedidos
+                :
+                []
+            )
+            .map(
+                order => ({
+
+                    ...order,
+
+                    dbId:
+                        order.id,
+
+                    id:
+                        order.numero
+                        ||
+                        order.id,
+
+                    numeroPedido:
+                        order.numero
+                        ||
+                        order.numeroPedido
+                        ||
+                        order.id,
+
+                    cliente:
+                        order.cliente_nombre
+                        ||
+                        order.cliente
+                        ||
+                        "",
+
+                    fecha:
+                        order.creado_en
+                        ||
+                        order.fecha
+                        ||
+                        "",
+
+                    metodoPago:
+                        order.metodo_pago
+                        ||
+                        order.metodoPago
+                        ||
+                        "",
+
+                    tipoEntrega:
+                        order.tipo_entrega
+                        ||
+                        order.tipoEntrega
+                        ||
+                        "",
+
+                    mascota:
+                        order.mascota
+                        ||
+                        selectedPet,
+
+                    productos:
+                        (
+                            Array.isArray(
+                                order.productos
+                            )
+                            ?
+                            order.productos
+                            :
+                            []
+                        )
+                        .map(
+                            item => ({
+
+                                ...item,
+
+                                nombre:
+                                    item.nombre_producto
+                                    ||
+                                    item.nombre
+                                    ||
+                                    "Producto",
+
+                                precio:
+                                    Number(
+                                        item.precio_unitario
+                                        ??
+                                        item.precio
+                                        ??
+                                        0
+                                    ),
+
+                                cantidad:
+                                    Number(
+                                        item.cantidad
+                                        ||
+                                        1
+                                    )
+
+                            })
+                        )
+
+                })
+            );
+
+    }
+    catch(error){
+
+        ownerOrders =
+            [];
+
+
+        showOrdersError(
+            error.message
+            ||
+            "No fue posible cargar los pedidos"
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   LOCALSTORAGE
+============================================================ */
+
+function readArray(
+    key
+){
+
+    try{
+
+        const value =
+            JSON.parse(
+
+                localStorage.getItem(
+                    key
+                )
+                ||
+                "[]"
+
+            );
+
+
+        return Array.isArray(
+            value
+        )
+        ?
+        value
+        :
+        [];
+
+    }
+    catch{
+
+        return [];
+
+    }
+
+}
+
+
+/* ============================================================
+   ID PRODUCTO
+============================================================ */
+
+function getProviderProductId(
+    item
+){
+
+    if(
+        item.productoIdOriginal
+        !=
+        null
+        &&
+        item.productoIdOriginal
+        !==
+        ""
+    ){
+
+        return String(
+            item.productoIdOriginal
+        );
+
+    }
+
+
+    if(
+        item.proveedorId
+        !=
+        null
+        &&
+        item.proveedorId
+        !==
+        ""
+    ){
+
+        return String(
+            item.proveedorId
+        );
+
+    }
+
+
+    const id =
+        String(
+            item.id
+            ||
+            ""
+        );
+
+
+    if(
+        id.startsWith(
+            "proveedor_"
+        )
+    ){
+
+        return id.replace(
+            "proveedor_",
+            ""
+        );
+
+    }
+
+
+    return "";
+
+}
+
+
+/* ============================================================
+   CHECKOUT
+============================================================ */
+
+function renderCheckout(){
+
+    const box =
+        document.getElementById(
+            "checkoutProducts"
+        );
+
+
+    if(
+        !cart.length
+    ){
+
+        box.innerHTML = `
+
+            <div class="no-orders">
+                Tu carrito está vacío.
+            </div>
+
+        `;
+
+
+        document.getElementById(
+            "confirmButton"
+        ).disabled =
+            true;
+
+
+        updateCheckoutTotals();
+
+
+        return;
+
+    }
+
+
+    box.innerHTML =
+        cart
+        .map(
+            item => {
+
+                const quantity =
+                    Math.max(
+                        1,
+                        Number(
+                            item.cantidad
+                            ||
+                            1
+                        )
+                    );
+
+
+                return `
+
+                    <div class="summary-item">
+
+                        <div class="summary-icon">
+
+                            <span class="material-symbols-outlined">
+
+                                ${escapeHTML(
+                                    item.icono
+                                    ||
+                                    "inventory_2"
+                                )}
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="summary-info">
+
+                            <strong>
+
+                                ${escapeHTML(
+                                    item.nombre
+                                    ||
+                                    "Producto"
+                                )}
+
+                            </strong>
+
+                            <small>
+
+                                Cantidad:
+                                ${quantity}
+
+                                · Proveedor Huella
+
+                            </small>
+
+                        </div>
+
+
+                        <div class="summary-price">
+
+                            ${formatMoney(
+                                Number(
+                                    item.precio
+                                    ||
+                                    0
+                                )
+                                *
+                                quantity
+                            )}
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            }
+        )
+        .join("");
+
+
+    document.getElementById(
+        "confirmButton"
+    ).disabled =
+        isConfirming;
+
+
+    updateCheckoutTotals();
+
+}
+
+
+/* ============================================================
+   TOTALES
+============================================================ */
+
+function calculateSubtotal(){
+
+    return cart.reduce(
+        (
+            total,
+            item
+        ) =>
+
+            total
+            +
+            (
+                Number(
+                    item.precio
+                    ||
+                    0
+                )
+                *
+                Number(
+                    item.cantidad
+                    ||
+                    0
+                )
+            ),
+
+        0
+    );
+
+}
+
+
+function calculateShipping(){
+
+    const subtotal =
+        calculateSubtotal();
+
+
+    if(
+        subtotal <=
+        0
+        ||
+        subtotal >=
+        1000
+    ){
+
+        return 0;
+
+    }
+
+
+    return (
+        document.getElementById(
+            "deliveryType"
+        )
+        ?.value
+        ===
+        "Envío express"
+    )
+    ?
+    149
+    :
+    89;
+
+}
+
+
+function updateCheckoutTotals(){
+
+    const subtotal =
+        calculateSubtotal();
+
+
+    const shipping =
+        calculateShipping();
+
+
+    setText(
+        "subtotal",
+        formatMoney(
+            subtotal
+        )
+    );
+
+
+    setText(
+
+        "shipping",
+
+        shipping ===
+        0
+        &&
+        subtotal >
+        0
+
+        ?
+
+        "Gratis"
+
+        :
+
+        formatMoney(
+            shipping
+        )
+
+    );
+
+
+    setText(
+        "checkoutTotal",
+        formatMoney(
+            subtotal
+            +
+            shipping
+        )
+    );
+
+}
+
+
+/* ============================================================
+   CAMBIO DE ENTREGA
+============================================================ */
+
+document.addEventListener(
+    "change",
+    async event => {
+
+        if(
+            event.target.id ===
+            "deliveryType"
+        ){
+
+            updateCheckoutTotals();
+
+
+            if(
+                document.getElementById(
+                    "paymentMethod"
+                )
+                ?.value
+                ===
+                "Tarjeta"
+            ){
+
+                try{
+
+                    await prepareStripePayment();
+
+                }
+                catch(error){
+
+                    showCardPaymentMessage(
+                        error.message
+                    );
+
+                }
+
+            }
+
+        }
+
+    }
+);
+
+
+/* ============================================================
+   TELÉFONO
+============================================================ */
+
+function normalizeMexicoPhone(
+    value
+){
+
+    const digits =
+        String(
+            value
+            ||
+            ""
+        )
+        .replace(
+            /\D/g,
+            ""
+        );
+
+
+    if(
+        digits.length ===
+        10
+    ){
+
+        return (
+            "+52"
+            +
+            digits
+        );
+
+    }
+
+
+    if(
+        digits.length ===
+        12
+        &&
+        digits.startsWith(
+            "52"
+        )
+    ){
+
+        return (
+            "+"
+            +
+            digits
+        );
+
+    }
+
+
+    return "";
+
+}
+
+
+function phoneInputChanged(){
+
+    const phone =
+        normalizeMexicoPhone(
+            document.getElementById(
+                "customerPhone"
+            )
+            ?.value
+            ||
+            ""
+        );
+
+
+    if(
+        phone !==
+        verifiedPhone
+    ){
+
+        phoneVerified =
+            false;
+
+
+        verifiedPhone =
+            "";
+
+
+        const status =
+            document.getElementById(
+                "phoneVerificationStatus"
+            );
+
+
+        if(status){
+
+            status.textContent =
+                "Teléfono pendiente de verificación.";
+
+
+            status.style.color =
+                "#8b6415";
+
+        }
+
+    }
+
+}
+
+
+/* ============================================================
+   ENVIAR SMS
+============================================================ */
+async function sendPhoneVerificationCode(){
+
+    const phone =
+        normalizeMexicoPhone(
+            document.getElementById(
+                "customerPhone"
+            )
+            ?.value
+            ||
+            ""
+        );
+
+
+    if(!phone){
+
+        alert(
+            "Ingresa un teléfono mexicano válido de 10 dígitos."
+        );
+
+        return;
+
+    }
+
+
+    const button =
+        document.getElementById(
+            "sendPhoneCodeButton"
+        );
+
+
+    button.disabled =
+        true;
+
+
+    button.textContent =
+        "Enviando...";
+
+
+    try{
+
+        const response =
+            await fetch(
+                "/api/telefono/enviar-codigo",
+                {
+                    method:
+                        "POST",
+
+                    credentials:
+                        "same-origin",
+
+                    headers:{
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify({
+                            telefono:
+                                phone
+                        })
+                }
+            );
+
+
+        /*
+        ========================================================
+        PRIMERO LEER COMO TEXTO
+
+        Así evitamos el error:
+        Unexpected token '<'
+        ========================================================
+        */
+
+        const rawResponse =
+            await response.text();
+
+
+        console.log(
+            "STATUS SMS:",
+            response.status
+        );
+
+
+        console.log(
+            "RESPUESTA SMS:",
+            rawResponse
+        );
+
+
+        let data;
+
+
+        try{
+
+            data =
+                JSON.parse(
+                    rawResponse
+                );
+
+        }
+        catch(error){
+
+            console.error(
+                "EL SERVIDOR NO DEVOLVIÓ JSON:",
+                rawResponse
+            );
+
+
+            throw new Error(
+                "El servidor devolvió un error HTML. "
+                +
+                "Revisa la terminal de Flask. "
+                +
+                "Código HTTP: "
+                +
+                response.status
+            );
+
+        }
+
+
+        if(
+            !response.ok
+            ||
+            data.ok === false
+        ){
+
+            throw new Error(
+                data.mensaje
+                ||
+                "No fue posible enviar el código SMS."
+            );
+
+        }
+
+
+        phoneVerified =
+            false;
+
+
+        verifiedPhone =
+            "";
+
+
+        const verificationBox =
+            document.getElementById(
+                "phoneVerificationBox"
+            );
+
+
+        if(verificationBox){
+
+            verificationBox.style.display =
+                "flex";
+
+        }
+
+
+        const status =
+            document.getElementById(
+                "phoneVerificationStatus"
+            );
+
+
+        if(status){
+
+            status.textContent =
+                "Código enviado. Revisa tus mensajes SMS.";
+
+
+            status.style.color =
+                "#245c7a";
+
+        }
+
+
+        const codeInput =
+            document.getElementById(
+                "phoneVerificationCode"
+            );
+
+
+        if(codeInput){
+
+            codeInput.focus();
+
+        }
+
+    }
+    catch(error){
+
+        console.error(
+            "ERROR AL ENVIAR SMS:",
+            error
+        );
+
+
+        alert(
+            error.message
+            ||
+            "No fue posible enviar el código SMS."
+        );
+
+    }
+    finally{
+
+        button.disabled =
+            false;
+
+
+        button.textContent =
+            "Enviar código SMS";
+
+    }
+
+}
+
+/* ============================================================
+   VERIFICAR SMS
+============================================================ */
+
+async function verifyPhoneCode(){
+
+    const phone =
+        normalizeMexicoPhone(
+            document.getElementById(
+                "customerPhone"
+            )
+            ?.value
+            ||
+            ""
+        );
+
+
+    const code =
+        document.getElementById(
+            "phoneVerificationCode"
+        )
+        ?.value
+        .trim()
+        ||
+        "";
+
+
+    if(!phone){
+
+        alert(
+            "El teléfono no es válido."
+        );
+
+
+        return;
+
+    }
+
+
+    if(!code){
+
+        alert(
+            "Ingresa el código recibido por SMS."
+        );
+
+
+        return;
+
+    }
+
+
+    try{
+
+        const response =
+            await fetch(
+
+                "/api/telefono/verificar-codigo",
+
+                {
+
+                    method:
+                        "POST",
+
+                    credentials:
+                        "same-origin",
+
+                    headers:{
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            telefono:
+                                phone,
+
+                            codigo:
+                                code
+
+                        })
+
+                }
+
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(
+            !response.ok
+            ||
+            data.ok === false
+        ){
+
+            throw new Error(
+                data.mensaje
+                ||
+                "El código no es válido"
+            );
+
+        }
+
+
+        phoneVerified =
+            true;
+
+
+        verifiedPhone =
+            data.telefono
+            ||
+            phone;
+
+
+        const status =
+            document.getElementById(
+                "phoneVerificationStatus"
+            );
+
+
+        status.textContent =
+            "✓ Teléfono verificado correctamente";
+
+
+        status.style.color =
+            "#176342";
+
+    }
+    catch(error){
+
+        phoneVerified =
+            false;
+
+
+        verifiedPhone =
+            "";
+
+
+        alert(
+            error.message
+            ||
+            "No fue posible verificar el teléfono"
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   MENSAJE PAGO
+============================================================ */
+
+function showCardPaymentMessage(
+    message
+){
+
+    const element =
+        document.getElementById(
+            "cardPaymentMessage"
+        );
+
+
+    if(element){
+
+        element.textContent =
+            message
+            ||
+            "";
+
+    }
+
+}
+
+
+/* ============================================================
+   PREPARAR STRIPE
+============================================================ */
+
+async function prepareStripePayment(){
+
+    if(!stripeClient){
+
+        throw new Error(
+            "Stripe todavía no está configurado en el servidor."
+        );
+
+    }
+
+
+    if(
+        !cart.length
+    ){
+
+        throw new Error(
+            "El carrito está vacío."
+        );
+
+    }
+
+
+    showCardPaymentMessage(
+        ""
+    );
+
+
+    const products =
+        cart
+        .map(
+            item => ({
+
+                producto_id:
+                    Number(
+                        getProviderProductId(
+                            item
+                        )
+                    ),
+
+                cantidad:
+                    Math.max(
+                        1,
+                        Number(
+                            item.cantidad
+                            ||
+                            1
+                        )
+                    )
+
+            })
+        );
+
+
+    if(
+        products.some(
+            item =>
+                !item.producto_id
+        )
+    ){
+
+        throw new Error(
+            "Uno de los productos no tiene un ID válido."
+        );
+
+    }
+
+
+    const response =
+        await fetch(
+
+            "/api/pagos/crear-intento",
+
+            {
+
+                method:
+                    "POST",
+
+                credentials:
+                    "same-origin",
+
+                headers:{
+
+                    "Content-Type":
+                        "application/json"
+
+                },
+
+                body:
+                    JSON.stringify({
+
+                        productos:
+                            products,
+
+                        tipo_entrega:
+                            document.getElementById(
+                                "deliveryType"
+                            ).value
+
+                    })
+
+            }
+
+        );
+
+
+    const data =
+        await response.json();
+
+
+    if(
+        !response.ok
+        ||
+        data.ok === false
+    ){
+
+        throw new Error(
+            data.mensaje
+            ||
+            "No fue posible preparar el pago."
+        );
+
+    }
+
+
+    stripeClientSecret =
+        data.client_secret;
+
+
+    stripePaymentIntentId =
+        data.payment_intent_id;
+
+
+    if(stripePaymentElement){
+
+        stripePaymentElement.destroy();
+
+
+        stripePaymentElement =
+            null;
+
+    }
+
+
+    stripeElements =
+        stripeClient.elements({
+
+            clientSecret:
+                stripeClientSecret
+
+        });
+
+
+    stripePaymentElement =
+        stripeElements.create(
+
+            "payment",
+
+            {
+
+                layout:
+                    "tabs"
+
+            }
+
+        );
+
+
+    stripePaymentElement.mount(
+        "#payment-element"
+    );
+
+
+    document.getElementById(
+        "paymentElementLoading"
+    ).style.display =
+        "none";
+
+}
+
+
+/* ============================================================
+   CONFIRMAR STRIPE
+============================================================ */
+
+async function confirmStripePayment(){
+
+    if(
+        !stripeClient
+        ||
+        !stripeElements
+    ){
+
+        throw new Error(
+            "El formulario de tarjeta todavía no está listo."
+        );
+
+    }
+
+
+    const result =
+        await stripeClient.confirmPayment({
+
+            elements:
+                stripeElements,
+
+            redirect:
+                "if_required",
+
+            confirmParams:{
+
+                return_url:
+                    window.location.href
+
+            }
+
+        });
+
+
+    if(result.error){
+
+        throw new Error(
+            result.error.message
+            ||
+            "El pago no fue aprobado."
+        );
+
+    }
+
+
+    if(
+        !result.paymentIntent
+        ||
+        result.paymentIntent.status
+        !==
+        "succeeded"
+    ){
+
+        throw new Error(
+            "El pago todavía no fue aprobado."
+        );
+
+    }
+
+
+    stripePaymentIntentId =
+        result.paymentIntent.id;
+
+}
+
+
+/* ============================================================
+   MÉTODO DE PAGO
+============================================================ */
+
+async function changePaymentMethod(){
+
+    const method =
+        document.getElementById(
+            "paymentMethod"
+        )
+        ?.value
+        ||
+        "";
+
+
+    [
+        "cardPaymentBox",
+        "cashPaymentBox",
+        "transferPaymentBox"
+    ]
+    .forEach(
+        id =>
+
+            document.getElementById(
+                id
+            )
+            ?.classList
+            .remove(
+                "active"
+            )
+
+    );
+
+
+    if(
+        method ===
+        "Tarjeta"
+    ){
+
+        document.getElementById(
+            "cardPaymentBox"
+        )
+        .classList
+        .add(
+            "active"
+        );
+
+
+        try{
+
+            await prepareStripePayment();
+
+        }
+        catch(error){
+
+            showCardPaymentMessage(
+                error.message
+            );
+
+        }
+
+    }
+    else if(
+        method ===
+        "Efectivo contra entrega"
+    ){
+
+        document.getElementById(
+            "cashPaymentBox"
+        )
+        .classList
+        .add(
+            "active"
+        );
+
+    }
+    else if(
+        method ===
+        "Transferencia"
+    ){
+
+        document.getElementById(
+            "transferPaymentBox"
+        )
+        .classList
+        .add(
+            "active"
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   CORREO
+============================================================ */
+
+function isValidEmail(
+    value
+){
+
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+        .test(
+            value
+        );
+
+}
+
+
+/* ============================================================
+   CONFIRMAR PEDIDO
+============================================================ */
+
+async function confirmOrder(){
+
+    if(
+        isConfirming
+        ||
+        !cart.length
+    ){
+
+        return;
+
+    }
+
+
+    const customerName =
+        document.getElementById(
+            "customerName"
+        )
+        .value
+        .trim();
+
+
+    const normalizedPhone =
+        normalizeMexicoPhone(
+            document.getElementById(
+                "customerPhone"
+            ).value
+        );
+
+
+    const customerEmail =
+        document.getElementById(
+            "customerEmail"
+        )
+        .value
+        .trim();
+
+
+    const customerAddress =
+        document.getElementById(
+            "customerAddress"
+        )
+        .value
+        .trim();
+
+
+    const paymentMethod =
+        document.getElementById(
+            "paymentMethod"
+        )
+        .value;
+
+
+    const deliveryType =
+        document.getElementById(
+            "deliveryType"
+        )
+        .value;
+
+
+    const notes =
+        document.getElementById(
+            "orderNotes"
+        )
+        .value
+        .trim();
+
+
+    if(
+        !customerName
+        ||
+        !normalizedPhone
+        ||
+        !customerEmail
+        ||
+        !customerAddress
+    ){
+
+        alert(
+            "Completa todos los datos obligatorios."
+        );
+
+
+        return;
+
+    }
+
+
+    if(
+        !phoneVerified
+        ||
+        normalizedPhone !==
+        verifiedPhone
+    ){
+
+        alert(
+            "Debes verificar el teléfono con el código SMS."
+        );
+
+
+        return;
+
+    }
+
+
+    if(
+        !isValidEmail(
+            customerEmail
+        )
+    ){
+
+        alert(
+            "Ingresa un correo electrónico válido."
+        );
+
+
+        return;
+
+    }
+
+
+    if(!paymentMethod){
+
+        alert(
+            "Selecciona un método de pago."
+        );
+
+
+        return;
+
+    }
+
+
+    const productos =
+        cart
+        .map(
+            item => ({
+
+                producto_id:
+                    Number(
+                        getProviderProductId(
+                            item
+                        )
+                    ),
+
+                cantidad:
+                    Math.max(
+                        1,
+                        Number(
+                            item.cantidad
+                            ||
+                            1
+                        )
+                    )
+
+            })
+        );
+
+
+    if(
+        productos.some(
+            item =>
+                !item.producto_id
+        )
+    ){
+
+        alert(
+            "Uno de los productos no tiene un ID válido."
+        );
+
+
+        return;
+
+    }
+
+
+    isConfirming =
+        true;
+
+
+    const button =
+        document.getElementById(
+            "confirmButton"
+        );
+
+
+    button.disabled =
+        true;
+
+
+    try{
+
+        if(
+            paymentMethod ===
+            "Tarjeta"
+        ){
+
+            button.innerHTML = `
+
+                <span class="material-symbols-outlined">
+                    credit_card
+                </span>
+
+                Procesando pago seguro...
+
+            `;
+
+
+            await confirmStripePayment();
+
+        }
+
+
+        button.innerHTML = `
+
+            <span class="material-symbols-outlined">
+                progress_activity
+            </span>
+
+            Registrando pedido...
+
+        `;
+
+
+        const response =
+            await fetch(
+
+                "/api/dueno/pedidos",
+
+                {
+
+                    method:
+                        "POST",
+
+                    credentials:
+                        "same-origin",
+
+                    headers:{
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            mascota_id:
+                                selectedPetId
+                                ||
+                                null,
+
+                            cliente_nombre:
+                                customerName,
+
+                            telefono:
+                                normalizedPhone,
+
+                            correo:
+                                customerEmail,
+
+                            direccion:
+                                customerAddress,
+
+                            metodo_pago:
+                                paymentMethod,
+
+                            payment_intent_id:
+                                (
+                                    paymentMethod ===
+                                    "Tarjeta"
+
+                                    ?
+
+                                    stripePaymentIntentId
+
+                                    :
+
+                                    ""
+                                ),
+
+                            tipo_entrega:
+                                deliveryType,
+
+                            notas:
+                                notes,
+
+                            productos:
+                                productos
+
+                        })
+
+                }
+
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(
+            !response.ok
+            ||
+            data.ok === false
+        ){
+
+            throw new Error(
+                data.mensaje
+                ||
+                "No fue posible registrar el pedido."
+            );
+
+        }
+
+
+        cart =
+            [];
+
+
+        localStorage.removeItem(
+            CART_KEY
+        );
+
+
+        if(stripePaymentElement){
+
+            stripePaymentElement.destroy();
+
+
+            stripePaymentElement =
+                null;
+
+        }
+
+
+        stripeElements =
+            null;
+
+
+        stripeClientSecret =
+            "";
+
+
+        stripePaymentIntentId =
+            "";
+
+
+        await loadData();
+
+
+        renderCheckout();
+
+        renderStatistics();
+
+        renderOrders();
+
+
+        setText(
+
+            "modalOrderNumber",
+
+            data.pedido?.numero
+            ||
+            data.pedido?.numeroPedido
+            ||
+            "Pedido registrado"
+
+        );
+
+
+        document.getElementById(
+            "successModal"
+        )
+        .classList
+        .add(
+            "active"
+        );
+
+    }
+    catch(error){
+
+        console.error(
+            error
+        );
+
+
+        showCardPaymentMessage(
+            error.message
+        );
+
+
+        alert(
+            error.message
+            ||
+            "No fue posible registrar el pedido."
+        );
+
+    }
+    finally{
+
+        isConfirming =
+            false;
+
+
+        button.disabled =
+            cart.length ===
+            0;
+
+
+        button.innerHTML = `
+
+            <span class="material-symbols-outlined">
+                shopping_bag
+            </span>
+
+            Confirmar pedido
+
+        `;
+
+    }
+
+}
+
+
+/* ============================================================
+   ESTADÍSTICAS
+============================================================ */
+
+function renderStatistics(){
+
+    setText(
+        "totalOrders",
+        ownerOrders.length
+    );
+
+
+    setText(
+
+        "processOrders",
+
+        ownerOrders
+        .filter(
+            order =>
+
+                [
+                    "Pendiente",
+                    "Preparando",
+                    "Enviado"
+                ]
+                .includes(
+                    normalizeStatus(
+                        order.estado
+                    )
+                )
+        )
+        .length
+
+    );
+
+
+    setText(
+
+        "completedOrders",
+
+        ownerOrders
+        .filter(
+            order =>
+
+                normalizeStatus(
+                    order.estado
+                )
+                ===
+                "Completado"
+        )
+        .length
+
+    );
+
+
+    const spent =
+        ownerOrders
+
+        .filter(
+            order =>
+
+                normalizeStatus(
+                    order.estado
+                )
+                !==
+                "Cancelado"
+        )
+
+        .reduce(
+            (
+                total,
+                order
+            ) =>
+
+                total
+                +
+                Number(
+                    order.total
+                    ||
+                    0
+                ),
+
+            0
+        );
+
+
+    setText(
+        "totalSpent",
+        formatMoney(
+            spent
+        )
+    );
+
+}
+
+
+/* ============================================================
+   HISTORIAL
+============================================================ */
+
+function renderOrders(){
+
+    const box =
+        document.getElementById(
+            "ordersContainer"
+        );
+
+
+    if(
+        !ownerOrders.length
+    ){
+
+        box.innerHTML = `
+
+            <div class="no-orders">
+
+                <h3>
+                    Aún no hay pedidos
+                </h3>
+
+                <p>
+                    Tus compras aparecerán aquí.
+                </p>
+
+            </div>
+
+        `;
+
+
+        return;
+
+    }
+
+
+    box.innerHTML =
+        [
+            ...ownerOrders
+        ]
+        .sort(
+            (
+                a,
+                b
+            ) =>
+
+                new Date(
+                    b.fecha
+                    ||
+                    0
+                )
+                -
+                new Date(
+                    a.fecha
+                    ||
+                    0
+                )
+        )
+        .map(
+            order => {
+
+                const status =
+                    normalizeStatus(
+                        order.estado
+                    );
+
+
+                const products =
+                    (
+                        order.productos
+                        ||
+                        []
+                    )
+                    .map(
+                        item => `
+
+                            <div class="order-product">
+
+                                <span>
+
+                                    ${escapeHTML(
+                                        item.nombre
+                                        ||
+                                        "Producto"
+                                    )}
+
+                                    ×
+
+                                    ${Number(
+                                        item.cantidad
+                                        ||
+                                        1
+                                    )}
+
+                                </span>
+
+                                <strong>
+
+                                    ${formatMoney(
+                                        Number(
+                                            item.precio
+                                            ||
+                                            0
+                                        )
+                                        *
+                                        Number(
+                                            item.cantidad
+                                            ||
+                                            1
+                                        )
+                                    )}
+
+                                </strong>
+
+                            </div>
+
+                        `
+                    )
+                    .join("");
+
+
+                const cancel =
+                    status ===
+                    "Pendiente"
+
+                    ?
+
+                    `
+
+                    <button
+                        class="cancel-button"
+                        onclick="cancelOrder(
+                            '${escapeJS(
+                                order.numeroPedido
+                                ||
+                                order.id
+                            )}'
+                        )"
+                    >
+                        Cancelar pedido
+                    </button>
+
+                    `
+
+                    :
+
+                    "";
+
+
+                return `
+
+                    <article class="order">
+
+
+                    <div class="order-header">
+
+
+                    <div>
+
+                        <div class="order-number">
+
+                            Pedido
+
+                            ${escapeHTML(
+                                order.numeroPedido
+                                ||
+                                order.id
+                            )}
+
+                        </div>
+
+                        <div class="order-date">
+
+                            ${escapeHTML(
+                                formatDate(
+                                    order.fecha
+                                )
+                            )}
+
+                        </div>
+
+                    </div>
+
+
+                    <span
+                        class="status ${getStatusClass(
+                            status
+                        )}"
+                    >
+
+                        ${escapeHTML(
+                            status
+                        )}
+
+                    </span>
+
+
+                    </div>
+
+
+                    <div class="order-body">
+
+
+                    ${products}
+
+
+                    <div class="order-total">
+
+                        <span>
+                            Total
+                        </span>
+
+                        <strong>
+
+                            ${formatMoney(
+                                order.total
+                            )}
+
+                        </strong>
+
+                    </div>
+
+
+                    <div class="order-data">
+
+                    <div>
+
+                        <strong>
+                            Cliente:
+                        </strong>
+
+                        ${escapeHTML(
+                            order.cliente
+                            ||
+                            "-"
+                        )}
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Mascota:
+                        </strong>
+
+                        ${escapeHTML(
+                            order.mascota
+                            ||
+                            selectedPet
+                        )}
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Pago:
+                        </strong>
+
+                        ${escapeHTML(
+                            order.metodoPago
+                            ||
+                            "-"
+                        )}
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Entrega:
+                        </strong>
+
+                        ${escapeHTML(
+                            order.tipoEntrega
+                            ||
+                            "-"
+                        )}
+
+                    </div>
+
+                    </div>
+
+
+                    <div class="order-actions">
+
+                    <button
+                        class="ticket-button"
+                        onclick="openTicket(
+                            '${escapeJS(
+                                order.numeroPedido
+                                ||
+                                order.id
+                            )}'
+                        )"
+                    >
+                        Ticket / PDF / QR
+                    </button>
+
+                    ${cancel}
+
+                    </div>
+
+
+                    </div>
+
+
+                    </article>
+
+                `;
+
+            }
+        )
+        .join("");
+
+}
+
+
+/* ============================================================
+   CANCELAR
+============================================================ */
+
+async function cancelOrder(
+    id
+){
+
+    const order =
+        ownerOrders.find(
+            item =>
+
+                String(
+                    item.numeroPedido
+                    ||
+                    item.id
+                )
+                ===
+                String(
+                    id
+                )
+        );
+
+
+    if(!order){
+
+        return;
+
+    }
+
+
+    if(
+        normalizeStatus(
+            order.estado
+        )
+        !==
+        "Pendiente"
+    ){
+
+        alert(
+            "Este pedido ya no puede cancelarse."
+        );
+
+
+        return;
+
+    }
+
+
+    if(
+        !confirm(
+            "¿Deseas cancelar este pedido?"
+        )
+    ){
+
+        return;
+
+    }
+
+
+    const response =
+        await fetch(
+
+            "/api/dueno/pedidos/"
+            +
+            encodeURIComponent(
+                order.dbId
+            )
+            +
+            "/cancelar",
+
+            {
+
+                method:
+                    "POST",
+
+                credentials:
+                    "same-origin"
+
+            }
+
+        );
+
+
+    const data =
+        await response.json();
+
+
+    if(
+        !response.ok
+        ||
+        data.ok === false
+    ){
+
+        alert(
+            data.mensaje
+            ||
+            "No fue posible cancelar."
+        );
+
+
+        return;
+
+    }
+
+
+    await loadData();
+
+
+    renderStatistics();
+
+    renderOrders();
+
+}
+
+
+/* ============================================================
+   TICKET
+============================================================ */
+
+function openTicket(
+    id
+){
+
+    const order =
+        ownerOrders.find(
+            item =>
+
+                String(
+                    item.numeroPedido
+                    ||
+                    item.id
+                )
+                ===
+                String(
+                    id
+                )
+        );
+
+
+    if(!order){
+
+        return;
+
+    }
+
+
+    currentTicketOrder =
+        order;
+
+
+    renderTicket(
+        order
+    );
+
+
+    document.getElementById(
+        "ticketModal"
+    )
+    .classList
+    .add(
+        "active"
+    );
+
+}
+
+
+function renderTicket(
+    order
+){
+
+    const products =
+        Array.isArray(
+            order.productos
+        )
+        ?
+        order.productos
+        :
+        [];
+
+
+    const subtotal =
+        Number(
+
+            order.subtotal
+
+            ??
+
+            products.reduce(
+                (
+                    total,
+                    item
+                ) =>
+
+                    total
+                    +
+                    (
+                        Number(
+                            item.precio
+                            ||
+                            0
+                        )
+                        *
+                        Number(
+                            item.cantidad
+                            ||
+                            1
+                        )
+                    ),
+
+                0
+            )
+
+        );
+
+
+    const shipping =
+        Number(
+            order.envio
+            ??
+            0
+        );
+
+
+    const total =
+        Number(
+            order.total
+            ??
+            subtotal
+            +
+            shipping
+        );
+
+
+    setText(
+        "ticketNumber",
+        order.numeroPedido
+        ||
+        order.id
+    );
+
+
+    setText(
+        "ticketStatus",
+        normalizeStatus(
+            order.estado
+        )
+    );
+
+
+    setText(
+        "ticketPet",
+        order.mascota
+        ||
+        selectedPet
+    );
+
+
+    setText(
+        "ticketDate",
+        formatDate(
+            order.fecha
+        )
+    );
+
+
+    setText(
+        "ticketTotalTop",
+        formatMoney(
+            total
+        )
+    );
+
+
+    setText(
+        "ticketClient",
+        order.cliente
+        ||
+        "-"
+    );
+
+
+    setText(
+        "ticketPayment",
+        order.metodoPago
+        ||
+        "-"
+    );
+
+
+    setText(
+        "ticketDelivery",
+        order.tipoEntrega
+        ||
+        "-"
+    );
+
+
+    setText(
+        "ticketPhone",
+        order.telefono
+        ||
+        "-"
+    );
+
+
+    setText(
+        "ticketSubtotal",
+        formatMoney(
+            subtotal
+        )
+    );
+
+
+    setText(
+
+        "ticketShipping",
+
+        shipping
+
+        ?
+
+        formatMoney(
+            shipping
+        )
+
+        :
+
+        "Gratis"
+
+    );
+
+
+    setText(
+        "ticketTotal",
+        formatMoney(
+            total
+        )
+    );
+
+
+    document.getElementById(
+        "ticketProducts"
+    )
+    .innerHTML =
+        products
+        .map(
+            item => `
+
+                <div class="ticket-product">
+
+                    <span>
+
+                        ${escapeHTML(
+                            item.nombre
+                            ||
+                            "Producto"
+                        )}
+
+                        ×
+
+                        ${Number(
+                            item.cantidad
+                            ||
+                            1
+                        )}
+
+                    </span>
+
+                    <strong>
+
+                        ${formatMoney(
+                            Number(
+                                item.precio
+                                ||
+                                0
+                            )
+                            *
+                            Number(
+                                item.cantidad
+                                ||
+                                1
+                            )
+                        )}
+
+                    </strong>
+
+                </div>
+
+            `
+        )
+        .join("");
+
+
+    generateTicketQR(
+        order
+    );
+
+}
+
+
+/* ============================================================
+   URL QR
+============================================================ */
+
+function buildPublicTicketURL(
+    numero
+){
+
+    const base =
+        String(
+
+            localStorage.getItem(
+                "huella_public_origin"
+            )
+
+            ||
+
+            huellaPublicOrigin
+
+            ||
+
+            window.location.origin
+
+        )
+        .replace(
+            /\/$/,
+            ""
+        );
+
+
+    return (
+
+        base
+
+        +
+
+        "/perfiles/dueno/ticket-publico.html?numero="
+
+        +
+
+        encodeURIComponent(
+            numero
+            ||
+            ""
+        )
+
+    );
+
+}
+
+
+/* ============================================================
+   GENERAR QR
+============================================================ */
+
+function generateTicketQR(
+    order
+){
+
+    const box =
+        document.getElementById(
+            "ticketQRCode"
+        );
+
+
+    box.innerHTML =
+        "";
+
+
+    const url =
+        buildPublicTicketURL(
+            order.numeroPedido
+            ||
+            order.id
+        );
+
+
+    setText(
+        "ticketPublicUrl",
+        url
+    );
+
+
+    let host =
+        "";
+
+
+    try{
+
+        host =
+            new URL(
+                url
+            )
+            .hostname;
+
+    }
+    catch{
+
+        host =
+            window.location.hostname;
+
+    }
+
+
+    document.getElementById(
+        "ticketQRWarning"
+    )
+    .style.display =
+        (
+            host ===
+            "127.0.0.1"
+            ||
+            host ===
+            "localhost"
+        )
+
+        ?
+
+        "block"
+
+        :
+
+        "none";
+
+
+    if(
+        typeof QRCode ===
+        "undefined"
+    ){
+
+        box.textContent =
+            "No se pudo cargar el generador QR.";
+
+
+        return;
+
+    }
+
+
+    new QRCode(
+
+        box,
+
+        {
+
+            text:
+                url,
+
+            width:
+                190,
+
+            height:
+                190,
+
+            correctLevel:
+                QRCode.CorrectLevel.H
+
+        }
+
+    );
+
+}
+
+
+/* ============================================================
+   ABRIR ORDEN
+============================================================ */
+
+function openPublicOrder(){
+
+    if(!currentTicketOrder){
+
+        return;
+
+    }
+
+
+    window.open(
+
+        buildPublicTicketURL(
+            currentTicketOrder.numeroPedido
+            ||
+            currentTicketOrder.id
+        ),
+
+        "_blank"
+
+    );
+
+}
+
+
+/* ============================================================
+   QR PNG
+============================================================ */
+
+function getTicketQRDataURL(){
+
+    const box =
+        document.getElementById(
+            "ticketQRCode"
+        );
+
+
+    return (
+
+        box.querySelector(
+            "canvas"
+        )
+        ?.toDataURL(
+            "image/png"
+        )
+
+        ||
+
+        box.querySelector(
+            "img"
+        )
+        ?.src
+
+        ||
+
+        ""
+
+    );
+
+}
+async function downloadTicketQR(){
+
+    if(!currentTicketOrder){
+        return;
+    }
+
+
+    const qrBox =
+        document.getElementById(
+            "ticketQRCode"
+        );
+
+
+    if(!qrBox){
+
+        alert(
+            "No se encontró el código QR."
+        );
+
+        return;
+    }
+
+
+    const canvas =
+        qrBox.querySelector(
+            "canvas"
+        );
+
+
+    if(!canvas){
+
+        alert(
+            "No fue posible preparar el QR."
+        );
+
+        return;
+    }
+
+
+    const nombreArchivo =
+        "QR_Huella_"
+        +
+        sanitizeFileName(
+            currentTicketOrder.numeroPedido
+            ||
+            currentTicketOrder.id
+            ||
+            "pedido"
+        )
+        +
+        ".png";
+
+
+    canvas.toBlob(
+
+        async function(blob){
+
+            if(!blob){
+
+                alert(
+                    "No fue posible guardar el QR."
+                );
+
+                return;
+            }
+
+
+            const archivo =
+                new File(
+                    [blob],
+                    nombreArchivo,
+                    {
+                        type:
+                            "image/png"
+                    }
+                );
+
+
+            /* ================================================
+               IPHONE / ANDROID - COMPARTIR IMAGEN
+            ================================================ */
+
+            if(
+                navigator.share
+                &&
+                navigator.canShare
+                &&
+                navigator.canShare({
+                    files: [
+                        archivo
+                    ]
+                })
+            ){
+
+                try{
+
+                    await navigator.share({
+
+                        files: [
+                            archivo
+                        ],
+
+                        title:
+                            "Código QR Huella"
+
+                    });
+
+
+                    return;
+
+                }
+                catch(error){
+
+                    if(
+                        error.name ===
+                        "AbortError"
+                    ){
+
+                        return;
+
+                    }
+
+                }
+
+            }
+
+
+            /* ================================================
+               DESCARGA NORMAL
+            ================================================ */
+
+            const blobURL =
+                URL.createObjectURL(
+                    blob
+                );
+
+
+            const esIOS =
+                /iPhone|iPad|iPod/i
+                .test(
+                    navigator.userAgent
+                );
+
+
+            if(esIOS){
+
+                /*
+                Safari iPhone:
+                abre la imagen para poder usar
+                Compartir > Guardar imagen.
+                */
+
+                const ventana =
+                    window.open(
+                        blobURL,
+                        "_blank"
+                    );
+
+
+                if(!ventana){
+
+                    window.location.href =
+                        blobURL;
+
+                }
+
+
+                setTimeout(
+                    function(){
+
+                        URL.revokeObjectURL(
+                            blobURL
+                        );
+
+                    },
+                    60000
+                );
+
+
+                return;
+
+            }
+
+
+            const link =
+                document.createElement(
+                    "a"
+                );
+
+
+            link.href =
+                blobURL;
+
+
+            link.download =
+                nombreArchivo;
+
+
+            document.body.appendChild(
+                link
+            );
+
+
+            link.click();
+
+
+            link.remove();
+
+
+            setTimeout(
+                function(){
+
+                    URL.revokeObjectURL(
+                        blobURL
+                    );
+
+                },
+                1000
+            );
+
+        },
+
+        "image/png"
+
+    );
+}
+
+
+/* ============================================================
+   PDF
+============================================================ */
+
+function downloadTicketPDF(){
+
+    if(
+        !currentTicketOrder
+        ||
+        !window.jspdf?.jsPDF
+    ){
+
+        alert(
+            "No se pudo cargar el generador PDF."
+        );
+
+
+        return;
+
+    }
+
+
+    const {
+        jsPDF
+    } =
+        window.jspdf;
+
+
+    const pdf =
+        new jsPDF({
+
+            unit:
+                "mm",
+
+            format:
+                "a4"
+
+        });
+
+
+    const order =
+        currentTicketOrder;
+
+
+    const products =
+        order.productos
+        ||
+        [];
+
+
+    const subtotal =
+        Number(
+
+            order.subtotal
+
+            ??
+
+            products.reduce(
+                (
+                    total,
+                    item
+                ) =>
+
+                    total
+                    +
+                    (
+                        Number(
+                            item.precio
+                            ||
+                            0
+                        )
+                        *
+                        Number(
+                            item.cantidad
+                            ||
+                            1
+                        )
+                    ),
+
+                0
+            )
+
+        );
+
+
+    const shipping =
+        Number(
+            order.envio
+            ||
+            0
+        );
+
+
+    const total =
+        Number(
+            order.total
+            ||
+            subtotal
+            +
+            shipping
+        );
+
+
+    let y =
+        20;
+
+
+    pdf.setFont(
+        "helvetica",
+        "bold"
+    );
+
+
+    pdf.setFontSize(
+        22
+    );
+
+
+    pdf.text(
+        "HUELLA",
+        20,
+        y
+    );
+
+
+    y +=
+        8;
+
+
+    pdf.setFontSize(
+        10
+    );
+
+
+    pdf.text(
+        "Comprobante digital de compra",
+        20,
+        y
+    );
+
+
+    y +=
+        10;
+
+
+    pdf.line(
+        20,
+        y,
+        190,
+        y
+    );
+
+
+    y +=
+        8;
+
+
+    const data = [
+
+        [
+            "Folio",
+            order.numeroPedido
+            ||
+            order.id
+        ],
+
+        [
+            "Fecha",
+            formatDate(
+                order.fecha
+            )
+        ],
+
+        [
+            "Cliente",
+            order.cliente
+            ||
+            "-"
+        ],
+
+        [
+            "Mascota",
+            order.mascota
+            ||
+            selectedPet
+        ],
+
+        [
+            "Estado",
+            normalizeStatus(
+                order.estado
+            )
+        ],
+
+        [
+            "Pago",
+            order.metodoPago
+            ||
+            "-"
+        ],
+
+        [
+            "Entrega",
+            order.tipoEntrega
+            ||
+            "-"
+        ]
+
+    ];
+
+
+    data.forEach(
+        (
+            [
+                label,
+                value
+            ]
+        ) => {
+
+            pdf.setFont(
+                "helvetica",
+                "bold"
+            );
+
+
+            pdf.text(
+                label
+                +
+                ":",
+                20,
+                y
+            );
+
+
+            pdf.setFont(
+                "helvetica",
+                "normal"
+            );
+
+
+            pdf.text(
+                String(
+                    value
+                ),
+                50,
+                y
+            );
+
+
+            y +=
+                6;
+
+        }
+    );
+
+
+    y +=
+        5;
+
+
+    pdf.setFont(
+        "helvetica",
+        "bold"
+    );
+
+
+    pdf.setFontSize(
+        13
+    );
+
+
+    pdf.text(
+        "Productos",
+        20,
+        y
+    );
+
+
+    y +=
+        8;
+
+
+    pdf.setFontSize(
+        10
+    );
+
+
+    products.forEach(
+        item => {
+
+            pdf.setFont(
+                "helvetica",
+                "normal"
+            );
+
+
+            pdf.text(
+
+                (
+                    item.nombre
+                    ||
+                    "Producto"
+                )
+                +
+                " x"
+                +
+                Number(
+                    item.cantidad
+                    ||
+                    1
+                ),
+
+                20,
+
+                y
+
+            );
+
+
+            pdf.text(
+
+                formatMoney(
+
+                    Number(
+                        item.precio
+                        ||
+                        0
+                    )
+                    *
+                    Number(
+                        item.cantidad
+                        ||
+                        1
+                    )
+
+                ),
+
+                185,
+
+                y,
+
+                {
+
+                    align:
+                        "right"
+
+                }
+
+            );
+
+
+            y +=
+                7;
+
+        }
+    );
+
+
+    y +=
+        3;
+
+
+    pdf.line(
+        20,
+        y,
+        190,
+        y
+    );
+
+
+    y +=
+        8;
+
+
+    pdf.text(
+        "Subtotal",
+        130,
+        y
+    );
+
+
+    pdf.text(
+        formatMoney(
+            subtotal
+        ),
+        185,
+        y,
+        {
+            align:
+                "right"
+        }
+    );
+
+
+    y +=
+        6;
+
+
+    pdf.text(
+        "Envio",
+        130,
+        y
+    );
+
+
+    pdf.text(
+
+        shipping
+
+        ?
+
+        formatMoney(
+            shipping
+        )
+
+        :
+
+        "Gratis",
+
+        185,
+
+        y,
+
+        {
+            align:
+                "right"
+        }
+
+    );
+
+
+    y +=
+        8;
+
+
+    pdf.setFont(
+        "helvetica",
+        "bold"
+    );
+
+
+    pdf.setFontSize(
+        14
+    );
+
+
+    pdf.text(
+        "TOTAL",
+        130,
+        y
+    );
+
+
+    pdf.text(
+
+        formatMoney(
+            total
+        ),
+
+        185,
+
+        y,
+
+        {
+            align:
+                "right"
+        }
+
+    );
+
+
+    const qr =
+        getTicketQRDataURL();
+
+
+    if(qr){
+
+        pdf.addImage(
+
+            qr,
+
+            "PNG",
+
+            20,
+
+            y + 12,
+
+            40,
+
+            40
+
+        );
+
+    }
+
+
+    pdf.save(
+
+        "Ticket_Huella_"
+        +
+        sanitizeFileName(
+            order.numeroPedido
+            ||
+            order.id
+        )
+        +
+        ".pdf"
+
+    );
+
+}
+
+
+/* ============================================================
+   CERRAR TICKET
+============================================================ */
+
+function closeTicket(){
+
+    document.getElementById(
+        "ticketModal"
+    )
+    .classList
+    .remove(
+        "active"
+    );
+
+
+    currentTicketOrder =
+        null;
+
+}
+
+
+/* ============================================================
+   MODAL ÉXITO
+============================================================ */
+
+function closeSuccessModal(){
+
+    document.getElementById(
+        "successModal"
+    )
+    .classList
+    .remove(
+        "active"
+    );
+
+
+    document.getElementById(
+        "checkoutSection"
+    )
+    .style.display =
+        "none";
+
+
+    renderStatistics();
+
+    renderOrders();
+
+}
+
+
+/* ============================================================
+   ESTADOS
+============================================================ */
+
+function normalizeStatus(
+    value
+){
+
+    const status =
+        String(
+            value
+            ||
+            "Pendiente"
+        )
+        .toLowerCase();
+
+
+    if(
+        status ===
+        "pendiente"
+    ){
+
+        return "Pendiente";
+
+    }
+
+
+    if(
+        [
+            "preparando",
+            "en preparación",
+            "en preparacion"
+        ]
+        .includes(
+            status
+        )
+    ){
+
+        return "Preparando";
+
+    }
+
+
+    if(
+        [
+            "enviado",
+            "en tránsito",
+            "en transito"
+        ]
+        .includes(
+            status
+        )
+    ){
+
+        return "Enviado";
+
+    }
+
+
+    if(
+        [
+            "completado",
+            "entregado"
+        ]
+        .includes(
+            status
+        )
+    ){
+
+        return "Completado";
+
+    }
+
+
+    if(
+        [
+            "cancelado",
+            "cancelada"
+        ]
+        .includes(
+            status
+        )
+    ){
+
+        return "Cancelado";
+
+    }
+
+
+    return (
+        value
+        ||
+        "Pendiente"
+    );
+
+}
+
+
+function getStatusClass(
+    status
+){
+
+    return (
+
+        {
+
+            "Pendiente":
+                "pending",
+
+            "Preparando":
+                "preparing",
+
+            "Enviado":
+                "sent",
+
+            "Completado":
+                "completed",
+
+            "Cancelado":
+                "cancelled"
+
+        }
+        [
+            normalizeStatus(
+                status
+            )
+        ]
+
+        ||
+
+        "pending"
+
+    );
+
+}
+
+
+/* ============================================================
+   FORMATO
+============================================================ */
+
+function formatDate(
+    value
+){
+
+    if(!value){
+
+        return "Sin fecha";
+
+    }
+
+
+    const date =
+        new Date(
+            value
+        );
+
+
+    if(
+        Number.isNaN(
+            date.getTime()
+        )
+    ){
+
+        return String(
+            value
+        );
+
+    }
+
+
+    return new Intl.DateTimeFormat(
+
+        "es-MX",
+
+        {
+
+            dateStyle:
+                "medium",
+
+            timeStyle:
+                "short"
+
+        }
+
+    )
+    .format(
+        date
+    );
+
+}
+
+
+function formatMoney(
+    value
+){
+
+    return new Intl.NumberFormat(
+
+        "es-MX",
+
+        {
+
+            style:
+                "currency",
+
+            currency:
+                "MXN"
+
+        }
+
+    )
+    .format(
+        Number(
+            value
+            ||
+            0
+        )
+    );
+
+}
+
+
+/* ============================================================
+   UTILIDADES
+============================================================ */
+
+function setText(
+    id,
+    value
+){
+
+    const element =
+        document.getElementById(
+            id
+        );
+
+
+    if(element){
+
+        element.textContent =
+            value;
+
+    }
+
+}
+
+
+function sanitizeFileName(
+    value
+){
+
+    return String(
+        value
+        ||
+        "pedido"
+    )
+    .replace(
+        /[^a-zA-Z0-9_-]/g,
+        "_"
+    );
+
+}
+
+
+function showOrdersError(
+    message
+){
+
+    const element =
+        document.getElementById(
+            "ordersError"
+        );
+
+
+    element.textContent =
+        message;
+
+
+    element.style.display =
+        "block";
+
+}
+
+
+function hideOrdersError(){
+
+    const element =
+        document.getElementById(
+            "ordersError"
+        );
+
+
+    element.textContent =
+        "";
+
+
+    element.style.display =
+        "none";
+
+}
+
+
+function escapeHTML(
+    value
+){
+
+    return String(
+        value
+        ??
+        ""
+    )
+    .replaceAll(
+        "&",
+        "&amp;"
+    )
+    .replaceAll(
+        "<",
+        "&lt;"
+    )
+    .replaceAll(
+        ">",
+        "&gt;"
+    )
+    .replaceAll(
+        '"',
+        "&quot;"
+    )
+    .replaceAll(
+        "'",
+        "&#039;"
+    );
+
+}
+
+
+function escapeJS(
+    value
+){
+
+    return String(
+        value
+        ??
+        ""
+    )
+    .replaceAll(
+        "\\",
+        "\\\\"
+    )
+    .replaceAll(
+        "'",
+        "\\'"
+    )
+    .replaceAll(
+        "\n",
+        ""
+    )
+    .replaceAll(
+        "\r",
+        ""
+    );
+
+}
+
+
+/* ============================================================
+   NAVEGACIÓN
+============================================================ */
+
+function goPage(
+    page
+){
+
+    let url =
+        page
+        +
+        "?mascota="
+        +
+        encodeURIComponent(
+            selectedPet
+        );
+
+
+    if(selectedPetId){
+
+        url +=
+            "&mascota_id="
+            +
+            encodeURIComponent(
+                selectedPetId
+            );
+
+    }
+
+
+    window.location.href =
+        url;
+
+}
+
+
+function goProfile(){
+
+    let url =
+        "perfil-mascota.html?mascota="
+        +
+        encodeURIComponent(
+            selectedPet
+        );
+
+
+    if(selectedPetId){
+
+        url +=
+            "&mascota_id="
+            +
+            encodeURIComponent(
+                selectedPetId
+            );
+
+    }
+
+
+    window.location.href =
+        url;
+
+}
+
+
+/* ============================================================
+   ACTUALIZAR AL REGRESAR
+============================================================ */
+
+window.addEventListener(
+    "focus",
+    async () => {
+
+        await loadData();
+
+        renderStatistics();
+
+        renderOrders();
+
+    }
+);
+
+</script>
+
+</body>
+</html>

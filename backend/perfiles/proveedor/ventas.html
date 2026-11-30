@@ -1,0 +1,5183 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>
+    Huella | Ventas
+</title>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    rel="stylesheet"
+>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+/* ============================================================
+   GENERAL
+============================================================ */
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:"Plus Jakarta Sans",sans-serif;
+    background:#f4f8fa;
+    color:#172126;
+}
+
+button,
+input,
+select{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+
+/* ============================================================
+   SIDEBAR
+============================================================ */
+
+.sidebar{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:275px;
+    height:100vh;
+
+    background:#eef3f5;
+
+    border-right:1px solid #dfe7e9;
+
+    padding:25px 18px;
+
+    overflow-y:auto;
+
+    z-index:30;
+
+}
+
+
+.brand{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:24px;
+
+}
+
+
+.logo{
+
+    width:47px;
+    height:47px;
+
+    min-width:47px;
+
+    border-radius:50%;
+
+    background:#00303c;
+
+    color:#ffd89a;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+.logo span{
+
+    font-size:28px;
+
+}
+
+
+.brand h2{
+
+    font-family:"Playfair Display",serif;
+
+    color:#00303c;
+
+    font-size:25px;
+
+}
+
+
+.brand small{
+
+    display:block;
+
+    color:#946500;
+
+    font-size:9px;
+
+    font-weight:700;
+
+}
+
+
+.role{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    background:#073d49;
+
+    color:white;
+
+    padding:7px 12px;
+
+    border-radius:20px;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    margin-bottom:28px;
+
+}
+
+
+.role-dot{
+
+    width:7px;
+    height:7px;
+
+    border-radius:50%;
+
+    background:#70d6a8;
+
+}
+
+
+.menu-title{
+
+    color:#7b878b;
+
+    font-size:9px;
+
+    font-weight:700;
+
+    margin:15px 0 8px;
+
+}
+
+
+.menu{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:5px;
+
+}
+
+
+.menu a,
+.huella-settings-trigger{
+
+    width:100%;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    text-decoration:none;
+
+    color:#59666a;
+
+    padding:11px 12px;
+
+    border-radius:10px;
+
+    font-size:10px;
+
+    font-weight:600;
+
+    border:0;
+
+    background:transparent;
+
+    text-align:left;
+
+}
+
+
+.menu a:hover,
+.menu a.active,
+.huella-settings-trigger:hover{
+
+    background:white;
+
+    color:#00303c;
+
+}
+
+
+.menu a span,
+.huella-settings-trigger span{
+
+    font-size:21px;
+
+}
+
+
+/* ============================================================
+   MAIN
+============================================================ */
+
+.main{
+
+    margin-left:275px;
+
+    min-height:100vh;
+
+}
+
+
+.topbar{
+
+    min-height:82px;
+
+    background:white;
+
+    border-bottom:1px solid #e6ecee;
+
+    padding:14px 28px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:20;
+
+}
+
+
+.back{
+
+    border:0;
+
+    background:#edf3f4;
+
+    color:#00303c;
+
+    padding:10px 14px;
+
+    border-radius:9px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    font-weight:700;
+
+}
+
+
+.status{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    background:#dff6e9;
+
+    color:#176342;
+
+    padding:8px 12px;
+
+    border-radius:20px;
+
+    font-size:9px;
+
+    font-weight:700;
+
+}
+
+
+.dot{
+
+    width:8px;
+    height:8px;
+
+    background:#29a56c;
+
+    border-radius:50%;
+
+}
+
+
+.content{
+
+    padding:30px;
+
+}
+
+
+.eyebrow{
+
+    display:inline-block;
+
+    background:#073d49;
+
+    color:white;
+
+    padding:6px 11px;
+
+    border-radius:20px;
+
+    font-size:9px;
+
+    font-weight:700;
+
+}
+
+
+.title{
+
+    font-family:"Playfair Display",serif;
+
+    color:#00303c;
+
+    font-size:40px;
+
+    margin-top:10px;
+
+}
+
+
+.subtitle{
+
+    color:#687377;
+
+    font-size:11px;
+
+    margin-top:6px;
+
+}
+
+
+/* ============================================================
+   HERO
+============================================================ */
+
+.hero{
+
+    margin-top:23px;
+
+    background:#00303c;
+
+    color:white;
+
+    border-radius:22px;
+
+    padding:28px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:20px;
+
+}
+
+
+.hero small{
+
+    color:#ffd27d;
+
+    font-size:9px;
+
+    font-weight:700;
+
+}
+
+
+.hero h2{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:29px;
+
+    margin-top:6px;
+
+}
+
+
+.hero p{
+
+    color:#c7dadd;
+
+    font-size:10px;
+
+    line-height:1.7;
+
+    margin-top:7px;
+
+    max-width:650px;
+
+}
+
+
+.hero-icon{
+
+    width:100px;
+    height:100px;
+
+    min-width:100px;
+
+    border-radius:50%;
+
+    background:#ffffff10;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+.hero-icon span{
+
+    font-size:53px;
+
+    color:#ffd27d;
+
+}
+
+
+/* ============================================================
+   ESTADÍSTICAS
+============================================================ */
+
+.stats{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:14px;
+
+    margin-top:18px;
+
+}
+
+
+.stat{
+
+    background:white;
+
+    border-radius:15px;
+
+    padding:18px;
+
+    box-shadow:
+        0 3px 14px
+        rgba(0,35,45,.04);
+
+}
+
+
+.stat-icon{
+
+    width:40px;
+    height:40px;
+
+    border-radius:10px;
+
+    background:#edf5f6;
+
+    color:#07505e;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+.stat small{
+
+    display:block;
+
+    color:#7d898d;
+
+    font-size:8px;
+
+    font-weight:700;
+
+    margin-top:11px;
+
+}
+
+
+.stat strong{
+
+    display:block;
+
+    color:#00303c;
+
+    font-size:21px;
+
+    margin-top:3px;
+
+}
+
+
+.stat p{
+
+    color:#899397;
+
+    font-size:7px;
+
+    margin-top:4px;
+
+}
+
+
+/* ============================================================
+   TARJETAS
+============================================================ */
+
+.dashboard-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        1.15fr
+        .85fr;
+
+    gap:17px;
+
+    margin-top:20px;
+
+}
+
+
+.card{
+
+    background:white;
+
+    border-radius:17px;
+
+    padding:20px;
+
+    box-shadow:
+        0 3px 14px
+        rgba(0,35,45,.04);
+
+}
+
+
+.card-title{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-bottom:18px;
+
+}
+
+
+.card-title h3{
+
+    font-family:"Playfair Display",serif;
+
+    color:#00303c;
+
+    font-size:20px;
+
+}
+
+
+.card-title small{
+
+    color:#899397;
+
+    font-size:7px;
+
+}
+
+
+/* ============================================================
+   SALDO Y RETIROS
+============================================================ */
+
+.payout-section{
+
+    margin-top:20px;
+
+}
+
+
+.payout-title-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+
+.payout-title-icon{
+
+    width:48px;
+    height:48px;
+
+    min-width:48px;
+
+    border-radius:13px;
+
+    background:#edf5f6;
+
+    color:#07505e;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+.payout-title-icon span{
+
+    font-size:28px;
+
+}
+
+
+.payout-metrics{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            3,
+            1fr
+        );
+
+    gap:12px;
+
+    margin-top:18px;
+
+}
+
+
+.payout-metric{
+
+    background:#f4f8f9;
+
+    border:
+        1px solid
+        #e1eaec;
+
+    border-radius:13px;
+
+    padding:16px;
+
+}
+
+
+.payout-metric small{
+
+    display:block;
+
+    color:#7d898d;
+
+    font-size:8px;
+
+    font-weight:700;
+
+}
+
+
+.payout-metric strong{
+
+    display:block;
+
+    color:#00303c;
+
+    font-size:20px;
+
+    margin-top:7px;
+
+}
+
+
+.payout-actions{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:10px;
+
+    margin-top:18px;
+
+}
+
+
+.payout-button{
+
+    min-height:44px;
+
+    border-radius:10px;
+
+    padding:10px 15px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:7px;
+
+    font-size:9px;
+
+    font-weight:700;
+
+}
+
+
+.payout-button.primary{
+
+    border:0;
+
+    background:#07505e;
+
+    color:white;
+
+}
+
+
+.payout-button.secondary{
+
+    border:
+        1px solid
+        #07505e;
+
+    background:white;
+
+    color:#07505e;
+
+}
+
+
+.payout-button.withdraw{
+
+    border:0;
+
+    background:#d7e1e3;
+
+    color:#708085;
+
+}
+
+
+.payout-button:disabled{
+
+    cursor:not-allowed;
+
+    opacity:.75;
+
+}
+
+
+.payout-note{
+
+    margin-top:14px;
+
+    color:#68777b;
+
+    font-size:8px;
+
+    line-height:1.7;
+
+}
+
+
+.payout-status-box{
+
+    margin-top:18px;
+
+    border:
+        1px solid
+        #efd99a;
+
+    background:#fff8e8;
+
+    border-radius:13px;
+
+    padding:16px;
+
+}
+
+
+.payout-status-box strong{
+
+    display:block;
+
+    color:#00303c;
+
+    font-size:10px;
+
+}
+
+
+.payout-status-box p{
+
+    margin-top:6px;
+
+    color:#68777b;
+
+    font-size:8px;
+
+    line-height:1.6;
+
+}
+
+
+.payout-last{
+
+    margin-top:18px;
+
+}
+
+
+.payout-last small{
+
+    color:#7d898d;
+
+    font-size:8px;
+
+    font-weight:700;
+
+}
+
+
+.payout-last strong{
+
+    display:block;
+
+    color:#00303c;
+
+    font-size:14px;
+
+    margin-top:6px;
+
+}
+
+
+/* ============================================================
+   GRÁFICA
+============================================================ */
+
+.chart-container{
+
+    height:300px;
+
+    position:relative;
+
+}
+
+
+/* ============================================================
+   RESUMEN
+============================================================ */
+
+.summary-item{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:10px;
+
+    padding:13px 0;
+
+    border-bottom:
+        1px solid
+        #edf1f2;
+
+}
+
+
+.summary-item:last-child{
+
+    border-bottom:0;
+
+}
+
+
+.summary-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+
+.summary-icon{
+
+    width:38px;
+    height:38px;
+
+    border-radius:9px;
+
+    background:#edf5f6;
+
+    color:#07505e;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+.summary-item h4{
+
+    color:#00303c;
+
+    font-size:9px;
+
+}
+
+
+.summary-item p{
+
+    color:#899397;
+
+    font-size:7px;
+
+    margin-top:3px;
+
+}
+
+
+.summary-item strong{
+
+    color:#00303c;
+
+    font-size:10px;
+
+}
+
+
+/* ============================================================
+   BUSCADOR
+============================================================ */
+
+.toolbar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:10px;
+
+    flex-wrap:wrap;
+
+    margin-top:23px;
+
+}
+
+
+.search{
+
+    background:white;
+
+    border:
+        1px solid
+        #dce5e7;
+
+    border-radius:10px;
+
+    display:flex;
+
+    align-items:center;
+
+    padding:0 10px;
+
+}
+
+
+.search input{
+
+    border:0;
+
+    outline:none;
+
+    padding:10px;
+
+    width:240px;
+
+}
+
+
+.filter{
+
+    background:white;
+
+    border:
+        1px solid
+        #dce5e7;
+
+    border-radius:10px;
+
+    padding:10px;
+
+    outline:none;
+
+}
+
+
+/* ============================================================
+   TABLA
+============================================================ */
+
+.table-card{
+
+    background:white;
+
+    border-radius:17px;
+
+    margin-top:15px;
+
+    overflow:hidden;
+
+    box-shadow:
+        0 3px 14px
+        rgba(0,35,45,.04);
+
+}
+
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+
+thead{
+
+    background:#f7fafb;
+
+}
+
+
+th{
+
+    text-align:left;
+
+    padding:14px;
+
+    color:#758286;
+
+    font-size:8px;
+
+}
+
+
+td{
+
+    padding:14px;
+
+    border-top:
+        1px solid
+        #edf1f2;
+
+    font-size:9px;
+
+}
+
+
+.order-number{
+
+    color:#00303c;
+
+    font-weight:700;
+
+}
+
+
+.client{
+
+    color:#354247;
+
+}
+
+
+.money{
+
+    color:#00303c;
+
+    font-weight:700;
+
+}
+
+
+.badge{
+
+    display:inline-block;
+
+    padding:5px 8px;
+
+    border-radius:20px;
+
+    background:#dff6e9;
+
+    color:#176342;
+
+    font-size:7px;
+
+    font-weight:700;
+
+}
+
+
+.empty{
+
+    padding:45px;
+
+    text-align:center;
+
+    color:#7d898d;
+
+}
+
+
+.empty span{
+
+    font-size:45px;
+
+    color:#b5c2c5;
+
+}
+
+
+.empty p{
+
+    font-size:8px;
+
+    margin-top:5px;
+
+}
+
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media(max-width:1000px){
+
+    .stats{
+
+        grid-template-columns:
+            repeat(
+                2,
+                1fr
+            );
+
+    }
+
+
+    .dashboard-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .payout-metrics{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .table-card{
+
+        overflow-x:auto;
+
+    }
+
+
+    table{
+
+        min-width:750px;
+
+    }
+
+}
+
+
+@media(max-width:700px){
+
+    .sidebar{
+
+        width:75px;
+
+        padding:
+            20px
+            10px;
+
+    }
+
+
+    .brand{
+
+        justify-content:center;
+
+    }
+
+
+    .brand-text,
+    .role,
+    .menu-title,
+    .menu a div,
+    .huella-settings-trigger span:last-child{
+
+        display:none;
+
+    }
+
+
+    .menu a,
+    .huella-settings-trigger{
+
+        justify-content:center;
+
+    }
+
+
+    .main{
+
+        margin-left:75px;
+
+    }
+
+
+    .content{
+
+        padding:
+            20px
+            15px;
+
+    }
+
+
+    .title{
+
+        font-size:30px;
+
+    }
+
+
+    .hero-icon{
+
+        display:none;
+
+    }
+
+
+    .stats{
+
+        grid-template-columns:
+            1fr
+            1fr;
+
+    }
+
+
+    .search{
+
+        width:100%;
+
+    }
+
+
+    .search input{
+
+        width:100%;
+
+    }
+
+}
+
+
+@media(max-width:480px){
+
+    .stats{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+</style>
+
+
+<link
+    href="../../assets/huella-ui.css?v=26"
+    rel="stylesheet"
+>
+
+<script src="../../assets/huella-ui.js?v=26"></script>
+
+</head>
+
+
+<body>
+
+
+<!-- ============================================================
+     SIDEBAR
+============================================================ -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <div class="logo">
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+        </div>
+
+
+        <div class="brand-text">
+
+            <h2>
+                Huella
+            </h2>
+
+            <small>
+               Digital
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <div class="role">
+
+        <span class="role-dot"></span>
+
+        Proveedor / Comercio
+
+    </div>
+
+
+    <div class="menu-title">
+        GESTIÓN COMERCIAL
+    </div>
+
+
+    <nav class="menu">
+
+        <a href="../proveedor.html">
+
+            <span class="material-symbols-outlined">
+                dashboard
+            </span>
+
+            <div>
+                Inicio
+            </div>
+
+        </a>
+
+
+        <a href="comercio.html">
+
+            <span class="material-symbols-outlined">
+                shopping_bag
+            </span>
+
+            <div>
+                Comercio
+            </div>
+
+        </a>
+
+
+        <a href="productos.html">
+
+            <span class="material-symbols-outlined">
+                inventory_2
+            </span>
+
+            <div>
+                Productos
+            </div>
+
+        </a>
+
+
+        <a href="inventario.html">
+
+            <span class="material-symbols-outlined">
+                warehouse
+            </span>
+
+            <div>
+                Inventario
+            </div>
+
+        </a>
+
+
+        <a href="pedidos.html">
+
+            <span class="material-symbols-outlined">
+                local_shipping
+            </span>
+
+            <div>
+                Pedidos
+            </div>
+
+        </a>
+
+
+        <a
+            class="active"
+            href="#"
+        >
+
+            <span class="material-symbols-outlined">
+                monitoring
+            </span>
+
+            <div>
+                Ventas
+            </div>
+
+        </a>
+
+
+        <a href="perfil-proveedor.html">
+
+            <span class="material-symbols-outlined">
+                storefront
+            </span>
+
+            <div>
+                Perfil del proveedor
+            </div>
+
+        </a>
+
+
+        <button
+            class="huella-settings-trigger"
+            onclick="window.location.href='ajustes.html'"
+            type="button"
+        >
+
+            <span class="material-symbols-outlined">
+                settings
+            </span>
+
+            <span>
+                Ajustes
+            </span>
+
+        </button>
+
+    </nav>
+
+</aside>
+
+
+<!-- ============================================================
+     CONTENIDO
+============================================================ -->
+
+<main class="main">
+
+
+<header class="topbar">
+
+    <button
+        class="back"
+        onclick="goBack()"
+    >
+
+        <span class="material-symbols-outlined">
+            arrow_back
+        </span>
+
+        Regresar
+
+    </button>
+
+
+    <div class="status">
+
+        <span class="dot"></span>
+
+        Analítica comercial activa
+
+    </div>
+
+</header>
+
+
+<div class="content">
+
+
+<div class="eyebrow">
+    COMERCIO · ANALÍTICA
+</div>
+
+
+<h1 class="title">
+    Ventas
+</h1>
+
+
+<p class="subtitle">
+    Consulta los ingresos, pedidos completados,
+    saldos y retiros de tu comercio.
+</p>
+
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+
+<section class="hero">
+
+    <div>
+
+        <small>
+            HUELLA · COMERCIO
+        </small>
+
+        <h2>
+            Rendimiento de ventas
+        </h2>
+
+        <p>
+            Los resultados se calculan automáticamente
+            utilizando los pedidos que hayan alcanzado
+            el estado Completado.
+        </p>
+
+    </div>
+
+
+    <div class="hero-icon">
+
+        <span class="material-symbols-outlined">
+            monitoring
+        </span>
+
+    </div>
+
+</section>
+
+
+<!-- ============================================================
+     ESTADÍSTICAS
+============================================================ -->
+
+<section class="stats">
+
+
+<article class="stat">
+
+    <div class="stat-icon">
+
+        <span class="material-symbols-outlined">
+            payments
+        </span>
+
+    </div>
+
+    <small>
+        INGRESOS TOTALES
+    </small>
+
+    <strong id="totalRevenue">
+        $0.00
+    </strong>
+
+    <p>
+        Pedidos completados
+    </p>
+
+</article>
+
+
+<article class="stat">
+
+    <div class="stat-icon">
+
+        <span class="material-symbols-outlined">
+            shopping_bag
+        </span>
+
+    </div>
+
+    <small>
+        VENTAS
+    </small>
+
+    <strong id="totalSales">
+        0
+    </strong>
+
+    <p>
+        Operaciones completadas
+    </p>
+
+</article>
+
+
+<article class="stat">
+
+    <div class="stat-icon">
+
+        <span class="material-symbols-outlined">
+            receipt_long
+        </span>
+
+    </div>
+
+    <small>
+        TICKET PROMEDIO
+    </small>
+
+    <strong id="averageTicket">
+        $0.00
+    </strong>
+
+    <p>
+        Promedio por pedido
+    </p>
+
+</article>
+
+
+<article class="stat">
+
+    <div class="stat-icon">
+
+        <span class="material-symbols-outlined">
+            trending_up
+        </span>
+
+    </div>
+
+    <small>
+        MEJOR VENTA
+    </small>
+
+    <strong id="bestSale">
+        $0.00
+    </strong>
+
+    <p>
+        Pedido de mayor valor
+    </p>
+
+</article>
+
+</section>
+
+
+<!-- ============================================================
+     SALDO Y RETIROS
+============================================================ -->
+
+<section class="dashboard-grid payout-section">
+
+
+<article class="card">
+
+    <div class="payout-title-row">
+
+        <div class="card-title">
+
+            <div>
+
+                <h3>
+                    Saldo y retiros
+                </h3>
+
+                <small>
+                    Stripe Connect · Entorno de prueba
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="payout-title-icon">
+
+            <span class="material-symbols-outlined">
+                account_balance_wallet
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="payout-metrics">
+
+
+        <div class="payout-metric">
+
+            <small>
+                SALDO GENERADO
+            </small>
+
+            <strong id="providerGeneratedBalance">
+                $0.00
+            </strong>
+
+        </div>
+
+
+        <div class="payout-metric">
+
+            <small>
+                SALDO PENDIENTE
+            </small>
+
+            <strong id="providerPendingBalance">
+                $0.00
+            </strong>
+
+        </div>
+
+
+        <div class="payout-metric">
+
+            <small>
+                DISPONIBLE PARA RETIRAR
+            </small>
+
+            <strong id="providerAvailableBalance">
+                $0.00
+            </strong>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="payout-actions">
+
+
+        <button
+            class="payout-button primary"
+            type="button"
+            onclick="showConnectNextStep()"
+        >
+
+            <span class="material-symbols-outlined">
+                account_balance
+            </span>
+
+            Vincular cuenta bancaria
+
+        </button>
+
+
+        <button
+            class="payout-button secondary"
+            type="button"
+            onclick="showConnectNextStep()"
+        >
+
+            <span class="material-symbols-outlined">
+                credit_card
+            </span>
+
+            Vincular tarjeta
+
+        </button>
+
+
+        <button
+            class="payout-button withdraw"
+            id="withdrawButton"
+            type="button"
+            onclick="requestWithdrawal()"
+            disabled
+        >
+
+            <span class="material-symbols-outlined">
+                payments
+            </span>
+
+            Retirar dinero
+
+        </button>
+
+
+    </div>
+
+
+    <p class="payout-note">
+
+        Huella no guarda números completos de cuenta,
+        CLABE, tarjeta ni códigos de seguridad.
+
+        La configuración del método de retiro se realizará
+        mediante Stripe Connect.
+
+        Durante el desarrollo los retiros permanecen
+        en modo de prueba.
+
+    </p>
+
+</article>
+
+
+<article class="card">
+
+
+    <div class="payout-title-row">
+
+        <div class="card-title">
+
+            <div>
+
+                <h3>
+                    Cuenta de retiro
+                </h3>
+
+                <small>
+                    Información protegida por Stripe
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="payout-title-icon">
+
+            <span class="material-symbols-outlined">
+                verified_user
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div
+        id="connectRequirementsBox"
+        style="
+            margin-top:15px;
+            display:none;
+            background:#f7fafb;
+            border:1px solid #e1eaec;
+            border-radius:12px;
+            padding:14px;
+        "
+    >
+
+        <button
+            type="button"
+            onclick="showConnectNextStep()"
+            style="
+                width:100%;
+                margin-top:14px;
+                border:0;
+                border-radius:10px;
+                background:#07505e;
+                color:white;
+                padding:11px 14px;
+                font-size:9px;
+                font-weight:700;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                gap:7px;
+            "
+        >
+
+            <span
+                class="material-symbols-outlined"
+                style="font-size:18px;"
+            >
+                open_in_new
+            </span>
+
+            Completar configuración en Stripe
+
+        </button>
+
+
+        <strong
+            style="
+                color:#00303c;
+                font-size:10px;
+            "
+        >
+            Requisitos pendientes de Stripe
+        </strong>
+
+        <div
+            id="connectRequirementsList"
+            style="
+                margin-top:10px;
+                display:flex;
+                flex-direction:column;
+                gap:7px;
+            "
+        ></div>
+
+    </div>
+
+
+    <div
+        class="payout-status-box"
+        id="providerPayoutStatus"
+    >
+
+        <strong>
+            Cuenta de retiro pendiente
+        </strong>
+
+        <p>
+
+            El proveedor todavía no tiene habilitados
+            los retiros de Stripe Connect.
+
+        </p>
+
+    </div>
+
+
+    <div class="payout-last">
+
+        <small>
+            ÚLTIMO RETIRO
+        </small>
+
+        <strong id="lastPayout">
+            Sin retiros
+        </strong>
+
+    </div>
+
+
+    <div
+        style="
+            margin-top:20px;
+            padding-top:15px;
+            border-top:1px solid #edf1f2;
+        "
+    >
+
+        <small
+            style="
+                color:#7d898d;
+                font-size:8px;
+                font-weight:700;
+            "
+        >
+            HISTORIAL DE RETIROS
+        </small>
+
+
+        <div
+            id="payoutHistory"
+            style="
+                margin-top:10px;
+            "
+        >
+
+            <div
+                style="
+                    background:#f7fafb;
+                    border-radius:10px;
+                    padding:12px;
+                    color:#899397;
+                    font-size:8px;
+                "
+            >
+                Todavía no existen retiros registrados.
+            </div>
+
+        </div>
+
+    </div>
+
+</article>
+
+</section>
+
+
+<!-- ============================================================
+     GRÁFICA Y RESUMEN
+============================================================ -->
+
+<section class="dashboard-grid">
+
+
+<article class="card">
+
+    <div class="card-title">
+
+        <h3>
+            Ventas por fecha
+        </h3>
+
+        <small>
+            Pedidos completados
+        </small>
+
+    </div>
+
+
+    <div class="chart-container">
+
+        <canvas id="salesChart"></canvas>
+
+    </div>
+
+</article>
+
+
+<article class="card">
+
+    <div class="card-title">
+
+        <h3>
+            Resumen comercial
+        </h3>
+
+    </div>
+
+
+    <div class="summary-item">
+
+        <div class="summary-left">
+
+            <div class="summary-icon">
+
+                <span class="material-symbols-outlined">
+                    shopping_cart
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    Pedidos registrados
+                </h4>
+
+                <p>
+                    Todos los estados
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <strong id="allOrders">
+            0
+        </strong>
+
+    </div>
+
+
+    <div class="summary-item">
+
+        <div class="summary-left">
+
+            <div class="summary-icon">
+
+                <span class="material-symbols-outlined">
+                    task_alt
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    Pedidos completados
+                </h4>
+
+                <p>
+                    Ventas confirmadas
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <strong id="completedCount">
+            0
+        </strong>
+
+    </div>
+
+
+    <div class="summary-item">
+
+        <div class="summary-left">
+
+            <div class="summary-icon">
+
+                <span class="material-symbols-outlined">
+                    pending_actions
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    Pedidos en proceso
+                </h4>
+
+                <p>
+                    Pendientes, preparando o enviados
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <strong id="processCount">
+            0
+        </strong>
+
+    </div>
+
+
+    <div class="summary-item">
+
+        <div class="summary-left">
+
+            <div class="summary-icon">
+
+                <span class="material-symbols-outlined">
+                    cancel
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    Cancelados
+                </h4>
+
+                <p>
+                    Pedidos cancelados
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <strong id="cancelledCount">
+            0
+        </strong>
+
+    </div>
+
+
+</article>
+
+</section>
+
+
+<!-- ============================================================
+     BUSCADOR
+============================================================ -->
+
+<section class="toolbar">
+
+
+<div class="search">
+
+    <span class="material-symbols-outlined">
+        search
+    </span>
+
+    <input
+        id="searchInput"
+        type="text"
+        placeholder="Buscar venta..."
+        oninput="renderSales()"
+    >
+
+</div>
+
+
+<select
+    class="filter"
+    id="sortFilter"
+    onchange="renderSales()"
+>
+
+    <option value="recientes">
+        Más recientes
+    </option>
+
+    <option value="antiguas">
+        Más antiguas
+    </option>
+
+    <option value="mayor">
+        Mayor importe
+    </option>
+
+    <option value="menor">
+        Menor importe
+    </option>
+
+</select>
+
+
+</section>
+
+
+<!-- ============================================================
+     TABLA
+============================================================ -->
+
+<section class="table-card">
+
+
+<table>
+
+
+<thead>
+
+<tr>
+
+    <th>
+        PEDIDO
+    </th>
+
+    <th>
+        CLIENTE
+    </th>
+
+    <th>
+        FECHA
+    </th>
+
+    <th>
+        PRODUCTOS
+    </th>
+
+    <th>
+        ESTADO
+    </th>
+
+    <th>
+        TOTAL
+    </th>
+
+</tr>
+
+</thead>
+
+
+<tbody id="salesBody"></tbody>
+
+
+</table>
+
+
+<div
+    class="empty"
+    id="emptyState"
+    style="display:none;"
+>
+
+    <span class="material-symbols-outlined">
+        monitoring
+    </span>
+
+    <p>
+        Todavía no existen ventas completadas.
+    </p>
+
+</div>
+
+
+</section>
+
+
+</div>
+
+</main>
+
+
+<script>
+
+/* ============================================================
+   VARIABLES
+============================================================ */
+
+let orders = [];
+
+let sales = [];
+
+let salesChart = null;
+
+
+/* ============================================================
+   INICIO
+============================================================ */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    async function(){
+
+        await refreshSales();
+
+    }
+);
+
+
+/* ============================================================
+   ACTUALIZAR TODO
+============================================================ */
+
+async function refreshSales(){
+
+    await loadOrders();
+
+    calculateSales();
+
+    updateStatistics();
+
+    renderSales();
+
+    renderChart();
+
+    await loadConnectStatus();
+
+    await loadPayoutHistory();
+
+}
+
+
+/* ============================================================
+   CARGAR PEDIDOS REALES
+============================================================ */
+
+async function loadOrders(){
+
+    try{
+
+        const response =
+            await fetch(
+                "/api/proveedor/pedidos",
+                {
+
+                    method:
+                        "GET",
+
+                    credentials:
+                        "same-origin"
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        console.log(
+            "VENTAS / PEDIDOS PROVEEDOR:",
+            data
+        );
+
+
+        if(
+            !response.ok
+            ||
+            data.ok === false
+        ){
+
+            throw new Error(
+                data.mensaje
+                ||
+                "No fue posible cargar las ventas."
+            );
+
+        }
+
+
+        orders =
+            (
+                Array.isArray(
+                    data.pedidos
+                )
+                ?
+                data.pedidos
+                :
+                []
+            )
+            .map(
+                function(order){
+
+                    const products =
+                        (
+                            Array.isArray(
+                                order.productos
+                            )
+                            ?
+                            order.productos
+                            :
+                            []
+                        )
+                        .map(
+                            function(item){
+
+                                return {
+
+                                    ...item,
+
+
+                                    nombre:
+                                        item.nombre
+                                        ||
+                                        item.nombre_producto
+                                        ||
+                                        "Producto",
+
+
+                                    precio:
+                                        Number(
+                                            item.precio
+                                            ??
+                                            item.precio_unitario
+                                            ??
+                                            0
+                                        ),
+
+
+                                    cantidad:
+                                        Number(
+                                            item.cantidad
+                                            ||
+                                            1
+                                        )
+
+                                };
+
+                            }
+                        );
+
+
+                    const normalized = {
+
+                        ...order,
+
+
+                        numeroPedido:
+                            order.numeroPedido
+                            ||
+                            order.numero
+                            ||
+                            String(
+                                order.id
+                            ),
+
+
+                        cliente:
+                            order.cliente
+                            ||
+                            order.cliente_nombre
+                            ||
+                            "Cliente Huella",
+
+
+                        fecha:
+                            order.fecha
+                            ||
+                            order.creado_en
+                            ||
+                            "",
+
+
+                        metodoPago:
+                            order.metodo_pago
+                            ||
+                            order.metodoPago
+                            ||
+                            "",
+
+
+                        tipoEntrega:
+                            order.tipo_entrega
+                            ||
+                            order.tipoEntrega
+                            ||
+                            "",
+
+
+                        productos:
+                            products
+
+                    };
+
+
+                    normalized.totalVenta =
+                        calculateFullOrderTotal(
+                            normalized
+                        );
+
+
+                    return normalized;
+
+                }
+            );
+
+    }
+    catch(error){
+
+        console.error(
+            "ERROR CARGANDO VENTAS REALES:",
+            error
+        );
+
+
+        orders = [];
+
+    }
+
+}
+
+
+/* ============================================================
+   CALCULAR SUBTOTAL
+============================================================ */
+
+function calculateOrderSubtotal(
+    order
+){
+
+    const directSubtotal =
+        Number(
+            order.subtotal
+            ??
+            0
+        );
+
+
+    if(
+        directSubtotal >
+        0
+    ){
+
+        return directSubtotal;
+
+    }
+
+
+    if(
+        Array.isArray(
+            order.productos
+        )
+    ){
+
+        return order.productos.reduce(
+            function(total,item){
+
+                return (
+                    total
+                    +
+                    (
+                        Number(
+                            item.precio
+                            ??
+                            item.precio_unitario
+                            ??
+                            0
+                        )
+                        *
+                        Number(
+                            item.cantidad
+                            ||
+                            1
+                        )
+                    )
+                );
+
+            },
+            0
+        );
+
+    }
+
+
+    return 0;
+
+}
+
+
+/* ============================================================
+   CALCULAR ENVÍO
+============================================================ */
+
+function calculateOrderShipping(
+    order
+){
+
+    const subtotal =
+        calculateOrderSubtotal(
+            order
+        );
+
+
+    if(
+        subtotal <=
+        0
+    ){
+
+        return 0;
+
+    }
+
+
+    const backendShipping =
+        Number(
+            order.envio
+            ??
+            0
+        );
+
+
+    if(
+        backendShipping >
+        0
+    ){
+
+        return backendShipping;
+
+    }
+
+
+    if(
+        subtotal >=
+        1000
+    ){
+
+        return 0;
+
+    }
+
+
+    const delivery =
+        String(
+            order.tipoEntrega
+            ||
+            order.tipo_entrega
+            ||
+            ""
+        )
+        .trim()
+        .toLowerCase();
+
+
+    if(
+        delivery.includes(
+            "express"
+        )
+    ){
+
+        return 149;
+
+    }
+
+
+    return 89;
+
+}
+
+
+/* ============================================================
+   TOTAL REAL DE LA VENTA
+   PRODUCTOS + ENVÍO
+============================================================ */
+
+function calculateFullOrderTotal(
+    order
+){
+
+    /*
+       --------------------------------------------------------
+       1. OBTENER SUBTOTAL REAL DE PRODUCTOS
+       --------------------------------------------------------
+    */
+
+    const subtotal =
+        calculateOrderSubtotal(
+            order
+        );
+
+
+    /*
+       --------------------------------------------------------
+       2. OBTENER EL TOTAL QUE ENVÍA EL BACKEND
+       --------------------------------------------------------
+
+       Actualmente /api/proveedor/pedidos devuelve en order.total
+       solamente el valor de los productos del proveedor.
+
+       Ejemplo actual:
+
+       collar rojo = $250.00
+       order.total = $250.00
+
+       Pero el pedido completo cobrado al cliente fue:
+
+       producto = $250.00
+       envío estándar = $89.00
+
+       TOTAL = $339.00
+    */
+
+    const backendTotal =
+        Number(
+            order.total
+            ??
+            0
+        );
+
+
+    /*
+       --------------------------------------------------------
+       3. SI EN EL FUTURO EL BACKEND YA MANDA EL TOTAL COMPLETO
+       --------------------------------------------------------
+
+       Si el backend devuelve una cantidad MAYOR al subtotal,
+       significa que probablemente ya incluye envío u otros cargos.
+
+       En ese caso usamos ese total directamente para no volver
+       a sumar el envío.
+    */
+
+    if(
+        Number.isFinite(
+            backendTotal
+        )
+        &&
+        backendTotal >
+        subtotal
+    ){
+
+        return backendTotal;
+
+    }
+
+
+    /*
+       --------------------------------------------------------
+       4. CALCULAR ENVÍO
+       --------------------------------------------------------
+    */
+
+    const shipping =
+        calculateOrderShipping(
+            order
+        );
+
+
+    /*
+       --------------------------------------------------------
+       5. TOTAL FINAL
+       --------------------------------------------------------
+
+       Ejemplo:
+
+       subtotal = $250
+       envío = $89
+
+       totalVenta = $339
+    */
+
+    const total =
+        subtotal
+        +
+        shipping;
+
+
+    return total;
+
+}
+
+
+/* ============================================================
+   NORMALIZAR ESTADO
+============================================================ */
+
+function normalizeStatus(
+    status
+){
+
+    const value =
+        String(
+            status
+            ||
+            ""
+        )
+        .trim()
+        .toLowerCase();
+
+
+    if(
+        value ===
+        "completado"
+        ||
+        value ===
+        "entregado"
+    ){
+
+        return "Completado";
+
+    }
+
+
+    if(
+        value ===
+        "pendiente"
+    ){
+
+        return "Pendiente";
+
+    }
+
+
+    if(
+        value ===
+        "preparando"
+    ){
+
+        return "Preparando";
+
+    }
+
+
+    if(
+        value ===
+        "enviado"
+    ){
+
+        return "Enviado";
+
+    }
+
+
+    if(
+        value ===
+        "cancelado"
+    ){
+
+        return "Cancelado";
+
+    }
+
+
+    return (
+        status
+        ||
+        "Pendiente"
+    );
+
+}
+
+
+/* ============================================================
+   OBTENER VENTAS
+============================================================ */
+
+function calculateSales(){
+
+    sales =
+        orders.filter(
+            function(order){
+
+                return (
+                    normalizeStatus(
+                        order.estado
+                    )
+                    ===
+                    "Completado"
+                );
+
+            }
+        );
+
+}
+
+
+/* ============================================================
+   ESTADÍSTICAS
+============================================================ */
+
+function updateStatistics(){
+
+    const totalRevenue =
+        sales.reduce(
+            function(
+                total,
+                sale
+            ){
+
+                return (
+                    total
+                    +
+                    Number(
+                        sale.totalVenta
+                        ??
+                        0
+                    )
+                );
+
+            },
+            0
+        );
+
+
+    const totalSales =
+        sales.length;
+
+
+    const average =
+        totalSales >
+        0
+        ?
+        totalRevenue
+        /
+        totalSales
+        :
+        0;
+
+
+    const best =
+        totalSales >
+        0
+        ?
+        Math.max(
+            ...sales.map(
+                function(sale){
+
+                    return Number(
+                        sale.totalVenta
+                        ??
+                        0
+                    );
+
+                }
+            )
+        )
+        :
+        0;
+
+
+    const inProcess =
+        orders.filter(
+            function(order){
+
+                const status =
+                    normalizeStatus(
+                        order.estado
+                    );
+
+
+                return [
+
+                    "Pendiente",
+                    "Preparando",
+                    "Enviado"
+
+                ]
+                .includes(
+                    status
+                );
+
+            }
+        )
+        .length;
+
+
+    const cancelled =
+        orders.filter(
+            function(order){
+
+                return (
+                    normalizeStatus(
+                        order.estado
+                    )
+                    ===
+                    "Cancelado"
+                );
+
+            }
+        )
+        .length;
+
+
+    setText(
+        "totalRevenue",
+        formatMoney(
+            totalRevenue
+        )
+    );
+
+
+    setText(
+        "totalSales",
+        totalSales
+    );
+
+
+    setText(
+        "averageTicket",
+        formatMoney(
+            average
+        )
+    );
+
+
+    setText(
+        "bestSale",
+        formatMoney(
+            best
+        )
+    );
+
+
+    setText(
+        "allOrders",
+        orders.length
+    );
+
+
+    setText(
+        "completedCount",
+        totalSales
+    );
+
+
+    setText(
+        "processCount",
+        inProcess
+    );
+
+
+    setText(
+        "cancelledCount",
+        cancelled
+    );
+
+
+    updatePayoutBalances(
+        totalRevenue
+    );
+
+}
+
+
+/* ============================================================
+   HISTORIAL REAL DE RETIROS
+============================================================ */
+
+async function loadPayoutHistory(){
+
+    const container =
+        document.getElementById(
+            "payoutHistory"
+        );
+
+    const lastPayout =
+        document.getElementById(
+            "lastPayout"
+        );
+
+
+    if(!container){
+
+        return;
+
+    }
+
+
+    try{
+
+        const response =
+            await fetch(
+                "/api/proveedor/connect/retiros",
+                {
+                    method:
+                        "GET",
+
+                    credentials:
+                        "same-origin"
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        console.log(
+            "RETIROS STRIPE:",
+            data
+        );
+
+
+        if(
+            !response.ok
+            ||
+            data.ok === false
+        ){
+
+            throw new Error(
+                data.mensaje
+                ||
+                "No fue posible consultar los retiros."
+            );
+
+        }
+
+
+        const withdrawals =
+            Array.isArray(
+                data.retiros
+            )
+            ?
+            data.retiros
+            :
+            [];
+
+
+        if(
+            withdrawals.length ===
+            0
+        ){
+
+            container.innerHTML = `
+
+                <div
+                    style="
+                        background:#f7fafb;
+                        border-radius:10px;
+                        padding:12px;
+                        color:#899397;
+                        font-size:8px;
+                    "
+                >
+                    Todavía no existen retiros registrados.
+                </div>
+
+            `;
+
+
+            if(lastPayout){
+
+                lastPayout.textContent =
+                    "Sin retiros";
+
+            }
+
+
+            return;
+
+        }
+
+
+        const latest =
+            withdrawals[0];
+
+
+        if(lastPayout){
+
+            lastPayout.textContent =
+                formatMoney(
+                    latest.monto
+                    ||
+                    0
+                )
+                +
+                " · "
+                +
+                (
+                    latest.estado
+                    ||
+                    "Pendiente"
+                );
+
+        }
+
+
+        container.innerHTML =
+            withdrawals
+            .map(
+                function(item){
+
+                    const date =
+                        formatPayoutDate(
+                            item.creado
+                        );
+
+
+                    return `
+
+                        <div
+                            style="
+                                display:grid;
+                                grid-template-columns:
+                                    1fr
+                                    1fr
+                                    1fr;
+                                gap:8px;
+                                align-items:center;
+                                padding:10px 4px;
+                                border-bottom:
+                                    1px solid #edf1f2;
+                                font-size:8px;
+                            "
+                        >
+
+                            <span>
+
+                                ${escapeHTML(
+                                    date
+                                )}
+
+                            </span>
+
+
+                            <strong
+                                style="
+                                    color:#00303c;
+                                "
+                            >
+
+                                ${escapeHTML(
+                                    formatMoney(
+                                        item.monto
+                                        ||
+                                        0
+                                    )
+                                )}
+
+                            </strong>
+
+
+                            <span>
+
+                                ${escapeHTML(
+                                    item.estado
+                                    ||
+                                    "Pendiente"
+                                )}
+
+                            </span>
+
+                        </div>
+
+                    `;
+
+                }
+            )
+            .join("");
+
+    }
+    catch(error){
+
+        console.error(
+            "ERROR CARGANDO RETIROS:",
+            error
+        );
+
+
+        container.innerHTML = `
+
+            <div
+                style="
+                    background:#fff8e8;
+                    border-radius:10px;
+                    padding:12px;
+                    color:#86641e;
+                    font-size:8px;
+                "
+            >
+                No fue posible consultar el historial de retiros.
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+/* ============================================================
+   FECHA DE RETIRO STRIPE
+============================================================ */
+
+function formatPayoutDate(
+    timestamp
+){
+
+    if(!timestamp){
+
+        return "Sin fecha";
+
+    }
+
+
+    const date =
+        new Date(
+            Number(
+                timestamp
+            )
+            *
+            1000
+        );
+
+
+    if(
+        Number.isNaN(
+            date.getTime()
+        )
+    ){
+
+        return "Sin fecha";
+
+    }
+
+
+    return date.toLocaleDateString(
+        "es-MX",
+        {
+            day:
+                "2-digit",
+
+            month:
+                "2-digit",
+
+            year:
+                "numeric"
+        }
+    );
+
+}
+
+
+/* ============================================================
+   CONSULTAR STRIPE CONNECT
+============================================================ */
+
+async function loadConnectStatus(){
+
+    try{
+
+        const response =
+            await fetch(
+                "/api/proveedor/connect/estado",
+                {
+                    method:
+                        "GET",
+
+                    credentials:
+                        "same-origin"
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        console.log(
+            "ESTADO STRIPE CONNECT:",
+            data
+        );
+
+
+        if(
+            !response.ok
+            ||
+            data.ok === false
+        ){
+
+            throw new Error(
+                data.mensaje
+                ||
+                "No fue posible consultar Stripe Connect."
+            );
+
+        }
+
+
+        const payoutsEnabled =
+            Boolean(
+                data.payouts_enabled
+            );
+
+
+        const stripeBalance =
+            Number(
+                data.saldo_disponible
+                ||
+                0
+            );
+
+
+        renderConnectRequirements(
+            data.requisitos_pendientes
+            ||
+            []
+        );
+
+
+        const generated =
+            sales.reduce(
+                function(
+                    total,
+                    sale
+                ){
+
+                    return (
+                        total
+                        +
+                        Number(
+                            sale.totalVenta
+                            ||
+                            0
+                        )
+                    );
+
+                },
+                0
+            );
+
+
+        setText(
+            "providerGeneratedBalance",
+            formatMoney(
+                generated
+            )
+        );
+
+
+        const statusBox =
+            document.getElementById(
+                "providerPayoutStatus"
+            );
+
+
+        const withdrawButton =
+            document.getElementById(
+                "withdrawButton"
+            );
+
+
+        if(
+            !payoutsEnabled
+        ){
+
+            setText(
+                "providerPendingBalance",
+                formatMoney(
+                    generated
+                )
+            );
+
+
+            setText(
+                "providerAvailableBalance",
+                formatMoney(
+                    0
+                )
+            );
+
+
+            if(statusBox){
+
+                statusBox.innerHTML = `
+
+                    <strong>
+                        Cuenta de retiro pendiente
+                    </strong>
+
+                    <p>
+                        Stripe detectó un saldo de prueba de
+                        ${formatMoney(stripeBalance)},
+                        pero los retiros todavía no están habilitados.
+                    </p>
+
+                `;
+
+                statusBox.style.background =
+                    "#fff8e8";
+
+                statusBox.style.borderColor =
+                    "#efd99a";
+
+            }
+
+
+            if(withdrawButton){
+
+                withdrawButton.disabled =
+                    true;
+
+            }
+
+
+            return;
+
+        }
+
+
+        setText(
+            "providerPendingBalance",
+            formatMoney(
+                0
+            )
+        );
+
+
+        setText(
+            "providerAvailableBalance",
+            formatMoney(
+                stripeBalance
+            )
+        );
+
+
+        if(statusBox){
+
+            statusBox.innerHTML = `
+
+                <strong>
+                    Cuenta de retiro habilitada
+                </strong>
+
+                <p>
+                    Stripe Connect confirmó que esta cuenta
+                    puede recibir retiros.
+                </p>
+
+            `;
+
+            statusBox.style.background =
+                "#edf9f2";
+
+            statusBox.style.borderColor =
+                "#b9e4cf";
+
+        }
+
+
+        if(withdrawButton){
+
+            withdrawButton.disabled =
+                stripeBalance <=
+                0;
+
+        }
+
+    }
+    catch(error){
+
+        console.error(
+            "ERROR STRIPE CONNECT:",
+            error
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   MOSTRAR REQUISITOS PENDIENTES DE STRIPE
+============================================================ */
+
+function renderConnectRequirements(
+    requirements
+){
+
+    const box =
+        document.getElementById(
+            "connectRequirementsBox"
+        );
+
+
+    const list =
+        document.getElementById(
+            "connectRequirementsList"
+        );
+
+
+    if(
+        !box
+        ||
+        !list
+    ){
+
+        return;
+
+    }
+
+
+    if(
+        !Array.isArray(
+            requirements
+        )
+        ||
+        requirements.length ===
+        0
+    ){
+
+        box.style.display =
+            "none";
+
+
+        list.innerHTML =
+            "";
+
+
+        return;
+
+    }
+
+
+    box.style.display =
+        "block";
+
+
+    const labels = {
+
+        "business_profile.product_description":
+            "Descripción de la actividad comercial",
+
+        "business_profile.url":
+            "Sitio web o información del negocio",
+
+        "individual.first_name":
+            "Nombre del representante",
+
+        "individual.last_name":
+            "Apellidos del representante",
+
+        "individual.dob.day":
+            "Fecha de nacimiento",
+
+        "individual.dob.month":
+            "Fecha de nacimiento",
+
+        "individual.dob.year":
+            "Fecha de nacimiento",
+
+        "individual.email":
+            "Correo electrónico",
+
+        "individual.phone":
+            "Teléfono",
+
+        "individual.address.line1":
+            "Domicilio",
+
+        "individual.address.line2":
+            "Información adicional del domicilio",
+
+        "individual.address.city":
+            "Municipio o ciudad",
+
+        "individual.address.state":
+            "Estado",
+
+        "individual.address.postal_code":
+            "Código postal",
+
+        "individual.address.town":
+            "Localidad"
+
+    };
+
+
+    const translated =
+        requirements.map(
+            function(requirement){
+
+                return (
+                    labels[
+                        requirement
+                    ]
+                    ||
+                    "Información adicional solicitada por Stripe"
+                );
+
+            }
+        );
+
+
+    const unique =
+        [
+            ...new Set(
+                translated
+            )
+        ];
+
+
+    list.innerHTML =
+        unique
+        .map(
+            function(label){
+
+                return `
+
+                    <div
+                        style="
+                            display:flex;
+                            align-items:center;
+                            gap:8px;
+                            color:#68777b;
+                            font-size:8px;
+                        "
+                    >
+
+                        <span
+                            class="material-symbols-outlined"
+                            style="
+                                font-size:16px;
+                                color:#c08a22;
+                            "
+                        >
+                            pending
+                        </span>
+
+
+                        <span>
+                            ${escapeHTML(label)}
+                        </span>
+
+                    </div>
+
+                `;
+
+            }
+        )
+        .join("");
+
+}
+
+
+/* ============================================================
+   SOLICITAR RETIRO DE PRUEBA
+============================================================ */
+
+async function requestWithdrawal(){
+
+    try{
+
+        const statusResponse =
+            await fetch(
+                "/api/proveedor/connect/estado",
+                {
+                    method:
+                        "GET",
+
+                    credentials:
+                        "same-origin"
+                }
+            );
+
+
+        const statusData =
+            await statusResponse.json();
+
+
+        if(
+            !statusResponse.ok
+            ||
+            statusData.ok === false
+        ){
+
+            throw new Error(
+                statusData.mensaje
+                ||
+                "No fue posible consultar Stripe Connect."
+            );
+
+        }
+
+
+        if(
+            !statusData.payouts_enabled
+        ){
+
+            alert(
+                "Stripe todavía no ha habilitado los retiros para esta cuenta."
+            );
+
+            return;
+
+        }
+
+
+        const availableBalance =
+            Number(
+                statusData.saldo_disponible
+                ||
+                0
+            );
+
+
+        if(
+            availableBalance <=
+            0
+        ){
+
+            alert(
+                "No tienes saldo disponible para retirar."
+            );
+
+            return;
+
+        }
+
+
+        const confirmed =
+            confirm(
+                "Se solicitará un retiro de prueba por "
+                +
+                formatMoney(
+                    availableBalance
+                )
+                +
+                ". ¿Deseas continuar?"
+            );
+
+
+        if(
+            !confirmed
+        ){
+
+            return;
+
+        }
+
+
+        const response =
+            await fetch(
+                "/api/proveedor/connect/retiros",
+                {
+
+                    method:
+                        "POST",
+
+                    credentials:
+                        "same-origin",
+
+                    headers:{
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            monto:
+                                availableBalance,
+
+                            moneda:
+                                "mxn"
+
+                        })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(
+            !response.ok
+            ||
+            data.ok === false
+        ){
+
+            throw new Error(
+                data.mensaje
+                ||
+                "No fue posible solicitar el retiro."
+            );
+
+        }
+
+
+        alert(
+            data.mensaje
+            ||
+            "Retiro de prueba solicitado correctamente."
+        );
+
+
+        await loadConnectStatus();
+
+        await loadPayoutHistory();
+
+    }
+    catch(error){
+
+        console.error(
+            "ERROR SOLICITANDO RETIRO:",
+            error
+        );
+
+
+        alert(
+            error.message
+            ||
+            "No fue posible procesar el retiro."
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   SALDO Y RETIROS
+============================================================ */
+
+function updatePayoutBalances(
+    totalRevenue
+){
+
+    const generated =
+        Number(
+            totalRevenue
+            ||
+            0
+        );
+
+
+    setText(
+        "providerGeneratedBalance",
+        formatMoney(
+            generated
+        )
+    );
+
+
+    setText(
+        "providerPendingBalance",
+        formatMoney(
+            generated
+        )
+    );
+
+
+    setText(
+        "providerAvailableBalance",
+        formatMoney(
+            0
+        )
+    );
+
+}
+
+
+/* ============================================================
+   BOTONES CONNECT
+============================================================ */
+
+async function showConnectNextStep(){
+
+    try{
+
+        const response =
+            await fetch(
+                "/api/proveedor/connect/onboarding",
+                {
+                    method:
+                        "POST",
+
+                    credentials:
+                        "same-origin",
+
+                    headers:{
+                        "Content-Type":
+                            "application/json"
+                    }
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(
+            !response.ok
+            ||
+            data.ok === false
+        ){
+
+            throw new Error(
+                data.mensaje
+                ||
+                "No fue posible abrir Stripe Connect."
+            );
+
+        }
+
+
+        if(
+            !data.url
+        ){
+
+            throw new Error(
+                "Stripe no devolvió el enlace de configuración."
+            );
+
+        }
+
+
+        window.location.href =
+            data.url;
+
+    }
+    catch(error){
+
+        console.error(
+            "ERROR ABRIENDO STRIPE CONNECT:",
+            error
+        );
+
+
+        alert(
+            error.message
+            ||
+            "No fue posible abrir Stripe Connect."
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   RENDER DE VENTAS
+============================================================ */
+
+function renderSales(){
+
+    const body =
+        document.getElementById(
+            "salesBody"
+        );
+
+
+    const empty =
+        document.getElementById(
+            "emptyState"
+        );
+
+
+    const search =
+        (
+            document.getElementById(
+                "searchInput"
+            )
+            ?.value
+            ||
+            ""
+        )
+        .trim()
+        .toLowerCase();
+
+
+    const sort =
+        document.getElementById(
+            "sortFilter"
+        )
+        ?.value
+        ||
+        "recientes";
+
+
+    let filtered =
+        sales.filter(
+            function(sale){
+
+                const text =
+                    [
+
+                        sale.id,
+                        sale.numeroPedido,
+                        sale.cliente,
+                        sale.mascota,
+                        getProductsText(
+                            sale
+                        ),
+                        sale.fecha,
+                        sale.correo,
+                        sale.telefono
+
+                    ]
+                    .join(
+                        " "
+                    )
+                    .toLowerCase();
+
+
+                return text.includes(
+                    search
+                );
+
+            }
+        );
+
+
+    filtered =
+        [
+            ...filtered
+        ];
+
+
+    if(
+        sort ===
+        "recientes"
+    ){
+
+        filtered.sort(
+            function(a,b){
+
+                return (
+                    getDateTimestamp(
+                        b.fecha
+                    )
+                    -
+                    getDateTimestamp(
+                        a.fecha
+                    )
+                );
+
+            }
+        );
+
+    }
+
+
+    if(
+        sort ===
+        "antiguas"
+    ){
+
+        filtered.sort(
+            function(a,b){
+
+                return (
+                    getDateTimestamp(
+                        a.fecha
+                    )
+                    -
+                    getDateTimestamp(
+                        b.fecha
+                    )
+                );
+
+            }
+        );
+
+    }
+
+
+    if(
+        sort ===
+        "mayor"
+    ){
+
+        filtered.sort(
+            function(a,b){
+
+                return (
+                    Number(
+                        b.totalVenta
+                        ||
+                        0
+                    )
+                    -
+                    Number(
+                        a.totalVenta
+                        ||
+                        0
+                    )
+                );
+
+            }
+        );
+
+    }
+
+
+    if(
+        sort ===
+        "menor"
+    ){
+
+        filtered.sort(
+            function(a,b){
+
+                return (
+                    Number(
+                        a.totalVenta
+                        ||
+                        0
+                    )
+                    -
+                    Number(
+                        b.totalVenta
+                        ||
+                        0
+                    )
+                );
+
+            }
+        );
+
+    }
+
+
+    if(
+        filtered.length ===
+        0
+    ){
+
+        body.innerHTML =
+            "";
+
+        empty.style.display =
+            "block";
+
+        return;
+
+    }
+
+
+    empty.style.display =
+        "none";
+
+
+    body.innerHTML =
+        filtered
+        .map(
+            function(sale){
+
+                const orderNumber =
+                    sale.numeroPedido
+                    ||
+                    sale.id
+                    ||
+                    "Sin número";
+
+
+                const pet =
+                    sale.mascota
+                    ?
+                    " · "
+                    +
+                    sale.mascota
+                    :
+                    "";
+
+
+                return `
+
+                    <tr>
+
+                        <td>
+
+                            <span class="order-number">
+
+                                ${escapeHTML(
+                                    orderNumber
+                                )}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="client">
+
+                                ${escapeHTML(
+                                    sale.cliente
+                                    ||
+                                    "Cliente"
+                                )}
+
+                                ${escapeHTML(
+                                    pet
+                                )}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            ${escapeHTML(
+                                formatDate(
+                                    sale.fecha
+                                )
+                            )}
+
+                        </td>
+
+
+                        <td>
+
+                            ${escapeHTML(
+                                getProductsText(
+                                    sale
+                                )
+                            )}
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="badge">
+                                Completado
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="money">
+
+                                ${formatMoney(
+                                    sale.totalVenta
+                                    ||
+                                    0
+                                )}
+
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                `;
+
+            }
+        )
+        .join(
+            ""
+        );
+
+}
+
+
+/* ============================================================
+   PRODUCTOS
+============================================================ */
+
+function getProductsText(
+    sale
+){
+
+    if(
+        typeof sale.productos
+        ===
+        "string"
+        &&
+        sale.productos.trim()
+    ){
+
+        return sale.productos;
+
+    }
+
+
+    if(
+        Array.isArray(
+            sale.productos
+        )
+    ){
+
+        return sale.productos
+        .map(
+            function(item){
+
+                return (
+                    (
+                        item.nombre
+                        ||
+                        "Producto"
+                    )
+                    +
+                    " x"
+                    +
+                    Number(
+                        item.cantidad
+                        ||
+                        1
+                    )
+                );
+
+            }
+        )
+        .join(
+            ", "
+        );
+
+    }
+
+
+    return "No especificados";
+
+}
+
+
+/* ============================================================
+   GRÁFICA
+============================================================ */
+
+function renderChart(){
+
+    const grouped = {};
+
+
+    sales.forEach(
+        function(sale){
+
+            const key =
+                getDateKey(
+                    sale.fecha
+                );
+
+
+            if(
+                !grouped[
+                    key
+                ]
+            ){
+
+                grouped[
+                    key
+                ] =
+                    0;
+
+            }
+
+
+            grouped[
+                key
+            ]
+            +=
+                Number(
+                    sale.totalVenta
+                    ||
+                    0
+                );
+
+        }
+    );
+
+
+    const dates =
+        Object.keys(
+            grouped
+        )
+        .sort(
+            function(a,b){
+
+                return (
+                    getDateTimestamp(
+                        a
+                    )
+                    -
+                    getDateTimestamp(
+                        b
+                    )
+                );
+
+            }
+        );
+
+
+    const values =
+        dates.map(
+            function(date){
+
+                return grouped[
+                    date
+                ];
+
+            }
+        );
+
+
+    const labels =
+        dates.map(
+            function(date){
+
+                return formatChartDate(
+                    date
+                );
+
+            }
+        );
+
+
+    const canvas =
+        document.getElementById(
+            "salesChart"
+        );
+
+
+    if(
+        !canvas
+        ||
+        typeof Chart ===
+        "undefined"
+    ){
+
+        return;
+
+    }
+
+
+    if(
+        salesChart
+    ){
+
+        salesChart.destroy();
+
+        salesChart =
+            null;
+
+    }
+
+
+    salesChart =
+        new Chart(
+            canvas,
+            {
+
+                type:
+                    "line",
+
+
+                data:{
+
+                    labels:
+                        labels,
+
+
+                    datasets:[
+                        {
+
+                            label:
+                                "Ventas MXN",
+
+
+                            data:
+                                values,
+
+
+                            borderColor:
+                                "#07505e",
+
+
+                            backgroundColor:
+                                "rgba(7,80,94,.10)",
+
+
+                            fill:
+                                true,
+
+
+                            tension:
+                                .35,
+
+
+                            pointRadius:
+                                4,
+
+
+                            pointHoverRadius:
+                                6,
+
+
+                            pointBackgroundColor:
+                                "#07505e"
+
+                        }
+                    ]
+
+                },
+
+
+                options:{
+
+                    responsive:
+                        true,
+
+
+                    maintainAspectRatio:
+                        false,
+
+
+                    plugins:{
+
+                        legend:{
+
+                            display:
+                                false
+
+                        },
+
+
+                        tooltip:{
+
+                            callbacks:{
+
+                                label:
+                                    function(context){
+
+                                        return (
+                                            "Ventas: "
+                                            +
+                                            formatMoney(
+                                                context.raw
+                                            )
+                                        );
+
+                                    }
+
+                            }
+
+                        }
+
+                    },
+
+
+                    scales:{
+
+                        y:{
+
+                            beginAtZero:
+                                true,
+
+
+                            ticks:{
+
+                                callback:
+                                    function(value){
+
+                                        return (
+                                            "$"
+                                            +
+                                            Number(
+                                                value
+                                            )
+                                            .toLocaleString(
+                                                "es-MX"
+                                            )
+                                        );
+
+                                    }
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            }
+        );
+
+}
+
+
+/* ============================================================
+   FECHA PARA GRÁFICA
+============================================================ */
+
+function getDateKey(
+    value
+){
+
+    if(
+        !value
+    ){
+
+        return "Sin fecha";
+
+    }
+
+
+    const text =
+        String(
+            value
+        );
+
+
+    const match =
+        text.match(
+            /^(\d{4})-(\d{2})-(\d{2})/
+        );
+
+
+    if(
+        match
+    ){
+
+        return (
+            match[1]
+            +
+            "-"
+            +
+            match[2]
+            +
+            "-"
+            +
+            match[3]
+        );
+
+    }
+
+
+    const date =
+        new Date(
+            value
+        );
+
+
+    if(
+        Number.isNaN(
+            date.getTime()
+        )
+    ){
+
+        return text;
+
+    }
+
+
+    const year =
+        date.getFullYear();
+
+
+    const month =
+        String(
+            date.getMonth()
+            +
+            1
+        )
+        .padStart(
+            2,
+            "0"
+        );
+
+
+    const day =
+        String(
+            date.getDate()
+        )
+        .padStart(
+            2,
+            "0"
+        );
+
+
+    return (
+        year
+        +
+        "-"
+        +
+        month
+        +
+        "-"
+        +
+        day
+    );
+
+}
+
+
+/* ============================================================
+   ETIQUETA FECHA
+============================================================ */
+
+function formatChartDate(
+    value
+){
+
+    const match =
+        String(
+            value
+        )
+        .match(
+            /^(\d{4})-(\d{2})-(\d{2})$/
+        );
+
+
+    if(
+        match
+    ){
+
+        return (
+            match[3]
+            +
+            "/"
+            +
+            match[2]
+        );
+
+    }
+
+
+    return value;
+
+}
+
+
+/* ============================================================
+   TIMESTAMP
+============================================================ */
+
+function getDateTimestamp(
+    value
+){
+
+    if(
+        !value
+    ){
+
+        return 0;
+
+    }
+
+
+    const date =
+        new Date(
+            value
+        );
+
+
+    if(
+        !Number.isNaN(
+            date.getTime()
+        )
+    ){
+
+        return date.getTime();
+
+    }
+
+
+    return 0;
+
+}
+
+
+/* ============================================================
+   FECHA
+============================================================ */
+
+function formatDate(
+    value
+){
+
+    if(
+        !value
+    ){
+
+        return "Sin fecha";
+
+    }
+
+
+    const date =
+        new Date(
+            value
+        );
+
+
+    if(
+        !Number.isNaN(
+            date.getTime()
+        )
+    ){
+
+        return date.toLocaleDateString(
+            "es-MX",
+            {
+
+                day:
+                    "2-digit",
+
+                month:
+                    "2-digit",
+
+                year:
+                    "numeric"
+
+            }
+        );
+
+    }
+
+
+    return String(
+        value
+    );
+
+}
+
+
+/* ============================================================
+   DINERO
+============================================================ */
+
+function formatMoney(
+    value
+){
+
+    return new Intl.NumberFormat(
+        "es-MX",
+        {
+
+            style:
+                "currency",
+
+            currency:
+                "MXN"
+
+        }
+    )
+    .format(
+        Number(
+            value
+            ||
+            0
+        )
+    );
+
+}
+
+
+/* ============================================================
+   TEXTO
+============================================================ */
+
+function setText(
+    id,
+    value
+){
+
+    const element =
+        document.getElementById(
+            id
+        );
+
+
+    if(
+        element
+    ){
+
+        element.textContent =
+            value;
+
+    }
+
+}
+
+
+/* ============================================================
+   SEGURIDAD HTML
+============================================================ */
+
+function escapeHTML(
+    value
+){
+
+    return String(
+        value
+        ??
+        ""
+    )
+    .replaceAll(
+        "&",
+        "&amp;"
+    )
+    .replaceAll(
+        "<",
+        "&lt;"
+    )
+    .replaceAll(
+        ">",
+        "&gt;"
+    )
+    .replaceAll(
+        '"',
+        "&quot;"
+    )
+    .replaceAll(
+        "'",
+        "&#039;"
+    );
+
+}
+
+
+/* ============================================================
+   REGRESAR
+============================================================ */
+
+function goBack(){
+
+    window.location.href =
+        "../proveedor.html";
+
+}
+
+
+/* ============================================================
+   ACTUALIZAR AL VOLVER A LA PESTAÑA
+============================================================ */
+
+window.addEventListener(
+    "focus",
+    function(){
+
+        refreshSales();
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

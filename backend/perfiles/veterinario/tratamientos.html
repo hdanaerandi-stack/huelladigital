@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>
+    Huella | Tratamientos Veterinarios
+</title>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    rel="stylesheet"
+>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+>
+
+<link
+    href="../../assets/huella-ui.css?v=26"
+    rel="stylesheet"
+>
+
+<link
+    href="../../assets/dueno-theme-force.css?v=30"
+    rel="stylesheet"
+>
+
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:"Plus Jakarta Sans",sans-serif;
+    background:#f4f8fa;
+    color:#172126;
+}
+
+button,
+input,
+select,
+textarea{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:275px;
+    height:100vh;
+    background:#eef3f5;
+    border-right:1px solid #dfe7e9;
+    padding:25px 18px;
+    overflow-y:auto;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:25px;
+}
+
+.logo{
+    width:47px;
+    height:47px;
+    border-radius:50%;
+    background:#00303c;
+    color:#ffd89a;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.logo span{
+    font-size:28px;
+}
+
+.brand h2{
+    font-family:"Playfair Display",serif;
+    color:#00303c;
+}
+
+.brand small{
+    color:#946500;
+    font-size:9px;
+    font-weight:700;
+}
+
+.role{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    background:#073d49;
+    color:white;
+    padding:7px 12px;
+    border-radius:20px;
+    font-size:10px;
+    font-weight:700;
+    margin-bottom:28px;
+}
+
+.role-dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#70d6a8;
+}
+
+.menu-title{
+    font-size:9px;
+    color:#7b878b;
+    font-weight:700;
+    margin:15px 0 8px;
+}
+
+.menu{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:#59666a;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:11px 12px;
+    border-radius:10px;
+    font-size:10px;
+    font-weight:600;
+}
+
+.menu a:hover,
+.menu a.active{
+    background:white;
+    color:#00303c;
+}
+
+.menu a span{
+    font-size:21px;
+}
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.main{
+    margin-left:275px;
+    min-height:100vh;
+}
+
+.topbar{
+    height:82px;
+    background:white;
+    border-bottom:1px solid #e6ecee;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 28px;
+    position:sticky;
+    top:0;
+    z-index:20;
+}
+
+.back{
+    border:0;
+    background:#edf3f4;
+    color:#00303c;
+    padding:10px 14px;
+    border-radius:9px;
+    display:flex;
+    align-items:center;
+    gap:7px;
+    font-weight:700;
+}
+
+.status{
+    background:#dff6e9;
+    color:#176342;
+    padding:7px 11px;
+    border-radius:20px;
+    font-size:9px;
+    font-weight:700;
+}
+
+.content{
+    padding:30px;
+}
+
+.eyebrow{
+    display:inline-block;
+    background:#073d49;
+    color:white;
+    padding:6px 11px;
+    border-radius:20px;
+    font-size:9px;
+    font-weight:700;
+}
+
+.title{
+    font-family:"Playfair Display",serif;
+    color:#00303c;
+    font-size:40px;
+    margin-top:10px;
+}
+
+.subtitle{
+    color:#687377;
+    font-size:11px;
+    margin-top:6px;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+    margin-top:22px;
+    padding:24px;
+    background:#00303c;
+    border-radius:20px;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.hero h2{
+    font-family:"Playfair Display",serif;
+    font-size:26px;
+}
+
+.hero p{
+    color:#c7dadd;
+    font-size:10px;
+    margin-top:6px;
+}
+
+.hero-icon{
+    width:70px;
+    height:70px;
+    border-radius:18px;
+    background:#ffffff12;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#ffd27d;
+}
+
+.hero-icon span{
+    font-size:38px;
+}
+
+/* =========================================================
+   TOOLBAR
+========================================================= */
+
+.toolbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:20px;
+    gap:15px;
+}
+
+.search{
+    flex:1;
+    max-width:470px;
+    background:white;
+    border:1px solid #dfe7e9;
+    border-radius:11px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:0 12px;
+}
+
+.search input{
+    border:0;
+    outline:none;
+    padding:12px 0;
+    width:100%;
+    background:transparent;
+}
+
+.primary{
+    border:0;
+    background:#00303c;
+    color:white;
+    padding:11px 15px;
+    border-radius:9px;
+    font-weight:700;
+}
+
+/* =========================================================
+   TRATAMIENTOS
+========================================================= */
+
+.treatments{
+    margin-top:18px;
+    display:grid;
+    gap:13px;
+}
+
+.treatment{
+    background:white;
+    border-radius:16px;
+    padding:20px;
+    box-shadow:0 3px 14px rgba(0,35,45,.04);
+}
+
+.treatment-header{
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    align-items:center;
+}
+
+.treatment h3{
+    color:#00303c;
+    font-size:13px;
+}
+
+.badge{
+    padding:6px 9px;
+    border-radius:20px;
+    font-size:8px;
+    font-weight:700;
+    background:#dff6e9;
+    color:#176342;
+}
+
+.data-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:8px;
+    margin-top:14px;
+}
+
+.data{
+    background:#f7f9fa;
+    border-radius:9px;
+    padding:10px;
+}
+
+.data small{
+    color:#899397;
+    font-size:7px;
+    font-weight:700;
+}
+
+.data strong{
+    display:block;
+    color:#354247;
+    font-size:9px;
+    margin-top:3px;
+    white-space:pre-wrap;
+}
+
+.empty{
+    background:white;
+    border-radius:16px;
+    padding:40px;
+    text-align:center;
+    color:#899397;
+}
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,30,40,.65);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:100;
+}
+
+.modal.active{
+    display:flex;
+}
+
+.modal-box{
+    width:100%;
+    max-width:650px;
+    max-height:90vh;
+    overflow:auto;
+    background:white;
+    border-radius:20px;
+    padding:24px;
+}
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.modal-header h2{
+    font-family:"Playfair Display",serif;
+    color:#00303c;
+}
+
+.close{
+    border:0;
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    background:#edf3f4;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.group.full{
+    grid-column:1/-1;
+}
+
+.group label{
+    display:block;
+    font-size:8px;
+    font-weight:700;
+    color:#5f6c70;
+    margin-bottom:5px;
+}
+
+.group input,
+.group select,
+.group textarea{
+    width:100%;
+    border:1px solid #dce5e7;
+    border-radius:9px;
+    padding:11px;
+    outline:none;
+}
+
+.group textarea{
+    resize:vertical;
+    min-height:90px;
+}
+
+.modal-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:8px;
+    margin-top:18px;
+}
+
+.cancel{
+    background:white;
+    color:#00303c;
+    border:1px solid #dce5e7;
+    padding:10px 14px;
+    border-radius:9px;
+    font-weight:700;
+}
+
+.save{
+    background:#00303c;
+    color:white;
+    border:0;
+    padding:10px 14px;
+    border-radius:9px;
+    font-weight:700;
+}
+
+@media(max-width:700px){
+
+    .sidebar{
+        width:75px;
+        padding:20px 10px;
+    }
+
+    .brand div:last-child,
+    .role,
+    .menu-title,
+    .menu a div{
+        display:none;
+    }
+
+    .menu a{
+        justify-content:center;
+    }
+
+    .main{
+        margin-left:75px;
+    }
+
+    .content{
+        padding:20px 15px;
+    }
+
+    .data-grid,
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .group.full{
+        grid-column:auto;
+    }
+
+}
+
+</style>
+
+<script src="../../assets/huella-ui.js?v=26"></script>
+
+</head>
+
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <div class="logo">
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+        </div>
+
+        <div>
+
+            <h2>Huella</h2>
+
+            <small>
+                Digital
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <div class="role">
+
+        <span class="role-dot"></span>
+
+        Veterinario
+
+    </div>
+
+
+    <div class="menu-title">
+        PACIENTE
+    </div>
+
+
+    <nav class="menu">
+
+        <a href="../veterinario.html">
+
+            <span class="material-symbols-outlined">
+                dashboard
+            </span>
+
+            <div>
+                Panel clínico
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="openPatientProfile(); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+            <div>
+                Perfil del paciente
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="openConsultations(); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                clinical_notes
+            </span>
+
+            <div>
+                Consultas
+            </div>
+
+        </a>
+
+
+        <a
+            class="active"
+            href="#"
+        >
+
+            <span class="material-symbols-outlined">
+                medication
+            </span>
+
+            <div>
+                Tratamientos
+            </div>
+
+        </a>
+
+    </nav>
+
+</aside>
+
+
+<main class="main">
+
+    <header class="topbar">
+
+        <button
+            class="back"
+            type="button"
+            onclick="openPatientProfile()"
+        >
+
+            <span class="material-symbols-outlined">
+                arrow_back
+            </span>
+
+            Perfil del paciente
+
+        </button>
+
+
+        <div class="status">
+            ● Expediente conectado
+        </div>
+
+    </header>
+
+
+    <section class="content">
+
+        <span class="eyebrow">
+            SALUD · TRATAMIENTOS
+        </span>
+
+
+        <h1
+            class="title"
+            id="pageTitle"
+        >
+            Tratamientos
+        </h1>
+
+
+        <p class="subtitle">
+
+            Seguimiento de tratamientos e indicaciones
+            veterinarias almacenadas en Huella.
+
+        </p>
+
+
+        <section class="hero">
+
+            <div>
+
+                <h2 id="petName">
+                    Paciente
+                </h2>
+
+                <p id="petDescription">
+                    Cargando información...
+                </p>
+
+            </div>
+
+
+            <div class="hero-icon">
+
+                <span class="material-symbols-outlined">
+                    medication
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <div class="toolbar">
+
+            <div class="search">
+
+                <span class="material-symbols-outlined">
+                    search
+                </span>
+
+                <input
+                    id="search"
+                    type="text"
+                    placeholder="Buscar tratamiento..."
+                    oninput="renderTreatments()"
+                >
+
+            </div>
+
+
+            <button
+                class="primary"
+                type="button"
+                onclick="openTreatmentModal()"
+            >
+                + Nuevo tratamiento
+            </button>
+
+        </div>
+
+
+        <div
+            class="treatments"
+            id="treatmentList"
+        >
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =========================================================
+     MODAL
+========================================================= -->
+
+<div
+    class="modal"
+    id="treatmentModal"
+>
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <h2>
+                Nuevo tratamiento
+            </h2>
+
+            <button
+                class="close"
+                type="button"
+                onclick="closeTreatmentModal()"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="form-grid">
+
+            <div class="group">
+
+                <label>
+                    FECHA *
+                </label>
+
+                <input
+                    id="treatmentDate"
+                    type="date"
+                >
+
+            </div>
+
+
+            <div class="group">
+
+                <label>
+                    ESTADO
+                </label>
+
+                <select id="treatmentStatus">
+
+                    <option>
+                        Activo
+                    </option>
+
+                    <option>
+                        Seguimiento
+                    </option>
+
+                    <option>
+                        Finalizado
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="group full">
+
+                <label>
+                    TRATAMIENTO *
+                </label>
+
+                <input
+                    id="treatmentName"
+                    type="text"
+                    placeholder="Nombre o descripción"
+                >
+
+            </div>
+
+
+            <div class="group full">
+
+                <label>
+                    INDICACIONES *
+                </label>
+
+                <textarea
+                    id="treatmentInstructions"
+                    placeholder="Indicaciones veterinarias"
+                ></textarea>
+
+            </div>
+
+        </div>
+
+
+        <div class="modal-actions">
+
+            <button
+                class="cancel"
+                type="button"
+                onclick="closeTreatmentModal()"
+            >
+                Cancelar
+            </button>
+
+
+            <button
+                class="save"
+                type="button"
+                onclick="saveTreatment()"
+            >
+                Guardar tratamiento
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   CONTEXTO
+========================================================= */
+
+const params =
+    new URLSearchParams(
+        window.location.search
+    );
+
+
+const selectedPetId =
+    Number(
+        params.get(
+            "mascota_id"
+        )
+    );
+
+
+let selectedPet =
+    params.get(
+        "mascota"
+    ) || "";
+
+
+let patient =
+    null;
+
+
+let clinical = {
+
+    antecedentes:
+        "Sin antecedentes registrados.",
+
+    alergias:
+        [],
+
+    consultas:
+        [],
+
+    tratamientos:
+        []
+
+};
+
+
+/* =========================================================
+   INICIO
+========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    async function(){
+
+        try{
+
+            if(
+                !Number.isInteger(
+                    selectedPetId
+                )
+                ||
+                selectedPetId <= 0
+            ){
+
+                throw new Error(
+                    "No se encontró el ID del paciente."
+                );
+
+            }
+
+
+            await loadPatient();
+
+            await loadClinical();
+
+            renderPatient();
+
+            renderTreatments();
+
+            setToday();
+
+        }
+        catch(error){
+
+            console.error(
+                error
+            );
+
+            alert(
+                error.message ||
+                "No fue posible cargar los tratamientos."
+            );
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   PACIENTE
+========================================================= */
+
+async function loadPatient(){
+
+    const response =
+        await fetch(
+            "/api/veterinario/pacientes/"
+            +
+            selectedPetId,
+            {
+                credentials:
+                    "same-origin"
+            }
+        );
+
+
+    const data =
+        await response.json();
+
+
+    if(
+        !response.ok ||
+        data.ok === false
+    ){
+
+        throw new Error(
+            data.mensaje ||
+            "No fue posible cargar el paciente."
+        );
+
+    }
+
+
+    patient =
+        data.paciente || {};
+
+
+    selectedPet =
+        patient.nombre ||
+        selectedPet ||
+        "Paciente";
+
+}
+
+
+/* =========================================================
+   EXPEDIENTE
+========================================================= */
+
+async function loadClinical(){
+
+    const response =
+        await fetch(
+            "/api/veterinario/pacientes/"
+            +
+            selectedPetId
+            +
+            "/modulos/expediente",
+            {
+                credentials:
+                    "same-origin"
+            }
+        );
+
+
+    const data =
+        await response.json();
+
+
+    if(
+        !response.ok ||
+        data.ok === false
+    ){
+
+        throw new Error(
+            data.mensaje ||
+            "No fue posible cargar el expediente."
+        );
+
+    }
+
+
+    const saved =
+        data.datos &&
+        typeof data.datos === "object"
+            ?
+            data.datos
+            :
+            {};
+
+
+    clinical = {
+
+        antecedentes:
+            saved.antecedentes ||
+            "Sin antecedentes registrados.",
+
+        alergias:
+            Array.isArray(
+                saved.alergias
+            )
+                ?
+                saved.alergias
+                :
+                [],
+
+        consultas:
+            Array.isArray(
+                saved.consultas
+            )
+                ?
+                saved.consultas
+                :
+                [],
+
+        tratamientos:
+            Array.isArray(
+                saved.tratamientos
+            )
+                ?
+                saved.tratamientos
+                :
+                []
+
+    };
+
+}
+
+
+/* =========================================================
+   RENDER PACIENTE
+========================================================= */
+
+function renderPatient(){
+
+    document.getElementById(
+        "pageTitle"
+    ).textContent =
+        "Tratamientos · "
+        +
+        selectedPet;
+
+
+    document.getElementById(
+        "petName"
+    ).textContent =
+        selectedPet;
+
+
+    const species =
+        patient.especie ||
+        patient.species ||
+        "Sin especie";
+
+
+    const breed =
+        patient.raza ||
+        patient.breed ||
+        "Sin raza";
+
+
+    const huella =
+        patient.huella_id ||
+        patient.huellaId ||
+        "";
+
+
+    document.getElementById(
+        "petDescription"
+    ).textContent =
+        species
+        +
+        " · "
+        +
+        breed
+        +
+        (
+            huella
+                ?
+                " · " +
+                huella
+                :
+                ""
+        );
+
+}
+
+
+/* =========================================================
+   RENDER TRATAMIENTOS
+========================================================= */
+
+function renderTreatments(){
+
+    const container =
+        document.getElementById(
+            "treatmentList"
+        );
+
+
+    const search =
+        (
+            document.getElementById(
+                "search"
+            )?.value || ""
+        )
+        .trim()
+        .toLowerCase();
+
+
+    const treatments =
+        clinical.tratamientos
+        .filter(
+            item => {
+
+                const content =
+                    [
+                        item.nombre,
+                        item.indicaciones,
+                        item.estado,
+                        item.fecha
+                    ]
+                    .join(" ")
+                    .toLowerCase();
+
+
+                return content.includes(
+                    search
+                );
+
+            }
+        )
+        .sort(
+            (a,b) =>
+                String(
+                    b.fecha || ""
+                )
+                .localeCompare(
+                    String(
+                        a.fecha || ""
+                    )
+                )
+        );
+
+
+    if(
+        treatments.length === 0
+    ){
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                No hay tratamientos registrados
+                para este paciente.
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+        treatments.map(
+            item => `
+
+                <article class="treatment">
+
+                    <div class="treatment-header">
+
+                        <h3>
+                            ${escapeHTML(
+                                item.nombre ||
+                                "Tratamiento"
+                            )}
+                        </h3>
+
+
+                        <span class="badge">
+
+                            ${escapeHTML(
+                                item.estado ||
+                                "Activo"
+                            )}
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="data-grid">
+
+                        <div class="data">
+
+                            <small>
+                                FECHA
+                            </small>
+
+                            <strong>
+                                ${escapeHTML(
+                                    formatDate(
+                                        item.fecha
+                                    )
+                                )}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="data">
+
+                            <small>
+                                ESTADO
+                            </small>
+
+                            <strong>
+                                ${escapeHTML(
+                                    item.estado ||
+                                    "Activo"
+                                )}
+                            </strong>
+
+                        </div>
+
+
+                        <div
+                            class="data"
+                            style="grid-column:1/-1;"
+                        >
+
+                            <small>
+                                INDICACIONES
+                            </small>
+
+                            <strong>
+                                ${escapeHTML(
+                                    item.indicaciones ||
+                                    "Sin indicaciones"
+                                )}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            `
+        )
+        .join("");
+
+}
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+function openTreatmentModal(){
+
+    setToday();
+
+    document.getElementById(
+        "treatmentModal"
+    ).classList.add(
+        "active"
+    );
+
+}
+
+
+function closeTreatmentModal(){
+
+    document.getElementById(
+        "treatmentModal"
+    ).classList.remove(
+        "active"
+    );
+
+}
+
+
+/* =========================================================
+   GUARDAR TRATAMIENTO
+========================================================= */
+
+async function saveTreatment(){
+
+    const fecha =
+        document.getElementById(
+            "treatmentDate"
+        ).value;
+
+
+    const nombre =
+        document.getElementById(
+            "treatmentName"
+        ).value.trim();
+
+
+    const indicaciones =
+        document.getElementById(
+            "treatmentInstructions"
+        ).value.trim();
+
+
+    const estado =
+        document.getElementById(
+            "treatmentStatus"
+        ).value;
+
+
+    if(
+        !fecha ||
+        !nombre ||
+        !indicaciones
+    ){
+
+        alert(
+            "Completa la fecha, el tratamiento y las indicaciones."
+        );
+
+        return;
+
+    }
+
+
+    const nuevoTratamiento = {
+
+        id:
+            Date.now(),
+
+        fecha:
+            fecha,
+
+        nombre:
+            nombre,
+
+        indicaciones:
+            indicaciones,
+
+        estado:
+            estado
+
+    };
+
+
+    clinical.tratamientos.unshift(
+        nuevoTratamiento
+    );
+
+
+    try{
+
+        await saveClinical();
+
+        closeTreatmentModal();
+
+        clearForm();
+
+        renderTreatments();
+
+        alert(
+            "Tratamiento guardado correctamente."
+        );
+
+    }
+    catch(error){
+
+        console.error(
+            error
+        );
+
+
+        clinical.tratamientos =
+            clinical.tratamientos.filter(
+                item =>
+                    item.id !==
+                    nuevoTratamiento.id
+            );
+
+
+        alert(
+            error.message ||
+            "No fue posible guardar el tratamiento."
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   GUARDAR EN SQLITE
+========================================================= */
+
+async function saveClinical(){
+
+    const response =
+        await fetch(
+            "/api/veterinario/pacientes/"
+            +
+            selectedPetId
+            +
+            "/modulos/expediente",
+            {
+                method:
+                    "PUT",
+
+                credentials:
+                    "same-origin",
+
+                headers: {
+                    "Content-Type":
+                        "application/json"
+                },
+
+                body:
+                    JSON.stringify({
+                        datos:
+                            clinical
+                    })
+            }
+        );
+
+
+    const data =
+        await response.json();
+
+
+    if(
+        !response.ok ||
+        data.ok === false
+    ){
+
+        throw new Error(
+            data.mensaje ||
+            "No fue posible guardar el tratamiento."
+        );
+
+    }
+
+
+    return data;
+
+}
+
+
+/* =========================================================
+   NAVEGACIÓN
+========================================================= */
+
+function openPatientProfile(){
+
+    window.location.href =
+        "perfil-paciente.html"
+        +
+        "?mascota_id="
+        +
+        encodeURIComponent(
+            selectedPetId
+        )
+        +
+        "&mascota="
+        +
+        encodeURIComponent(
+            selectedPet
+        );
+
+}
+
+
+function openConsultations(){
+
+    window.location.href =
+        "consultas.html"
+        +
+        "?mascota_id="
+        +
+        encodeURIComponent(
+            selectedPetId
+        )
+        +
+        "&mascota="
+        +
+        encodeURIComponent(
+            selectedPet
+        );
+
+}
+
+
+/* =========================================================
+   UTILIDADES
+========================================================= */
+
+function clearForm(){
+
+    document.getElementById(
+        "treatmentName"
+    ).value = "";
+
+
+    document.getElementById(
+        "treatmentInstructions"
+    ).value = "";
+
+
+    document.getElementById(
+        "treatmentStatus"
+    ).value =
+        "Activo";
+
+}
+
+
+function setToday(){
+
+    document.getElementById(
+        "treatmentDate"
+    ).value =
+        new Date()
+        .toISOString()
+        .split("T")[0];
+
+}
+
+
+function formatDate(date){
+
+    if(!date){
+        return "Sin fecha";
+    }
+
+
+    const parts =
+        String(date)
+        .split("-");
+
+
+    if(parts.length !== 3){
+        return date;
+    }
+
+
+    return (
+        parts[2]
+        +
+        "/"
+        +
+        parts[1]
+        +
+        "/"
+        +
+        parts[0]
+    );
+
+}
+
+
+function escapeHTML(value){
+
+    return String(
+        value ?? ""
+    )
+    .replace(
+        /[&<>"']/g,
+        character => ({
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#039;"
+        })[character]
+    );
+
+}
+
+</script>
+
+</body>
+</html>

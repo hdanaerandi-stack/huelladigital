@@ -1,0 +1,5178 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Huella | Administración de Productos
+    </title>
+
+
+    <!-- =====================================================
+         ICONOS
+    ====================================================== -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+        rel="stylesheet"
+    >
+
+
+    <!-- =====================================================
+         FUENTES
+    ====================================================== -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- =====================================================
+         APARIENCIA GLOBAL HUELLA
+    ====================================================== -->
+
+    <link
+        href="../../assets/huella-ui.css?v=26"
+        rel="stylesheet"
+    >
+
+    <script
+        src="../../assets/huella-ui.js?v=26"
+    ></script>
+
+
+    <style>
+
+        *{
+            box-sizing:border-box;
+            margin:0;
+            padding:0;
+        }
+
+
+        body{
+
+            font-family:
+                "Plus Jakarta Sans",
+                sans-serif;
+
+            background:#f4f8fa;
+
+            color:#172126;
+
+        }
+
+
+        button,
+        input,
+        select{
+
+            font:inherit;
+
+        }
+
+
+        button{
+
+            cursor:pointer;
+
+        }
+
+
+        /* =====================================================
+           SIDEBAR
+        ===================================================== */
+
+        .sidebar{
+
+            position:fixed;
+
+            top:0;
+
+            left:0;
+
+            width:270px;
+
+            height:100vh;
+
+            background:#eef3f5;
+
+            border-right:
+                1px solid #dfe7e9;
+
+            padding:
+                25px
+                18px;
+
+            overflow-y:auto;
+
+            z-index:30;
+
+        }
+
+
+        .brand{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:12px;
+
+            margin-bottom:25px;
+
+        }
+
+
+        .brand-logo{
+
+            width:46px;
+
+            height:46px;
+
+            min-width:46px;
+
+            border-radius:50%;
+
+            background:#00303c;
+
+            color:#ffd89a;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+        }
+
+
+        .brand-logo span{
+
+            font-size:28px;
+
+        }
+
+
+        .brand h2{
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            color:#00303c;
+
+            font-size:25px;
+
+        }
+
+
+        .brand small{
+
+            color:#946500;
+
+            font-size:10px;
+
+            font-weight:700;
+
+            letter-spacing:1px;
+
+        }
+
+
+        .role{
+
+            display:inline-flex;
+
+            align-items:center;
+
+            gap:7px;
+
+            background:#073d49;
+
+            color:white;
+
+            padding:
+                7px
+                12px;
+
+            border-radius:20px;
+
+            font-size:11px;
+
+            font-weight:700;
+
+            margin-bottom:28px;
+
+        }
+
+
+        .dot{
+
+            width:7px;
+
+            height:7px;
+
+            background:#ffd27d;
+
+            border-radius:50%;
+
+        }
+
+
+        .menu-title{
+
+            color:#687377;
+
+            font-size:10px;
+
+            font-weight:700;
+
+            letter-spacing:1px;
+
+            margin:
+                18px
+                0
+                10px;
+
+        }
+
+
+        .menu{
+
+            display:flex;
+
+            flex-direction:column;
+
+            gap:6px;
+
+        }
+
+
+        .menu a{
+
+            text-decoration:none;
+
+            display:flex;
+
+            align-items:center;
+
+            gap:12px;
+
+            padding:12px;
+
+            border-radius:10px;
+
+            color:#59666a;
+
+            transition:.2s;
+
+        }
+
+
+        .menu a:hover,
+        .menu a.active{
+
+            background:white;
+
+            color:#00303c;
+
+            box-shadow:
+                0
+                4px
+                15px
+                rgba(0,40,50,.05);
+
+        }
+
+
+        .huella-settings-trigger{
+
+            border:0;
+
+            width:100%;
+
+            display:flex;
+
+            align-items:center;
+
+            gap:12px;
+
+            padding:12px;
+
+            border-radius:10px;
+
+            color:#59666a;
+
+            background:transparent;
+
+            text-align:left;
+
+        }
+
+
+        .huella-settings-trigger:hover{
+
+            background:white;
+
+            color:#00303c;
+
+        }
+
+
+        .logout{
+
+            margin-top:25px;
+
+            border:0;
+
+            width:100%;
+
+            padding:12px;
+
+            border-radius:10px;
+
+            background:#fff3f3;
+
+            color:#9c3535;
+
+            font-weight:700;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+            gap:8px;
+
+        }
+
+
+        /* =====================================================
+           MAIN
+        ===================================================== */
+
+        .main{
+
+            margin-left:270px;
+
+            min-height:100vh;
+
+        }
+
+
+        .topbar{
+
+            height:82px;
+
+            background:white;
+
+            border-bottom:
+                1px solid #e6ecee;
+
+            padding:
+                0
+                30px;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:space-between;
+
+            position:sticky;
+
+            top:0;
+
+            z-index:20;
+
+        }
+
+
+        .topbar small{
+
+            color:#8a9699;
+
+            font-size:10px;
+
+        }
+
+
+        .topbar strong{
+
+            display:block;
+
+            color:#00303c;
+
+            margin-top:3px;
+
+        }
+
+
+        .back-button{
+
+            border:0;
+
+            background:#edf5f6;
+
+            color:#00303c;
+
+            width:42px;
+
+            height:42px;
+
+            border-radius:12px;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+        }
+
+
+        /* =====================================================
+           CONTENIDO
+        ===================================================== */
+
+        .content{
+
+            padding:30px;
+
+            max-width:1500px;
+
+            margin:auto;
+
+        }
+
+
+        .eyebrow{
+
+            display:inline-block;
+
+            background:#073d49;
+
+            color:white;
+
+            padding:
+                6px
+                11px;
+
+            border-radius:20px;
+
+            font-size:10px;
+
+            font-weight:700;
+
+            margin-bottom:10px;
+
+        }
+
+
+        .title{
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            color:#00303c;
+
+            font-size:40px;
+
+        }
+
+
+        .subtitle{
+
+            color:#687377;
+
+            margin-top:7px;
+
+            line-height:1.6;
+
+        }
+
+
+        /* =====================================================
+           ERROR
+        ===================================================== */
+
+        .error-box{
+
+            display:none;
+
+            margin-top:18px;
+
+            padding:
+                14px
+                16px;
+
+            background:#fff0f0;
+
+            border:
+                1px solid #ffd4d4;
+
+            border-radius:12px;
+
+            color:#9d3535;
+
+            font-size:11px;
+
+        }
+
+
+        /* =====================================================
+           ESTADÍSTICAS
+        ===================================================== */
+
+        .stats{
+
+            display:grid;
+
+            grid-template-columns:
+                repeat(
+                    4,
+                    1fr
+                );
+
+            gap:15px;
+
+            margin-top:25px;
+
+        }
+
+
+        .stat{
+
+            background:white;
+
+            border:
+                1px solid #e7edef;
+
+            border-radius:17px;
+
+            padding:20px;
+
+        }
+
+
+        .stat-top{
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+        }
+
+
+        .stat small{
+
+            color:#7c888c;
+
+            font-size:9px;
+
+            font-weight:700;
+
+        }
+
+
+        .stat strong{
+
+            display:block;
+
+            margin-top:10px;
+
+            color:#00303c;
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            font-size:27px;
+
+        }
+
+
+        .stat-icon{
+
+            width:42px;
+
+            height:42px;
+
+            border-radius:12px;
+
+            background:#edf5f6;
+
+            color:#07505e;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+        }
+
+
+        /* =====================================================
+           FILTROS
+        ===================================================== */
+
+        .toolbar{
+
+            margin-top:25px;
+
+            background:white;
+
+            border:
+                1px solid #e7edef;
+
+            border-radius:17px;
+
+            padding:17px;
+
+            display:flex;
+
+            gap:12px;
+
+            flex-wrap:wrap;
+
+        }
+
+
+        .search-box{
+
+            flex:1;
+
+            min-width:250px;
+
+            position:relative;
+
+        }
+
+
+        .search-box span{
+
+            position:absolute;
+
+            left:13px;
+
+            top:50%;
+
+            transform:
+                translateY(-50%);
+
+            color:#859195;
+
+        }
+
+
+        .search-box input{
+
+            width:100%;
+
+            height:44px;
+
+            border:
+                1px solid #dfe7e9;
+
+            border-radius:11px;
+
+            padding:
+                0
+                15px
+                0
+                43px;
+
+            outline:none;
+
+        }
+
+
+        .search-box input:focus,
+        .filter:focus{
+
+            border-color:#07505e;
+
+        }
+
+
+        .filter{
+
+            height:44px;
+
+            border:
+                1px solid #dfe7e9;
+
+            border-radius:11px;
+
+            padding:
+                0
+                13px;
+
+            background:white;
+
+            outline:none;
+
+        }
+
+
+        .refresh{
+
+            height:44px;
+
+            border:0;
+
+            border-radius:11px;
+
+            background:#00303c;
+
+            color:white;
+
+            padding:
+                0
+                17px;
+
+            display:flex;
+
+            align-items:center;
+
+            gap:7px;
+
+            font-weight:700;
+
+        }
+
+
+        .results{
+
+            margin-top:18px;
+
+            color:#778488;
+
+            font-size:10px;
+
+        }
+
+
+        /* =====================================================
+           PRODUCTOS
+        ===================================================== */
+
+        .product-grid{
+
+            display:grid;
+
+            grid-template-columns:
+                repeat(
+                    3,
+                    1fr
+                );
+
+            gap:17px;
+
+            margin-top:14px;
+
+        }
+
+
+        .product-card{
+
+            background:white;
+
+            border:
+                1px solid #e7edef;
+
+            border-radius:19px;
+
+            overflow:hidden;
+
+            transition:.2s;
+
+        }
+
+
+        .product-card:hover{
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0
+                10px
+                25px
+                rgba(0,48,60,.07);
+
+        }
+
+
+        .product-image{
+
+            height:170px;
+
+            background:#edf5f6;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+            overflow:hidden;
+
+        }
+
+
+        .product-image img{
+
+            width:100%;
+
+            height:100%;
+
+            object-fit:cover;
+
+        }
+
+
+        .product-image span{
+
+            font-size:55px;
+
+            color:#07505e;
+
+        }
+
+
+        .product-body{
+
+            padding:18px;
+
+        }
+
+
+        .product-top{
+
+            display:flex;
+
+            justify-content:space-between;
+
+            gap:10px;
+
+        }
+
+
+        .product-top h3{
+
+            color:#00303c;
+
+            font-size:16px;
+
+        }
+
+
+        .category{
+
+            color:#829094;
+
+            font-size:9px;
+
+            margin-top:5px;
+
+        }
+
+
+        .badge{
+
+            height:max-content;
+
+            padding:
+                5px
+                9px;
+
+            border-radius:20px;
+
+            font-size:8px;
+
+            font-weight:700;
+
+        }
+
+
+        .active-badge{
+
+            background:#dcf5e8;
+
+            color:#176342;
+
+        }
+
+
+        .inactive-badge{
+
+            background:#fde5e5;
+
+            color:#9d3535;
+
+        }
+
+
+        .product-data{
+
+            display:grid;
+
+            grid-template-columns:
+                1fr
+                1fr;
+
+            gap:8px;
+
+            margin-top:15px;
+
+        }
+
+
+        .data-box{
+
+            background:#f7f9fa;
+
+            border-radius:10px;
+
+            padding:11px;
+
+        }
+
+
+        .data-box small{
+
+            display:block;
+
+            color:#899598;
+
+            font-size:8px;
+
+            font-weight:700;
+
+        }
+
+
+        .data-box strong{
+
+            display:block;
+
+            margin-top:4px;
+
+            color:#354448;
+
+            font-size:11px;
+
+        }
+
+
+        .stock-low{
+
+            color:#9a6400 !important;
+
+        }
+
+
+        .stock-out{
+
+            color:#a33636 !important;
+
+        }
+
+
+        .description{
+
+            margin-top:13px;
+
+            color:#69777b;
+
+            font-size:9px;
+
+            line-height:1.6;
+
+            min-height:43px;
+
+        }
+
+
+        .actions{
+
+            display:flex;
+
+            gap:8px;
+
+            margin-top:15px;
+
+        }
+
+
+        .actions button{
+
+            flex:1;
+
+            border:0;
+
+            border-radius:10px;
+
+            padding:10px;
+
+            font-size:9px;
+
+            font-weight:700;
+
+        }
+
+
+        .view-btn{
+
+            background:#00303c;
+
+            color:white;
+
+        }
+
+
+        .status-btn{
+
+            background:#fff3d8;
+
+            color:#805b00;
+
+        }
+
+
+        .empty{
+
+            grid-column:1/-1;
+
+            background:white;
+
+            border:
+                1px solid #e7edef;
+
+            border-radius:18px;
+
+            padding:
+                50px
+                20px;
+
+            text-align:center;
+
+            color:#859195;
+
+        }
+
+
+        /* =====================================================
+           MODAL
+        ===================================================== */
+
+        .modal{
+
+            position:fixed;
+
+            inset:0;
+
+            background:
+                rgba(0,35,45,.55);
+
+            display:none;
+
+            align-items:center;
+
+            justify-content:center;
+
+            z-index:100;
+
+            padding:20px;
+
+        }
+
+
+        .modal.show{
+
+            display:flex;
+
+        }
+
+
+        .modal-card{
+
+            width:100%;
+
+            max-width:620px;
+
+            max-height:90vh;
+
+            overflow-y:auto;
+
+            background:white;
+
+            border-radius:20px;
+
+            padding:25px;
+
+        }
+
+
+        .modal-header{
+
+            display:flex;
+
+            justify-content:space-between;
+
+            gap:15px;
+
+        }
+
+
+        .modal-header h2{
+
+            color:#00303c;
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+        }
+
+
+        .close{
+
+            border:0;
+
+            width:38px;
+
+            height:38px;
+
+            border-radius:10px;
+
+            background:#edf5f6;
+
+            color:#00303c;
+
+        }
+
+
+        .modal-image{
+
+            width:150px;
+
+            height:150px;
+
+            border-radius:20px;
+
+            margin:
+                22px
+                auto
+                14px;
+
+            background:#edf5f6;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+            overflow:hidden;
+
+        }
+
+
+        .modal-image img{
+
+            width:100%;
+
+            height:100%;
+
+            object-fit:cover;
+
+        }
+
+
+        .modal-image span{
+
+            font-size:60px;
+
+            color:#07505e;
+
+        }
+
+
+        .modal-name{
+
+            text-align:center;
+
+            color:#00303c;
+
+            font-size:22px;
+
+            font-weight:700;
+
+        }
+
+
+        .modal-category{
+
+            text-align:center;
+
+            color:#829094;
+
+            font-size:10px;
+
+            margin-top:4px;
+
+        }
+
+
+        .detail-grid{
+
+            display:grid;
+
+            grid-template-columns:
+                1fr
+                1fr;
+
+            gap:11px;
+
+            margin-top:22px;
+
+        }
+
+
+        .detail{
+
+            background:#f6f9fa;
+
+            border-radius:11px;
+
+            padding:13px;
+
+        }
+
+
+        .detail small{
+
+            display:block;
+
+            color:#879397;
+
+            font-size:8px;
+
+            font-weight:700;
+
+        }
+
+
+        .detail strong{
+
+            display:block;
+
+            margin-top:5px;
+
+            color:#354448;
+
+            font-size:11px;
+
+            word-break:break-word;
+
+        }
+
+
+        .full-detail{
+
+            grid-column:1/-1;
+
+        }
+
+
+        .modal-actions{
+
+            display:flex;
+
+            gap:10px;
+
+            margin-top:20px;
+
+        }
+
+
+        .modal-actions button{
+
+            flex:1;
+
+            border:0;
+
+            border-radius:11px;
+
+            padding:12px;
+
+            font-weight:700;
+
+        }
+
+
+        .primary{
+
+            background:#00303c;
+
+            color:white;
+
+        }
+
+
+        .secondary{
+
+            background:#edf2f3;
+
+            color:#425156;
+
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media(max-width:1100px){
+
+            .stats{
+
+                grid-template-columns:
+                    repeat(
+                        2,
+                        1fr
+                    );
+
+            }
+
+
+            .product-grid{
+
+                grid-template-columns:
+                    repeat(
+                        2,
+                        1fr
+                    );
+
+            }
+
+        }
+
+
+        @media(max-width:700px){
+
+            .sidebar{
+
+                width:75px;
+
+                padding:
+                    20px
+                    10px;
+
+            }
+
+
+            .brand-text,
+            .role,
+            .menu-title,
+            .menu a div,
+            .logout div,
+            .huella-settings-trigger span:last-child{
+
+                display:none;
+
+            }
+
+
+            .brand,
+            .menu a,
+            .huella-settings-trigger{
+
+                justify-content:center;
+
+            }
+
+
+            .main{
+
+                margin-left:75px;
+
+            }
+
+
+            .content{
+
+                padding:
+                    20px
+                    14px;
+
+            }
+
+
+            .stats,
+            .product-grid,
+            .detail-grid{
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .title{
+
+                font-size:30px;
+
+            }
+
+
+            .full-detail{
+
+                grid-column:auto;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside class="sidebar">
+
+
+    <div class="brand">
+
+
+        <div class="brand-logo">
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+        </div>
+
+
+        <div class="brand-text">
+
+            <h2>
+                Huella
+            </h2>
+
+            <small>
+                Digital
+            </small>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="role">
+
+        <span class="dot"></span>
+
+        Administrador
+
+    </div>
+
+
+    <div class="menu-title">
+
+        ADMINISTRACIÓN
+
+    </div>
+
+
+    <nav class="menu">
+
+
+        <a href="../administrador.html">
+
+            <span class="material-symbols-outlined">
+                dashboard
+            </span>
+
+            <div>
+                Inicio
+            </div>
+
+        </a>
+
+
+        <a href="usuarios.html">
+
+            <span class="material-symbols-outlined">
+                group
+            </span>
+
+            <div>
+                Usuarios
+            </div>
+
+        </a>
+
+
+        <a href="mascotas.html">
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+            <div>
+                Mascotas
+            </div>
+
+        </a>
+
+
+        <a href="veterinarios.html">
+
+            <span class="material-symbols-outlined">
+                stethoscope
+            </span>
+
+            <div>
+                Veterinarios
+            </div>
+
+        </a>
+
+
+        <a href="proveedores.html">
+
+            <span class="material-symbols-outlined">
+                storefront
+            </span>
+
+            <div>
+                Proveedores
+            </div>
+
+        </a>
+
+
+        <a
+            class="active"
+            href="productos.html"
+        >
+
+            <span class="material-symbols-outlined">
+                inventory_2
+            </span>
+
+            <div>
+                Productos
+            </div>
+
+        </a>
+
+
+        <a href="pedidos.html">
+
+            <span class="material-symbols-outlined">
+                package_2
+            </span>
+
+            <div>
+                Pedidos
+            </div>
+
+        </a>
+
+
+        <a href="reportes.html">
+
+            <span class="material-symbols-outlined">
+                monitoring
+            </span>
+
+            <div>
+                Reportes
+            </div>
+
+        </a>
+
+
+        <button
+            class="huella-settings-trigger"
+            type="button"
+            onclick="
+                window.location.href=
+                'ajustes.html'
+            "
+        >
+
+            <span class="material-symbols-outlined">
+                settings
+            </span>
+
+            <span>
+                Ajustes
+            </span>
+
+        </button>
+
+
+    </nav>
+
+
+    <button
+        class="logout"
+        type="button"
+        onclick="logout()"
+    >
+
+        <span class="material-symbols-outlined">
+            logout
+        </span>
+
+        <div>
+            Cerrar sesión
+        </div>
+
+    </button>
+
+
+</aside>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="main">
+
+
+    <header class="topbar">
+
+
+        <div>
+
+            <small>
+                ADMINISTRACIÓN
+            </small>
+
+            <strong>
+                Catálogo general
+            </strong>
+
+        </div>
+
+
+        <button
+            class="back-button"
+            type="button"
+            onclick="
+                window.location.href=
+                '../administrador.html'
+            "
+        >
+
+            <span class="material-symbols-outlined">
+                arrow_back
+            </span>
+
+        </button>
+
+
+    </header>
+
+
+    <div class="content">
+
+
+        <div class="eyebrow">
+
+            CATÁLOGO HUELLA
+
+        </div>
+
+
+        <h1 class="title">
+
+            Productos
+
+        </h1>
+
+
+        <p class="subtitle">
+
+            Supervisa los productos reales publicados por los proveedores,
+            su precio, disponibilidad, inventario y estado dentro de Huella.
+
+        </p>
+
+
+        <div
+            class="error-box"
+            id="errorBox"
+        ></div>
+
+
+        <!-- =================================================
+             ESTADÍSTICAS
+        ================================================== -->
+
+        <section class="stats">
+
+
+            <article class="stat">
+
+
+                <div class="stat-top">
+
+
+                    <small>
+                        TOTAL PRODUCTOS
+                    </small>
+
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            inventory_2
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+                <strong id="totalProducts">
+                    0
+                </strong>
+
+
+            </article>
+
+
+            <article class="stat">
+
+
+                <div class="stat-top">
+
+
+                    <small>
+                        ACTIVOS
+                    </small>
+
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            check_circle
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+                <strong id="activeProducts">
+                    0
+                </strong>
+
+
+            </article>
+
+
+            <article class="stat">
+
+
+                <div class="stat-top">
+
+
+                    <small>
+                        STOCK BAJO
+                    </small>
+
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            warning
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+                <strong id="lowStockProducts">
+                    0
+                </strong>
+
+
+            </article>
+
+
+            <article class="stat">
+
+
+                <div class="stat-top">
+
+
+                    <small>
+                        AGOTADOS
+                    </small>
+
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            remove_shopping_cart
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+                <strong id="outProducts">
+                    0
+                </strong>
+
+
+            </article>
+
+
+        </section>
+
+
+        <!-- =================================================
+             FILTROS
+        ================================================== -->
+
+        <section class="toolbar">
+
+
+            <div class="search-box">
+
+
+                <span class="material-symbols-outlined">
+                    search
+                </span>
+
+
+                <input
+                    id="searchInput"
+                    type="text"
+                    placeholder="Buscar producto, categoría, proveedor o descripción..."
+                    oninput="renderProducts()"
+                >
+
+
+            </div>
+
+
+            <select
+                class="filter"
+                id="categoryFilter"
+                onchange="renderProducts()"
+            >
+
+                <option value="Todos">
+                    Todas las categorías
+                </option>
+
+            </select>
+
+
+            <select
+                class="filter"
+                id="statusFilter"
+                onchange="renderProducts()"
+            >
+
+                <option value="Todos">
+                    Todos los estados
+                </option>
+
+                <option value="Activo">
+                    Activos
+                </option>
+
+                <option value="Inactivo">
+                    Inactivos
+                </option>
+
+            </select>
+
+
+            <select
+                class="filter"
+                id="stockFilter"
+                onchange="renderProducts()"
+            >
+
+                <option value="Todos">
+                    Todo el inventario
+                </option>
+
+                <option value="Disponible">
+                    Disponible
+                </option>
+
+                <option value="Bajo">
+                    Stock bajo
+                </option>
+
+                <option value="Agotado">
+                    Agotado
+                </option>
+
+            </select>
+
+
+            <button
+                class="refresh"
+                type="button"
+                onclick="loadProducts()"
+            >
+
+                <span class="material-symbols-outlined">
+                    refresh
+                </span>
+
+                Actualizar
+
+            </button>
+
+
+        </section>
+
+
+        <div
+            class="results"
+            id="resultsText"
+        >
+
+            0 productos encontrados
+
+        </div>
+
+
+        <section
+            class="product-grid"
+            id="productGrid"
+        ></section>
+
+
+    </div>
+
+
+</main>
+
+
+<!-- =========================================================
+     MODAL PRODUCTO
+========================================================= -->
+
+<div
+    class="modal"
+    id="productModal"
+    onclick="closeModalBackground(event)"
+>
+
+
+    <div class="modal-card">
+
+
+        <div class="modal-header">
+
+
+            <div>
+
+                <small style="color:#879397;">
+                    INFORMACIÓN DEL PRODUCTO
+                </small>
+
+                <h2>
+                    Detalle del catálogo
+                </h2>
+
+            </div>
+
+
+            <button
+                class="close"
+                type="button"
+                onclick="closeModal()"
+            >
+
+                <span class="material-symbols-outlined">
+                    close
+                </span>
+
+            </button>
+
+
+        </div>
+
+
+        <div id="modalContent"></div>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+
+/* ============================================================
+   HUELLA · ADMINISTRADOR · PRODUCTOS REALES SQLITE
+============================================================ */
+
+
+let products = [];
+
+
+let loadingProducts =
+    false;
+
+
+
+/* ============================================================
+   INICIO
+============================================================ */
+
+document.addEventListener(
+
+    "DOMContentLoaded",
+
+    async function(){
+
+
+        await loadProducts();
+
+
+    }
+
+);
+
+
+
+/* ============================================================
+   CARGAR PRODUCTOS REALES
+============================================================ */
+
+async function loadProducts(){
+
+
+    if(loadingProducts){
+
+        return;
+
+    }
+
+
+    loadingProducts =
+        true;
+
+
+    hideError();
+
+
+    const grid =
+        document.getElementById(
+            "productGrid"
+        );
+
+
+    if(grid){
+
+
+        grid.innerHTML = `
+
+            <div class="empty">
+
+                <span
+                    class="material-symbols-outlined"
+                    style="font-size:45px;"
+                >
+                    sync
+                </span>
+
+                <p style="margin-top:10px;">
+                    Consultando productos en SQLite...
+                </p>
+
+            </div>
+
+        `;
+
+
+    }
+
+
+    try{
+
+
+        const response =
+            await fetch(
+
+                "/api/administrador/productos",
+
+                {
+
+                    method:
+                        "GET",
+
+                    credentials:
+                        "same-origin",
+
+                    cache:
+                        "no-store",
+
+                    headers:{
+
+                        "Accept":
+                            "application/json"
+
+                    }
+
+                }
+
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(
+
+            !response.ok
+
+            ||
+
+            data.ok === false
+
+        ){
+
+
+            throw new Error(
+
+                data.mensaje
+
+                ||
+
+                "No fue posible cargar los productos."
+
+            );
+
+
+        }
+
+
+        products =
+
+            Array.isArray(
+                data.productos
+            )
+
+            ?
+
+            data.productos.map(
+                normalizeProduct
+            )
+
+            :
+
+            [];
+
+
+        updateCategoryFilter();
+
+        updateStatistics();
+
+        renderProducts();
+
+
+        console.log(
+
+            "PRODUCTOS REALES ADMINISTRADOR:",
+
+            products
+
+        );
+
+
+    }
+    catch(error){
+
+
+        console.error(
+
+            "ERROR CARGANDO PRODUCTOS:",
+
+            error
+
+        );
+
+
+        products =
+            [];
+
+
+        updateCategoryFilter();
+
+        updateStatistics();
+
+        renderProducts();
+
+
+        showError(
+
+            error.message
+
+            ||
+
+            "No fue posible cargar los productos."
+
+        );
+
+
+    }
+    finally{
+
+
+        loadingProducts =
+            false;
+
+
+    }
+
+
+}
+
+
+
+/* ============================================================
+   NORMALIZAR / CORREGIR CATEGORÍA
+============================================================ */
+
+function normalizeProductCategory(product){
+
+
+    const nombre =
+
+        normalizeText(
+
+            product.nombre
+
+            ||
+
+            product.name
+
+            ||
+
+            ""
+
+        );
+
+
+    const categoriaOriginal =
+
+        String(
+
+            product.categoria
+
+            ||
+
+            ""
+
+        )
+        .trim();
+
+
+    /* ========================================================
+       ACCESORIOS
+    ======================================================== */
+
+    const accessoryWords = [
+
+        "collar",
+
+        "correa",
+
+        "arnes",
+
+        "pechera",
+
+        "placa",
+
+        "identificacion",
+
+        "bandana",
+
+        "mochila",
+
+        "transportadora",
+
+        "transportador",
+
+        "comedero",
+
+        "bebedero",
+
+        "cadena",
+
+        "cinturon",
+
+        "bozal",
+
+        "porta bolsa",
+
+        "portabolsas",
+
+        "accesorio"
+
+    ];
+
+
+    if(
+
+        containsAny(
+            nombre,
+            accessoryWords
+        )
+
+    ){
+
+
+        return "Accesorios";
+
+
+    }
+
+
+    /* ========================================================
+       ALIMENTO
+    ======================================================== */
+
+    const foodWords = [
+
+        "croqueta",
+
+        "croquetas",
+
+        "alimento",
+
+        "comida",
+
+        "snack",
+
+        "premio",
+
+        "premios",
+
+        "galleta",
+
+        "galletas",
+
+        "lata",
+
+        "sobre",
+
+        "pienso",
+
+        "semilla"
+
+    ];
+
+
+    if(
+
+        containsAny(
+            nombre,
+            foodWords
+        )
+
+    ){
+
+
+        return "Alimento";
+
+
+    }
+
+
+    /* ========================================================
+       JUGUETES
+    ======================================================== */
+
+    const toyWords = [
+
+        "juguete",
+
+        "pelota",
+
+        "mordedera",
+
+        "peluche",
+
+        "rascador",
+
+        "tunel",
+
+        "tunel",
+
+        "frisbee"
+
+    ];
+
+
+    if(
+
+        containsAny(
+            nombre,
+            toyWords
+        )
+
+    ){
+
+
+        return "Juguetes";
+
+
+    }
+
+
+    /* ========================================================
+       HIGIENE
+    ======================================================== */
+
+    const hygieneWords = [
+
+        "shampoo",
+
+        "champu",
+
+        "cepillo",
+
+        "arena",
+
+        "toallita",
+
+        "toallitas",
+
+        "higiene",
+
+        "limpieza",
+
+        "desodorante",
+
+        "bano seco"
+
+    ];
+
+
+    if(
+
+        containsAny(
+            nombre,
+            hygieneWords
+        )
+
+    ){
+
+
+        return "Higiene";
+
+
+    }
+
+
+    /* ========================================================
+       SALUD
+    ======================================================== */
+
+    const healthWords = [
+
+        "medicamento",
+
+        "vitamina",
+
+        "vitaminas",
+
+        "suplemento",
+
+        "antipulgas",
+
+        "desparasitante",
+
+        "pomada",
+
+        "gotas",
+
+        "salud"
+
+    ];
+
+
+    if(
+
+        containsAny(
+            nombre,
+            healthWords
+        )
+
+    ){
+
+
+        return "Salud";
+
+
+    }
+
+
+    /* ========================================================
+       ROPA
+    ======================================================== */
+
+    const clothingWords = [
+
+        "sueter",
+
+        "camisa",
+
+        "playera",
+
+        "vestido",
+
+        "abrigo",
+
+        "impermeable",
+
+        "ropa",
+
+        "chaleco"
+
+    ];
+
+
+    if(
+
+        containsAny(
+            nombre,
+            clothingWords
+        )
+
+    ){
+
+
+        return "Ropa";
+
+
+    }
+
+
+    /* ========================================================
+       DESCANSO
+    ======================================================== */
+
+    const restWords = [
+
+        "cama",
+
+        "colchon",
+
+        "cobija",
+
+        "almohada",
+
+        "casita",
+
+        "manta"
+
+    ];
+
+
+    if(
+
+        containsAny(
+            nombre,
+            restWords
+        )
+
+    ){
+
+
+        return "Descanso";
+
+
+    }
+
+
+    /* ========================================================
+       TECNOLOGÍA
+    ======================================================== */
+
+    const technologyWords = [
+
+        "gps",
+
+        "rastreador",
+
+        "tracker",
+
+        "camara",
+
+        "sensor",
+
+        "localizador",
+
+        "tecnologia"
+
+    ];
+
+
+    if(
+
+        containsAny(
+            nombre,
+            technologyWords
+        )
+
+    ){
+
+
+        return "Tecnología";
+
+
+    }
+
+
+    /*
+        SI NO SE RECONOCE POR NOMBRE,
+        SE CONSERVA LA CATEGORÍA DE SQLITE.
+    */
+
+    return (
+
+        categoriaOriginal
+
+        ||
+
+        "Otro"
+
+    );
+
+
+}
+
+
+
+/* ============================================================
+   SABER SI TEXTO CONTIENE ALGUNA PALABRA
+============================================================ */
+
+function containsAny(
+    text,
+    words
+){
+
+
+    return words.some(
+
+        function(word){
+
+
+            return text.includes(
+
+                normalizeText(
+                    word
+                )
+
+            );
+
+
+        }
+
+    );
+
+
+}
+
+
+
+/* ============================================================
+   NORMALIZAR PRODUCTO
+============================================================ */
+
+function normalizeProduct(product){
+
+
+    return {
+
+
+        id:
+
+            Number(
+
+                product.id
+
+                ||
+
+                0
+
+            ),
+
+
+        proveedorId:
+
+            Number(
+
+                product.proveedor_id
+
+                ||
+
+                0
+
+            ),
+
+
+        proveedor:
+
+            product.proveedor_nombre
+
+            ||
+
+            product.proveedor
+
+            ||
+
+            "Proveedor Huella",
+
+
+        nombre:
+
+            product.nombre
+
+            ||
+
+            product.name
+
+            ||
+
+            "Producto sin nombre",
+
+
+        categoria:
+
+            normalizeProductCategory(
+                product
+            ),
+
+
+        categoriaOriginal:
+
+            product.categoria
+
+            ||
+
+            "Otro",
+
+
+        precio:
+
+            Number(
+
+                product.precio
+
+                ||
+
+                0
+
+            ),
+
+
+        stock:
+
+            Math.max(
+
+                0,
+
+                Number(
+
+                    product.stock
+
+                    ||
+
+                    0
+
+                )
+
+            ),
+
+
+        estado:
+
+            normalizeStatus(
+                product.estado
+            ),
+
+
+        descripcion:
+
+            product.descripcion
+
+            ||
+
+            "Sin descripción.",
+
+
+        imagen:
+
+            product.imagen
+
+            ||
+
+            "",
+
+
+        creadoEn:
+
+            product.creado_en
+
+            ||
+
+            "",
+
+
+        actualizadoEn:
+
+            product.actualizado_en
+
+            ||
+
+            ""
+
+
+    };
+
+
+}
+
+
+
+/* ============================================================
+   CATEGORÍAS DEL FILTRO
+============================================================ */
+
+function updateCategoryFilter(){
+
+
+    const select =
+
+        document.getElementById(
+            "categoryFilter"
+        );
+
+
+    if(!select){
+
+        return;
+
+    }
+
+
+    const currentValue =
+        select.value;
+
+
+    const categories =
+
+        [
+
+            ...new Set(
+
+                products
+
+                .map(
+
+                    function(product){
+
+                        return product.categoria;
+
+                    }
+
+                )
+
+                .filter(
+                    Boolean
+                )
+
+            )
+
+        ]
+
+        .sort(
+
+            function(a,b){
+
+
+                return String(a).localeCompare(
+
+                    String(b),
+
+                    "es"
+
+                );
+
+
+            }
+
+        );
+
+
+    select.innerHTML =
+
+        `
+
+        <option value="Todos">
+            Todas las categorías
+        </option>
+
+        `
+
+        +
+
+        categories
+
+        .map(
+
+            function(category){
+
+
+                return `
+
+                    <option
+                        value="${escapeAttribute(category)}"
+                    >
+
+                        ${escapeHTML(category)}
+
+                    </option>
+
+                `;
+
+
+            }
+
+        )
+
+        .join("");
+
+
+    if(
+
+        categories.includes(
+            currentValue
+        )
+
+    ){
+
+
+        select.value =
+            currentValue;
+
+
+    }
+
+
+}
+
+
+
+/* ============================================================
+   ESTADÍSTICAS
+============================================================ */
+
+function updateStatistics(){
+
+
+    const active =
+
+        products.filter(
+
+            function(product){
+
+                return (
+
+                    product.estado ===
+                    "Activo"
+
+                );
+
+            }
+
+        )
+        .length;
+
+
+    const lowStock =
+
+        products.filter(
+
+            function(product){
+
+                return (
+
+                    product.stock > 0
+
+                    &&
+
+                    product.stock <= 5
+
+                );
+
+            }
+
+        )
+        .length;
+
+
+    const out =
+
+        products.filter(
+
+            function(product){
+
+                return (
+
+                    product.stock ===
+                    0
+
+                );
+
+            }
+
+        )
+        .length;
+
+
+    setText(
+
+        "totalProducts",
+
+        products.length
+
+    );
+
+
+    setText(
+
+        "activeProducts",
+
+        active
+
+    );
+
+
+    setText(
+
+        "lowStockProducts",
+
+        lowStock
+
+    );
+
+
+    setText(
+
+        "outProducts",
+
+        out
+
+    );
+
+
+}
+
+
+
+/* ============================================================
+   MOSTRAR PRODUCTOS
+============================================================ */
+
+function renderProducts(){
+
+
+    const grid =
+
+        document.getElementById(
+            "productGrid"
+        );
+
+
+    if(!grid){
+
+        return;
+
+    }
+
+
+    const searchInput =
+
+        document.getElementById(
+            "searchInput"
+        );
+
+
+    const categoryInput =
+
+        document.getElementById(
+            "categoryFilter"
+        );
+
+
+    const statusInput =
+
+        document.getElementById(
+            "statusFilter"
+        );
+
+
+    const stockInput =
+
+        document.getElementById(
+            "stockFilter"
+        );
+
+
+    const search =
+
+        normalizeText(
+
+            searchInput
+
+            ?
+
+            searchInput.value
+
+            :
+
+            ""
+
+        );
+
+
+    const category =
+
+        categoryInput
+
+        ?
+
+        categoryInput.value
+
+        :
+
+        "Todos";
+
+
+    const status =
+
+        statusInput
+
+        ?
+
+        statusInput.value
+
+        :
+
+        "Todos";
+
+
+    const stockFilter =
+
+        stockInput
+
+        ?
+
+        stockInput.value
+
+        :
+
+        "Todos";
+
+
+    const filtered =
+
+        products.filter(
+
+            function(product){
+
+
+                const searchable =
+
+                    normalizeText(
+
+                        [
+
+                            product.nombre,
+
+                            product.categoria,
+
+                            product.descripcion,
+
+                            product.proveedor
+
+                        ]
+                        .join(" ")
+
+                    );
+
+
+                const matchesSearch =
+
+                    !search
+
+                    ||
+
+                    searchable.includes(
+                        search
+                    );
+
+
+                const matchesCategory =
+
+                    category ===
+                    "Todos"
+
+                    ||
+
+                    product.categoria ===
+                    category;
+
+
+                const matchesStatus =
+
+                    status ===
+                    "Todos"
+
+                    ||
+
+                    product.estado ===
+                    status;
+
+
+                let matchesStock =
+                    true;
+
+
+                if(
+
+                    stockFilter ===
+                    "Disponible"
+
+                ){
+
+
+                    matchesStock =
+
+                        product.stock > 5;
+
+
+                }
+
+
+                if(
+
+                    stockFilter ===
+                    "Bajo"
+
+                ){
+
+
+                    matchesStock =
+
+                        product.stock > 0
+
+                        &&
+
+                        product.stock <= 5;
+
+
+                }
+
+
+                if(
+
+                    stockFilter ===
+                    "Agotado"
+
+                ){
+
+
+                    matchesStock =
+
+                        product.stock === 0;
+
+
+                }
+
+
+                return (
+
+                    matchesSearch
+
+                    &&
+
+                    matchesCategory
+
+                    &&
+
+                    matchesStatus
+
+                    &&
+
+                    matchesStock
+
+                );
+
+
+            }
+
+        );
+
+
+    setText(
+
+        "resultsText",
+
+        filtered.length
+
+        +
+
+        (
+
+            filtered.length ===
+            1
+
+            ?
+
+            " producto encontrado"
+
+            :
+
+            " productos encontrados"
+
+        )
+
+    );
+
+
+    if(
+
+        filtered.length ===
+        0
+
+    ){
+
+
+        grid.innerHTML = `
+
+            <div class="empty">
+
+                <span
+                    class="material-symbols-outlined"
+                    style="font-size:45px;"
+                >
+                    inventory_2
+                </span>
+
+                <p style="margin-top:10px;">
+                    No se encontraron productos.
+                </p>
+
+            </div>
+
+        `;
+
+
+        return;
+
+
+    }
+
+
+    grid.innerHTML =
+
+        filtered
+
+        .map(
+
+            function(product){
+
+
+                const statusClass =
+
+                    product.estado ===
+                    "Activo"
+
+                    ?
+
+                    "active-badge"
+
+                    :
+
+                    "inactive-badge";
+
+
+                const stockClass =
+
+                    product.stock === 0
+
+                    ?
+
+                    "stock-out"
+
+                    :
+
+                    product.stock <= 5
+
+                    ?
+
+                    "stock-low"
+
+                    :
+
+                    "";
+
+
+                const image =
+
+                    normalizeImageUrl(
+                        product.imagen
+                    );
+
+
+                return `
+
+
+                    <article class="product-card">
+
+
+                        <div class="product-image">
+
+
+                            ${
+
+                                image
+
+                                ?
+
+                                `
+
+                                <img
+                                    src="${escapeAttribute(image)}"
+                                    alt="${escapeAttribute(product.nombre)}"
+                                    onerror="
+                                        this.style.display='none';
+                                        this.nextElementSibling.style.display='inline-block';
+                                    "
+                                >
+
+                                <span
+                                    class="material-symbols-outlined"
+                                    style="display:none;"
+                                >
+                                    ${getProductIcon(product.categoria)}
+                                </span>
+
+                                `
+
+                                :
+
+                                `
+
+                                <span class="material-symbols-outlined">
+
+                                    ${getProductIcon(product.categoria)}
+
+                                </span>
+
+                                `
+
+                            }
+
+
+                        </div>
+
+
+                        <div class="product-body">
+
+
+                            <div class="product-top">
+
+
+                                <div>
+
+
+                                    <h3>
+
+                                        ${escapeHTML(
+                                            product.nombre
+                                        )}
+
+                                    </h3>
+
+
+                                    <div class="category">
+
+                                        ${escapeHTML(
+                                            product.categoria
+                                        )}
+
+                                        ·
+
+                                        ${escapeHTML(
+                                            product.proveedor
+                                        )}
+
+                                    </div>
+
+
+                                </div>
+
+
+                                <span
+                                    class="badge ${statusClass}"
+                                >
+
+                                    ${escapeHTML(
+                                        product.estado
+                                    )}
+
+                                </span>
+
+
+                            </div>
+
+
+                            <div class="product-data">
+
+
+                                <div class="data-box">
+
+                                    <small>
+                                        PRECIO
+                                    </small>
+
+                                    <strong>
+
+                                        ${formatMoney(
+                                            product.precio
+                                        )}
+
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="data-box">
+
+                                    <small>
+                                        STOCK
+                                    </small>
+
+                                    <strong
+                                        class="${stockClass}"
+                                    >
+
+                                        ${escapeHTML(
+
+                                            getStockText(
+                                                product.stock
+                                            )
+
+                                        )}
+
+                                    </strong>
+
+                                </div>
+
+
+                            </div>
+
+
+                            <p class="description">
+
+                                ${escapeHTML(
+
+                                    shortText(
+
+                                        product.descripcion,
+
+                                        100
+
+                                    )
+
+                                )}
+
+                            </p>
+
+
+                            <div class="actions">
+
+
+                                <button
+                                    class="view-btn"
+                                    type="button"
+                                    onclick="
+                                        viewProduct(
+                                            ${Number(product.id)}
+                                        )
+                                    "
+                                >
+
+                                    Ver detalle
+
+                                </button>
+
+
+                                <button
+                                    class="status-btn"
+                                    type="button"
+                                    onclick="
+                                        toggleProduct(
+                                            ${Number(product.id)}
+                                        )
+                                    "
+                                >
+
+                                    ${
+
+                                        product.estado ===
+                                        "Activo"
+
+                                        ?
+
+                                        "Desactivar"
+
+                                        :
+
+                                        "Activar"
+
+                                    }
+
+                                </button>
+
+
+                            </div>
+
+
+                        </div>
+
+
+                    </article>
+
+
+                `;
+
+
+            }
+
+        )
+
+        .join("");
+
+
+}
+
+
+
+/* ============================================================
+   VER PRODUCTO
+============================================================ */
+
+function viewProduct(id){
+
+
+    const product =
+        findProduct(
+            id
+        );
+
+
+    if(!product){
+
+        return;
+
+    }
+
+
+    const container =
+
+        document.getElementById(
+            "modalContent"
+        );
+
+
+    if(!container){
+
+        return;
+
+    }
+
+
+    const image =
+
+        normalizeImageUrl(
+            product.imagen
+        );
+
+
+    container.innerHTML = `
+
+
+        <div class="modal-image">
+
+
+            ${
+
+                image
+
+                ?
+
+                `
+
+                <img
+                    src="${escapeAttribute(image)}"
+                    alt="${escapeAttribute(product.nombre)}"
+                    onerror="
+                        this.style.display='none';
+                        this.nextElementSibling.style.display='inline-block';
+                    "
+                >
+
+                <span
+                    class="material-symbols-outlined"
+                    style="display:none;"
+                >
+                    ${getProductIcon(product.categoria)}
+                </span>
+
+                `
+
+                :
+
+                `
+
+                <span class="material-symbols-outlined">
+
+                    ${getProductIcon(product.categoria)}
+
+                </span>
+
+                `
+
+            }
+
+
+        </div>
+
+
+        <div class="modal-name">
+
+            ${escapeHTML(
+                product.nombre
+            )}
+
+        </div>
+
+
+        <div class="modal-category">
+
+            ${escapeHTML(
+                product.categoria
+            )}
+
+        </div>
+
+
+        <div class="detail-grid">
+
+
+            <div class="detail">
+
+                <small>
+                    ID DEL PRODUCTO
+                </small>
+
+                <strong>
+
+                    #${escapeHTML(
+                        product.id
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    PROVEEDOR
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+                        product.proveedor
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    CATEGORÍA
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+                        product.categoria
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    PRECIO
+                </small>
+
+                <strong>
+
+                    ${formatMoney(
+                        product.precio
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    STOCK
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+
+                        getStockText(
+                            product.stock
+                        )
+
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    ESTADO
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+                        product.estado
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    ID DEL PROVEEDOR
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+
+                        product.proveedorId
+
+                        ||
+
+                        "Sin registrar"
+
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    FECHA DE REGISTRO
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+
+                        formatDate(
+                            product.creadoEn
+                        )
+
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail">
+
+                <small>
+                    ÚLTIMA ACTUALIZACIÓN
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+
+                        formatDateTime(
+                            product.actualizadoEn
+                        )
+
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div
+                class="detail full-detail"
+            >
+
+                <small>
+                    DESCRIPCIÓN
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+                        product.descripcion
+                    )}
+
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="modal-actions">
+
+
+            <button
+                class="secondary"
+                type="button"
+                onclick="closeModal()"
+            >
+
+                Cerrar
+
+            </button>
+
+
+            <button
+                class="primary"
+                type="button"
+                onclick="
+                    toggleProduct(
+                        ${Number(product.id)}
+                    )
+                "
+            >
+
+                ${
+
+                    product.estado ===
+                    "Activo"
+
+                    ?
+
+                    "Desactivar producto"
+
+                    :
+
+                    "Activar producto"
+
+                }
+
+            </button>
+
+
+        </div>
+
+
+    `;
+
+
+    document
+        .getElementById(
+            "productModal"
+        )
+        .classList
+        .add(
+            "show"
+        );
+
+
+}
+
+
+
+/* ============================================================
+   ACTIVAR / DESACTIVAR PRODUCTO
+============================================================ */
+
+async function toggleProduct(id){
+
+
+    const product =
+        findProduct(
+            id
+        );
+
+
+    if(!product){
+
+        return;
+
+    }
+
+
+    const newStatus =
+
+        product.estado ===
+        "Activo"
+
+        ?
+
+        "Inactivo"
+
+        :
+
+        "Activo";
+
+
+    const action =
+
+        newStatus ===
+        "Activo"
+
+        ?
+
+        "activar"
+
+        :
+
+        "desactivar";
+
+
+    const responseConfirm =
+
+        confirm(
+
+            `¿Deseas ${action} el producto "${product.nombre}"?`
+
+        );
+
+
+    if(!responseConfirm){
+
+        return;
+
+    }
+
+
+    try{
+
+
+        const response =
+            await fetch(
+
+                "/api/administrador/productos/"
+
+                +
+
+                encodeURIComponent(
+                    product.id
+                )
+
+                +
+
+                "/estado",
+
+                {
+
+                    method:
+                        "PATCH",
+
+                    credentials:
+                        "same-origin",
+
+                    headers:{
+
+                        "Content-Type":
+                            "application/json",
+
+                        "Accept":
+                            "application/json"
+
+                    },
+
+                    body:
+
+                        JSON.stringify({
+
+                            estado:
+                                newStatus
+
+                        })
+
+                }
+
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(
+
+            !response.ok
+
+            ||
+
+            data.ok === false
+
+        ){
+
+
+            throw new Error(
+
+                data.mensaje
+
+                ||
+
+                "No fue posible actualizar el producto."
+
+            );
+
+
+        }
+
+
+        closeModal();
+
+
+        await loadProducts();
+
+
+        alert(
+
+            data.mensaje
+
+            ||
+
+            "Estado actualizado correctamente."
+
+        );
+
+
+    }
+    catch(error){
+
+
+        alert(
+
+            error.message
+
+            ||
+
+            "No fue posible actualizar el producto."
+
+        );
+
+
+    }
+
+
+}
+
+
+
+/* ============================================================
+   BUSCAR PRODUCTO
+============================================================ */
+
+function findProduct(id){
+
+
+    return products.find(
+
+        function(product){
+
+
+            return (
+
+                Number(
+                    product.id
+                )
+
+                ===
+
+                Number(
+                    id
+                )
+
+            );
+
+
+        }
+
+    );
+
+
+}
+
+
+
+/* ============================================================
+   NORMALIZAR ESTADO
+============================================================ */
+
+function normalizeStatus(value){
+
+
+    const status =
+
+        normalizeText(
+
+            value
+
+            ||
+
+            "Activo"
+
+        );
+
+
+    return (
+
+        status ===
+        "inactivo"
+
+        ?
+
+        "Inactivo"
+
+        :
+
+        "Activo"
+
+    );
+
+
+}
+
+
+
+/* ============================================================
+   NORMALIZAR TEXTO
+============================================================ */
+
+function normalizeText(value){
+
+
+    return String(
+
+        value
+
+        ??
+
+        ""
+
+    )
+
+    .trim()
+
+    .toLowerCase()
+
+    .normalize(
+        "NFD"
+    )
+
+    .replace(
+
+        /[\u0300-\u036f]/g,
+
+        ""
+
+    );
+
+
+}
+
+
+
+/* ============================================================
+   STOCK
+============================================================ */
+
+function getStockText(stock){
+
+
+    const amount =
+
+        Number(
+
+            stock
+
+            ||
+
+            0
+
+        );
+
+
+    if(
+
+        amount ===
+        0
+
+    ){
+
+
+        return "Agotado";
+
+
+    }
+
+
+    if(
+
+        amount <=
+        5
+
+    ){
+
+
+        return (
+
+            amount
+
+            +
+
+            " · Stock bajo"
+
+        );
+
+
+    }
+
+
+    return (
+
+        amount
+
+        +
+
+        " disponibles"
+
+    );
+
+
+}
+
+
+
+/* ============================================================
+   ICONO DEL PRODUCTO
+============================================================ */
+
+function getProductIcon(category){
+
+
+    const value =
+
+        normalizeText(
+            category
+        );
+
+
+    if(
+
+        value.includes(
+            "alimento"
+        )
+
+    ){
+
+
+        return "nutrition";
+
+
+    }
+
+
+    if(
+
+        value.includes(
+            "juguete"
+        )
+
+    ){
+
+
+        return "toys";
+
+
+    }
+
+
+    if(
+
+        value.includes(
+            "higiene"
+        )
+
+    ){
+
+
+        return "cleaning_services";
+
+
+    }
+
+
+    if(
+
+        value.includes(
+            "salud"
+        )
+
+    ){
+
+
+        return "medical_services";
+
+
+    }
+
+
+    if(
+
+        value.includes(
+            "tecnolog"
+        )
+
+    ){
+
+
+        return "devices";
+
+
+    }
+
+
+    if(
+
+        value.includes(
+            "ropa"
+        )
+
+    ){
+
+
+        return "checkroom";
+
+
+    }
+
+
+    if(
+
+        value.includes(
+            "descanso"
+        )
+
+    ){
+
+
+        return "bed";
+
+
+    }
+
+
+    if(
+
+        value.includes(
+            "accesorio"
+        )
+
+    ){
+
+
+        return "pets";
+
+
+    }
+
+
+    return "inventory_2";
+
+
+}
+
+
+
+/* ============================================================
+   IMAGEN
+============================================================ */
+
+function normalizeImageUrl(value){
+
+
+    const image =
+
+        String(
+
+            value
+
+            ||
+
+            ""
+
+        )
+        .trim();
+
+
+    if(!image){
+
+        return "";
+
+    }
+
+
+    if(
+
+        image.startsWith(
+            "http://"
+        )
+
+        ||
+
+        image.startsWith(
+            "https://"
+        )
+
+        ||
+
+        image.startsWith(
+            "data:"
+        )
+
+        ||
+
+        image.startsWith(
+            "/"
+        )
+
+    ){
+
+
+        return image;
+
+
+    }
+
+
+    return (
+
+        "/"
+
+        +
+
+        image
+
+    );
+
+
+}
+
+
+
+/* ============================================================
+   FECHA
+============================================================ */
+
+function formatDate(value){
+
+
+    if(!value){
+
+        return "Sin registrar";
+
+    }
+
+
+    const date =
+
+        new Date(
+            value
+        );
+
+
+    if(
+
+        Number.isNaN(
+            date.getTime()
+        )
+
+    ){
+
+
+        return String(
+            value
+        );
+
+
+    }
+
+
+    return new Intl.DateTimeFormat(
+
+        "es-MX",
+
+        {
+
+            day:
+                "2-digit",
+
+            month:
+                "short",
+
+            year:
+                "numeric"
+
+        }
+
+    )
+    .format(
+        date
+    );
+
+
+}
+
+
+
+/* ============================================================
+   FECHA Y HORA
+============================================================ */
+
+function formatDateTime(value){
+
+
+    if(!value){
+
+        return "Sin registrar";
+
+    }
+
+
+    const date =
+
+        new Date(
+            value
+        );
+
+
+    if(
+
+        Number.isNaN(
+            date.getTime()
+        )
+
+    ){
+
+
+        return String(
+            value
+        );
+
+
+    }
+
+
+    return new Intl.DateTimeFormat(
+
+        "es-MX",
+
+        {
+
+            day:
+                "2-digit",
+
+            month:
+                "short",
+
+            year:
+                "numeric",
+
+            hour:
+                "2-digit",
+
+            minute:
+                "2-digit"
+
+        }
+
+    )
+    .format(
+        date
+    );
+
+
+}
+
+
+
+/* ============================================================
+   DINERO
+============================================================ */
+
+function formatMoney(value){
+
+
+    return new Intl.NumberFormat(
+
+        "es-MX",
+
+        {
+
+            style:
+                "currency",
+
+            currency:
+                "MXN"
+
+        }
+
+    )
+    .format(
+
+        Number(
+
+            value
+
+            ||
+
+            0
+
+        )
+
+    );
+
+
+}
+
+
+
+/* ============================================================
+   TEXTO CORTO
+============================================================ */
+
+function shortText(
+    value,
+    maxLength
+){
+
+
+    const text =
+
+        String(
+
+            value
+
+            ||
+
+            ""
+
+        );
+
+
+    if(
+
+        text.length <=
+        maxLength
+
+    ){
+
+
+        return text;
+
+
+    }
+
+
+    return (
+
+        text.substring(
+
+            0,
+
+            maxLength
+
+        )
+
+        +
+
+        "..."
+
+    );
+
+
+}
+
+
+
+/* ============================================================
+   MODAL
+============================================================ */
+
+function closeModal(){
+
+
+    const modal =
+
+        document.getElementById(
+            "productModal"
+        );
+
+
+    if(modal){
+
+
+        modal
+            .classList
+            .remove(
+                "show"
+            );
+
+
+    }
+
+
+}
+
+
+
+function closeModalBackground(event){
+
+
+    if(
+
+        event.target.id ===
+        "productModal"
+
+    ){
+
+
+        closeModal();
+
+
+    }
+
+
+}
+
+
+
+/* ============================================================
+   ERROR
+============================================================ */
+
+function showError(message){
+
+
+    const box =
+
+        document.getElementById(
+            "errorBox"
+        );
+
+
+    if(!box){
+
+        return;
+
+    }
+
+
+    box.textContent =
+        message;
+
+
+    box.style.display =
+        "block";
+
+
+}
+
+
+
+function hideError(){
+
+
+    const box =
+
+        document.getElementById(
+            "errorBox"
+        );
+
+
+    if(!box){
+
+        return;
+
+    }
+
+
+    box.textContent =
+        "";
+
+
+    box.style.display =
+        "none";
+
+
+}
+
+
+
+/* ============================================================
+   UTILIDADES
+============================================================ */
+
+function setText(
+    id,
+    value
+){
+
+
+    const element =
+
+        document.getElementById(
+            id
+        );
+
+
+    if(element){
+
+
+        element.textContent =
+            value;
+
+
+    }
+
+
+}
+
+
+
+function escapeHTML(value){
+
+
+    return String(
+
+        value
+
+        ??
+
+        ""
+
+    )
+
+    .replaceAll(
+        "&",
+        "&amp;"
+    )
+
+    .replaceAll(
+        "<",
+        "&lt;"
+    )
+
+    .replaceAll(
+        ">",
+        "&gt;"
+    )
+
+    .replaceAll(
+        '"',
+        "&quot;"
+    )
+
+    .replaceAll(
+        "'",
+        "&#039;"
+    );
+
+
+}
+
+
+
+function escapeAttribute(value){
+
+
+    return escapeHTML(
+        value
+    );
+
+
+}
+
+
+
+/* ============================================================
+   ACTUALIZAR AL REGRESAR
+============================================================ */
+
+window.addEventListener(
+
+    "focus",
+
+    async function(){
+
+
+        await loadProducts();
+
+
+    }
+
+);
+
+
+
+/* ============================================================
+   CERRAR SESIÓN
+============================================================ */
+
+function logout(){
+
+
+    const response =
+
+        confirm(
+            "¿Deseas cerrar la sesión de administrador?"
+        );
+
+
+    if(!response){
+
+        return;
+
+    }
+
+
+    localStorage.removeItem(
+        "huella_sesion"
+    );
+
+
+    localStorage.removeItem(
+        "huella_usuario_actual"
+    );
+
+
+    localStorage.removeItem(
+        "huellaSession"
+    );
+
+
+    window.location.href =
+        "../../index.html";
+
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

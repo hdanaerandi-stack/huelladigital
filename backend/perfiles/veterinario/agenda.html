@@ -1,0 +1,2291 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>Huella | Agenda Veterinaria</title>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    rel="stylesheet"
+>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+>
+
+<link
+    href="../../assets/huella-ui.css?v=26"
+    rel="stylesheet"
+>
+
+<link
+    href="../../assets/dueno-theme-force.css?v=30"
+    rel="stylesheet"
+>
+
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:"Plus Jakarta Sans",sans-serif;
+    background:#f4f8fa;
+    color:#172126;
+}
+
+button,
+input,
+select,
+textarea{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:275px;
+    height:100vh;
+    background:#eef3f5;
+    border-right:1px solid #dfe7e9;
+    padding:25px 18px;
+    overflow-y:auto;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:25px;
+}
+
+.logo{
+    width:47px;
+    height:47px;
+    border-radius:50%;
+    background:#00303c;
+    color:#ffd89a;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.logo span{
+    font-size:28px;
+}
+
+.brand h2{
+    font-family:"Playfair Display",serif;
+    color:#00303c;
+}
+
+.brand small{
+    color:#946500;
+    font-size:9px;
+    font-weight:700;
+}
+
+.role{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    background:#073d49;
+    color:white;
+    padding:7px 12px;
+    border-radius:20px;
+    font-size:10px;
+    font-weight:700;
+    margin-bottom:28px;
+}
+
+.role-dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#70d6a8;
+}
+
+.menu-title{
+    font-size:9px;
+    color:#7b878b;
+    font-weight:700;
+    margin:15px 0 8px;
+}
+
+.menu{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:#59666a;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:11px 12px;
+    border-radius:10px;
+    font-size:10px;
+    font-weight:600;
+}
+
+.menu a:hover,
+.menu a.active{
+    background:white;
+    color:#00303c;
+}
+
+.menu a span{
+    font-size:21px;
+}
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.main{
+    margin-left:275px;
+    min-height:100vh;
+}
+
+.topbar{
+    height:82px;
+    background:white;
+    border-bottom:1px solid #e6ecee;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 28px;
+    position:sticky;
+    top:0;
+    z-index:20;
+}
+
+.back{
+    border:0;
+    background:#edf3f4;
+    color:#00303c;
+    padding:10px 14px;
+    border-radius:9px;
+    font-weight:700;
+}
+
+.status{
+    background:#dff6e9;
+    color:#176342;
+    padding:7px 11px;
+    border-radius:20px;
+    font-size:9px;
+    font-weight:700;
+}
+
+.content{
+    padding:30px;
+}
+
+.eyebrow{
+    display:inline-block;
+    background:#073d49;
+    color:white;
+    padding:6px 11px;
+    border-radius:20px;
+    font-size:9px;
+    font-weight:700;
+}
+
+.title{
+    font-family:"Playfair Display",serif;
+    color:#00303c;
+    font-size:40px;
+    margin-top:10px;
+}
+
+.subtitle{
+    color:#687377;
+    font-size:11px;
+    margin-top:6px;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+    margin-top:22px;
+    padding:24px;
+    background:#00303c;
+    color:white;
+    border-radius:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.hero h2{
+    font-family:"Playfair Display",serif;
+    font-size:26px;
+}
+
+.hero p{
+    color:#c7dadd;
+    font-size:10px;
+    margin-top:6px;
+}
+
+.hero-icon{
+    width:70px;
+    height:70px;
+    border-radius:18px;
+    background:#ffffff12;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#ffd27d;
+}
+
+.hero-icon span{
+    font-size:38px;
+}
+
+/* =========================================================
+   STATS
+========================================================= */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+    margin-top:18px;
+}
+
+.stat{
+    background:white;
+    border-radius:14px;
+    padding:16px;
+}
+
+.stat small{
+    color:#899397;
+    font-size:7px;
+    font-weight:700;
+}
+
+.stat strong{
+    display:block;
+    color:#00303c;
+    font-size:20px;
+    margin-top:5px;
+}
+
+/* =========================================================
+   TOOLBAR
+========================================================= */
+
+.toolbar{
+    margin-top:20px;
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.filters{
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap;
+}
+
+.filter{
+    border:1px solid #dce5e7;
+    background:white;
+    color:#536064;
+    border-radius:20px;
+    padding:8px 13px;
+    font-size:10px;
+    font-weight:700;
+}
+
+.filter.active{
+    background:#00303c;
+    color:white;
+}
+
+.primary{
+    border:0;
+    background:#00303c;
+    color:white;
+    border-radius:9px;
+    padding:11px 15px;
+    font-weight:700;
+}
+
+/* =========================================================
+   CITAS
+========================================================= */
+
+.appointments{
+    display:grid;
+    gap:14px;
+    margin-top:18px;
+}
+
+.appointment{
+    background:white;
+    border-radius:16px;
+    padding:20px;
+    border-left:5px solid #0a5967;
+}
+
+.appointment.completed{
+    border-left-color:#2c8460;
+}
+
+.appointment.cancelled{
+    border-left-color:#b74646;
+    opacity:.85;
+}
+
+.appointment-top{
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+}
+
+.appointment h3{
+    color:#00303c;
+    font-size:15px;
+}
+
+.reason{
+    margin-top:5px;
+    color:#687377;
+    font-size:11px;
+}
+
+.badge{
+    border-radius:20px;
+    padding:6px 10px;
+    font-size:8px;
+    font-weight:700;
+    height:max-content;
+}
+
+.pending{
+    background:#fff6dc;
+    color:#946500;
+}
+
+.completed-badge{
+    background:#dff6e9;
+    color:#176342;
+}
+
+.cancelled-badge{
+    background:#fff0f0;
+    color:#a33;
+}
+
+.data-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+    margin-top:14px;
+}
+
+.data{
+    background:#f7f9fa;
+    border-radius:9px;
+    padding:10px;
+}
+
+.data small{
+    display:block;
+    color:#899397;
+    font-size:7px;
+    font-weight:700;
+}
+
+.data strong{
+    display:block;
+    color:#354247;
+    font-size:9px;
+    margin-top:4px;
+}
+
+.notes{
+    margin-top:12px;
+    background:#f7f9fa;
+    border-radius:9px;
+    padding:10px;
+    font-size:9px;
+    color:#59666a;
+}
+
+.actions{
+    display:flex;
+    gap:8px;
+    margin-top:14px;
+    flex-wrap:wrap;
+}
+
+.complete{
+    border:0;
+    background:#dff6e9;
+    color:#176342;
+    border-radius:8px;
+    padding:9px 12px;
+    font-weight:700;
+}
+
+.cancel-btn{
+    border:0;
+    background:#fff0f0;
+    color:#9f3333;
+    border-radius:8px;
+    padding:9px 12px;
+    font-weight:700;
+}
+
+.empty{
+    background:white;
+    border-radius:16px;
+    padding:40px;
+    text-align:center;
+    color:#899397;
+}
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,30,40,.65);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:100;
+}
+
+.modal.active{
+    display:flex;
+}
+
+.modal-box{
+    width:100%;
+    max-width:700px;
+    max-height:90vh;
+    overflow:auto;
+    background:white;
+    border-radius:20px;
+    padding:24px;
+}
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.modal-header h2{
+    font-family:"Playfair Display",serif;
+    color:#00303c;
+}
+
+.close{
+    border:0;
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    background:#edf3f4;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.group.full{
+    grid-column:1/-1;
+}
+
+.group label{
+    display:block;
+    font-size:8px;
+    font-weight:700;
+    color:#5f6c70;
+    margin-bottom:5px;
+}
+
+.group input,
+.group select,
+.group textarea{
+    width:100%;
+    border:1px solid #dce5e7;
+    border-radius:9px;
+    padding:11px;
+    outline:none;
+}
+
+.group textarea{
+    min-height:80px;
+    resize:vertical;
+}
+
+.readonly{
+    background:#f4f7f8;
+}
+
+.modal-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:8px;
+    margin-top:18px;
+}
+
+.secondary{
+    border:1px solid #dce5e7;
+    background:white;
+    color:#00303c;
+    padding:10px 14px;
+    border-radius:9px;
+    font-weight:700;
+}
+
+.save{
+    border:0;
+    background:#00303c;
+    color:white;
+    padding:10px 14px;
+    border-radius:9px;
+    font-weight:700;
+}
+
+@media(max-width:800px){
+
+    .sidebar{
+        width:75px;
+        padding:20px 10px;
+    }
+
+    .brand div:last-child,
+    .role,
+    .menu-title,
+    .menu a div{
+        display:none;
+    }
+
+    .menu a{
+        justify-content:center;
+    }
+
+    .main{
+        margin-left:75px;
+    }
+
+    .content{
+        padding:20px 15px;
+    }
+
+    .stats,
+    .data-grid,
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .group.full{
+        grid-column:auto;
+    }
+
+}
+
+</style>
+
+<script src="../../assets/huella-ui.js?v=26"></script>
+
+</head>
+
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <div class="logo">
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+        </div>
+
+        <div>
+            <h2>Huella</h2>
+            <small>Digital</small>
+        </div>
+
+    </div>
+
+
+    <div class="role">
+        <span class="role-dot"></span>
+        Veterinario
+    </div>
+
+
+    <div class="menu-title">
+        PACIENTE
+    </div>
+
+
+    <nav class="menu">
+
+        <a href="../veterinario.html">
+
+            <span class="material-symbols-outlined">
+                dashboard
+            </span>
+
+            <div>Panel clínico</div>
+
+        </a>
+
+
+        <a href="#" onclick="openPatientProfile();return false;">
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+            <div>Perfil del paciente</div>
+
+        </a>
+
+
+        <a class="active" href="#">
+
+            <span class="material-symbols-outlined">
+                calendar_month
+            </span>
+
+            <div>Agenda / Citas</div>
+
+        </a>
+
+
+        <a href="#" onclick="openConsultations();return false;">
+
+            <span class="material-symbols-outlined">
+                clinical_notes
+            </span>
+
+            <div>Consultas</div>
+
+        </a>
+
+
+        <a href="#" onclick="openTreatments();return false;">
+
+            <span class="material-symbols-outlined">
+                medication
+            </span>
+
+            <div>Tratamientos</div>
+
+        </a>
+
+
+        <a href="#" onclick="openVaccines();return false;">
+
+            <span class="material-symbols-outlined">
+                vaccines
+            </span>
+
+            <div>Vacunas</div>
+
+        </a>
+
+
+        <a href="#" onclick="openStudies();return false;">
+
+            <span class="material-symbols-outlined">
+                radiology
+            </span>
+
+            <div>Estudios</div>
+
+        </a>
+
+
+        <a href="#" onclick="openRecipes();return false;">
+
+            <span class="material-symbols-outlined">
+                prescriptions
+            </span>
+
+            <div>Recetas</div>
+
+        </a>
+
+    </nav>
+
+</aside>
+
+
+<main class="main">
+
+    <header class="topbar">
+
+        <button
+            class="back"
+            onclick="openPatientProfile()"
+        >
+            ← Perfil del paciente
+        </button>
+
+
+        <div class="status">
+            ● Agenda conectada
+        </div>
+
+    </header>
+
+
+    <section class="content">
+
+        <span class="eyebrow">
+            AGENDA CLÍNICA
+        </span>
+
+
+        <h1
+            class="title"
+            id="pageTitle"
+        >
+            Citas
+        </h1>
+
+
+        <p class="subtitle">
+
+            Agenda veterinaria vinculada con el
+            Tutor y el expediente real del paciente.
+
+        </p>
+
+
+        <section class="hero">
+
+            <div>
+
+                <h2 id="petName">
+                    Paciente
+                </h2>
+
+                <p id="petDescription">
+                    Cargando...
+                </p>
+
+            </div>
+
+
+            <div class="hero-icon">
+
+                <span class="material-symbols-outlined">
+                    calendar_month
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <div class="stats">
+
+            <div class="stat">
+                <small>TOTAL</small>
+                <strong id="totalCount">0</strong>
+            </div>
+
+            <div class="stat">
+                <small>PENDIENTES</small>
+                <strong id="pendingCount">0</strong>
+            </div>
+
+            <div class="stat">
+                <small>COMPLETADAS</small>
+                <strong id="completedCount">0</strong>
+            </div>
+
+            <div class="stat">
+                <small>PRÓXIMA CITA</small>
+                <strong id="nextAppointment">
+                    Sin programar
+                </strong>
+            </div>
+
+        </div>
+
+
+        <div class="toolbar">
+
+            <div class="filters">
+
+                <button
+                    class="filter active"
+                    onclick="changeFilter('todas',this)"
+                >
+                    Todas
+                </button>
+
+                <button
+                    class="filter"
+                    onclick="changeFilter('pendientes',this)"
+                >
+                    Pendientes
+                </button>
+
+                <button
+                    class="filter"
+                    onclick="changeFilter('completadas',this)"
+                >
+                    Completadas
+                </button>
+
+                <button
+                    class="filter"
+                    onclick="changeFilter('canceladas',this)"
+                >
+                    Canceladas
+                </button>
+
+            </div>
+
+
+            <button
+                class="primary"
+                onclick="openAppointmentModal()"
+            >
+                + Nueva cita
+            </button>
+
+        </div>
+
+
+        <div
+            class="appointments"
+            id="appointmentList"
+        ></div>
+
+    </section>
+
+</main>
+
+
+<!-- =========================================================
+     MODAL
+========================================================= -->
+
+<div
+    class="modal"
+    id="appointmentModal"
+>
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <h2>
+                Nueva cita
+            </h2>
+
+            <button
+                class="close"
+                onclick="closeAppointmentModal()"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="form-grid">
+
+            <div class="group">
+
+                <label>
+                    FECHA *
+                </label>
+
+                <input
+                    id="appointmentDate"
+                    type="date"
+                >
+
+            </div>
+
+
+            <div class="group">
+
+                <label>
+                    HORA *
+                </label>
+
+                <input
+                    id="appointmentTime"
+                    type="time"
+                >
+
+            </div>
+
+
+            <div class="group">
+
+                <label>
+                    TIPO
+                </label>
+
+                <select id="appointmentType">
+
+                    <option>
+                        Consulta general
+                    </option>
+
+                    <option>
+                        Vacunación
+                    </option>
+
+                    <option>
+                        Revisión
+                    </option>
+
+                    <option>
+                        Seguimiento
+                    </option>
+
+                    <option>
+                        Desparasitación
+                    </option>
+
+                    <option>
+                        Estudio clínico
+                    </option>
+
+                    <option>
+                        Otro
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="group">
+
+                <label>
+                    MODALIDAD
+                </label>
+
+                <select id="appointmentMode">
+
+                    <option>
+                        Presencial
+                    </option>
+
+                    <option>
+                        Telemedicina
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="group">
+
+                <label>
+                    VETERINARIO
+                </label>
+
+                <input
+                    class="readonly"
+                    id="appointmentVet"
+                    readonly
+                >
+
+            </div>
+
+
+            <div class="group">
+
+                <label>
+                    CLÍNICA
+                </label>
+
+                <input
+                    id="appointmentClinic"
+                    placeholder="Nombre de la clínica"
+                >
+
+            </div>
+
+
+            <div class="group full">
+
+                <label>
+                    MOTIVO *
+                </label>
+
+                <textarea
+                    id="appointmentReason"
+                    placeholder="Motivo de la cita"
+                ></textarea>
+
+            </div>
+
+
+            <div class="group full">
+
+                <label>
+                    NOTAS
+                </label>
+
+                <textarea
+                    id="appointmentNotes"
+                    placeholder="Información adicional"
+                ></textarea>
+
+            </div>
+
+        </div>
+
+
+        <div class="modal-actions">
+
+            <button
+                class="secondary"
+                onclick="closeAppointmentModal()"
+            >
+                Cancelar
+            </button>
+
+
+            <button
+                class="save"
+                onclick="saveAppointment()"
+            >
+                Guardar cita
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   CONTEXTO
+========================================================= */
+
+const params =
+    new URLSearchParams(
+        window.location.search
+    );
+
+
+const selectedPetId =
+    Number(
+        params.get(
+            "mascota_id"
+        )
+    );
+
+
+let selectedPet =
+    params.get(
+        "mascota"
+    ) || "";
+
+
+let patient = null;
+
+let vetUser = null;
+
+let appointments = [];
+
+let currentFilter =
+    "todas";
+
+
+/* =========================================================
+   INICIO
+========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    async function(){
+
+        try{
+
+            if(
+                !Number.isInteger(selectedPetId)
+                ||
+                selectedPetId <= 0
+            ){
+
+                throw new Error(
+                    "No se encontró el ID del paciente."
+                );
+
+            }
+
+
+            await loadPatient();
+
+            await loadVetSession();
+
+            await loadAppointments();
+
+
+            renderPatient();
+
+            renderAppointments();
+
+            setToday();
+
+        }
+        catch(error){
+
+            console.error(error);
+
+            alert(
+                error.message ||
+                "No fue posible cargar la agenda."
+            );
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   PACIENTE
+========================================================= */
+
+async function loadPatient(){
+
+    const response =
+        await fetch(
+            "/api/veterinario/pacientes/"
+            +
+            selectedPetId,
+            {
+                credentials:
+                    "same-origin"
+            }
+        );
+
+
+    const data =
+        await response.json();
+
+
+    if(
+        !response.ok ||
+        data.ok === false
+    ){
+
+        throw new Error(
+            data.mensaje ||
+            "No fue posible cargar el paciente."
+        );
+
+    }
+
+
+    patient =
+        data.paciente || {};
+
+
+    selectedPet =
+        patient.nombre ||
+        selectedPet ||
+        "Paciente";
+
+}
+
+
+/* =========================================================
+   SESIÓN VETERINARIO
+========================================================= */
+
+async function loadVetSession(){
+
+    const response =
+        await fetch(
+            "/api/sesion",
+            {
+                credentials:
+                    "same-origin"
+            }
+        );
+
+
+    const data =
+        await response.json();
+
+
+    vetUser =
+        data.usuario || {};
+
+}
+
+
+/* =========================================================
+   CARGAR CITAS SQLITE
+========================================================= */
+
+async function loadAppointments(){
+
+    const response =
+        await fetch(
+            "/api/veterinario/pacientes/"
+            +
+            selectedPetId
+            +
+            "/modulos/citas",
+            {
+                credentials:
+                    "same-origin"
+            }
+        );
+
+
+    const data =
+        await response.json();
+
+
+    if(
+        !response.ok ||
+        data.ok === false
+    ){
+
+        throw new Error(
+            data.mensaje ||
+            "No fue posible cargar las citas."
+        );
+
+    }
+
+
+    appointments =
+        Array.isArray(data.datos)
+        ?
+        data.datos
+        :
+        [];
+
+}
+
+
+/* =========================================================
+   PACIENTE
+========================================================= */
+
+function renderPatient(){
+
+    document.getElementById(
+        "pageTitle"
+    ).textContent =
+        "Agenda · " +
+        selectedPet;
+
+
+    document.getElementById(
+        "petName"
+    ).textContent =
+        selectedPet;
+
+
+    const especie =
+        patient.especie ||
+        patient.species ||
+        "Sin especie";
+
+
+    const raza =
+        patient.raza ||
+        patient.breed ||
+        "Sin raza";
+
+
+    document.getElementById(
+        "petDescription"
+    ).textContent =
+        especie +
+        " · " +
+        raza +
+        " · Tutor: " +
+        (
+            patient.propietario?.nombre ||
+            "No registrado"
+        );
+
+}
+
+
+/* =========================================================
+   MOSTRAR CITAS
+========================================================= */
+
+function renderAppointments(){
+
+    const container =
+        document.getElementById(
+            "appointmentList"
+        );
+
+
+    let filtered =
+        [...appointments];
+
+
+    if(
+        currentFilter ===
+        "pendientes"
+    ){
+
+        filtered =
+            filtered.filter(
+                item =>
+                    item.estado ===
+                    "Pendiente"
+            );
+
+    }
+
+
+    if(
+        currentFilter ===
+        "completadas"
+    ){
+
+        filtered =
+            filtered.filter(
+                item =>
+                    item.estado ===
+                    "Completada"
+            );
+
+    }
+
+
+    if(
+        currentFilter ===
+        "canceladas"
+    ){
+
+        filtered =
+            filtered.filter(
+                item =>
+                    item.estado ===
+                    "Cancelada"
+            );
+
+    }
+
+
+    filtered.sort(
+        (a,b) =>
+            String(
+                a.fecha + " " + a.hora
+            )
+            .localeCompare(
+                String(
+                    b.fecha + " " + b.hora
+                )
+            )
+    );
+
+
+    if(
+        filtered.length === 0
+    ){
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                No hay citas en esta sección.
+
+            </div>
+
+        `;
+
+        updateStats();
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+        filtered.map(
+            appointment => {
+
+                const status =
+                    getStatus(
+                        appointment.estado
+                    );
+
+
+                const cardClass =
+                    appointment.estado ===
+                    "Completada"
+                    ?
+                    "completed"
+                    :
+                    (
+                        appointment.estado ===
+                        "Cancelada"
+                        ?
+                        "cancelled"
+                        :
+                        ""
+                    );
+
+
+                return `
+
+                    <article
+                        class="appointment ${cardClass}"
+                    >
+
+                        <div class="appointment-top">
+
+                            <div>
+
+                                <h3>
+                                    ${escapeHTML(
+                                        appointment.tipo ||
+                                        "Consulta"
+                                    )}
+                                </h3>
+
+                                <p class="reason">
+
+                                    ${escapeHTML(
+                                        appointment.motivo ||
+                                        "Sin motivo"
+                                    )}
+
+                                </p>
+
+                            </div>
+
+
+                            <span
+                                class="badge ${status.className}"
+                            >
+                                ${status.text}
+                            </span>
+
+                        </div>
+
+
+                        <div class="data-grid">
+
+                            <div class="data">
+
+                                <small>
+                                    FECHA
+                                </small>
+
+                                <strong>
+                                    ${formatDate(
+                                        appointment.fecha
+                                    )}
+                                </strong>
+
+                            </div>
+
+
+                            <div class="data">
+
+                                <small>
+                                    HORA
+                                </small>
+
+                                <strong>
+                                    ${escapeHTML(
+                                        appointment.hora ||
+                                        "Sin hora"
+                                    )}
+                                </strong>
+
+                            </div>
+
+
+                            <div class="data">
+
+                                <small>
+                                    MODALIDAD
+                                </small>
+
+                                <strong>
+                                    ${escapeHTML(
+                                        appointment.modalidad ||
+                                        "Presencial"
+                                    )}
+                                </strong>
+
+                            </div>
+
+
+                            <div class="data">
+
+                                <small>
+                                    VETERINARIO
+                                </small>
+
+                                <strong>
+                                    ${escapeHTML(
+                                        appointment.veterinario ||
+                                        "Por asignar"
+                                    )}
+                                </strong>
+
+                            </div>
+
+
+                            <div class="data">
+
+                                <small>
+                                    CLÍNICA
+                                </small>
+
+                                <strong>
+                                    ${escapeHTML(
+                                        appointment.clinica ||
+                                        "No registrada"
+                                    )}
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        ${
+                            appointment.notas
+                            ?
+                            `
+
+                            <div class="notes">
+
+                                <strong>Notas:</strong>
+
+                                ${escapeHTML(
+                                    appointment.notas
+                                )}
+
+                            </div>
+
+                            `
+                            :
+                            ""
+                        }
+
+
+                        ${
+                            appointment.estado ===
+                            "Pendiente"
+                            ?
+                            `
+
+                            <div class="actions">
+
+                                <button
+                                    class="complete"
+                                    onclick="changeStatus(
+                                        ${appointment.id},
+                                        'Completada'
+                                    )"
+                                >
+                                    ✓ Marcar completada
+                                </button>
+
+
+                                <button
+                                    class="cancel-btn"
+                                    onclick="changeStatus(
+                                        ${appointment.id},
+                                        'Cancelada'
+                                    )"
+                                >
+                                    Cancelar cita
+                                </button>
+
+                            </div>
+
+                            `
+                            :
+                            ""
+                        }
+
+                    </article>
+
+                `;
+
+            }
+        )
+        .join("");
+
+
+    updateStats();
+
+}
+
+
+/* =========================================================
+   NUEVA CITA
+========================================================= */
+
+function openAppointmentModal(){
+
+    clearForm();
+
+    setToday();
+
+
+    document.getElementById(
+        "appointmentVet"
+    ).value =
+        vetUser?.nombre ||
+        "Veterinario";
+
+
+    document.getElementById(
+        "appointmentModal"
+    ).classList.add(
+        "active"
+    );
+
+}
+
+
+function closeAppointmentModal(){
+
+    document.getElementById(
+        "appointmentModal"
+    ).classList.remove(
+        "active"
+    );
+
+}
+
+
+async function saveAppointment(){
+
+    const fecha =
+        document.getElementById(
+            "appointmentDate"
+        ).value;
+
+
+    const hora =
+        document.getElementById(
+            "appointmentTime"
+        ).value;
+
+
+    const tipo =
+        document.getElementById(
+            "appointmentType"
+        ).value;
+
+
+    const modalidad =
+        document.getElementById(
+            "appointmentMode"
+        ).value;
+
+
+    const clinica =
+        document.getElementById(
+            "appointmentClinic"
+        ).value.trim();
+
+
+    const motivo =
+        document.getElementById(
+            "appointmentReason"
+        ).value.trim();
+
+
+    const notas =
+        document.getElementById(
+            "appointmentNotes"
+        ).value.trim();
+
+
+    if(
+        !fecha ||
+        !hora ||
+        !motivo
+    ){
+
+        alert(
+            "Completa fecha, hora y motivo."
+        );
+
+        return;
+
+    }
+
+
+    const appointment = {
+
+        id:
+            Date.now(),
+
+        fecha:
+            fecha,
+
+        hora:
+            hora,
+
+        tipo:
+            tipo,
+
+        modalidad:
+            modalidad,
+
+        veterinario:
+            vetUser?.nombre ||
+            "Veterinario",
+
+        clinica:
+            clinica,
+
+        motivo:
+            motivo,
+
+        notas:
+            notas,
+
+        estado:
+            "Pendiente"
+
+    };
+
+
+    appointments.push(
+        appointment
+    );
+
+
+    try{
+
+        await saveAppointments();
+
+        closeAppointmentModal();
+
+        renderAppointments();
+
+        alert(
+            "Cita guardada correctamente."
+        );
+
+    }
+    catch(error){
+
+        appointments =
+            appointments.filter(
+                item =>
+                    item.id !==
+                    appointment.id
+            );
+
+
+        alert(
+            error.message ||
+            "No fue posible guardar la cita."
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   CAMBIAR ESTADO
+========================================================= */
+
+async function changeStatus(
+    id,
+    status
+){
+
+    const appointment =
+        appointments.find(
+            item =>
+                String(item.id) ===
+                String(id)
+        );
+
+
+    if(!appointment){
+        return;
+    }
+
+
+    const previous =
+        appointment.estado;
+
+
+    appointment.estado =
+        status;
+
+
+    try{
+
+        await saveAppointments();
+
+        renderAppointments();
+
+    }
+    catch(error){
+
+        appointment.estado =
+            previous;
+
+        alert(
+            "No fue posible actualizar la cita."
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   GUARDAR SQLITE
+========================================================= */
+
+async function saveAppointments(){
+
+    const response =
+        await fetch(
+            "/api/veterinario/pacientes/"
+            +
+            selectedPetId
+            +
+            "/modulos/citas",
+            {
+                method:
+                    "PUT",
+
+                credentials:
+                    "same-origin",
+
+                headers: {
+                    "Content-Type":
+                        "application/json"
+                },
+
+                body:
+                    JSON.stringify({
+                        datos:
+                            appointments
+                    })
+            }
+        );
+
+
+    const data =
+        await response.json();
+
+
+    if(
+        !response.ok ||
+        data.ok === false
+    ){
+
+        throw new Error(
+            data.mensaje ||
+            "No fue posible guardar las citas."
+        );
+
+    }
+
+
+    return data;
+
+}
+
+
+/* =========================================================
+   FILTROS
+========================================================= */
+
+function changeFilter(
+    filter,
+    button
+){
+
+    currentFilter =
+        filter;
+
+
+    document
+        .querySelectorAll(
+            ".filter"
+        )
+        .forEach(
+            element =>
+                element.classList.remove(
+                    "active"
+                )
+        );
+
+
+    button.classList.add(
+        "active"
+    );
+
+
+    renderAppointments();
+
+}
+
+
+/* =========================================================
+   ESTADÍSTICAS
+========================================================= */
+
+function updateStats(){
+
+    document.getElementById(
+        "totalCount"
+    ).textContent =
+        appointments.length;
+
+
+    const pending =
+        appointments.filter(
+            item =>
+                item.estado ===
+                "Pendiente"
+        );
+
+
+    const completed =
+        appointments.filter(
+            item =>
+                item.estado ===
+                "Completada"
+        );
+
+
+    document.getElementById(
+        "pendingCount"
+    ).textContent =
+        pending.length;
+
+
+    document.getElementById(
+        "completedCount"
+    ).textContent =
+        completed.length;
+
+
+    const future =
+        pending
+        .filter(
+            item =>
+                new Date(
+                    item.fecha +
+                    "T" +
+                    (
+                        item.hora ||
+                        "00:00"
+                    )
+                )
+                >= new Date()
+        )
+        .sort(
+            (a,b) =>
+                new Date(
+                    a.fecha +
+                    "T" +
+                    a.hora
+                )
+                -
+                new Date(
+                    b.fecha +
+                    "T" +
+                    b.hora
+                )
+        );
+
+
+    document.getElementById(
+        "nextAppointment"
+    ).textContent =
+        future.length
+        ?
+        (
+            formatDate(
+                future[0].fecha
+            )
+            +
+            " · "
+            +
+            future[0].hora
+        )
+        :
+        "Sin programar";
+
+}
+
+
+/* =========================================================
+   ESTADOS
+========================================================= */
+
+function getStatus(status){
+
+    if(
+        status === "Completada"
+    ){
+
+        return {
+            text:
+                "Completada",
+
+            className:
+                "completed-badge"
+        };
+
+    }
+
+
+    if(
+        status === "Cancelada"
+    ){
+
+        return {
+            text:
+                "Cancelada",
+
+            className:
+                "cancelled-badge"
+        };
+
+    }
+
+
+    return {
+        text:
+            "Pendiente",
+
+        className:
+            "pending"
+    };
+
+}
+
+
+/* =========================================================
+   NAVEGACIÓN
+========================================================= */
+
+function patientUrl(page){
+
+    return (
+        page
+        +
+        "?mascota_id="
+        +
+        encodeURIComponent(
+            selectedPetId
+        )
+        +
+        "&mascota="
+        +
+        encodeURIComponent(
+            selectedPet
+        )
+    );
+
+}
+
+
+function openPatientProfile(){
+    location.href =
+        patientUrl("perfil-paciente.html");
+}
+
+function openConsultations(){
+    location.href =
+        patientUrl("consultas.html");
+}
+
+function openTreatments(){
+    location.href =
+        patientUrl("tratamientos.html");
+}
+
+function openVaccines(){
+    location.href =
+        patientUrl("vacunas.html");
+}
+
+function openStudies(){
+    location.href =
+        patientUrl("estudios.html");
+}
+
+function openRecipes(){
+    location.href =
+        patientUrl("recetas.html");
+}
+
+
+/* =========================================================
+   UTILIDADES
+========================================================= */
+
+function clearForm(){
+
+    document.getElementById(
+        "appointmentTime"
+    ).value = "";
+
+
+    document.getElementById(
+        "appointmentType"
+    ).value =
+        "Consulta general";
+
+
+    document.getElementById(
+        "appointmentMode"
+    ).value =
+        "Presencial";
+
+
+    document.getElementById(
+        "appointmentClinic"
+    ).value = "";
+
+
+    document.getElementById(
+        "appointmentReason"
+    ).value = "";
+
+
+    document.getElementById(
+        "appointmentNotes"
+    ).value = "";
+
+}
+
+
+function setToday(){
+
+    document.getElementById(
+        "appointmentDate"
+    ).value =
+        new Date()
+        .toISOString()
+        .split("T")[0];
+
+}
+
+
+function formatDate(date){
+
+    if(!date){
+        return "Sin fecha";
+    }
+
+
+    const parts =
+        String(date)
+        .split("-");
+
+
+    if(parts.length !== 3){
+        return date;
+    }
+
+
+    return (
+        parts[2]
+        +
+        "/"
+        +
+        parts[1]
+        +
+        "/"
+        +
+        parts[0]
+    );
+
+}
+
+
+function escapeHTML(value){
+
+    return String(
+        value ?? ""
+    )
+    .replace(
+        /[&<>"']/g,
+        character => ({
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#039;"
+        })[character]
+    );
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#dd9242">
+    <title>Facturación | Huella</title>
+
+    <link rel="stylesheet" href="/assets/huella-ui.css?v=30">
+    <link rel="stylesheet" href="/assets/facturacion.css?v=1">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+<body>
+
+    <main class="facturacion-container">
+
+        <header class="facturacion-header">
+            <div>
+                <span class="facturacion-eyebrow">HUELLA DIGITAL</span>
+                <h1>Facturación</h1>
+                <p>Administra tus registros de facturación y consulta sus estados.</p>
+            </div>
+
+            <a class="btn-volver" href="/perfiles/dueno.html">
+                <span class="material-symbols-outlined">arrow_back</span>
+                Volver al portal
+            </a>
+        </header>
+
+        <section class="facturacion-resumen">
+            <article class="resumen-card">
+                <span class="material-symbols-outlined">receipt_long</span>
+                <div>
+                    <p>Total de registros</p>
+                    <strong id="totalFacturas">0</strong>
+                </div>
+            </article>
+
+            <article class="resumen-card">
+                <span class="material-symbols-outlined">pending_actions</span>
+                <div>
+                    <p>Pendientes</p>
+                    <strong id="facturasPendientes">0</strong>
+                </div>
+            </article>
+
+            <article class="resumen-card">
+                <span class="material-symbols-outlined">payments</span>
+                <div>
+                    <p>Total registrado</p>
+                    <strong id="montoFacturado">$0.00</strong>
+                </div>
+            </article>
+        </section>
+
+        <section class="facturacion-panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Nuevo registro</h2>
+                    <p>Completa los datos para registrar una factura interna.</p>
+                </div>
+            </div>
+
+            <form id="formFactura">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="clienteNombre">Nombre del cliente *</label>
+                        <input id="clienteNombre" name="cliente_nombre"
+                            type="text" maxlength="150" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="clienteRFC">RFC</label>
+                        <input id="clienteRFC" name="cliente_rfc"
+                            type="text" maxlength="13">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="codigoPostal">Código postal</label>
+                        <input id="codigoPostal" name="codigo_postal"
+                            type="text" maxlength="5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regimenFiscal">Régimen fiscal</label>
+                        <input id="regimenFiscal" name="regimen_fiscal"
+                            type="text" maxlength="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="usoCFDI">Uso CFDI</label>
+                        <input id="usoCFDI" name="uso_cfdi"
+                            type="text" maxlength="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subtotal">Subtotal (MXN) *</label>
+                        <input id="subtotal" name="subtotal"
+                            type="number" min="0.01" step="0.01" required>
+                    </div>
+
+                    <div class="form-group form-group-full">
+                        <label for="concepto">Concepto *</label>
+                        <textarea id="concepto" name="concepto"
+                            rows="3" maxlength="500" required></textarea>
+                    </div>
+                </div>
+
+                <div class="calculo-factura">
+                    <div>
+                        <span>IVA (16%)</span>
+                        <strong id="ivaCalculado">$0.00</strong>
+                    </div>
+                    <div>
+                        <span>Total</span>
+                        <strong id="totalCalculado">$0.00</strong>
+                    </div>
+                </div>
+
+                <div id="mensajeFactura" class="mensaje-factura"
+                    role="status" aria-live="polite"></div>
+
+                <button class="btn-registrar" id="btnRegistrar" type="submit">
+                    <span class="material-symbols-outlined">save</span>
+                    Registrar factura interna
+                </button>
+
+            </form>
+        </section>
+
+        <section class="facturacion-panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Historial de facturación</h2>
+                    <p>Consulta y administra tus registros.</p>
+                </div>
+
+                <button type="button" class="btn-actualizar" id="btnActualizar">
+                    <span class="material-symbols-outlined">refresh</span>
+                    Actualizar
+                </button>
+            </div>
+
+            <div class="tabla-contenedor">
+                <table class="tabla-facturas">
+                    <thead>
+                        <tr>
+                            <th>Folio</th>
+                            <th>Cliente</th>
+                            <th>Concepto</th>
+                            <th>Total</th>
+                            <th>Fecha</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaFacturas">
+                        <tr>
+                            <td colspan="7">Cargando registros...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="facturacion-footer">
+            Huella Digital · Gestión de registros internos
+            <p>Este módulo no emite CFDI oficiales ni sustituye la facturación ante el SAT.</p>
+        </footer>
+
+    </main>
+
+    <script src="/assets/facturacion.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,2862 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Huella | Perfil Clínico del Paciente</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:"Plus Jakarta Sans",sans-serif;
+    background:#f4f8fa;
+    color:#172126;
+}
+
+button,input,select,textarea{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+/* ==============================
+   SIDEBAR
+============================== */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:275px;
+    height:100vh;
+    background:#eef3f5;
+    border-right:1px solid #dfe7e9;
+    padding:25px 18px;
+    overflow-y:auto;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:25px;
+}
+
+.logo{
+    width:47px;
+    height:47px;
+    border-radius:50%;
+    background:#00303c;
+    color:#ffd89a;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.logo span{
+    font-size:28px;
+}
+
+.brand h2{
+    font-family:"Playfair Display",serif;
+    color:#00303c;
+    font-size:25px;
+}
+
+.brand small{
+    color:#946500;
+    font-size:9px;
+    font-weight:700;
+}
+
+.role{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    background:#073d49;
+    color:white;
+    padding:7px 12px;
+    border-radius:20px;
+    font-size:10px;
+    font-weight:700;
+    margin-bottom:28px;
+}
+
+.role-dot{
+    width:7px;
+    height:7px;
+    background:#70d6a8;
+    border-radius:50%;
+}
+
+.menu-title{
+    font-size:9px;
+    font-weight:700;
+    color:#7b878b;
+    margin:15px 0 8px;
+}
+
+.menu{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:#59666a;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:11px 12px;
+    border-radius:10px;
+    font-size:10px;
+    font-weight:600;
+}
+
+.menu a:hover,
+.menu a.active{
+    background:white;
+    color:#00303c;
+}
+
+.menu a span{
+    font-size:21px;
+}
+
+/* ==============================
+   MAIN
+============================== */
+
+.main{
+    margin-left:275px;
+}
+
+.topbar{
+    height:82px;
+    background:white;
+    border-bottom:1px solid #e6ecee;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 28px;
+    position:sticky;
+    top:0;
+    z-index:20;
+}
+
+.back{
+    border:0;
+    background:#edf3f4;
+    color:#00303c;
+    padding:10px 14px;
+    border-radius:9px;
+    display:flex;
+    align-items:center;
+    gap:7px;
+    font-weight:700;
+}
+
+.status{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    color:#176342;
+    background:#dff6e9;
+    padding:7px 11px;
+    border-radius:20px;
+    font-size:9px;
+    font-weight:700;
+}
+
+.content{
+    padding:30px;
+}
+
+.eyebrow{
+    display:inline-block;
+    background:#073d49;
+    color:white;
+    padding:6px 11px;
+    border-radius:20px;
+    font-size:9px;
+    font-weight:700;
+}
+
+.title{
+    font-family:"Playfair Display",serif;
+    color:#00303c;
+    font-size:40px;
+    margin-top:10px;
+}
+
+.subtitle{
+    color:#687377;
+    font-size:11px;
+    margin-top:6px;
+}
+
+/* ==============================
+   PATIENT HERO
+============================== */
+
+.patient-hero{
+    background:#00303c;
+    color:white;
+    border-radius:22px;
+    padding:26px;
+    margin-top:23px;
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.pet-photo{
+    width:90px;
+    height:90px;
+    min-width:90px;
+    border-radius:20px;
+    background:#ffffff12;
+    border:1px solid #ffffff25;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.pet-photo span{
+    font-size:48px;
+    color:#ffd27d;
+}
+
+.patient-main{
+    flex:1;
+}
+
+.patient-main h2{
+    font-family:"Playfair Display",serif;
+    font-size:30px;
+}
+
+.patient-main p{
+    color:#c7dadd;
+    font-size:10px;
+    margin-top:5px;
+}
+
+.patient-tags{
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap;
+    margin-top:10px;
+}
+
+.tag{
+    background:#ffffff12;
+    border:1px solid #ffffff20;
+    padding:6px 9px;
+    border-radius:20px;
+    font-size:8px;
+}
+
+.health{
+    background:#dff6e9;
+    color:#176342;
+    padding:7px 11px;
+    border-radius:20px;
+    font-size:8px;
+    font-weight:700;
+}
+
+/* ==============================
+   STATS
+============================== */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:13px;
+    margin-top:17px;
+}
+
+.stat{
+    background:white;
+    border-radius:14px;
+    padding:16px;
+    box-shadow:0 3px 14px rgba(0,35,45,.04);
+}
+
+.stat span{
+    color:#07505e;
+}
+
+.stat small{
+    display:block;
+    color:#7d898d;
+    font-size:8px;
+    margin-top:7px;
+}
+
+.stat strong{
+    display:block;
+    color:#00303c;
+    font-size:19px;
+    margin-top:3px;
+}
+
+/* ==============================
+   GRID
+============================== */
+
+.grid{
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:18px;
+    margin-top:20px;
+}
+
+.card{
+    background:white;
+    border-radius:17px;
+    padding:21px;
+    box-shadow:0 3px 15px rgba(0,35,45,.04);
+    margin-bottom:18px;
+}
+
+.card-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.card-title{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:#00303c;
+    font-weight:700;
+    font-size:12px;
+}
+
+.card-title span{
+    color:#07505e;
+}
+
+.action{
+    border:0;
+    background:#00303c;
+    color:white;
+    border-radius:8px;
+    padding:8px 11px;
+    font-size:8px;
+    font-weight:700;
+}
+
+/* ==============================
+   DATA
+============================== */
+
+.data-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:9px;
+}
+
+.data{
+    background:#f7f9fa;
+    padding:11px;
+    border-radius:10px;
+}
+
+.data small{
+    color:#899397;
+    font-size:7px;
+    font-weight:700;
+}
+
+.data strong{
+    display:block;
+    color:#354247;
+    font-size:9px;
+    margin-top:4px;
+}
+
+/* ==============================
+   RECORDS
+============================== */
+
+.record{
+    border-left:3px solid #0b5967;
+    background:#f8fafb;
+    border-radius:0 10px 10px 0;
+    padding:12px;
+    margin-top:9px;
+}
+
+.record-head{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.record h4{
+    color:#00303c;
+    font-size:10px;
+}
+
+.record small{
+    color:#899397;
+    font-size:7px;
+}
+
+.record p{
+    color:#657276;
+    font-size:8px;
+    line-height:1.6;
+    margin-top:6px;
+}
+
+.empty{
+    padding:20px;
+    text-align:center;
+    background:#f8fafb;
+    border-radius:10px;
+    color:#899397;
+    font-size:9px;
+}
+
+/* ==============================
+   ALERT
+============================== */
+
+.alert{
+    display:flex;
+    gap:10px;
+    padding:12px;
+    border-radius:11px;
+    margin-top:9px;
+}
+
+.alert.warning{
+    background:#fff6dc;
+}
+
+.alert.danger{
+    background:#fff0f0;
+}
+
+.alert.info{
+    background:#eaf4f7;
+}
+
+.alert h4{
+    color:#00303c;
+    font-size:9px;
+}
+
+.alert p{
+    color:#687377;
+    font-size:8px;
+    margin-top:3px;
+    line-height:1.5;
+}
+
+/* ==============================
+   QUICK MODULES
+============================== */
+
+.modules{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:9px;
+}
+
+.module{
+    border:1px solid #e1e8ea;
+    background:white;
+    border-radius:12px;
+    padding:13px;
+    text-align:left;
+}
+
+.module span{
+    color:#07505e;
+}
+
+.module h4{
+    color:#00303c;
+    font-size:9px;
+    margin-top:6px;
+}
+
+.module p{
+    color:#899397;
+    font-size:7px;
+    margin-top:3px;
+}
+
+/* ==============================
+   MODAL
+============================== */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,30,40,.65);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:100;
+}
+
+.modal.active{
+    display:flex;
+}
+
+.modal-box{
+    background:white;
+    width:100%;
+    max-width:600px;
+    max-height:90vh;
+    overflow-y:auto;
+    border-radius:20px;
+    padding:24px;
+}
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.modal-header h2{
+    font-family:"Playfair Display",serif;
+    color:#00303c;
+}
+
+.close{
+    width:36px;
+    height:36px;
+    border:0;
+    background:#edf3f4;
+    color:#00303c;
+    border-radius:50%;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.group.full{
+    grid-column:1/-1;
+}
+
+.group label{
+    display:block;
+    color:#5f6c70;
+    font-size:8px;
+    font-weight:700;
+    margin-bottom:5px;
+}
+
+.group input,
+.group select,
+.group textarea{
+    width:100%;
+    border:1px solid #dce5e7;
+    border-radius:9px;
+    padding:11px;
+    outline:none;
+}
+
+.group textarea{
+    min-height:90px;
+    resize:vertical;
+}
+
+.modal-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:8px;
+    margin-top:17px;
+}
+
+.cancel{
+    border:1px solid #dce5e7;
+    background:white;
+    color:#00303c;
+    padding:9px 13px;
+    border-radius:8px;
+    font-weight:700;
+}
+
+.save{
+    border:0;
+    background:#00303c;
+    color:white;
+    padding:9px 13px;
+    border-radius:8px;
+    font-weight:700;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media(max-width:1000px){
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:700px){
+
+    .sidebar{
+        width:75px;
+        padding:20px 10px;
+    }
+
+    .brand-text,
+    .role,
+    .menu-title,
+    .menu a div{
+        display:none;
+    }
+
+    .brand{
+        justify-content:center;
+    }
+
+    .menu a{
+        justify-content:center;
+    }
+
+    .main{
+        margin-left:75px;
+    }
+
+    .content{
+        padding:20px 15px;
+    }
+
+    .title{
+        font-size:30px;
+    }
+
+    .patient-hero{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .stats,
+    .data-grid,
+    .modules,
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .group.full{
+        grid-column:auto;
+    }
+
+}
+
+</style>
+<!-- Apariencia global Huella: Normal / Futurista -->
+<link href="../../assets/huella-ui.css?v=26" rel="stylesheet"/>
+<script src="../../assets/huella-ui.js?v=26"></script>
+</head>
+<body>
+<!-- ==========================
+     SIDEBAR
+========================== -->
+<aside class="sidebar">
+<div class="brand">
+<div class="logo">
+<span class="material-symbols-outlined">
+            pets
+        </span>
+</div>
+<div class="brand-text">
+<h2>Huella</h2>
+<small>Digital</small>
+</div>
+</div>
+<div class="role">
+<span class="role-dot"></span>
+    Veterinario
+</div>
+<div class="menu-title">
+    PACIENTE
+</div>
+<nav class="menu">
+<a href="../veterinario.html">
+<span class="material-symbols-outlined">
+        dashboard
+    </span>
+<div>Panel clínico</div>
+</a>
+<a class="active" href="#">
+<span class="material-symbols-outlined">
+        pets
+    </span>
+<div>Perfil del paciente</div>
+</a>
+<a href="#" onclick="openConsultationsPage();return false;">
+    <span class="material-symbols-outlined">
+        clinical_notes
+    </span>
+    <div>Consultas</div>
+<a
+    href="#"
+    onclick="openAppointmentsPage(); return false;"
+>
+    <span class="material-symbols-outlined">
+        calendar_month
+    </span>
+
+    <div>
+        Agenda / Citas
+    </div>
+</a>
+
+</a>
+<a href="#" onclick="openVaccines();return false;">
+<span class="material-symbols-outlined">
+        vaccines
+    </span>
+<div>Vacunas</div>
+</a>
+<a href="#" onclick="openStudies();return false;">
+<span class="material-symbols-outlined">
+        radiology
+    </span>
+<div>Estudios</div>
+</a>
+<a
+    href="#"
+    onclick="openTreatmentsPage(); return false;"
+>
+    <span class="material-symbols-outlined">
+        medication
+    </span>
+
+    <div>
+        Tratamientos
+    </div>
+</a>
+<a href="#" onclick="telemedicine();return false;">
+<span class="material-symbols-outlined">
+        video_call
+    </span>
+<div>Telemedicina</div>
+<a
+    href="#"
+    onclick="openRecipesPage(); return false;"
+>
+    <span class="material-symbols-outlined">
+        prescriptions
+    </span>
+
+    <div>
+        Recetas
+    </div>
+</a>
+<button class="huella-settings-trigger" onclick="window.location.href='ajustes.html'" type="button"><span class="material-symbols-outlined">settings</span><span>Ajustes</span></button></nav>
+</aside>
+<!-- ==========================
+     MAIN
+========================== -->
+<main class="main">
+<header class="topbar">
+<button class="back" onclick="window.location.href='../veterinario.html'">
+<span class="material-symbols-outlined">
+        arrow_back
+    </span>
+    Regresar al portal
+</button>
+<div class="status">
+<span class="material-symbols-outlined" style="font-size:16px;">
+        verified
+    </span>
+    Expediente activo
+</div>
+</header>
+<div class="content">
+<div class="eyebrow">
+    EXPEDIENTE CLÍNICO · PACIENTE
+</div>
+<h1 class="title" id="pageTitle">
+    Perfil Clínico
+</h1>
+<p class="subtitle">
+    Información médica longitudinal y seguimiento profesional del paciente.
+</p>
+<!-- ==========================
+     HERO
+========================== -->
+<section class="patient-hero">
+<div class="pet-photo">
+<span class="material-symbols-outlined">
+        pets
+    </span>
+</div>
+<div class="patient-main">
+<h2 id="petName">
+        Luna
+    </h2>
+<p id="petDescription">
+        Perro · Golden Retriever
+    </p>
+<div class="patient-tags">
+<span class="tag" id="petId">
+            HUE-000001
+        </span>
+<span class="tag" id="petAge">
+            4 años
+        </span>
+<span class="tag" id="petSex">
+            Hembra
+        </span>
+<span class="tag" id="petWeight">
+            28 kg
+        </span>
+</div>
+</div>
+<div class="health">
+    ● Paciente activo
+</div>
+</section>
+<!-- ==========================
+     STATS
+========================== -->
+<div class="stats">
+<div class="stat">
+<span class="material-symbols-outlined">
+        clinical_notes
+    </span>
+<small>CONSULTAS</small>
+<strong id="consultationCount">0</strong>
+</div>
+<div class="stat">
+<span class="material-symbols-outlined">
+        vaccines
+    </span>
+<small>VACUNAS</small>
+<strong id="vaccineCount">0</strong>
+</div>
+<div class="stat">
+<span class="material-symbols-outlined">
+        radiology
+    </span>
+<small>ESTUDIOS</small>
+<strong id="studyCount">0</strong>
+</div>
+<div class="stat">
+<span class="material-symbols-outlined">
+        medication
+    </span>
+<small>TRATAMIENTOS</small>
+<strong id="treatmentCount">0</strong>
+</div>
+</div>
+<div class="grid">
+<!-- ==========================
+     COLUMNA IZQUIERDA
+========================== -->
+<div>
+<!-- DATOS -->
+<section class="card">
+<div class="card-header">
+<div class="card-title">
+<span class="material-symbols-outlined">
+        badge
+    </span>
+    Datos del paciente
+</div>
+</div>
+<div class="data-grid">
+<div class="data">
+<small>ESPECIE</small>
+<strong id="species">Perro</strong>
+</div>
+<div class="data">
+<small>RAZA</small>
+<strong id="breed">Golden Retriever</strong>
+</div>
+<div class="data">
+<small>EDAD</small>
+<strong id="age">4 años</strong>
+</div>
+<div class="data">
+<small>PESO</small>
+<strong id="weight">28 kg</strong>
+</div>
+<div class="data">
+<small>SEXO</small>
+<strong id="sex">Hembra</strong>
+</div>
+<div class="data">
+<small>MICROCHIP</small>
+<strong id="microchip">MX-HUE-0001</strong>
+</div>
+</div>
+</section>
+<!-- TUTOR -->
+<section class="card">
+<div class="card-header">
+<div class="card-title">
+<span class="material-symbols-outlined">
+        person
+    </span>
+    Tutor responsable
+</div>
+</div>
+<div class="data-grid">
+<div class="data">
+<small>NOMBRE</small>
+<strong id="ownerName">Andrea</strong>
+</div>
+<div class="data">
+<small>TELÉFONO</small>
+<strong id="ownerPhone">No registrado</strong>
+</div>
+<div class="data">
+<small>CORREO</small>
+<strong id="ownerEmail">No registrado</strong>
+</div>
+<div class="data">
+<small>RELACIÓN</small>
+<strong>Tutor principal</strong>
+</div>
+</div>
+</section>
+<!-- CONSULTAS -->
+<section class="card" id="consultas">
+<div class="card-header">
+<div class="card-title">
+<span class="material-symbols-outlined">
+        clinical_notes
+    </span>
+    Historial de consultas
+</div>
+<button class="action" onclick="openConsultationModal()">
+    + Nueva consulta
+</button>
+</div>
+<div id="consultationList"></div>
+</section>
+<!-- TRATAMIENTOS -->
+<section class="card" id="tratamientos">
+<div class="card-header">
+<div class="card-title">
+<span class="material-symbols-outlined">
+        medication
+    </span>
+    Tratamientos
+</div>
+<button class="action" onclick="openTreatmentModal()">
+    + Tratamiento
+</button>
+</div>
+<div id="treatmentList"></div>
+</section>
+</div>
+<!-- ==========================
+     COLUMNA DERECHA
+========================== -->
+<div>
+<!-- ALERTAS -->
+<section class="card">
+<div class="card-title">
+<span class="material-symbols-outlined">
+        notification_important
+    </span>
+    Alertas clínicas
+</div>
+<div class="alert warning">
+<span class="material-symbols-outlined">
+    vaccines
+</span>
+<div>
+<h4>Prevención</h4>
+<p>
+        Revisa el historial de vacunas y próximas aplicaciones.
+    </p>
+</div>
+</div>
+<div class="alert info">
+<span class="material-symbols-outlined">
+    radiology
+</span>
+<div>
+<h4>Estudios clínicos</h4>
+<p>
+        Consulta los estudios registrados para este paciente.
+    </p>
+</div>
+</div>
+</section>
+<!-- ANTECEDENTES -->
+<section class="card">
+<div class="card-header">
+<div class="card-title">
+<span class="material-symbols-outlined">
+        history
+    </span>
+    Antecedentes
+</div>
+<button class="action" onclick="editBackground()">
+    Editar
+</button>
+</div>
+<div id="backgroundContent"></div>
+</section>
+<!-- ALERGIAS -->
+<section class="card">
+<div class="card-header">
+<div class="card-title">
+<span class="material-symbols-outlined">
+        warning
+    </span>
+    Alergias
+</div>
+<button class="action" onclick="addAllergy()">
+    + Agregar
+</button>
+</div>
+<div id="allergyList"></div>
+</section>
+<!-- ACCESOS -->
+<section class="card">
+<div class="card-title">
+<span class="material-symbols-outlined">
+        apps
+    </span>
+    Módulos clínicos
+</div>
+<div class="modules" style="margin-top:14px;">
+<button class="module" onclick="openVaccines()">
+<span class="material-symbols-outlined">vaccines</span>
+<h4>Vacunas</h4>
+<p>Historial preventivo</p>
+</button>
+<button class="module" onclick="openStudies()">
+<span class="material-symbols-outlined">radiology</span>
+<h4>Estudios</h4>
+<p>Laboratorio y placas</p>
+</button>
+<button class="module" onclick="telemedicine()">
+<span class="material-symbols-outlined">video_call</span>
+<h4>Telemedicina</h4>
+<p>Consulta remota</p>
+</button>
+<button class="module" onclick="openVaccines()">
+<span class="material-symbols-outlined">health_and_safety</span>
+<h4>Prevención</h4>
+<p>Seguimiento de salud</p>
+</button>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+<!-- ==========================
+     MODAL CONSULTA
+========================== -->
+<div class="modal" id="consultationModal">
+<div class="modal-box">
+<div class="modal-header">
+<h2>Nueva consulta clínica</h2>
+<button class="close" onclick="closeConsultationModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="form-grid">
+<div class="group">
+<label>Fecha *</label>
+<input id="consultationDate" type="date"/>
+</div>
+<div class="group">
+<label>Tipo *</label>
+<select id="consultationType">
+<option>Consulta general</option>
+<option>Seguimiento</option>
+<option>Control preventivo</option>
+<option>Revisión de estudios</option>
+<option>Vacunación</option>
+</select>
+</div>
+<div class="group full">
+<label>Motivo de consulta *</label>
+<textarea id="consultationReason" placeholder="Describe el motivo de la consulta"></textarea>
+</div>
+<div class="group full">
+<label>Observaciones clínicas</label>
+<textarea id="consultationObservations" placeholder="Observaciones registradas durante la consulta"></textarea>
+</div>
+<div class="group full">
+<label>Seguimiento / Indicaciones</label>
+<textarea id="consultationFollowup" placeholder="Indicaciones de seguimiento"></textarea>
+</div>
+</div>
+<div class="modal-actions">
+<button class="cancel" onclick="closeConsultationModal()">
+    Cancelar
+</button>
+<button class="save" onclick="saveConsultation()">
+    Guardar consulta
+</button>
+</div>
+</div>
+</div>
+<!-- ==========================
+     MODAL TRATAMIENTO
+========================== -->
+<div class="modal" id="treatmentModal">
+<div class="modal-box">
+<div class="modal-header">
+<h2>Registrar tratamiento</h2>
+<button class="close" onclick="closeTreatmentModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="form-grid">
+<div class="group">
+<label>Fecha *</label>
+<input id="treatmentDate" type="date"/>
+</div>
+<div class="group">
+<label>Estado</label>
+<select id="treatmentStatus">
+<option>Activo</option>
+<option>Seguimiento</option>
+<option>Finalizado</option>
+</select>
+</div>
+<div class="group full">
+<label>Tratamiento *</label>
+<input id="treatmentName" placeholder="Nombre o descripción" type="text"/>
+</div>
+<div class="group full">
+<label>Indicaciones *</label>
+<textarea id="treatmentInstructions" placeholder="Indicaciones registradas por el veterinario"></textarea>
+</div>
+</div>
+<div class="modal-actions">
+<button class="cancel" onclick="closeTreatmentModal()">
+    Cancelar
+</button>
+<button class="save" onclick="saveTreatment()">
+    Guardar tratamiento
+</button>
+</div>
+</div>
+</div>
+<script>
+/* ==============================================
+   PACIENTE REAL DESDE SQLITE
+============================================== */
+
+const params =
+    new URLSearchParams(
+        window.location.search
+    );
+
+const selectedPetId =
+    Number(
+        params.get("mascota_id")
+    );
+
+let selectedPet =
+    params.get("mascota") || "";
+
+let patient = {
+
+    nombre: selectedPet || "Mascota",
+    especie: "Sin registrar",
+    raza: "Sin registrar",
+    edad: "Sin registrar",
+    peso: "Sin registrar",
+    sexo: "Sin registrar",
+    id: "Sin ID",
+    microchip: "No registrado",
+    tutor: "No registrado"
+
+};
+
+let clinical = {
+
+    antecedentes:
+        "Sin antecedentes registrados.",
+
+    alergias: [],
+
+    consultas: [],
+
+    tratamientos: []
+
+};
+
+let vaccineCountReal = 0;
+let studyCountReal = 0;
+
+
+/* ==============================================
+   INICIO
+============================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    async function(){
+
+        try{
+
+            await loadPatientFromServer();
+
+            await loadClinicalData();
+
+            await loadExtraModuleCounts();
+
+            loadPatient();
+
+            renderEverything();
+
+            setDates();
+
+        }
+        catch(error){
+
+            console.error(
+                "No fue posible cargar el paciente:",
+                error
+            );
+
+            alert(
+                error.message ||
+                "No fue posible cargar el expediente."
+            );
+
+        }
+
+    }
+);
+
+
+/* ==============================================
+   CARGAR DATOS REALES DEL PACIENTE
+============================================== */
+
+async function loadPatientFromServer(){
+
+    if(
+        !Number.isInteger(selectedPetId) ||
+        selectedPetId <= 0
+    ){
+
+        throw new Error(
+            "No se encontró el ID del paciente."
+        );
+
+    }
+
+
+    const response =
+        await fetch(
+            "/api/veterinario/pacientes/"
+            +
+            selectedPetId,
+            {
+                method: "GET",
+                credentials: "same-origin",
+                headers: {
+                    "Accept":
+                        "application/json"
+                }
+            }
+        );
+
+
+    const data =
+        await response.json();
+
+
+    if(
+        !response.ok ||
+        data.ok === false
+    ){
+
+        throw new Error(
+            data.mensaje ||
+            "No fue posible cargar el paciente."
+        );
+
+    }
+
+
+    const pet =
+        data.paciente || {};
+
+
+    selectedPet =
+        pet.nombre ||
+        pet.name ||
+        selectedPet ||
+        "Mascota";
+
+
+    patient = {
+
+        nombre:
+            selectedPet,
+
+        especie:
+            pet.especie ||
+            pet.species ||
+            "Sin registrar",
+
+        raza:
+            pet.raza ||
+            pet.breed ||
+            "Sin registrar",
+
+        edad:
+            formatValueUnit(
+                pet.edad ??
+                pet.age,
+                "años",
+                "Sin registrar"
+            ),
+
+        peso:
+            formatValueUnit(
+                pet.peso ??
+                pet.weight,
+                "kg",
+                "Sin registrar"
+            ),
+
+        sexo:
+            pet.sexo ||
+            pet.sex ||
+            "Sin registrar",
+
+        id:
+            pet.huella_id ||
+            pet.huellaId ||
+            "Sin ID",
+
+        microchip:
+            pet.microchip ||
+            "No registrado",
+
+        tutor:
+            pet.propietario?.nombre ||
+            "No registrado"
+
+    };
+
+
+    const url =
+        new URL(
+            window.location.href
+        );
+
+    url.searchParams.set(
+        "mascota_id",
+        String(selectedPetId)
+    );
+
+    url.searchParams.set(
+        "mascota",
+        selectedPet
+    );
+
+    window.history.replaceState(
+        {},
+        "",
+        url.pathname +
+        url.search
+    );
+
+}
+
+
+/* ==============================================
+   CARGAR EXPEDIENTE REAL
+============================================== */
+
+async function loadClinicalData(){
+
+    const response =
+        await fetch(
+            "/api/veterinario/pacientes/"
+            +
+            selectedPetId
+            +
+            "/modulos/expediente",
+            {
+                method: "GET",
+                credentials: "same-origin",
+                headers: {
+                    "Accept":
+                        "application/json"
+                }
+            }
+        );
+
+
+    const data =
+        await response.json();
+
+
+    if(
+        !response.ok ||
+        data.ok === false
+    ){
+
+        throw new Error(
+            data.mensaje ||
+            "No fue posible cargar el expediente."
+        );
+
+    }
+
+
+    const saved =
+        (
+            data.datos &&
+            typeof data.datos === "object"
+        )
+        ?
+        data.datos
+        :
+        {};
+
+
+    clinical = {
+
+        antecedentes:
+            String(
+                saved.antecedentes || ""
+            ).trim()
+            ||
+            "Sin antecedentes registrados.",
+
+        alergias:
+            Array.isArray(
+                saved.alergias
+            )
+            ?
+            saved.alergias
+            :
+            [],
+
+        consultas:
+            Array.isArray(
+                saved.consultas
+            )
+            ?
+            saved.consultas.map(
+                normalizeConsultation
+            )
+            :
+            [],
+
+        tratamientos:
+            Array.isArray(
+                saved.tratamientos
+            )
+            ?
+            saved.tratamientos
+            :
+            []
+
+    };
+
+}
+
+
+/* ==============================================
+   NORMALIZAR CONSULTAS
+============================================== */
+
+function normalizeConsultation(
+    consultation,
+    index
+){
+
+    const diagnosis =
+        String(
+            consultation.diagnostico || ""
+        ).trim();
+
+    const symptoms =
+        String(
+            consultation.sintomas || ""
+        ).trim();
+
+    const treatment =
+        String(
+            consultation.tratamiento || ""
+        ).trim();
+
+
+    const observations = [
+
+        diagnosis
+            ?
+            "Diagnóstico: " +
+            diagnosis
+            :
+            "",
+
+        symptoms
+            ?
+            "Síntomas: " +
+            symptoms
+            :
+            ""
+
+    ]
+    .filter(Boolean)
+    .join(" · ");
+
+
+    return {
+
+        ...consultation,
+
+        id:
+            consultation.id ??
+            (
+                "consulta-" +
+                index
+            ),
+
+        fecha:
+            consultation.fecha ||
+            "",
+
+        tipo:
+            consultation.tipo ||
+            "Consulta clínica",
+
+        motivo:
+            consultation.motivo ||
+            "Sin motivo registrado",
+
+        observaciones:
+            consultation.observaciones ||
+            observations,
+
+        seguimiento:
+            consultation.seguimiento ||
+            (
+                treatment
+                    ?
+                    "Tratamiento: " +
+                    treatment
+                    :
+                    ""
+            )
+
+    };
+
+}
+
+
+/* ==============================================
+   CONTADORES DE VACUNAS / ESTUDIOS
+============================================== */
+
+async function loadExtraModuleCounts(){
+
+    vaccineCountReal =
+        await loadModuleCount(
+            "vacunas",
+            "vacunas"
+        );
+
+    studyCountReal =
+        await loadModuleCount(
+            "estudios",
+            "estudios"
+        );
+
+}
+
+
+async function loadModuleCount(
+    moduleName,
+    arrayName
+){
+
+    try{
+
+        const response =
+            await fetch(
+                "/api/veterinario/pacientes/"
+                +
+                selectedPetId
+                +
+                "/modulos/"
+                +
+                moduleName,
+                {
+                    method: "GET",
+                    credentials: "same-origin"
+                }
+            );
+
+
+        if(!response.ok){
+            return 0;
+        }
+
+
+        const data =
+            await response.json();
+
+        const value =
+            data.datos;
+
+
+        if(
+            Array.isArray(value)
+        ){
+
+            return value.length;
+
+        }
+
+
+        if(
+            value &&
+            Array.isArray(
+                value[arrayName]
+            )
+        ){
+
+            return value[arrayName].length;
+
+        }
+
+
+        return 0;
+
+    }
+    catch(error){
+
+        console.warn(
+            "No fue posible contar " +
+            moduleName,
+            error
+        );
+
+        return 0;
+
+    }
+
+}
+
+
+/* ==============================================
+   FORMATO
+============================================== */
+
+function formatValueUnit(
+    value,
+    unit,
+    fallback
+){
+
+    if(
+        value === null ||
+        value === undefined ||
+        String(value).trim() === ""
+    ){
+
+        return fallback;
+
+    }
+
+
+    const text =
+        String(value).trim();
+
+
+    if(
+        text.toLowerCase()
+        .includes(
+            unit.toLowerCase()
+        )
+    ){
+
+        return text;
+
+    }
+
+
+    return (
+        text +
+        " " +
+        unit
+    );
+
+}
+
+/* ==============================================
+   MOSTRAR PACIENTE
+============================================== */
+
+function loadPatient(){
+
+    document.getElementById(
+        "pageTitle"
+    ).textContent =
+        "Perfil Clínico · " +
+        patient.nombre;
+
+
+    document.getElementById(
+        "petName"
+    ).textContent =
+        patient.nombre;
+
+
+    document.getElementById(
+        "petDescription"
+    ).textContent =
+        patient.especie +
+        " · " +
+        patient.raza;
+
+
+    document.getElementById(
+        "petId"
+    ).textContent =
+        patient.id;
+
+
+    document.getElementById(
+        "petAge"
+    ).textContent =
+        patient.edad;
+
+
+    document.getElementById(
+        "petSex"
+    ).textContent =
+        patient.sexo;
+
+
+    document.getElementById(
+        "petWeight"
+    ).textContent =
+        patient.peso;
+
+
+    document.getElementById(
+        "species"
+    ).textContent =
+        patient.especie;
+
+
+    document.getElementById(
+        "breed"
+    ).textContent =
+        patient.raza;
+
+
+    document.getElementById(
+        "age"
+    ).textContent =
+        patient.edad;
+
+
+    document.getElementById(
+        "weight"
+    ).textContent =
+        patient.peso;
+
+
+    document.getElementById(
+        "sex"
+    ).textContent =
+        patient.sexo;
+
+
+    document.getElementById(
+        "microchip"
+    ).textContent =
+        patient.microchip;
+
+
+    document.getElementById(
+        "ownerName"
+    ).textContent =
+        patient.tutor;
+
+}
+
+
+/* ==============================================
+   RENDER TODO
+============================================== */
+
+function renderEverything(){
+
+    renderConsultations();
+
+    renderTreatments();
+
+    renderBackground();
+
+    renderAllergies();
+
+    updateCounters();
+
+}
+
+
+/* ==============================================
+   CONSULTAS
+============================================== */
+
+function renderConsultations(){
+
+    const container =
+        document.getElementById(
+            "consultationList"
+        );
+
+
+    if(
+        clinical.consultas.length === 0
+    ){
+
+        container.innerHTML = `
+            <div class="empty">
+                No hay consultas clínicas registradas.
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    const ordered =
+        [...clinical.consultas]
+        .sort(
+            (a,b) =>
+                b.fecha.localeCompare(
+                    a.fecha
+                )
+        );
+
+
+    container.innerHTML =
+        ordered.map(
+            consultation => `
+
+            <div class="record">
+
+                <div class="record-head">
+
+                    <h4>
+                        ${escapeHTML(
+                            consultation.tipo
+                        )}
+                    </h4>
+
+                    <small>
+                        ${formatDate(
+                            consultation.fecha
+                        )}
+                    </small>
+
+                </div>
+
+                <p>
+                    <strong>Motivo:</strong>
+                    ${escapeHTML(
+                        consultation.motivo
+                    )}
+                </p>
+
+                ${
+                    consultation.observaciones
+                    ?
+                    `
+                    <p>
+                        <strong>Observaciones:</strong>
+                        ${escapeHTML(
+                            consultation.observaciones
+                        )}
+                    </p>
+                    `
+                    :
+                    ""
+                }
+
+                ${
+                    consultation.seguimiento
+                    ?
+                    `
+                    <p>
+                        <strong>Seguimiento:</strong>
+                        ${escapeHTML(
+                            consultation.seguimiento
+                        )}
+                    </p>
+                    `
+                    :
+                    ""
+                }
+
+            </div>
+
+            `
+        )
+        .join("");
+
+}
+
+
+/* ==============================================
+   MODAL CONSULTA
+============================================== */
+
+function openConsultationModal(){
+
+    document.getElementById(
+        "consultationModal"
+    ).classList.add(
+        "active"
+    );
+
+}
+
+
+function closeConsultationModal(){
+
+    document.getElementById(
+        "consultationModal"
+    ).classList.remove(
+        "active"
+    );
+
+}
+
+
+function saveConsultation(){
+
+    const date =
+        document.getElementById(
+            "consultationDate"
+        ).value;
+
+
+    const type =
+        document.getElementById(
+            "consultationType"
+        ).value;
+
+
+    const reason =
+        document.getElementById(
+            "consultationReason"
+        ).value.trim();
+
+
+    const observations =
+        document.getElementById(
+            "consultationObservations"
+        ).value.trim();
+
+
+    const followup =
+        document.getElementById(
+            "consultationFollowup"
+        ).value.trim();
+
+
+    if(
+        !date ||
+        !reason
+    ){
+
+        alert(
+            "Completa la fecha y el motivo de consulta."
+        );
+
+        return;
+
+    }
+
+
+    clinical.consultas.push({
+
+        id:Date.now(),
+
+        fecha:date,
+
+        tipo:type,
+
+        motivo:reason,
+
+        observaciones:observations,
+
+        seguimiento:followup
+
+    });
+
+
+    saveClinicalData();
+
+    clearConsultationForm();
+
+    closeConsultationModal();
+
+    renderEverything();
+
+}
+
+
+/* ==============================================
+   LIMPIAR CONSULTA
+============================================== */
+
+function clearConsultationForm(){
+
+    document.getElementById(
+        "consultationReason"
+    ).value = "";
+
+
+    document.getElementById(
+        "consultationObservations"
+    ).value = "";
+
+
+    document.getElementById(
+        "consultationFollowup"
+    ).value = "";
+
+}
+
+
+/* ==============================================
+   TRATAMIENTOS
+============================================== */
+
+function renderTreatments(){
+
+    const container =
+        document.getElementById(
+            "treatmentList"
+        );
+
+
+    if(
+        clinical.tratamientos.length === 0
+    ){
+
+        container.innerHTML = `
+            <div class="empty">
+                No hay tratamientos registrados.
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+        clinical.tratamientos
+        .map(
+            treatment => `
+
+            <div class="record">
+
+                <div class="record-head">
+
+                    <h4>
+                        ${escapeHTML(
+                            treatment.nombre
+                        )}
+                    </h4>
+
+                    <small>
+                        ${escapeHTML(
+                            treatment.estado
+                        )}
+                    </small>
+
+                </div>
+
+                <p>
+                    <strong>Fecha:</strong>
+                    ${formatDate(
+                        treatment.fecha
+                    )}
+                </p>
+
+                <p>
+                    <strong>Indicaciones:</strong>
+                    ${escapeHTML(
+                        treatment.indicaciones
+                    )}
+                </p>
+
+            </div>
+
+            `
+        )
+        .join("");
+
+}
+
+
+/* ==============================================
+   MODAL TRATAMIENTO
+============================================== */
+
+function openTreatmentModal(){
+
+    document.getElementById(
+        "treatmentModal"
+    ).classList.add(
+        "active"
+    );
+
+}
+
+
+function closeTreatmentModal(){
+
+    document.getElementById(
+        "treatmentModal"
+    ).classList.remove(
+        "active"
+    );
+
+}
+
+
+function saveTreatment(){
+
+    const date =
+        document.getElementById(
+            "treatmentDate"
+        ).value;
+
+
+    const name =
+        document.getElementById(
+            "treatmentName"
+        ).value.trim();
+
+
+    const instructions =
+        document.getElementById(
+            "treatmentInstructions"
+        ).value.trim();
+
+
+    const status =
+        document.getElementById(
+            "treatmentStatus"
+        ).value;
+
+
+    if(
+        !date ||
+        !name ||
+        !instructions
+    ){
+
+        alert(
+            "Completa los datos obligatorios del tratamiento."
+        );
+
+        return;
+
+    }
+
+
+    clinical.tratamientos.unshift({
+
+        id:Date.now(),
+
+        fecha:date,
+
+        nombre:name,
+
+        indicaciones:instructions,
+
+        estado:status
+
+    });
+
+
+    saveClinicalData();
+
+    document.getElementById(
+        "treatmentName"
+    ).value = "";
+
+
+    document.getElementById(
+        "treatmentInstructions"
+    ).value = "";
+
+
+    closeTreatmentModal();
+
+    renderEverything();
+
+}
+
+
+/* ==============================================
+   ANTECEDENTES
+============================================== */
+
+function renderBackground(){
+
+    const container =
+        document.getElementById(
+            "backgroundContent"
+        );
+
+
+    container.innerHTML = `
+
+        <div class="record">
+
+            <p>
+                ${escapeHTML(
+                    clinical.antecedentes
+                )}
+            </p>
+
+        </div>
+
+    `;
+
+}
+
+
+function editBackground(){
+
+    const value =
+        prompt(
+            "Escribe los antecedentes clínicos:",
+            clinical.antecedentes ===
+            "Sin antecedentes registrados."
+            ?
+            ""
+            :
+            clinical.antecedentes
+        );
+
+
+    if(value === null){
+        return;
+    }
+
+
+    clinical.antecedentes =
+        value.trim() ||
+        "Sin antecedentes registrados.";
+
+
+    saveClinicalData();
+
+    renderBackground();
+
+}
+
+
+/* ==============================================
+   ALERGIAS
+============================================== */
+
+function renderAllergies(){
+
+    const container =
+        document.getElementById(
+            "allergyList"
+        );
+
+
+    if(
+        clinical.alergias.length === 0
+    ){
+
+        container.innerHTML = `
+
+            <div class="alert info">
+
+                <span class="material-symbols-outlined">
+                    info
+                </span>
+
+                <div>
+
+                    <h4>
+                        Sin alergias registradas
+                    </h4>
+
+                    <p>
+                        No existen alergias documentadas
+                        en este expediente.
+                    </p>
+
+                </div>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+        clinical.alergias.map(
+            (allergy,index) => `
+
+            <div class="alert danger">
+
+                <span class="material-symbols-outlined">
+                    warning
+                </span>
+
+                <div style="flex:1;">
+
+                    <h4>
+                        ${escapeHTML(allergy)}
+                    </h4>
+
+                    <p>
+                        Alergia registrada en el expediente.
+                    </p>
+
+                </div>
+
+                <button
+                    onclick="deleteAllergy(${index})"
+                    style="
+                        border:0;
+                        background:transparent;
+                        color:#9c3030;
+                    "
+                >
+                    <span class="material-symbols-outlined">
+                        delete
+                    </span>
+                </button>
+
+            </div>
+
+            `
+        )
+        .join("");
+
+}
+
+
+function addAllergy(){
+
+    const allergy =
+        prompt(
+            "Escribe la alergia que deseas registrar:"
+        );
+
+
+    if(
+        allergy === null ||
+        !allergy.trim()
+    ){
+        return;
+    }
+
+
+    clinical.alergias.push(
+        allergy.trim()
+    );
+
+
+    saveClinicalData();
+
+    renderAllergies();
+
+}
+
+
+function deleteAllergy(index){
+
+    const confirmed =
+        confirm(
+            "¿Eliminar esta alergia del expediente?"
+        );
+
+
+    if(!confirmed){
+        return;
+    }
+
+
+    clinical.alergias.splice(
+        index,
+        1
+    );
+
+
+    saveClinicalData();
+
+    renderAllergies();
+
+}
+
+
+/* ==============================================
+   CONTADORES
+============================================== */
+
+function updateCounters(){
+
+    document.getElementById(
+        "consultationCount"
+    ).textContent =
+        clinical.consultas.length;
+
+
+    document.getElementById(
+        "treatmentCount"
+    ).textContent =
+        clinical.tratamientos.length;
+
+
+    document.getElementById(
+        "vaccineCount"
+    ).textContent =
+        vaccineCountReal;
+
+
+    document.getElementById(
+        "studyCount"
+    ).textContent =
+        studyCountReal;
+
+}
+
+
+function getStoredArrayCount(key){
+
+    const saved =
+        localStorage.getItem(key);
+
+
+    if(!saved){
+        return 0;
+    }
+
+
+    try{
+
+        const data =
+            JSON.parse(saved);
+
+
+        if(Array.isArray(data)){
+            return data.length;
+        }
+
+
+        if(
+            data &&
+            Array.isArray(data.vacunas)
+        ){
+            return data.vacunas.length;
+        }
+
+
+        if(
+            data &&
+            Array.isArray(data.estudios)
+        ){
+            return data.estudios.length;
+        }
+
+    }
+    catch(error){}
+
+
+    return 0;
+
+}
+
+
+/* ==============================================
+   GUARDAR
+============================================== */
+
+function saveClinicalData(){
+
+    if(
+        !Number.isInteger(selectedPetId) ||
+        selectedPetId <= 0
+    ){
+
+        alert(
+            "No se encontró el ID del paciente."
+        );
+
+        return Promise.reject(
+            new Error(
+                "ID de paciente no válido"
+            )
+        );
+
+    }
+
+
+    return fetch(
+        "/api/veterinario/pacientes/"
+        +
+        selectedPetId
+        +
+        "/modulos/expediente",
+        {
+            method: "PUT",
+
+            credentials:
+                "same-origin",
+
+            headers: {
+                "Content-Type":
+                    "application/json"
+            },
+
+            body:
+                JSON.stringify({
+                    datos:
+                        clinical
+                })
+        }
+    )
+
+    .then(
+        async response => {
+
+            const data =
+                await response.json();
+
+
+            if(
+                !response.ok ||
+                data.ok === false
+            ){
+
+                throw new Error(
+                    data.mensaje ||
+                    "No fue posible guardar el expediente."
+                );
+
+            }
+
+
+            console.log(
+                "Expediente guardado en SQLite:",
+                data
+            );
+
+
+            return data;
+
+        }
+    )
+
+    .catch(
+        error => {
+
+            console.error(
+                "Error guardando expediente:",
+                error
+            );
+
+
+            alert(
+                error.message ||
+                "No fue posible guardar los cambios."
+            );
+
+
+            throw error;
+
+        }
+    );
+
+}
+/* ==============================================
+   VACUNAS / ESTUDIOS
+============================================== */
+
+function openVaccines(){
+
+    window.location.href =
+        "vacunas.html"
+        +
+        "?mascota_id="
+        +
+        encodeURIComponent(
+            selectedPetId
+        )
+        +
+        "&mascota="
+        +
+        encodeURIComponent(
+            selectedPet
+        );
+
+}
+
+
+function openStudies(){
+
+    window.location.href =
+        "estudios.html"
+        +
+        "?mascota_id="
+        +
+        encodeURIComponent(
+            selectedPetId
+        )
+        +
+        "&mascota="
+        +
+        encodeURIComponent(
+            selectedPet
+        );
+
+}
+
+function openRecipesPage(){
+
+    window.location.href =
+        "recetas.html"
+        +
+        "?mascota_id="
+        +
+        encodeURIComponent(selectedPetId)
+        +
+        "&mascota="
+        +
+        encodeURIComponent(selectedPet);
+
+}
+function openAppointmentsPage(){
+
+    window.location.href =
+        "agenda.html"
+        +
+        "?mascota_id="
+        +
+        encodeURIComponent(
+            selectedPetId
+        )
+        +
+        "&mascota="
+        +
+        encodeURIComponent(
+            selectedPet
+        );
+
+}
+
+/* ==============================================
+   TELEMEDICINA
+============================================== */
+
+function telemedicine(){
+
+    window.location.href =
+        "telemedicina.html"
+        +
+        "?mascota_id="
+        +
+        encodeURIComponent(
+            selectedPetId
+        )
+        +
+        "&mascota="
+        +
+        encodeURIComponent(
+            selectedPet
+        );
+
+}
+
+
+function openConsultationsPage(){
+
+    window.location.href =
+        "consultas.html"
+        +
+        "?mascota_id="
+        +
+        encodeURIComponent(selectedPetId)
+        +
+        "&mascota="
+        +
+        encodeURIComponent(selectedPet);
+
+}
+
+function openTreatmentsPage(){
+
+    window.location.href =
+        "tratamientos.html"
+        +
+        "?mascota_id="
+        +
+        encodeURIComponent(selectedPetId)
+        +
+        "&mascota="
+        +
+        encodeURIComponent(selectedPet);
+
+}
+
+/* ==============================================
+   SCROLL
+============================================== */
+
+function scrollToSection(id){
+
+    const section =
+        document.getElementById(id);
+
+    if(!section){
+        return;
+    }
+
+    const top =
+        section.getBoundingClientRect().top
+        +
+        window.scrollY
+        -
+        105;
+
+    window.scrollTo({
+        top: top,
+        behavior: "smooth"
+    });
+
+}
+
+/* ==============================================
+   FECHAS
+============================================== */
+
+function setDates(){
+
+    const today =
+        new Date()
+        .toISOString()
+        .split("T")[0];
+
+
+    document.getElementById(
+        "consultationDate"
+    ).value =
+        today;
+
+
+    document.getElementById(
+        "treatmentDate"
+    ).value =
+        today;
+
+}
+
+
+/* ==============================================
+   FORMATO FECHA
+============================================== */
+
+function formatDate(date){
+
+    if(!date){
+        return "Sin fecha";
+    }
+
+
+    const parts =
+        date.split("-");
+
+
+    if(parts.length !== 3){
+        return date;
+    }
+
+
+    return (
+        parts[2] +
+        "/" +
+        parts[1] +
+        "/" +
+        parts[0]
+    );
+
+}
+
+
+/* ==============================================
+   SEGURIDAD
+============================================== */
+
+function escapeHTML(value){
+
+    return String(value ?? "")
+
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+
+}
+
+</script>
+</body>
+</html>

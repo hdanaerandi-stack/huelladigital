@@ -1,0 +1,7263 @@
+<!DOCTYPE html>
+<html lang="es" data-huella-role="dueno">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>Huella | Ajustes de Dueño / Tutor</title>
+
+
+<!-- =========================================================
+     ICONOS Y FUENTES
+========================================================= -->
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    rel="stylesheet"
+>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+>
+
+
+<!-- =========================================================
+     APARIENCIA GLOBAL DE HUELLA
+========================================================= -->
+
+<link
+    href="../../assets/huella-ui.css?v=26"
+    rel="stylesheet"
+>
+
+<script src="../../assets/huella-ui.js?v=26"></script>
+
+
+<!-- =========================================================
+     FACE API
+========================================================= -->
+
+<script
+    defer
+    src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"
+></script>
+
+
+<style>
+
+/* ============================================================
+   GENERAL
+============================================================ */
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+
+    min-height:100vh;
+
+    font-family:
+        "Plus Jakarta Sans",
+        sans-serif;
+
+    background:#f4f8fa;
+
+    color:#172126;
+}
+
+button,
+input{
+
+    font:inherit;
+}
+
+button{
+
+    cursor:pointer;
+}
+
+
+/* ============================================================
+   SIDEBAR
+============================================================ */
+
+.sidebar{
+
+    position:fixed;
+
+    left:0;
+    top:0;
+
+    width:270px;
+    height:100vh;
+
+    padding:
+        24px 18px;
+
+    overflow-y:auto;
+
+    background:#eef3f5;
+
+    border-right:
+        1px solid #e0e7e9;
+
+    z-index:30;
+}
+
+
+.brand{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:24px;
+}
+
+
+.brand-logo{
+
+    width:46px;
+    height:46px;
+
+    display:grid;
+
+    place-items:center;
+
+    border-radius:50%;
+
+    background:#00303c;
+
+    color:#ffd89a;
+}
+
+
+.brand h2{
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    color:#00303c;
+
+    font-size:25px;
+}
+
+
+.brand small{
+
+    display:block;
+
+    color:#94680a;
+
+    font-size:9px;
+
+    font-weight:800;
+}
+
+
+.role{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    margin-bottom:25px;
+
+    padding:
+        7px 12px;
+
+    border-radius:20px;
+
+    background:#073d49;
+
+    color:#fff;
+
+    font-size:10px;
+
+    font-weight:800;
+}
+
+
+.menu-title{
+
+    margin:
+        0 0 8px 4px;
+
+    color:#768286;
+
+    font-size:9px;
+
+    font-weight:800;
+
+    letter-spacing:.6px;
+}
+
+
+.menu{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:4px;
+}
+
+
+.menu a{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:
+        11px 12px;
+
+    border-radius:10px;
+
+    color:#566267;
+
+    text-decoration:none;
+
+    font-size:11px;
+
+    font-weight:600;
+}
+
+
+.menu a:hover,
+.menu a.active{
+
+    background:#fff;
+
+    color:#00303c;
+}
+
+
+.menu a
+.material-symbols-outlined{
+
+    font-size:20px;
+}
+
+
+/* ============================================================
+   MAIN
+============================================================ */
+
+.main{
+
+    min-height:100vh;
+
+    margin-left:270px;
+}
+
+
+.topbar{
+
+    position:sticky;
+
+    top:0;
+
+    z-index:20;
+
+    height:82px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:15px;
+
+    padding:
+        0 30px;
+
+    background:#fff;
+
+    border-bottom:
+        1px solid #e6ebed;
+}
+
+
+.back{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    padding:
+        10px 14px;
+
+    border:0;
+
+    border-radius:9px;
+
+    background:#edf3f5;
+
+    color:#00303c;
+
+    font-weight:800;
+}
+
+
+.top-status{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    padding:
+        8px 12px;
+
+    border-radius:999px;
+
+    background:#e3f7eb;
+
+    color:#176342;
+
+    font-size:9px;
+
+    font-weight:800;
+}
+
+
+.top-status::before{
+
+    content:"";
+
+    width:7px;
+    height:7px;
+
+    border-radius:50%;
+
+    background:#29ad71;
+}
+
+
+.content{
+
+    width:100%;
+
+    max-width:1320px;
+
+    padding:30px;
+}
+
+
+.eyebrow{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    padding:
+        7px 11px;
+
+    border-radius:20px;
+
+    background:#073d49;
+
+    color:#fff;
+
+    font-size:9px;
+
+    font-weight:800;
+}
+
+
+.title{
+
+    margin-top:11px;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    color:#00303c;
+
+    font-size:40px;
+}
+
+
+.subtitle{
+
+    margin-top:6px;
+
+    color:#687377;
+
+    font-size:11px;
+
+    line-height:1.6;
+}
+
+
+/* ============================================================
+   GRID PRINCIPAL
+============================================================ */
+
+.settings-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        1.1fr
+        .9fr;
+
+    gap:20px;
+
+    align-items:start;
+
+    margin-top:22px;
+}
+
+
+.card{
+
+    padding:21px;
+
+    border:
+        1px solid #e2e9eb;
+
+    border-radius:18px;
+
+    background:#fff;
+
+    box-shadow:
+        0 8px 26px
+        rgba(
+            0,
+            43,
+            54,
+            .04
+        );
+}
+
+
+.card h2{
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    color:#00303c;
+
+    font-size:23px;
+}
+
+
+.card > p{
+
+    margin-top:4px;
+
+    color:#748084;
+
+    font-size:10px;
+
+    line-height:1.5;
+}
+
+
+/* ============================================================
+   APARIENCIA
+============================================================ */
+
+.section-label{
+
+    margin:
+        18px 0 9px;
+
+    color:#6e7b80;
+
+    font-size:8px;
+
+    font-weight:800;
+
+    text-transform:uppercase;
+
+    letter-spacing:.7px;
+}
+
+
+.theme-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            2,
+            minmax(
+                0,
+                1fr
+            )
+        );
+
+    gap:12px;
+}
+
+
+.theme-choice{
+
+    position:relative;
+
+    padding:11px;
+
+    text-align:left;
+
+    border:
+        2px solid #e1e8ea;
+
+    border-radius:16px;
+
+    background:#fff;
+
+    transition:.2s ease;
+}
+
+
+.theme-choice:hover{
+
+    transform:
+        translateY(-1px);
+
+    box-shadow:
+        0 8px 20px
+        rgba(
+            0,
+            43,
+            54,
+            .06
+        );
+}
+
+
+.theme-choice.selected{
+
+    border-color:#07515e;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(
+            7,
+            81,
+            94,
+            .07
+        );
+}
+
+
+.theme-check{
+
+    position:absolute;
+
+    top:9px;
+    right:9px;
+
+    width:24px;
+    height:24px;
+
+    display:none;
+
+    place-items:center;
+
+    border-radius:50%;
+
+    background:#07515e;
+
+    color:#fff;
+
+    font-size:16px;
+
+    z-index:5;
+}
+
+
+.theme-choice.selected
+.theme-check{
+
+    display:grid;
+}
+
+
+.preview{
+
+    position:relative;
+
+    height:100px;
+
+    margin-bottom:10px;
+
+    overflow:hidden;
+
+    border:
+        1px solid
+        rgba(
+            0,
+            0,
+            0,
+            .08
+        );
+
+    border-radius:11px;
+
+    background-size:cover;
+
+    background-position:center;
+}
+
+
+.preview img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+}
+
+
+.preview.normal{
+
+    background:#f5f8fa;
+}
+
+
+.preview.normal::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    top:0;
+    bottom:0;
+
+    width:28%;
+
+    background:#e9f0f2;
+}
+
+
+.preview.normal::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:36%;
+    right:8%;
+    top:16px;
+
+    height:19px;
+
+    border-radius:6px;
+
+    background:#fff;
+
+    box-shadow:
+        0 30px 0 #fff;
+}
+
+
+.theme-choice strong{
+
+    display:block;
+
+    color:#00303c;
+
+    font-size:10px;
+}
+
+
+.theme-choice small{
+
+    display:block;
+
+    margin-top:3px;
+
+    color:#768287;
+
+    font-size:8px;
+
+    line-height:1.4;
+}
+
+
+.current-theme{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:10px;
+
+    margin-top:14px;
+
+    padding:12px;
+
+    border-radius:12px;
+
+    background:#eef7f8;
+
+    font-size:9px;
+}
+
+
+.current-theme b{
+
+    color:#00303c;
+}
+
+
+.current-theme span{
+
+    color:#a8720b;
+
+    font-weight:800;
+}
+
+
+/* ============================================================
+   DISEÑO PERSONALIZADO
+============================================================ */
+
+.custom-box{
+
+    margin-top:14px;
+
+    padding:14px;
+
+    border:
+        1px dashed #abc1c7;
+
+    border-radius:14px;
+
+    background:#f8fbfc;
+}
+
+
+.custom-box > strong{
+
+    color:#00303c;
+
+    font-size:10px;
+}
+
+
+.custom-box > p{
+
+    margin-top:4px;
+
+    color:#758085;
+
+    font-size:8px;
+
+    line-height:1.5;
+}
+
+
+.custom-fields{
+
+    display:grid;
+
+    grid-template-columns:
+        1fr
+        95px;
+
+    gap:8px;
+
+    margin-top:10px;
+}
+
+
+.custom-fields input{
+
+    width:100%;
+    height:40px;
+
+    padding:
+        7px 10px;
+
+    border:
+        1px solid #d7e1e4;
+
+    border-radius:9px;
+
+    background:#fff;
+}
+
+
+.custom-fields
+input[type="color"]{
+
+    padding:4px;
+}
+
+
+.manual-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            2,
+            minmax(
+                0,
+                1fr
+            )
+        );
+
+    gap:8px;
+
+    margin-top:8px;
+}
+
+
+.manual-field{
+
+    padding:8px;
+
+    border:
+        1px solid #d7e1e4;
+
+    border-radius:10px;
+
+    background:#fff;
+}
+
+
+.manual-field label{
+
+    display:block;
+
+    margin-bottom:5px;
+
+    color:#687377;
+
+    font-size:7px;
+
+    font-weight:800;
+
+    text-transform:uppercase;
+}
+
+
+.manual-field
+input[type="color"]{
+
+    width:100%;
+    height:35px;
+
+    border:0;
+
+    background:transparent;
+}
+
+
+.manual-field
+input[type="range"]{
+
+    width:100%;
+}
+
+
+.file-label{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    margin-top:9px;
+
+    padding:
+        9px 10px;
+
+    border:
+        1px solid #d7e1e4;
+
+    border-radius:9px;
+
+    background:#fff;
+
+    color:#00303c;
+
+    font-size:8px;
+
+    font-weight:700;
+
+    cursor:pointer;
+}
+
+
+.file-label input{
+
+    display:none;
+}
+
+
+.button-row{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:7px;
+
+    margin-top:9px;
+}
+
+
+.btn{
+
+    padding:
+        9px 11px;
+
+    border:0;
+
+    border-radius:9px;
+
+    font-size:8px;
+
+    font-weight:800;
+}
+
+
+.btn.primary{
+
+    background:#073d49;
+
+    color:#fff;
+}
+
+
+.btn.secondary{
+
+    background:#edf3f5;
+
+    color:#00303c;
+}
+
+
+/* ============================================================
+   MOVIMIENTO
+============================================================ */
+
+.setting-row{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:15px;
+
+    margin-top:11px;
+
+    padding:13px;
+
+    border:
+        1px solid #e1e8ea;
+
+    border-radius:13px;
+
+    background:#f8fafb;
+}
+
+
+.setting-row strong{
+
+    display:block;
+
+    color:#00303c;
+
+    font-size:10px;
+}
+
+
+.setting-row small{
+
+    display:block;
+
+    margin-top:3px;
+
+    color:#758085;
+
+    font-size:8px;
+}
+
+
+/* ============================================================
+   SWITCH
+============================================================ */
+
+.switch{
+
+    position:relative;
+
+    width:48px;
+    height:27px;
+
+    flex:0 0 auto;
+}
+
+
+.switch input{
+
+    width:0;
+    height:0;
+
+    opacity:0;
+}
+
+
+.slider{
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:999px;
+
+    background:#cbd5d9;
+
+    transition:.2s;
+}
+
+
+.slider::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:4px;
+    top:4px;
+
+    width:19px;
+    height:19px;
+
+    border-radius:50%;
+
+    background:#fff;
+
+    transition:.2s;
+
+    box-shadow:
+        0 2px 6px
+        rgba(
+            0,
+            0,
+            0,
+            .16
+        );
+}
+
+
+.switch
+input:checked
++
+.slider{
+
+    background:#07515e;
+}
+
+
+.switch
+input:checked
++
+.slider::before{
+
+    transform:
+        translateX(21px);
+}
+
+
+/* ============================================================
+   TARJETA BIOMÉTRICA COMPACTA
+============================================================ */
+
+.biometric-launch{
+
+    margin-top:14px;
+
+    padding:14px;
+
+    border:
+        1px solid #e1e8ea;
+
+    border-radius:14px;
+
+    background:#f8fafb;
+}
+
+
+.biometric-row{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:14px;
+}
+
+
+.biometric-copy{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+}
+
+
+.bio-icon{
+
+    width:40px;
+    height:40px;
+
+    display:grid;
+
+    place-items:center;
+
+    border-radius:10px;
+
+    background:#e8f4f6;
+
+    color:#07515e;
+}
+
+
+.biometric-copy strong{
+
+    display:block;
+
+    color:#00303c;
+
+    font-size:10px;
+}
+
+
+.biometric-copy small{
+
+    display:block;
+
+    margin-top:3px;
+
+    color:#758085;
+
+    font-size:8px;
+
+    line-height:1.45;
+}
+
+
+.bio-controls{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:flex-end;
+
+    flex-wrap:wrap;
+
+    gap:8px;
+}
+
+
+.open-bio{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    padding:
+        9px 11px;
+
+    border:0;
+
+    border-radius:9px;
+
+    background:#073d49;
+
+    color:#fff;
+
+    font-size:8px;
+
+    font-weight:800;
+}
+
+
+.face-status{
+
+    margin-top:10px;
+
+    padding:
+        10px 11px;
+
+    border-radius:9px;
+
+    background:#eef7f8;
+
+    color:#4d676e;
+
+    font-size:8px;
+
+    line-height:1.5;
+}
+
+
+.face-status.ok{
+
+    background:#e6f7ee;
+
+    color:#176342;
+}
+
+
+.face-status.bad{
+
+    background:#fff0ef;
+
+    color:#983a32;
+}
+
+
+/* ============================================================
+   ACCESOS
+============================================================ */
+
+.quick-links{
+
+    display:grid;
+
+    gap:8px;
+
+    margin-top:12px;
+}
+
+
+.quick-links a{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:11px;
+
+    border:
+        1px solid #e1e8ea;
+
+    border-radius:10px;
+
+    background:#fbfcfd;
+
+    color:#00303c;
+
+    text-decoration:none;
+
+    font-size:9px;
+
+    font-weight:800;
+}
+
+
+/* ============================================================
+   BIOMETRÍA DESPLEGABLE
+============================================================ */
+
+.bio-wrapper{
+
+    grid-column:
+        1 / -1;
+
+    max-height:0;
+
+    overflow:hidden;
+
+    opacity:0;
+
+    transform:
+        translateY(-7px);
+
+    pointer-events:none;
+
+    transition:
+        max-height .45s ease,
+        opacity .25s ease,
+        transform .25s ease;
+}
+
+
+.bio-wrapper.open{
+
+    max-height:3000px;
+
+    opacity:1;
+
+    transform:
+        translateY(0);
+
+    pointer-events:auto;
+}
+
+
+.bio-close-row{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    margin:
+        4px 0 9px;
+}
+
+
+.bio-close{
+
+    padding:
+        9px 11px;
+
+    border:
+        1px solid #d9e4e7;
+
+    border-radius:9px;
+
+    background:#fff;
+
+    color:#00303c;
+
+    font-size:8px;
+
+    font-weight:800;
+}
+
+
+/* ============================================================
+   CENTRO BIOMÉTRICO
+============================================================ */
+
+.bio-dashboard{
+
+    overflow:hidden;
+
+    border:
+        1px solid #dfe8eb;
+
+    border-radius:18px;
+
+    background:#fff;
+
+    box-shadow:
+        0 10px 30px
+        rgba(
+            0,
+            43,
+            54,
+            .06
+        );
+}
+
+
+.bio-topbar{
+
+    min-height:58px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:12px;
+
+    padding:
+        13px 16px;
+
+    border-bottom:
+        1px solid #e3ebee;
+
+    background:#f8fbfc;
+}
+
+
+.bio-brand{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:9px;
+
+    color:#00303c;
+
+    font-size:10px;
+
+    font-weight:800;
+}
+
+
+.bio-brand-icon{
+
+    width:34px;
+    height:34px;
+
+    display:grid;
+
+    place-items:center;
+
+    border-radius:9px;
+
+    background:#e8f4f6;
+
+    color:#07515e;
+}
+
+
+.bio-system{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    padding:
+        6px 9px;
+
+    border-radius:999px;
+
+    background:#e5f8ee;
+
+    color:#176342;
+
+    font-size:8px;
+
+    font-weight:800;
+}
+
+
+.bio-system::before{
+
+    content:"";
+
+    width:6px;
+    height:6px;
+
+    border-radius:50%;
+
+    background:#29ae73;
+}
+
+
+.bio-main{
+
+    padding:18px;
+}
+
+
+/* ============================================================
+   MÉTRICAS
+============================================================ */
+
+.bio-metrics{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            3,
+            minmax(
+                0,
+                1fr
+            )
+        );
+
+    gap:10px;
+}
+
+
+.bio-metric{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:9px;
+
+    padding:12px;
+
+    border:
+        1px solid #e1eaed;
+
+    border-radius:12px;
+
+    background:#f7fafb;
+}
+
+
+.bio-metric-icon{
+
+    width:36px;
+    height:36px;
+
+    display:grid;
+
+    place-items:center;
+
+    border-radius:9px;
+
+    background:#e8f4f6;
+
+    color:#07515e;
+}
+
+
+.bio-metric small{
+
+    display:block;
+
+    color:#75858b;
+
+    font-size:7px;
+
+    font-weight:800;
+
+    text-transform:uppercase;
+}
+
+
+.bio-metric strong{
+
+    display:block;
+
+    margin-top:3px;
+
+    color:#00303c;
+
+    font-size:10px;
+}
+
+
+/* ============================================================
+   HERO BIOMÉTRICO
+============================================================ */
+
+.bio-hero{
+
+    position:relative;
+
+    margin-top:12px;
+
+    padding:18px;
+
+    border:
+        1px solid #dce9ec;
+
+    border-radius:14px;
+
+    background:#f1f7f8;
+}
+
+
+.bio-version{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:5px;
+
+    padding:
+        5px 7px;
+
+    border-radius:999px;
+
+    background:#e3f2f5;
+
+    color:#07515e;
+
+    font-size:7px;
+
+    font-weight:800;
+}
+
+
+.bio-hero h3{
+
+    margin-top:10px;
+
+    color:#00303c;
+
+    font-size:21px;
+}
+
+
+.bio-hero p{
+
+    max-width:580px;
+
+    margin-top:6px;
+
+    color:#66787e;
+
+    font-size:8px;
+
+    line-height:1.6;
+}
+
+
+.bio-engine{
+
+    position:absolute;
+
+    right:16px;
+    top:16px;
+
+    width:155px;
+
+    padding:10px;
+
+    border:
+        1px solid #dce7ea;
+
+    border-radius:10px;
+
+    background:#fff;
+}
+
+
+.engine-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:8px;
+
+    color:#73868d;
+
+    font-size:7px;
+}
+
+
+.engine-row strong{
+
+    color:#00303c;
+}
+
+
+.engine-bar{
+
+    height:4px;
+
+    margin:
+        7px 0;
+
+    overflow:hidden;
+
+    border-radius:999px;
+
+    background:#e4ecef;
+}
+
+
+.engine-bar span{
+
+    display:block;
+
+    width:100%;
+    height:100%;
+
+    background:#0b7280;
+}
+
+
+/* ============================================================
+   CONSOLA
+============================================================ */
+
+.bio-console{
+
+    display:grid;
+
+    grid-template-columns:
+        minmax(
+            0,
+            1.2fr
+        )
+        minmax(
+            260px,
+            .8fr
+        );
+
+    gap:12px;
+
+    margin-top:12px;
+}
+
+
+.bio-panel{
+
+    overflow:hidden;
+
+    border:
+        1px solid #dfe8eb;
+
+    border-radius:14px;
+
+    background:#fff;
+}
+
+
+.bio-panel-head{
+
+    min-height:42px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:9px;
+
+    padding:
+        9px 12px;
+
+    border-bottom:
+        1px solid #e4ecef;
+
+    background:#f8fbfc;
+}
+
+
+.bio-panel-head strong{
+
+    color:#00303c;
+
+    font-size:9px;
+}
+
+
+.live-pill{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:5px;
+
+    color:#71858c;
+
+    font-size:7px;
+}
+
+
+.live-pill::before{
+
+    content:"";
+
+    width:6px;
+    height:6px;
+
+    border-radius:50%;
+
+    background:#85979e;
+}
+
+
+.live-pill.active{
+
+    color:#176342;
+}
+
+
+.live-pill.active::before{
+
+    background:#29ae73;
+}
+
+
+/* ============================================================
+   CÁMARA
+============================================================ */
+
+.camera-stage{
+
+    position:relative;
+
+    min-height:330px;
+
+    display:grid;
+
+    place-items:center;
+
+    overflow:hidden;
+
+    background:#eef3f5;
+}
+
+
+.camera-placeholder{
+
+    padding:25px;
+
+    text-align:center;
+
+    color:#768990;
+
+    font-size:9px;
+}
+
+
+.camera-placeholder
+.material-symbols-outlined{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    color:#8aa1a9;
+
+    font-size:52px;
+}
+
+
+#bioCamera{
+
+    width:100%;
+    height:330px;
+
+    display:none;
+
+    object-fit:cover;
+
+    transform:
+        scaleX(-1);
+}
+
+
+.face-frame{
+
+    position:absolute;
+
+    width:165px;
+    height:215px;
+
+    display:none;
+
+    border:
+        2px solid #0c8b99;
+
+    border-radius:
+        46%
+        46%
+        42%
+        42%;
+
+    pointer-events:none;
+}
+
+
+.camera-actions{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:7px;
+
+    padding:11px;
+
+    border-top:
+        1px solid #e4ecef;
+
+    background:#fff;
+}
+
+
+.bio-button{
+
+    padding:
+        8px 11px;
+
+    border:0;
+
+    border-radius:9px;
+
+    font-size:8px;
+
+    font-weight:800;
+}
+
+
+.bio-button.primary{
+
+    background:#07515e;
+
+    color:#fff;
+}
+
+
+.bio-button.secondary{
+
+    border:
+        1px solid #d8e4e7;
+
+    background:#eef4f5;
+
+    color:#00303c;
+}
+
+
+.bio-button.danger{
+
+    border:
+        1px solid #f0d4d1;
+
+    background:#fff0ef;
+
+    color:#9b352e;
+}
+
+
+/* ============================================================
+   RESULTADO
+============================================================ */
+
+.result-body{
+
+    padding:12px;
+}
+
+
+.result-state{
+
+    min-height:118px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:13px;
+
+    text-align:center;
+
+    border:
+        1px solid #e0e9ec;
+
+    border-radius:11px;
+
+    background:#f7fafb;
+}
+
+
+.result-state
+.material-symbols-outlined{
+
+    color:#718b94;
+
+    font-size:34px;
+}
+
+
+.result-state strong{
+
+    margin-top:7px;
+
+    color:#00303c;
+
+    font-size:11px;
+}
+
+
+.result-state p{
+
+    margin-top:4px;
+
+    color:#75878e;
+
+    font-size:7px;
+
+    line-height:1.5;
+}
+
+
+.result-state.ok{
+
+    border-color:#cce9d9;
+
+    background:#eaf8f0;
+}
+
+
+.result-state.ok
+.material-symbols-outlined{
+
+    color:#1f9a66;
+}
+
+
+.result-state.bad{
+
+    border-color:#efcfcb;
+
+    background:#fff1ef;
+}
+
+
+.result-state.bad
+.material-symbols-outlined{
+
+    color:#c2554a;
+}
+
+
+.result-list{
+
+    display:grid;
+
+    gap:7px;
+
+    margin-top:10px;
+}
+
+
+.result-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:10px;
+
+    padding:
+        8px 9px;
+
+    border-radius:8px;
+
+    background:#f7fafb;
+
+    color:#71858c;
+
+    font-size:7px;
+}
+
+
+.result-row strong{
+
+    color:#00303c;
+}
+
+
+.result-progress{
+
+    height:6px;
+
+    margin-top:10px;
+
+    overflow:hidden;
+
+    border-radius:999px;
+
+    background:#e5edef;
+}
+
+
+.result-progress span{
+
+    display:block;
+
+    width:0%;
+    height:100%;
+
+    border-radius:999px;
+
+    background:#0b7280;
+
+    transition:
+        width .3s;
+}
+
+
+.bio-message{
+
+    margin-top:9px;
+
+    padding:
+        9px 10px;
+
+    border:
+        1px solid #e4ecef;
+
+    border-radius:8px;
+
+    background:#f7fafb;
+
+    color:#697d84;
+
+    font-size:7px;
+
+    line-height:1.5;
+}
+
+
+/* ============================================================
+   MODAL HUELLA
+============================================================ */
+
+.huella-modal-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:999999;
+
+    display:none;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:20px;
+
+    background:
+        rgba(
+            4,
+            25,
+            32,
+            .52
+        );
+
+    backdrop-filter:
+        blur(5px);
+}
+
+
+.huella-modal-overlay.show{
+
+    display:flex;
+}
+
+
+.huella-modal{
+
+    width:min(
+        430px,
+        100%
+    );
+
+    padding:30px;
+
+    text-align:center;
+
+    border:
+        1px solid #dce6e9;
+
+    border-radius:22px;
+
+    background:#fff;
+
+    box-shadow:
+        0 28px 80px
+        rgba(
+            0,
+            30,
+            40,
+            .25
+        );
+}
+
+
+.huella-modal-icon{
+
+    width:64px;
+    height:64px;
+
+    display:grid;
+
+    place-items:center;
+
+    margin:
+        0 auto 16px;
+
+    border-radius:50%;
+
+    background:#e9f5f7;
+
+    color:#07515e;
+}
+
+
+.huella-modal-icon.success{
+
+    background:#e5f8ee;
+
+    color:#1d9963;
+}
+
+
+.huella-modal-icon.warning{
+
+    background:#fff4df;
+
+    color:#b9790e;
+}
+
+
+.huella-modal-icon.error{
+
+    background:#fff0ef;
+
+    color:#bd4a40;
+}
+
+
+.huella-modal-icon
+.material-symbols-outlined{
+
+    font-size:33px;
+}
+
+
+.huella-modal h3{
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    color:#00303c;
+
+    font-size:25px;
+}
+
+
+.huella-modal p{
+
+    margin-top:10px;
+
+    color:#697c83;
+
+    font-size:13px;
+
+    line-height:1.65;
+}
+
+
+.huella-modal-button{
+
+    min-width:140px;
+
+    margin-top:21px;
+
+    padding:
+        11px 20px;
+
+    border:0;
+
+    border-radius:11px;
+
+    background:#073d49;
+
+    color:#fff;
+
+    font-weight:800;
+}
+
+
+/* ============================================================
+   MENSAJE GUARDADO
+============================================================ */
+
+.saved{
+
+    position:fixed;
+
+    right:25px;
+    bottom:25px;
+
+    z-index:99999;
+
+    display:none;
+
+    padding:
+        11px 14px;
+
+    border-radius:10px;
+
+    background:#073d49;
+
+    color:#fff;
+
+    font-size:9px;
+
+    font-weight:800;
+
+    box-shadow:
+        0 12px 30px
+        rgba(
+            0,
+            0,
+            0,
+            .2
+        );
+}
+
+
+.saved.show{
+
+    display:block;
+}
+
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media(max-width:1000px){
+
+    .settings-grid{
+
+        grid-template-columns:1fr;
+    }
+
+
+    .bio-wrapper{
+
+        grid-column:auto;
+    }
+
+
+    .bio-metrics{
+
+        grid-template-columns:1fr;
+    }
+
+
+    .bio-console{
+
+        grid-template-columns:1fr;
+    }
+
+
+    .bio-engine{
+
+        position:relative;
+
+        right:auto;
+        top:auto;
+
+        width:100%;
+
+        margin-top:12px;
+    }
+}
+
+
+@media(max-width:700px){
+
+    .sidebar{
+
+        position:relative;
+
+        width:100%;
+        height:auto;
+    }
+
+
+    .main{
+
+        margin-left:0;
+    }
+
+
+    .content{
+
+        padding:20px;
+    }
+
+
+    .theme-grid,
+    .manual-grid{
+
+        grid-template-columns:1fr;
+    }
+
+
+    .custom-fields{
+
+        grid-template-columns:1fr;
+    }
+
+
+    .biometric-row{
+
+        align-items:flex-start;
+
+        flex-direction:column;
+    }
+
+
+    .bio-controls{
+
+        width:100%;
+
+        justify-content:space-between;
+    }
+
+
+    .camera-stage,
+    #bioCamera{
+
+        min-height:270px;
+
+        height:270px;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside class="sidebar">
+
+
+<div class="brand">
+
+    <div class="brand-logo">
+
+        <span class="material-symbols-outlined">
+            pets
+        </span>
+
+    </div>
+
+
+    <div>
+
+        <h2>
+            Huella
+        </h2>
+
+        <small>
+            Digital
+        </small>
+
+    </div>
+
+</div>
+
+
+<div class="role">
+
+    <span
+        class="material-symbols-outlined"
+        style="font-size:15px"
+    >
+        pets
+    </span>
+
+    Dueño / Tutor
+
+</div>
+
+
+<div class="menu-title">
+    PANEL DEL PERFIL
+</div>
+
+
+<nav class="menu">
+
+
+<a href="../dueno.html">
+
+    <span class="material-symbols-outlined">
+        home
+    </span>
+
+    <span>
+        Inicio
+    </span>
+
+</a>
+
+
+<a href="perfil-tutor.html">
+
+    <span class="material-symbols-outlined">
+        person
+    </span>
+
+    <span>
+        Mi perfil
+    </span>
+
+</a>
+
+
+<a href="perfil-mascota.html">
+
+    <span class="material-symbols-outlined">
+        pets
+    </span>
+
+    <span>
+        Perfil de mascota
+    </span>
+
+</a>
+
+
+<a href="expediente.html">
+
+    <span class="material-symbols-outlined">
+        clinical_notes
+    </span>
+
+    <span>
+        Expediente
+    </span>
+
+</a>
+
+
+<a href="consultas.html">
+
+    <span class="material-symbols-outlined">
+        medical_information
+    </span>
+
+    <span>
+        Consultas
+    </span>
+
+</a>
+
+
+<a href="tratamientos.html">
+
+    <span class="material-symbols-outlined">
+        medication
+    </span>
+
+    <span>
+        Tratamientos
+    </span>
+
+</a>
+
+
+<a href="vacunas.html">
+
+    <span class="material-symbols-outlined">
+        vaccines
+    </span>
+
+    <span>
+        Vacunas
+    </span>
+
+</a>
+
+
+<a href="citas.html">
+
+    <span class="material-symbols-outlined">
+        calendar_month
+    </span>
+
+    <span>
+        Citas
+    </span>
+
+</a>
+
+
+<a href="telemedicina.html">
+
+    <span class="material-symbols-outlined">
+        video_call
+    </span>
+
+    <span>
+        Telemedicina
+    </span>
+
+</a>
+
+
+<a href="estudios.html">
+
+    <span class="material-symbols-outlined">
+        radiology
+    </span>
+
+    <span>
+        Estudios / Placas
+    </span>
+
+</a>
+
+
+<a href="gps.html">
+
+    <span class="material-symbols-outlined">
+        location_on
+    </span>
+
+    <span>
+        GPS
+    </span>
+
+</a>
+
+
+<a href="recetas.html">
+
+    <span class="material-symbols-outlined">
+        prescriptions
+    </span>
+
+    <span>
+        Recetas
+    </span>
+
+</a>
+
+
+<a href="tienda.html">
+
+    <span class="material-symbols-outlined">
+        storefront
+    </span>
+
+    <span>
+        E-commerce
+    </span>
+
+</a>
+
+
+<a href="membresias.html">
+
+    <span class="material-symbols-outlined">
+        workspace_premium
+    </span>
+
+    <span>
+        Membresía
+    </span>
+
+</a>
+
+
+<a
+    class="active"
+    href="ajustes.html"
+>
+
+    <span class="material-symbols-outlined">
+        settings
+    </span>
+
+    <span>
+        Ajustes
+    </span>
+
+</a>
+
+
+</nav>
+
+</aside>
+
+
+<!-- =========================================================
+     PRINCIPAL
+========================================================= -->
+
+<main class="main">
+
+
+<header class="topbar">
+
+
+<button
+    class="back"
+    type="button"
+    onclick="location.href='../dueno.html'"
+>
+
+    <span class="material-symbols-outlined">
+        arrow_back
+    </span>
+
+    Volver al panel
+
+</button>
+
+
+<div class="top-status">
+    Dueño / Tutor
+</div>
+
+
+</header>
+
+
+<section class="content">
+
+
+<div class="eyebrow">
+
+    <span
+        class="material-symbols-outlined"
+        style="font-size:14px"
+    >
+        settings
+    </span>
+
+    CONFIGURACIÓN PERSONAL
+
+</div>
+
+
+<h1 class="title">
+    Ajustes de Dueño / Tutor
+</h1>
+
+
+<p class="subtitle">
+
+    El diseño se aplica inmediatamente a todos los módulos
+    de este perfil y se conserva al navegar por Huella.
+
+</p>
+
+
+<div class="settings-grid">
+
+
+<!-- =========================================================
+     APARIENCIA
+========================================================= -->
+
+<section class="card">
+
+
+<h2>
+    Apariencia
+</h2>
+
+
+<p>
+    Elige un diseño existente o crea uno manualmente.
+</p>
+
+
+<div class="section-label">
+    Diseños disponibles
+</div>
+
+
+<div class="theme-grid">
+
+
+<button
+    class="theme-choice"
+    id="themeNormal"
+    type="button"
+    onclick="chooseTheme('normal')"
+>
+
+    <span class="theme-check material-symbols-outlined">
+        check
+    </span>
+
+    <div class="preview normal"></div>
+
+    <strong>
+        Diseño normal
+    </strong>
+
+    <small>
+        Interfaz clara y original.
+    </small>
+
+</button>
+
+
+<button
+    class="theme-choice"
+    id="themeBlack"
+    type="button"
+    onclick="chooseTheme('negro-profundo')"
+>
+
+    <span class="theme-check material-symbols-outlined">
+        check
+    </span>
+
+    <div class="preview">
+
+        <img
+            src="../../assets/tema-negro-profundo.png"
+            alt="Negro profundo"
+        >
+
+    </div>
+
+    <strong>
+        Negro Profundo
+    </strong>
+
+    <small>
+        Negro elegante y paneles carbón.
+    </small>
+
+</button>
+
+
+<button
+    class="theme-choice"
+    id="themeBlue"
+    type="button"
+    onclick="chooseTheme('futurista')"
+>
+
+    <span class="theme-check material-symbols-outlined">
+        check
+    </span>
+
+    <div class="preview">
+
+        <img
+            src="../../assets/tema-azul-profundo.png"
+            alt="Azul profundo"
+        >
+
+    </div>
+
+    <strong>
+        Azul profundo
+    </strong>
+
+    <small>
+        Azul oscuro y detalles tecnológicos.
+    </small>
+
+</button>
+
+
+<button
+    class="theme-choice"
+    id="themeNeon"
+    type="button"
+    onclick="chooseTheme('futurista-neon')"
+>
+
+    <span class="theme-check material-symbols-outlined">
+        check
+    </span>
+
+    <div class="preview">
+
+        <img
+            src="../../assets/tema-neon-biometrico.png"
+            alt="Neón biométrico"
+        >
+
+    </div>
+
+    <strong>
+        Neón biométrico
+    </strong>
+
+    <small>
+        Azul brillante y paneles tecnológicos.
+    </small>
+
+</button>
+
+
+<button
+    class="theme-choice"
+    id="themeGold"
+    type="button"
+    onclick="chooseTheme('futurista-dorado')"
+>
+
+    <span class="theme-check material-symbols-outlined">
+        check
+    </span>
+
+    <div class="preview">
+
+        <img
+            src="../../assets/tema-dorado-nocturno.png"
+            alt="Dorado nocturno"
+        >
+
+    </div>
+
+    <strong>
+        Dorado nocturno
+    </strong>
+
+    <small>
+        Negro profundo con iluminación cálida.
+    </small>
+
+</button>
+
+
+<button
+    class="theme-choice"
+    id="themeMinimal"
+    type="button"
+    onclick="chooseTheme('minimal-pastel')"
+>
+
+    <span class="theme-check material-symbols-outlined">
+        check
+    </span>
+
+    <div class="preview">
+
+        <img
+            src="../../assets/tema-minimal-pastel.png"
+            alt="Minimal Pastel"
+        >
+
+    </div>
+
+    <strong>
+        Minimal Pastel
+    </strong>
+
+    <small>
+        Azul cielo, lila y gris profundo.
+    </small>
+
+</button>
+
+
+<button
+    class="theme-choice"
+    id="themeOcean"
+    type="button"
+    onclick="chooseTheme('oceano-turquesa')"
+>
+
+    <span class="theme-check material-symbols-outlined">
+        check
+    </span>
+
+    <div class="preview">
+
+        <img
+            src="../../assets/tema-oceano-turquesa.png"
+            alt="Océano Turquesa"
+        >
+
+    </div>
+
+    <strong>
+        Océano Turquesa
+    </strong>
+
+    <small>
+        Azul marino, turquesa y agua clara.
+    </small>
+
+</button>
+
+
+<button
+    class="theme-choice"
+    id="themeCoast"
+    type="button"
+    onclick="chooseTheme('costa-natural')"
+>
+
+    <span class="theme-check material-symbols-outlined">
+        check
+    </span>
+
+    <div class="preview">
+
+        <img
+            src="../../assets/tema-costa-natural.png"
+            alt="Costa Natural"
+        >
+
+    </div>
+
+    <strong>
+        Costa Natural
+    </strong>
+
+    <small>
+        Azul costero, arena, gris y oliva.
+    </small>
+
+</button>
+
+
+<button
+    class="theme-choice"
+    id="themeForest"
+    type="button"
+    onclick="chooseTheme('bosque-verde')"
+>
+
+    <span class="theme-check material-symbols-outlined">
+        check
+    </span>
+
+    <div class="preview">
+
+        <img
+            src="../../assets/tema-bosque-verde.png"
+            alt="Bosque Verde"
+        >
+
+    </div>
+
+    <strong>
+        Bosque Verde
+    </strong>
+
+    <small>
+        Verde profundo y tonos naturales.
+    </small>
+
+</button>
+
+
+<button
+    class="theme-choice"
+    id="themeOlive"
+    type="button"
+    onclick="chooseTheme('brote-oliva')"
+>
+
+    <span class="theme-check material-symbols-outlined">
+        check
+    </span>
+
+    <div class="preview">
+
+        <img
+            src="../../assets/tema-brote-oliva.png"
+            alt="Brote Oliva"
+        >
+
+    </div>
+
+    <strong>
+        Brote Oliva
+    </strong>
+
+    <small>
+        Azul profundo con acentos oliva.
+    </small>
+
+</button>
+
+
+<button
+    class="theme-choice"
+    id="themeCustom"
+    type="button"
+    onclick="applyStoredCustom()"
+>
+
+    <span class="theme-check material-symbols-outlined">
+        check
+    </span>
+
+
+    <div
+        class="preview"
+        id="customPreview"
+        style="
+            display:grid;
+            place-items:center;
+            background:
+                linear-gradient(
+                    145deg,
+                    #081925,
+                    #0c3440
+                );
+            color:#61d8ff;
+        "
+    >
+
+        <span
+            class="material-symbols-outlined"
+            style="font-size:40px"
+        >
+            palette
+        </span>
+
+    </div>
+
+
+    <strong id="customThemeLabel">
+        Diseño personalizado
+    </strong>
+
+    <small>
+        Crea tu propia combinación.
+    </small>
+
+</button>
+
+
+</div>
+
+
+<div class="current-theme">
+
+    <b>
+        Diseño aplicado ahora
+    </b>
+
+    <span id="currentThemeText">
+        Normal
+    </span>
+
+</div>
+
+
+<!-- =========================================================
+     DISEÑO MANUAL
+========================================================= -->
+
+<div class="custom-box">
+
+
+<strong>
+    Agregar diseño manualmente
+</strong>
+
+
+<p>
+    Puedes personalizar colores e incluir una imagen opcional.
+</p>
+
+
+<div class="custom-fields">
+
+
+<input
+    id="customName"
+    type="text"
+    maxlength="50"
+    placeholder="Nombre del diseño"
+>
+
+
+<input
+    id="customAccent"
+    type="color"
+    value="#61d8ff"
+>
+
+
+</div>
+
+
+<div class="manual-grid">
+
+
+<div class="manual-field">
+
+    <label>
+        Fondo principal
+    </label>
+
+    <input
+        id="customBackground"
+        type="color"
+        value="#02060a"
+    >
+
+</div>
+
+
+<div class="manual-field">
+
+    <label>
+        Paneles
+    </label>
+
+    <input
+        id="customPanel"
+        type="color"
+        value="#070b10"
+    >
+
+</div>
+
+
+<div class="manual-field">
+
+    <label>
+        Texto
+    </label>
+
+    <input
+        id="customText"
+        type="color"
+        value="#f7fbff"
+    >
+
+</div>
+
+
+<div class="manual-field">
+
+    <label>
+        Intensidad del negro
+        <span id="blackValue">
+            82%
+        </span>
+    </label>
+
+    <input
+        id="customBlackLevel"
+        type="range"
+        min="20"
+        max="96"
+        value="82"
+    >
+
+</div>
+
+
+</div>
+
+
+<label class="file-label">
+
+    <span class="material-symbols-outlined">
+        upload
+    </span>
+
+    <span id="customFileText">
+        Agregar imagen opcional
+    </span>
+
+    <input
+        id="customFile"
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+    >
+
+</label>
+
+
+<div class="button-row">
+
+
+<button
+    class="btn primary"
+    type="button"
+    onclick="saveCustomTheme()"
+>
+    Guardar y aplicar
+</button>
+
+
+<button
+    class="btn secondary"
+    type="button"
+    onclick="applyBlackPreset()"
+>
+    Usar negro intenso
+</button>
+
+
+<button
+    class="btn secondary"
+    type="button"
+    onclick="chooseTheme('normal')"
+>
+    Volver a normal
+</button>
+
+
+</div>
+
+
+</div>
+
+
+<div class="setting-row">
+
+
+<div>
+
+    <strong>
+        Movimiento y animaciones
+    </strong>
+
+    <small>
+        Activa o desactiva las transiciones visuales.
+    </small>
+
+</div>
+
+
+<label class="switch">
+
+    <input
+        id="motionToggle"
+        type="checkbox"
+    >
+
+    <span class="slider"></span>
+
+</label>
+
+
+</div>
+
+
+</section>
+
+
+<!-- =========================================================
+     DERECHA
+========================================================= -->
+
+<section>
+
+
+<!-- =========================================================
+     RECONOCIMIENTO COMPACTO
+========================================================= -->
+
+<section class="card">
+
+
+<h2>
+    Reconocimiento facial
+</h2>
+
+
+<p>
+    Activa esta función y abre el centro biométrico
+    únicamente cuando lo necesites.
+</p>
+
+
+<div class="biometric-launch">
+
+
+<div class="biometric-row">
+
+
+<div class="biometric-copy">
+
+
+<div class="bio-icon">
+
+    <span class="material-symbols-outlined">
+        face
+    </span>
+
+</div>
+
+
+<div>
+
+    <strong>
+        Permitir reconocimiento facial
+    </strong>
+
+    <small>
+        El registro se guarda localmente
+        en este navegador.
+    </small>
+
+</div>
+
+
+</div>
+
+
+<div class="bio-controls">
+
+
+<label class="switch">
+
+    <input
+        id="faceToggle"
+        type="checkbox"
+    >
+
+    <span class="slider"></span>
+
+</label>
+
+
+<button
+    class="open-bio"
+    id="openBiometricButton"
+    type="button"
+    onclick="toggleBiometricCenter()"
+>
+
+    <span class="material-symbols-outlined">
+        face
+    </span>
+
+    Abrir biometría facial
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+<div
+    class="face-status"
+    id="faceStatus"
+>
+    Reconocimiento facial desactivado.
+</div>
+
+
+</div>
+
+
+</section>
+
+
+<!-- =========================================================
+     ACCESOS
+========================================================= -->
+
+<section
+    class="card"
+    style="margin-top:18px"
+>
+
+
+<h2>
+    Accesos rápidos
+</h2>
+
+
+<p>
+    Funciones importantes de este perfil.
+</p>
+
+
+<div class="quick-links">
+
+
+<a href="recetas.html">
+
+    <span class="material-symbols-outlined">
+        prescriptions
+    </span>
+
+    Ver recetas
+
+</a>
+
+
+<a href="membresias.html">
+
+    <span class="material-symbols-outlined">
+        workspace_premium
+    </span>
+
+    Planes de membresía
+
+</a>
+
+
+<a href="tienda.html">
+
+    <span class="material-symbols-outlined">
+        storefront
+    </span>
+
+    Abrir e-commerce
+
+</a>
+
+
+</div>
+
+
+</section>
+
+
+</section>
+
+
+<!-- =========================================================
+     CENTRO BIOMÉTRICO DESPLEGABLE
+========================================================= -->
+
+<div
+    class="bio-wrapper"
+    id="biometricPanelWrapper"
+>
+
+
+<div class="bio-close-row">
+
+<button
+    class="bio-close"
+    type="button"
+    onclick="toggleBiometricCenter(false)"
+>
+    Cerrar biometría facial
+</button>
+
+</div>
+
+
+<section class="bio-dashboard">
+
+
+<div class="bio-topbar">
+
+
+<div class="bio-brand">
+
+
+<div class="bio-brand-icon">
+
+    <span class="material-symbols-outlined">
+        shield_lock
+    </span>
+
+</div>
+
+
+<span>
+    HUELLA · BIOMETRÍA
+</span>
+
+
+</div>
+
+
+<div class="bio-system">
+    Sistema local activo
+</div>
+
+
+</div>
+
+
+<div class="bio-main">
+
+
+<!-- =========================================================
+     MÉTRICAS
+========================================================= -->
+
+<div class="bio-metrics">
+
+
+<div class="bio-metric">
+
+
+<div class="bio-metric-icon">
+
+    <span class="material-symbols-outlined">
+        videocam
+    </span>
+
+</div>
+
+
+<div>
+
+    <small>
+        Cámara
+    </small>
+
+    <strong id="bioCameraState">
+        Inactiva
+    </strong>
+
+</div>
+
+
+</div>
+
+
+<div class="bio-metric">
+
+
+<div class="bio-metric-icon">
+
+    <span class="material-symbols-outlined">
+        neurology
+    </span>
+
+</div>
+
+
+<div>
+
+    <small>
+        Motor facial
+    </small>
+
+    <strong id="bioModelState">
+        Pendiente
+    </strong>
+
+</div>
+
+
+</div>
+
+
+<div class="bio-metric">
+
+
+<div class="bio-metric-icon">
+
+    <span class="material-symbols-outlined">
+        encrypted
+    </span>
+
+</div>
+
+
+<div>
+
+    <small>
+        Vectores
+    </small>
+
+    <strong id="bioVectorCount">
+        0
+    </strong>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+<!-- =========================================================
+     CABECERA DEL CENTRO
+========================================================= -->
+
+<section class="bio-hero">
+
+
+<span class="bio-version">
+
+    <span
+        class="material-symbols-outlined"
+        style="font-size:12px"
+    >
+        verified_user
+    </span>
+
+    HUELLA · RECONOCIMIENTO FACIAL
+
+</span>
+
+
+<h3>
+    Centro de biometría facial
+</h3>
+
+
+<p>
+
+    Registra un rostro y compáralo
+    con la imagen actual de la cámara.
+
+    El registro permanece únicamente
+    en este navegador.
+
+</p>
+
+
+<div class="bio-engine">
+
+
+<div class="engine-row">
+
+    <span>
+        Motor
+    </span>
+
+    <strong>
+        face-api.js
+    </strong>
+
+</div>
+
+
+<div class="engine-bar">
+
+    <span></span>
+
+</div>
+
+
+<div class="engine-row">
+
+    <span>
+        Umbral
+    </span>
+
+    <strong>
+        0.55
+    </strong>
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+<!-- =========================================================
+     CÁMARA + RESULTADO
+========================================================= -->
+
+<section class="bio-console">
+
+
+<div class="bio-panel">
+
+
+<div class="bio-panel-head">
+
+    <strong>
+        Cámara biométrica
+    </strong>
+
+    <span
+        class="live-pill"
+        id="cameraLiveBadge"
+    >
+        Offline
+    </span>
+
+</div>
+
+
+<div class="camera-stage">
+
+
+<div
+    class="camera-placeholder"
+    id="cameraPlaceholder"
+>
+
+    <span class="material-symbols-outlined">
+        face
+    </span>
+
+    Abre la cámara para iniciar.
+
+</div>
+
+
+<video
+    id="bioCamera"
+    autoplay
+    muted
+    playsinline
+></video>
+
+
+<div
+    class="face-frame"
+    id="faceFrame"
+></div>
+
+
+</div>
+
+
+<div class="camera-actions">
+
+
+<button
+    class="bio-button primary"
+    type="button"
+    onclick="startCamera()"
+>
+    Abrir cámara
+</button>
+
+
+<button
+    class="bio-button secondary"
+    type="button"
+    onclick="stopCameraWithMessage()"
+>
+    Apagar cámara
+</button>
+
+
+<button
+    class="bio-button secondary"
+    type="button"
+    onclick="registerFace()"
+>
+    Registrar rostro
+</button>
+
+
+<button
+    class="bio-button secondary"
+    type="button"
+    onclick="testRecognition()"
+>
+    Probar reconocimiento
+</button>
+
+
+<button
+    class="bio-button danger"
+    type="button"
+    onclick="deleteFaceRecord()"
+>
+    Eliminar registro
+</button>
+
+
+</div>
+
+
+</div>
+
+
+<!-- ========================================================
+     RESULTADO
+======================================================== -->
+
+<div class="bio-panel">
+
+
+<div class="bio-panel-head">
+
+    <strong>
+        Resultado biométrico
+    </strong>
+
+    <span
+        class="live-pill"
+        id="modelLiveBadge"
+    >
+        Motor pendiente
+    </span>
+
+</div>
+
+
+<div class="result-body">
+
+
+<div
+    class="result-state"
+    id="resultState"
+>
+
+
+<span class="material-symbols-outlined">
+    fingerprint
+</span>
+
+
+<strong id="resultTitle">
+    Sin análisis
+</strong>
+
+
+<p id="resultText">
+
+    Registra un rostro
+    y después ejecuta una prueba.
+
+</p>
+
+
+</div>
+
+
+<div class="result-list">
+
+
+<div class="result-row">
+
+    <span>
+        Vectores guardados
+    </span>
+
+    <strong id="detailVectors">
+        0
+    </strong>
+
+</div>
+
+
+<div class="result-row">
+
+    <span>
+        Distancia facial
+    </span>
+
+    <strong id="detailDistance">
+        —
+    </strong>
+
+</div>
+
+
+<div class="result-row">
+
+    <span>
+        Umbral
+    </span>
+
+    <strong>
+        0.55
+    </strong>
+
+</div>
+
+
+<div class="result-row">
+
+    <span>
+        Índice aproximado
+    </span>
+
+    <strong id="detailSimilarity">
+        —
+    </strong>
+
+</div>
+
+
+</div>
+
+
+<div class="result-progress">
+
+    <span id="similarityBar"></span>
+
+</div>
+
+
+<div
+    class="bio-message"
+    id="bioMessage"
+>
+
+    El descriptor facial se procesa
+    localmente en este navegador.
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+</div>
+
+
+</section>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+</main>
+
+
+<!-- =========================================================
+     MODAL HUELLA
+========================================================= -->
+
+<div
+    class="huella-modal-overlay"
+    id="huellaModal"
+    onclick="closeHuellaModalBackground(event)"
+>
+
+
+<div
+    class="huella-modal"
+    role="dialog"
+    aria-modal="true"
+>
+
+
+<div
+    class="huella-modal-icon"
+    id="huellaModalIcon"
+>
+
+
+<span
+    class="material-symbols-outlined"
+    id="huellaModalSymbol"
+>
+    info
+</span>
+
+
+</div>
+
+
+<h3 id="huellaModalTitle">
+    Aviso
+</h3>
+
+
+<p id="huellaModalText">
+    Mensaje
+</p>
+
+
+<button
+    type="button"
+    class="huella-modal-button"
+    onclick="closeHuellaModal()"
+>
+    Aceptar
+</button>
+
+
+</div>
+
+
+</div>
+
+
+<div
+    class="saved"
+    id="savedMessage"
+></div>
+
+
+<script>
+
+/* ============================================================
+   TEMAS
+============================================================ */
+
+const THEME_NAMES = {
+
+    normal:
+        "Normal",
+
+    "negro-profundo":
+        "Negro Profundo",
+
+    futurista:
+        "Azul profundo",
+
+    "futurista-neon":
+        "Neón biométrico",
+
+    "futurista-dorado":
+        "Dorado nocturno",
+
+    "minimal-pastel":
+        "Minimal Pastel",
+
+    "oceano-turquesa":
+        "Océano Turquesa",
+
+    "costa-natural":
+        "Costa Natural",
+
+    "bosque-verde":
+        "Bosque Verde",
+
+    "brote-oliva":
+        "Brote Oliva",
+
+    personalizado:
+        "Personalizado"
+
+};
+
+
+let customImageData =
+    "";
+
+
+/* ============================================================
+   MODAL HUELLA
+============================================================ */
+
+function showHuellaModal(
+    title,
+    message,
+    type="info"
+){
+
+    const modal =
+        document.getElementById(
+            "huellaModal"
+        );
+
+
+    const icon =
+        document.getElementById(
+            "huellaModalIcon"
+        );
+
+
+    const symbol =
+        document.getElementById(
+            "huellaModalSymbol"
+        );
+
+
+    document.getElementById(
+        "huellaModalTitle"
+    ).textContent =
+        title;
+
+
+    document.getElementById(
+        "huellaModalText"
+    ).textContent =
+        message;
+
+
+    icon.className =
+        "huella-modal-icon";
+
+
+    if(
+        type ===
+        "success"
+    ){
+
+        icon.classList.add(
+            "success"
+        );
+
+
+        symbol.textContent =
+            "verified";
+
+    }
+    else if(
+        type ===
+        "warning"
+    ){
+
+        icon.classList.add(
+            "warning"
+        );
+
+
+        symbol.textContent =
+            "warning";
+
+    }
+    else if(
+        type ===
+        "error"
+    ){
+
+        icon.classList.add(
+            "error"
+        );
+
+
+        symbol.textContent =
+            "person_off";
+
+    }
+    else{
+
+        symbol.textContent =
+            "info";
+
+    }
+
+
+    modal.classList.add(
+        "show"
+    );
+
+}
+
+
+/* ============================================================
+   CERRAR MODAL
+============================================================ */
+
+function closeHuellaModal(){
+
+    document
+        .getElementById(
+            "huellaModal"
+        )
+        .classList
+        .remove(
+            "show"
+        );
+
+}
+
+
+function closeHuellaModalBackground(
+    event
+){
+
+    if(
+        event.target.id ===
+        "huellaModal"
+    ){
+
+        closeHuellaModal();
+
+    }
+
+}
+
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        if(
+            event.key ===
+            "Escape"
+        ){
+
+            closeHuellaModal();
+
+        }
+
+    }
+);
+
+
+/* ============================================================
+   MENSAJES DE GUARDADO
+============================================================ */
+
+function showSaved(
+    message
+){
+
+    const element =
+        document.getElementById(
+            "savedMessage"
+        );
+
+
+    if(
+        !element
+    ){
+
+        return;
+
+    }
+
+
+    element.textContent =
+        message;
+
+
+    element.classList.add(
+        "show"
+    );
+
+
+    clearTimeout(
+        window.huellaSavedTimer
+    );
+
+
+    window.huellaSavedTimer =
+        setTimeout(
+            function(){
+
+                element.classList.remove(
+                    "show"
+                );
+
+            },
+            2200
+        );
+
+}
+
+
+/* ============================================================
+   APARIENCIA
+============================================================ */
+
+function refreshAppearance(){
+
+    if(
+        !window.HuellaAppearance
+    ){
+
+        return;
+
+    }
+
+
+    const settings =
+        window.HuellaAppearance.get();
+
+
+    const ids = {
+
+        normal:
+            "themeNormal",
+
+        "negro-profundo":
+            "themeBlack",
+
+        futurista:
+            "themeBlue",
+
+        "futurista-neon":
+            "themeNeon",
+
+        "futurista-dorado":
+            "themeGold",
+
+        "minimal-pastel":
+            "themeMinimal",
+
+        "oceano-turquesa":
+            "themeOcean",
+
+        "costa-natural":
+            "themeCoast",
+
+        "bosque-verde":
+            "themeForest",
+
+        "brote-oliva":
+            "themeOlive",
+
+        personalizado:
+            "themeCustom"
+
+    };
+
+
+    document
+        .querySelectorAll(
+            ".theme-choice"
+        )
+        .forEach(
+            function(button){
+
+                button.classList.remove(
+                    "selected"
+                );
+
+            }
+        );
+
+
+    const selected =
+        document.getElementById(
+            ids[
+                settings.theme
+            ]
+            ||
+            "themeNormal"
+        );
+
+
+    if(
+        selected
+    ){
+
+        selected.classList.add(
+            "selected"
+        );
+
+    }
+
+
+    document.getElementById(
+        "currentThemeText"
+    ).textContent =
+        THEME_NAMES[
+            settings.theme
+        ]
+        ||
+        settings.theme
+        ||
+        "Normal";
+
+
+    document.getElementById(
+        "motionToggle"
+    ).checked =
+        Boolean(
+            settings.motion
+        );
+
+
+    const custom =
+        window
+            .HuellaAppearance
+            .getCustomTheme();
+
+
+    document.getElementById(
+        "customName"
+    ).value =
+        custom.name
+        ||
+        "Mi diseño";
+
+
+    document.getElementById(
+        "customAccent"
+    ).value =
+        custom.accent
+        ||
+        "#61d8ff";
+
+
+    document.getElementById(
+        "customBackground"
+    ).value =
+        custom.background
+        ||
+        "#02060a";
+
+
+    document.getElementById(
+        "customPanel"
+    ).value =
+        custom.panel
+        ||
+        "#070b10";
+
+
+    document.getElementById(
+        "customText"
+    ).value =
+        custom.text
+        ||
+        "#f7fbff";
+
+
+    document.getElementById(
+        "customBlackLevel"
+    ).value =
+        custom.blackLevel
+        ||
+        82;
+
+
+    document.getElementById(
+        "blackValue"
+    ).textContent =
+        (
+            custom.blackLevel
+            ||
+            82
+        )
+        +
+        "%";
+
+
+    document.getElementById(
+        "customThemeLabel"
+    ).textContent =
+        custom.name
+        ||
+        "Diseño personalizado";
+
+
+    const preview =
+        document.getElementById(
+            "customPreview"
+        );
+
+
+    if(
+        custom.image
+    ){
+
+        preview.innerHTML = `
+
+            <img
+                src="${custom.image}"
+                alt="Diseño personalizado"
+            >
+
+        `;
+
+    }
+    else{
+
+        preview.innerHTML = `
+
+            <span
+                class="material-symbols-outlined"
+                style="font-size:40px"
+            >
+                palette
+            </span>
+
+        `;
+
+
+        preview.style.background =
+            "linear-gradient(145deg,"
+            +
+            (
+                custom.background
+                ||
+                "#02060a"
+            )
+            +
+            ","
+            +
+            (
+                custom.panel
+                ||
+                "#070b10"
+            )
+            +
+            ")";
+
+
+        preview.style.color =
+            custom.accent
+            ||
+            "#61d8ff";
+
+    }
+
+}
+
+
+/* ============================================================
+   CAMBIAR TEMA
+============================================================ */
+
+function chooseTheme(
+    theme
+){
+
+    if(
+        !window.HuellaAppearance
+    ){
+
+        return;
+
+    }
+
+
+    window
+        .HuellaAppearance
+        .setTheme(
+            theme
+        );
+
+
+    refreshAppearance();
+
+
+    showSaved(
+        "✓ "
+        +
+        (
+            THEME_NAMES[
+                theme
+            ]
+            ||
+            "Diseño"
+        )
+        +
+        " aplicado."
+    );
+
+}
+
+
+function applyStoredCustom(){
+
+    chooseTheme(
+        "personalizado"
+    );
+
+}
+
+
+/* ============================================================
+   MOVIMIENTO
+============================================================ */
+
+document
+    .getElementById(
+        "motionToggle"
+    )
+    .addEventListener(
+        "change",
+        function(event){
+
+            if(
+                window.HuellaAppearance
+            ){
+
+                window
+                    .HuellaAppearance
+                    .setMotion(
+                        event.target.checked
+                    );
+
+            }
+
+
+            showSaved(
+                event.target.checked
+                ?
+                "✓ Animaciones activadas."
+                :
+                "✓ Animaciones desactivadas."
+            );
+
+        }
+    );
+
+
+/* ============================================================
+   PERSONALIZADO
+============================================================ */
+
+document
+    .getElementById(
+        "customBlackLevel"
+    )
+    .addEventListener(
+        "input",
+        function(event){
+
+            document.getElementById(
+                "blackValue"
+            ).textContent =
+                event.target.value
+                +
+                "%";
+
+        }
+    );
+
+
+function updateManualPreview(){
+
+    if(
+        customImageData
+    ){
+
+        return;
+
+    }
+
+
+    const background =
+        document.getElementById(
+            "customBackground"
+        ).value;
+
+
+    const panel =
+        document.getElementById(
+            "customPanel"
+        ).value;
+
+
+    const accent =
+        document.getElementById(
+            "customAccent"
+        ).value;
+
+
+    const preview =
+        document.getElementById(
+            "customPreview"
+        );
+
+
+    preview.innerHTML = `
+
+        <span
+            class="material-symbols-outlined"
+            style="font-size:40px"
+        >
+            palette
+        </span>
+
+    `;
+
+
+    preview.style.background =
+        "linear-gradient(145deg,"
+        +
+        background
+        +
+        ","
+        +
+        panel
+        +
+        ")";
+
+
+    preview.style.color =
+        accent;
+
+}
+
+
+[
+    "customBackground",
+    "customPanel",
+    "customText",
+    "customAccent"
+]
+.forEach(
+    function(id){
+
+        document
+            .getElementById(
+                id
+            )
+            .addEventListener(
+                "input",
+                updateManualPreview
+            );
+
+    }
+);
+
+
+/* ============================================================
+   COMPRIMIR IMAGEN
+============================================================ */
+
+function compressImage(
+    file,
+    maxWidth=1500,
+    quality=.78
+){
+
+    return new Promise(
+        function(
+            resolve,
+            reject
+        ){
+
+            const reader =
+                new FileReader();
+
+
+            reader.onerror =
+                reject;
+
+
+            reader.onload =
+                function(){
+
+                    const image =
+                        new Image();
+
+
+                    image.onerror =
+                        reject;
+
+
+                    image.onload =
+                        function(){
+
+                            let width =
+                                image.width;
+
+
+                            let height =
+                                image.height;
+
+
+                            if(
+                                width >
+                                maxWidth
+                            ){
+
+                                height =
+                                    Math.round(
+                                        height
+                                        *
+                                        maxWidth
+                                        /
+                                        width
+                                    );
+
+
+                                width =
+                                    maxWidth;
+
+                            }
+
+
+                            const canvas =
+                                document.createElement(
+                                    "canvas"
+                                );
+
+
+                            canvas.width =
+                                width;
+
+
+                            canvas.height =
+                                height;
+
+
+                            canvas
+                                .getContext(
+                                    "2d"
+                                )
+                                .drawImage(
+                                    image,
+                                    0,
+                                    0,
+                                    width,
+                                    height
+                                );
+
+
+                            resolve(
+                                canvas.toDataURL(
+                                    "image/jpeg",
+                                    quality
+                                )
+                            );
+
+                        };
+
+
+                    image.src =
+                        reader.result;
+
+                };
+
+
+            reader.readAsDataURL(
+                file
+            );
+
+        }
+    );
+
+}
+
+
+/* ============================================================
+   IMAGEN PERSONALIZADA
+============================================================ */
+
+document
+    .getElementById(
+        "customFile"
+    )
+    .addEventListener(
+        "change",
+        async function(event){
+
+            const file =
+                event.target.files?.[0];
+
+
+            if(
+                !file
+            ){
+
+                return;
+
+            }
+
+
+            document.getElementById(
+                "customFileText"
+            ).textContent =
+                file.name;
+
+
+            try{
+
+                customImageData =
+                    await compressImage(
+                        file
+                    );
+
+
+                document.getElementById(
+                    "customPreview"
+                ).innerHTML = `
+
+                    <img
+                        src="${customImageData}"
+                        alt="Diseño personalizado"
+                    >
+
+                `;
+
+
+                showSaved(
+                    "Imagen lista para guardar."
+                );
+
+            }
+            catch(error){
+
+                console.error(
+                    error
+                );
+
+
+                showSaved(
+                    "No se pudo leer la imagen."
+                );
+
+            }
+
+        }
+    );
+
+
+/* ============================================================
+   GUARDAR TEMA PERSONALIZADO
+============================================================ */
+
+function saveCustomTheme(){
+
+    if(
+        !window.HuellaAppearance
+    ){
+
+        return;
+
+    }
+
+
+    const previous =
+        window
+            .HuellaAppearance
+            .getCustomTheme();
+
+
+    try{
+
+        window
+            .HuellaAppearance
+            .setCustomTheme(
+                {
+
+                    name:
+                        document
+                            .getElementById(
+                                "customName"
+                            )
+                            .value
+                            .trim()
+                        ||
+                        "Mi diseño",
+
+                    accent:
+                        document.getElementById(
+                            "customAccent"
+                        ).value,
+
+                    background:
+                        document.getElementById(
+                            "customBackground"
+                        ).value,
+
+                    panel:
+                        document.getElementById(
+                            "customPanel"
+                        ).value,
+
+                    text:
+                        document.getElementById(
+                            "customText"
+                        ).value,
+
+                    blackLevel:
+                        Number(
+                            document.getElementById(
+                                "customBlackLevel"
+                            ).value
+                        ),
+
+                    image:
+                        customImageData
+                        ||
+                        previous.image
+                        ||
+                        ""
+
+                },
+
+                true
+            );
+
+
+        customImageData =
+            "";
+
+
+        refreshAppearance();
+
+
+        showSaved(
+            "✓ Diseño guardado y aplicado."
+        );
+
+    }
+    catch(error){
+
+        console.error(
+            error
+        );
+
+
+        showSaved(
+            "No se pudo guardar el diseño."
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   NEGRO INTENSO
+============================================================ */
+
+function applyBlackPreset(){
+
+    document.getElementById(
+        "customBackground"
+    ).value =
+        "#010203";
+
+
+    document.getElementById(
+        "customPanel"
+    ).value =
+        "#05070a";
+
+
+    document.getElementById(
+        "customText"
+    ).value =
+        "#ffffff";
+
+
+    document.getElementById(
+        "customAccent"
+    ).value =
+        "#69d8ff";
+
+
+    document.getElementById(
+        "customBlackLevel"
+    ).value =
+        "92";
+
+
+    document.getElementById(
+        "blackValue"
+    ).textContent =
+        "92%";
+
+
+    updateManualPreview();
+
+
+    saveCustomTheme();
+
+}
+
+
+/* ============================================================
+   BIOMETRÍA DUEÑO / TUTOR
+============================================================ */
+
+const FACE_KEY =
+    "huellaFace:dueno";
+
+
+const FACE_DISTANCE_LIMIT =
+    0.55;
+
+
+const FACE_MODEL_URL =
+    "https://justadudewhohacks.github.io/face-api.js/models";
+
+
+let cameraStream =
+    null;
+
+
+let faceModelsReady =
+    false;
+
+
+let faceModelsPromise =
+    null;
+
+
+let lastDistance =
+    null;
+
+
+let lastSimilarity =
+    null;
+
+
+let lastMatch =
+    null;
+
+
+/* ============================================================
+   LEER REGISTRO
+============================================================ */
+
+function readFace(){
+
+    try{
+
+        return JSON.parse(
+            localStorage.getItem(
+                FACE_KEY
+            )
+            ||
+            "{}"
+        );
+
+    }
+    catch(error){
+
+        return {};
+
+    }
+
+}
+
+
+/* ============================================================
+   GUARDAR REGISTRO
+============================================================ */
+
+function writeFace(
+    value
+){
+
+    localStorage.setItem(
+        FACE_KEY,
+        JSON.stringify(
+            value
+        )
+    );
+
+}
+
+
+/* ============================================================
+   ESTADO
+============================================================ */
+
+function setFaceStatus(
+    message,
+    type=""
+){
+
+    const element =
+        document.getElementById(
+            "faceStatus"
+        );
+
+
+    if(
+        !element
+    ){
+
+        return;
+
+    }
+
+
+    element.className =
+        "face-status"
+        +
+        (
+            type
+            ?
+            " "
+            +
+            type
+            :
+            ""
+        );
+
+
+    element.textContent =
+        message;
+
+}
+
+
+function setBioMessage(
+    message
+){
+
+    const element =
+        document.getElementById(
+            "bioMessage"
+        );
+
+
+    if(
+        element
+    ){
+
+        element.textContent =
+            message;
+
+    }
+
+}
+
+
+/* ============================================================
+   ABRIR / CERRAR CENTRO BIOMÉTRICO
+============================================================ */
+
+function toggleBiometricCenter(
+    force=null
+){
+
+    const wrapper =
+        document.getElementById(
+            "biometricPanelWrapper"
+        );
+
+
+    const button =
+        document.getElementById(
+            "openBiometricButton"
+        );
+
+
+    const face =
+        readFace();
+
+
+    if(
+        !face.enabled
+        &&
+        force !== false
+    ){
+
+        showHuellaModal(
+            "Reconocimiento desactivado",
+            "Activa primero el reconocimiento facial para abrir el centro biométrico.",
+            "warning"
+        );
+
+
+        return;
+
+    }
+
+
+    const open =
+        force === null
+        ?
+        !wrapper.classList.contains(
+            "open"
+        )
+        :
+        Boolean(
+            force
+        );
+
+
+    wrapper.classList.toggle(
+        "open",
+        open
+    );
+
+
+    if(
+        open
+    ){
+
+        button.innerHTML = `
+
+            <span class="material-symbols-outlined">
+                close
+            </span>
+
+            Ocultar biometría facial
+
+        `;
+
+
+        setTimeout(
+            function(){
+
+                wrapper.scrollIntoView(
+                    {
+
+                        behavior:
+                            "smooth",
+
+                        block:
+                            "start"
+
+                    }
+                );
+
+            },
+            120
+        );
+
+    }
+    else{
+
+        button.innerHTML = `
+
+            <span class="material-symbols-outlined">
+                face
+            </span>
+
+            Abrir biometría facial
+
+        `;
+
+
+        stopCamera();
+
+    }
+
+}
+
+
+/* ============================================================
+   SWITCH
+============================================================ */
+
+document
+    .getElementById(
+        "faceToggle"
+    )
+    .addEventListener(
+        "change",
+        function(event){
+
+            const face =
+                readFace();
+
+
+            face.enabled =
+                event.target.checked;
+
+
+            writeFace(
+                face
+            );
+
+
+            if(
+                !event.target.checked
+            ){
+
+                stopCamera();
+
+
+                toggleBiometricCenter(
+                    false
+                );
+
+
+                setFaceStatus(
+                    "Reconocimiento facial desactivado."
+                );
+
+            }
+            else{
+
+                const valid =
+
+                    Array.isArray(
+                        face.templates
+                    )
+                    &&
+                    face.templates.length
+                    >
+                    0;
+
+
+                if(
+                    valid
+                ){
+
+                    setFaceStatus(
+                        "Rostro registrado. Puedes probar el reconocimiento.",
+                        "ok"
+                    );
+
+                }
+                else{
+
+                    setFaceStatus(
+                        "Reconocimiento facial activado. Aún no hay un rostro registrado."
+                    );
+
+                }
+
+            }
+
+
+            refreshBiometricUI();
+
+        }
+    );
+
+
+/* ============================================================
+   ESPERAR FACE API
+============================================================ */
+
+async function waitFaceApi(){
+
+    const started =
+        Date.now();
+
+
+    while(
+        !window.faceapi
+        &&
+        Date.now()
+        -
+        started
+        <
+        10000
+    ){
+
+        await new Promise(
+            function(resolve){
+
+                setTimeout(
+                    resolve,
+                    100
+                );
+
+            }
+        );
+
+    }
+
+
+    if(
+        !window.faceapi
+    ){
+
+        throw new Error(
+            "No se pudo cargar el motor facial."
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   CARGAR MODELOS
+============================================================ */
+
+async function loadFaceModels(){
+
+    if(
+        faceModelsReady
+    ){
+
+        return true;
+
+    }
+
+
+    if(
+        faceModelsPromise
+    ){
+
+        return faceModelsPromise;
+
+    }
+
+
+    faceModelsPromise =
+        (
+            async function(){
+
+                await waitFaceApi();
+
+
+                setBioMessage(
+                    "Cargando modelos faciales..."
+                );
+
+
+                await Promise.all(
+                    [
+
+                        faceapi
+                            .nets
+                            .tinyFaceDetector
+                            .loadFromUri(
+                                FACE_MODEL_URL
+                            ),
+
+                        faceapi
+                            .nets
+                            .faceLandmark68Net
+                            .loadFromUri(
+                                FACE_MODEL_URL
+                            ),
+
+                        faceapi
+                            .nets
+                            .faceRecognitionNet
+                            .loadFromUri(
+                                FACE_MODEL_URL
+                            )
+
+                    ]
+                );
+
+
+                faceModelsReady =
+                    true;
+
+
+                refreshBiometricUI();
+
+
+                setBioMessage(
+                    "Motor facial listo."
+                );
+
+
+                return true;
+
+            }
+        )();
+
+
+    try{
+
+        return await faceModelsPromise;
+
+    }
+    catch(error){
+
+        faceModelsPromise =
+            null;
+
+
+        faceModelsReady =
+            false;
+
+
+        refreshBiometricUI();
+
+
+        throw error;
+
+    }
+
+}
+
+
+/* ============================================================
+   ABRIR CÁMARA
+============================================================ */
+
+async function startCamera(){
+
+    const face =
+        readFace();
+
+
+    if(
+        !face.enabled
+    ){
+
+        setFaceStatus(
+            "Activa primero el reconocimiento facial.",
+            "bad"
+        );
+
+
+        showHuellaModal(
+            "Reconocimiento desactivado",
+            "Activa primero el reconocimiento facial para utilizar la cámara.",
+            "warning"
+        );
+
+
+        return false;
+
+    }
+
+
+    toggleBiometricCenter(
+        true
+    );
+
+
+    try{
+
+        await loadFaceModels();
+
+
+        stopCamera();
+
+
+        cameraStream =
+            await navigator
+                .mediaDevices
+                .getUserMedia(
+                    {
+
+                        video:{
+
+                            facingMode:
+                                "user",
+
+                            width:{
+                                ideal:
+                                    640
+                            },
+
+                            height:{
+                                ideal:
+                                    480
+                            }
+
+                        },
+
+                        audio:false
+
+                    }
+                );
+
+
+        const video =
+            document.getElementById(
+                "bioCamera"
+            );
+
+
+        video.srcObject =
+            cameraStream;
+
+
+        video.style.display =
+            "block";
+
+
+        await video.play();
+
+
+        const placeholder =
+            document.getElementById(
+                "cameraPlaceholder"
+            );
+
+
+        if(
+            placeholder
+        ){
+
+            placeholder.style.display =
+                "none";
+
+        }
+
+
+        const frame =
+            document.getElementById(
+                "faceFrame"
+            );
+
+
+        if(
+            frame
+        ){
+
+            frame.style.display =
+                "block";
+
+        }
+
+
+        setFaceStatus(
+            "Cámara activa. Coloca un solo rostro al centro."
+        );
+
+
+        setBioMessage(
+            "Cámara activa. Mira de frente y procura tener buena iluminación."
+        );
+
+
+        refreshBiometricUI();
+
+
+        return true;
+
+    }
+    catch(error){
+
+        console.error(
+            error
+        );
+
+
+        setFaceStatus(
+            "No fue posible abrir la cámara.",
+            "bad"
+        );
+
+
+        setBioMessage(
+            "No fue posible abrir la cámara."
+        );
+
+
+        showHuellaModal(
+            "No se pudo abrir la cámara",
+            "Revisa que el navegador tenga permiso para utilizar la cámara.",
+            "error"
+        );
+
+
+        refreshBiometricUI();
+
+
+        return false;
+
+    }
+
+}
+
+
+/* ============================================================
+   APAGAR CÁMARA
+============================================================ */
+
+function stopCamera(){
+
+    if(
+        cameraStream
+    ){
+
+        cameraStream
+            .getTracks()
+            .forEach(
+                function(track){
+
+                    track.stop();
+
+                }
+            );
+
+    }
+
+
+    cameraStream =
+        null;
+
+
+    const video =
+        document.getElementById(
+            "bioCamera"
+        );
+
+
+    if(
+        video
+    ){
+
+        video.srcObject =
+            null;
+
+
+        video.style.display =
+            "none";
+
+    }
+
+
+    const placeholder =
+        document.getElementById(
+            "cameraPlaceholder"
+        );
+
+
+    if(
+        placeholder
+    ){
+
+        placeholder.style.display =
+            "block";
+
+    }
+
+
+    const frame =
+        document.getElementById(
+            "faceFrame"
+        );
+
+
+    if(
+        frame
+    ){
+
+        frame.style.display =
+            "none";
+
+    }
+
+
+    refreshBiometricUI();
+
+}
+
+
+/* ============================================================
+   APAGAR CÁMARA CON MENSAJE
+============================================================ */
+
+function stopCameraWithMessage(){
+
+    stopCamera();
+
+
+    setFaceStatus(
+        "Cámara apagada. El registro facial permanece guardado."
+    );
+
+
+    setBioMessage(
+        "Cámara apagada. Puedes volver a abrirla cuando quieras."
+    );
+
+
+    showHuellaModal(
+        "Cámara apagada",
+        "La cámara se apagó correctamente. Tu registro facial permanece guardado.",
+        "success"
+    );
+
+}
+
+
+/* ============================================================
+   CAPTURAR DESCRIPTOR
+============================================================ */
+
+async function captureDescriptor(){
+
+    await loadFaceModels();
+
+
+    const video =
+        document.getElementById(
+            "bioCamera"
+        );
+
+
+    if(
+        !video
+        ||
+        !video.srcObject
+        ||
+        !video.videoWidth
+        ||
+        video.readyState
+        <
+        2
+    ){
+
+        throw new Error(
+            "Abre la cámara y espera a que aparezca la imagen."
+        );
+
+    }
+
+
+    const options =
+        new faceapi
+            .TinyFaceDetectorOptions(
+                {
+
+                    inputSize:
+                        320,
+
+                    scoreThreshold:
+                        0.5
+
+                }
+            );
+
+
+    const detections =
+        await faceapi
+            .detectAllFaces(
+                video,
+                options
+            )
+            .withFaceLandmarks()
+            .withFaceDescriptors();
+
+
+    if(
+        detections.length ===
+        0
+    ){
+
+        throw new Error(
+            "No se detectó un rostro. Mira de frente y mejora la iluminación."
+        );
+
+    }
+
+
+    if(
+        detections.length >
+        1
+    ){
+
+        throw new Error(
+            "Se detectó más de un rostro. Deja una sola persona frente a la cámara."
+        );
+
+    }
+
+
+    return Array.from(
+        detections[
+            0
+        ].descriptor
+    );
+
+}
+
+
+/* ============================================================
+   DISTANCIA
+============================================================ */
+
+function descriptorDistance(
+    first,
+    second
+){
+
+    return faceapi
+        .euclideanDistance(
+
+            new Float32Array(
+                first
+            ),
+
+            new Float32Array(
+                second
+            )
+
+        );
+
+}
+
+
+/* ============================================================
+   PORCENTAJE VISUAL
+============================================================ */
+
+function approximateSimilarity(
+    distance
+){
+
+    const value =
+
+        (
+            1
+            -
+            Math.min(
+                1,
+                Number(
+                    distance
+                )
+            )
+        )
+        *
+        100;
+
+
+    return Math.round(
+
+        Math.max(
+            0,
+
+            Math.min(
+                100,
+                value
+            )
+        )
+
+    );
+
+}
+
+
+/* ============================================================
+   ESPERA
+============================================================ */
+
+function delay(
+    milliseconds
+){
+
+    return new Promise(
+        function(resolve){
+
+            setTimeout(
+                resolve,
+                milliseconds
+            );
+
+        }
+    );
+
+}
+
+
+/* ============================================================
+   REGISTRAR ROSTRO
+============================================================ */
+
+async function registerFace(){
+
+    const face =
+        readFace();
+
+
+    if(
+        !face.enabled
+    ){
+
+        showHuellaModal(
+            "Reconocimiento desactivado",
+            "Activa primero el reconocimiento facial para registrar un rostro.",
+            "warning"
+        );
+
+
+        return;
+
+    }
+
+
+    if(
+        !cameraStream
+    ){
+
+        const opened =
+            await startCamera();
+
+
+        if(
+            !opened
+        ){
+
+            return;
+
+        }
+
+    }
+
+
+    try{
+
+
+        const hasExistingRecord =
+
+            Array.isArray(
+                face.templates
+            )
+            &&
+            face.templates.length
+            >
+            0
+            &&
+            face.engine ===
+            "face-api-js-v1";
+
+
+        /* ====================================================
+           YA EXISTE UN REGISTRO
+        ==================================================== */
+
+        if(
+            hasExistingRecord
+        ){
+
+            setFaceStatus(
+                "Comprobando el rostro registrado..."
+            );
+
+
+            setBioMessage(
+                "Ya existe un registro facial. Comparando el rostro actual..."
+            );
+
+
+            const current =
+                await captureDescriptor();
+
+
+            const distances =
+                face.templates
+                    .map(
+                        function(template){
+
+                            return descriptorDistance(
+                                template,
+                                current
+                            );
+
+                        }
+                    )
+                    .filter(
+                        Number.isFinite
+                    );
+
+
+            if(
+                !distances.length
+            ){
+
+                throw new Error(
+                    "El registro facial guardado no es válido."
+                );
+
+            }
+
+
+            const bestDistance =
+                Math.min(
+                    ...distances
+                );
+
+
+            const match =
+                bestDistance
+                <=
+                FACE_DISTANCE_LIMIT;
+
+
+            const similarity =
+                approximateSimilarity(
+                    bestDistance
+                );
+
+
+            lastDistance =
+                bestDistance;
+
+
+            lastSimilarity =
+                similarity;
+
+
+            lastMatch =
+                match;
+
+
+            renderResult();
+
+
+            refreshBiometricUI();
+
+
+            /* =================================================
+               MISMA PERSONA
+            ================================================= */
+
+            if(
+                match
+            ){
+
+                setFaceStatus(
+                    "Este rostro ya está registrado.",
+                    "ok"
+                );
+
+
+                setBioMessage(
+                    "No se creó un registro nuevo porque este rostro ya está guardado."
+                );
+
+
+                showHuellaModal(
+                    "Rostro ya registrado",
+                    "Este rostro ya se encuentra registrado para el Dueño / Tutor.",
+                    "success"
+                );
+
+            }
+
+
+            /* =================================================
+               OTRA PERSONA
+            ================================================= */
+
+            else{
+
+                setFaceStatus(
+                    "Ya existe otro rostro registrado.",
+                    "bad"
+                );
+
+
+                setBioMessage(
+                    "Para registrar a una persona diferente, elimina primero el registro facial anterior."
+                );
+
+
+                showHuellaModal(
+                    "Rostro diferente",
+                    "Ya existe otro rostro registrado. Para registrar a una persona diferente, elimina primero el registro anterior.",
+                    "warning"
+                );
+
+            }
+
+
+            return;
+
+        }
+
+
+        /* ====================================================
+           PRIMER REGISTRO
+        ==================================================== */
+
+        const templates =
+            [];
+
+
+        for(
+            let index = 0;
+            index < 3;
+            index++
+        ){
+
+            const capture =
+                index
+                +
+                1;
+
+
+            setFaceStatus(
+                "Registrando rostro: captura "
+                +
+                capture
+                +
+                " de 3..."
+            );
+
+
+            setBioMessage(
+                "Captura "
+                +
+                capture
+                +
+                " de 3. Mantén el rostro centrado."
+            );
+
+
+            if(
+                index >
+                0
+            ){
+
+                await delay(
+                    700
+                );
+
+            }
+
+
+            templates.push(
+                await captureDescriptor()
+            );
+
+        }
+
+
+        face.templates =
+            templates;
+
+
+        face.configured =
+            true;
+
+
+        face.engine =
+            "face-api-js-v1";
+
+
+        face.updatedAt =
+            new Date()
+                .toISOString();
+
+
+        delete face.template;
+
+
+        writeFace(
+            face
+        );
+
+
+        lastDistance =
+            null;
+
+
+        lastSimilarity =
+            null;
+
+
+        lastMatch =
+            null;
+
+
+        setFaceStatus(
+            "Rostro registrado correctamente.",
+            "ok"
+        );
+
+
+        setBioMessage(
+            "Registro completado. Se guardaron 3 descriptores faciales."
+        );
+
+
+        renderResult();
+
+
+        refreshBiometricUI();
+
+
+        showHuellaModal(
+            "Registro completado",
+            "El rostro fue registrado correctamente para el Dueño / Tutor.",
+            "success"
+        );
+
+    }
+    catch(error){
+
+        console.error(
+            error
+        );
+
+
+        setFaceStatus(
+            error.message
+            ||
+            "No fue posible registrar el rostro.",
+            "bad"
+        );
+
+
+        setBioMessage(
+            error.message
+            ||
+            "Error durante el registro."
+        );
+
+
+        showHuellaModal(
+            "No se pudo registrar",
+            error.message
+            ||
+            "Ocurrió un problema durante el registro facial.",
+            "error"
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   PROBAR RECONOCIMIENTO
+============================================================ */
+
+async function testRecognition(){
+
+    const face =
+        readFace();
+
+
+    if(
+        !face.enabled
+    ){
+
+        showHuellaModal(
+            "Reconocimiento desactivado",
+            "Activa primero el reconocimiento facial.",
+            "warning"
+        );
+
+
+        return;
+
+    }
+
+
+    if(
+        !Array.isArray(
+            face.templates
+        )
+        ||
+        face.templates.length ===
+        0
+        ||
+        face.engine !==
+        "face-api-js-v1"
+    ){
+
+        setFaceStatus(
+            "Primero registra un rostro.",
+            "bad"
+        );
+
+
+        setBioMessage(
+            "No existe un registro facial válido."
+        );
+
+
+        showHuellaModal(
+            "Sin registro facial",
+            "Primero registra un rostro antes de realizar la prueba de reconocimiento.",
+            "warning"
+        );
+
+
+        return;
+
+    }
+
+
+    if(
+        !cameraStream
+    ){
+
+        const opened =
+            await startCamera();
+
+
+        if(
+            !opened
+        ){
+
+            return;
+
+        }
+
+    }
+
+
+    try{
+
+        setFaceStatus(
+            "Analizando rostro..."
+        );
+
+
+        setBioMessage(
+            "Comparando el rostro actual con los descriptores guardados..."
+        );
+
+
+        const current =
+            await captureDescriptor();
+
+
+        const distances =
+            face.templates
+                .map(
+                    function(template){
+
+                        return descriptorDistance(
+                            template,
+                            current
+                        );
+
+                    }
+                )
+                .filter(
+                    Number.isFinite
+                );
+
+
+        if(
+            !distances.length
+        ){
+
+            throw new Error(
+                "Los datos faciales guardados no son válidos."
+            );
+
+        }
+
+
+        const best =
+            Math.min(
+                ...distances
+            );
+
+
+        const match =
+            best
+            <=
+            FACE_DISTANCE_LIMIT;
+
+
+        const similarity =
+            approximateSimilarity(
+                best
+            );
+
+
+        lastDistance =
+            best;
+
+
+        lastSimilarity =
+            similarity;
+
+
+        lastMatch =
+            match;
+
+
+        renderResult();
+
+
+        refreshBiometricUI();
+
+
+        if(
+            match
+        ){
+
+            setFaceStatus(
+                "Rostro reconocido.",
+                "ok"
+            );
+
+
+            setBioMessage(
+                "El rostro actual coincide con el rostro registrado."
+            );
+
+
+            showHuellaModal(
+                "Rostro reconocido",
+                "La persona frente a la cámara coincide con el rostro registrado.",
+                "success"
+            );
+
+        }
+        else{
+
+            setFaceStatus(
+                "Rostro no reconocido.",
+                "bad"
+            );
+
+
+            setBioMessage(
+                "El rostro actual no coincide con el rostro registrado."
+            );
+
+
+            showHuellaModal(
+                "Rostro no reconocido",
+                "La persona frente a la cámara no coincide con el rostro registrado.",
+                "error"
+            );
+
+        }
+
+    }
+    catch(error){
+
+        console.error(
+            error
+        );
+
+
+        setFaceStatus(
+            error.message
+            ||
+            "No fue posible realizar el reconocimiento.",
+            "bad"
+        );
+
+
+        setBioMessage(
+            error.message
+            ||
+            "Error durante el análisis."
+        );
+
+
+        showHuellaModal(
+            "No se pudo analizar",
+            error.message
+            ||
+            "No fue posible realizar el reconocimiento facial.",
+            "error"
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   ELIMINAR REGISTRO
+============================================================ */
+
+function deleteFaceRecord(){
+
+    const face =
+        readFace();
+
+
+    const exists =
+
+        Array.isArray(
+            face.templates
+        )
+        &&
+        face.templates.length
+        >
+        0;
+
+
+    if(
+        !exists
+    ){
+
+        showHuellaModal(
+            "Sin registro",
+            "Actualmente no existe ningún rostro registrado.",
+            "warning"
+        );
+
+
+        return;
+
+    }
+
+
+    const confirmed =
+        confirm(
+            "¿Deseas eliminar el registro facial guardado en este navegador?"
+        );
+
+
+    if(
+        !confirmed
+    ){
+
+        return;
+
+    }
+
+
+    writeFace(
+        {
+
+            enabled:
+                Boolean(
+                    face.enabled
+                ),
+
+            configured:
+                false,
+
+            engine:
+                "face-api-js-v1"
+
+        }
+    );
+
+
+    lastDistance =
+        null;
+
+
+    lastSimilarity =
+        null;
+
+
+    lastMatch =
+        null;
+
+
+    stopCamera();
+
+
+    renderResult();
+
+
+    refreshBiometricUI();
+
+
+    setFaceStatus(
+        "Registro facial eliminado."
+    );
+
+
+    setBioMessage(
+        "Los descriptores faciales fueron eliminados."
+    );
+
+
+    showHuellaModal(
+        "Registro eliminado",
+        "El registro facial fue eliminado correctamente.",
+        "success"
+    );
+
+}
+
+
+/* ============================================================
+   MOSTRAR RESULTADO
+============================================================ */
+
+function renderResult(){
+
+    const box =
+        document.getElementById(
+            "resultState"
+        );
+
+
+    const icon =
+        box.querySelector(
+            ".material-symbols-outlined"
+        );
+
+
+    const title =
+        document.getElementById(
+            "resultTitle"
+        );
+
+
+    const text =
+        document.getElementById(
+            "resultText"
+        );
+
+
+    const distance =
+        document.getElementById(
+            "detailDistance"
+        );
+
+
+    const similarity =
+        document.getElementById(
+            "detailSimilarity"
+        );
+
+
+    const bar =
+        document.getElementById(
+            "similarityBar"
+        );
+
+
+    box.classList.remove(
+        "ok",
+        "bad"
+    );
+
+
+    distance.textContent =
+        Number.isFinite(
+            lastDistance
+        )
+        ?
+        lastDistance.toFixed(
+            4
+        )
+        :
+        "—";
+
+
+    similarity.textContent =
+        Number.isFinite(
+            lastSimilarity
+        )
+        ?
+        lastSimilarity
+        +
+        "%"
+        :
+        "—";
+
+
+    bar.style.width =
+        Number.isFinite(
+            lastSimilarity
+        )
+        ?
+        lastSimilarity
+        +
+        "%"
+        :
+        "0%";
+
+
+    if(
+        lastMatch ===
+        true
+    ){
+
+        box.classList.add(
+            "ok"
+        );
+
+
+        icon.textContent =
+            "verified";
+
+
+        title.textContent =
+            "Rostro reconocido";
+
+
+        text.textContent =
+            "El rostro actual coincide con el rostro registrado.";
+
+
+        return;
+
+    }
+
+
+    if(
+        lastMatch ===
+        false
+    ){
+
+        box.classList.add(
+            "bad"
+        );
+
+
+        icon.textContent =
+            "person_off";
+
+
+        title.textContent =
+            "Rostro no reconocido";
+
+
+        text.textContent =
+            "El rostro actual no coincide con el rostro registrado.";
+
+
+        return;
+
+    }
+
+
+    icon.textContent =
+        "fingerprint";
+
+
+    title.textContent =
+        "Sin análisis";
+
+
+    text.textContent =
+        "Registra un rostro y después ejecuta una prueba.";
+
+}
+
+
+/* ============================================================
+   ACTUALIZAR PANEL
+============================================================ */
+
+function refreshBiometricUI(){
+
+    const face =
+        readFace();
+
+
+    const valid =
+
+        Array.isArray(
+            face.templates
+        )
+        &&
+        face.templates.length
+        >
+        0
+        &&
+        face.engine ===
+        "face-api-js-v1";
+
+
+    const cameraActive =
+
+        Boolean(
+            cameraStream
+            &&
+            cameraStream
+                .getVideoTracks()
+                .some(
+                    function(track){
+
+                        return (
+                            track.readyState ===
+                            "live"
+                        );
+
+                    }
+                )
+        );
+
+
+    document.getElementById(
+        "faceToggle"
+    ).checked =
+        Boolean(
+            face.enabled
+        );
+
+
+    document.getElementById(
+        "bioCameraState"
+    ).textContent =
+        cameraActive
+        ?
+        "Activa"
+        :
+        "Inactiva";
+
+
+    document.getElementById(
+        "bioModelState"
+    ).textContent =
+        faceModelsReady
+        ?
+        "Modelos cargados"
+        :
+        "Pendiente";
+
+
+    document.getElementById(
+        "bioVectorCount"
+    ).textContent =
+        valid
+        ?
+        face.templates.length
+        :
+        0;
+
+
+    document.getElementById(
+        "detailVectors"
+    ).textContent =
+        valid
+        ?
+        face.templates.length
+        :
+        0;
+
+
+    const cameraBadge =
+        document.getElementById(
+            "cameraLiveBadge"
+        );
+
+
+    cameraBadge.textContent =
+        cameraActive
+        ?
+        "En vivo"
+        :
+        "Offline";
+
+
+    cameraBadge.classList.toggle(
+        "active",
+        cameraActive
+    );
+
+
+    const modelBadge =
+        document.getElementById(
+            "modelLiveBadge"
+        );
+
+
+    modelBadge.textContent =
+        faceModelsReady
+        ?
+        "Motor listo"
+        :
+        "Motor pendiente";
+
+
+    modelBadge.classList.toggle(
+        "active",
+        faceModelsReady
+    );
+
+
+    if(
+        !face.enabled
+    ){
+
+        setFaceStatus(
+            "Reconocimiento facial desactivado."
+        );
+
+    }
+    else if(
+        valid
+        &&
+        lastMatch ===
+        null
+    ){
+
+        setFaceStatus(
+            "Rostro registrado. Puedes probar el reconocimiento.",
+            "ok"
+        );
+
+    }
+    else if(
+        !valid
+    ){
+
+        setFaceStatus(
+            "Reconocimiento facial activado. Aún no hay un rostro registrado."
+        );
+
+    }
+
+
+    renderResult();
+
+}
+
+
+/* ============================================================
+   INICIO
+============================================================ */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function(){
+
+        refreshAppearance();
+
+
+        refreshBiometricUI();
+
+
+        renderResult();
+
+    }
+);
+
+
+/* ============================================================
+   PRECARGAR MODELOS
+============================================================ */
+
+window.addEventListener(
+    "load",
+    async function(){
+
+        try{
+
+            await loadFaceModels();
+
+
+            refreshBiometricUI();
+
+
+            setBioMessage(
+                "Motor facial listo."
+            );
+
+        }
+        catch(error){
+
+            console.error(
+                error
+            );
+
+
+            setBioMessage(
+                "No se pudieron cargar los modelos faciales. Revisa tu conexión a Internet."
+            );
+
+        }
+
+    }
+);
+
+
+/* ============================================================
+   APARIENCIA GLOBAL
+============================================================ */
+
+window.addEventListener(
+    "huella:appearancechange",
+    refreshAppearance
+);
+
+
+/* ============================================================
+   CERRAR CÁMARA AL SALIR
+============================================================ */
+
+window.addEventListener(
+    "beforeunload",
+    stopCamera
+);
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,5531 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Huella | GPS Real
+    </title>
+
+
+    <!-- ICONOS -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+        rel="stylesheet"
+    >
+
+
+    <!-- FUENTES -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        *{
+            box-sizing:border-box;
+            margin:0;
+            padding:0;
+        }
+
+
+        body{
+
+            font-family:
+                "Plus Jakarta Sans",
+                sans-serif;
+
+            background:#f4f8fa;
+
+            color:#172126;
+
+        }
+
+
+        button,
+        input{
+
+            font:inherit;
+
+        }
+
+
+        button{
+
+            cursor:pointer;
+
+        }
+
+
+        /* =====================================================
+           SIDEBAR
+        ===================================================== */
+
+        .sidebar{
+
+            width:270px;
+
+            height:100vh;
+
+            position:fixed;
+
+            left:0;
+
+            top:0;
+
+            z-index:50;
+
+            padding:25px 18px;
+
+            overflow-y:auto;
+
+            background:#eef3f5;
+
+            border-right:
+                1px solid #dfe7e9;
+
+        }
+
+
+        .brand{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:12px;
+
+            margin-bottom:25px;
+
+        }
+
+
+        .brand-logo{
+
+            width:48px;
+
+            height:48px;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+            border-radius:50%;
+
+            background:#00303c;
+
+            color:#ffd89a;
+
+        }
+
+
+        .brand-logo span{
+
+            font-size:29px;
+
+        }
+
+
+        .brand h2{
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            color:#00303c;
+
+            font-size:26px;
+
+        }
+
+
+        .brand small{
+
+            display:block;
+
+            color:#946500;
+
+            font-size:10px;
+
+            font-weight:800;
+
+        }
+
+
+        .role{
+
+            display:inline-flex;
+
+            align-items:center;
+
+            gap:8px;
+
+            margin-bottom:28px;
+
+            padding:8px 13px;
+
+            border-radius:999px;
+
+            background:#073d49;
+
+            color:white;
+
+            font-size:12px;
+
+            font-weight:800;
+
+        }
+
+
+        .dot{
+
+            width:7px;
+
+            height:7px;
+
+            border-radius:50%;
+
+            background:#ffd27d;
+
+        }
+
+
+        .menu-title{
+
+            margin-bottom:10px;
+
+            color:#687377;
+
+            font-size:11px;
+
+            font-weight:800;
+
+        }
+
+
+        .menu{
+
+            display:flex;
+
+            flex-direction:column;
+
+            gap:6px;
+
+        }
+
+
+        .menu a,
+        .huella-settings-trigger{
+
+            width:100%;
+
+            display:flex;
+
+            align-items:center;
+
+            gap:12px;
+
+            padding:12px;
+
+            border:0;
+
+            border-radius:10px;
+
+            background:transparent;
+
+            color:#59666a;
+
+            text-decoration:none;
+
+            text-align:left;
+
+            font-size:14px;
+
+            font-weight:600;
+
+        }
+
+
+        .menu a:hover,
+        .menu a.active,
+        .huella-settings-trigger:hover{
+
+            background:white;
+
+            color:#00303c;
+
+            box-shadow:
+                0 4px 15px
+                rgba(
+                    0,
+                    40,
+                    50,
+                    .05
+                );
+
+        }
+
+
+        .menu a span{
+
+            font-size:22px;
+
+        }
+
+
+        /* =====================================================
+           MAIN
+        ===================================================== */
+
+        .main{
+
+            margin-left:270px;
+
+            min-height:100vh;
+
+        }
+
+
+        /* =====================================================
+           TOPBAR
+        ===================================================== */
+
+        .topbar{
+
+            min-height:82px;
+
+            position:sticky;
+
+            top:0;
+
+            z-index:30;
+
+            padding:15px 28px;
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    .97
+                );
+
+            border-bottom:
+                1px solid #e6ecee;
+
+        }
+
+
+        .back{
+
+            border:0;
+
+            padding:11px 15px;
+
+            display:flex;
+
+            align-items:center;
+
+            gap:8px;
+
+            border-radius:10px;
+
+            background:#edf3f4;
+
+            color:#00303c;
+
+            font-weight:800;
+
+        }
+
+
+        .pet-top{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:11px;
+
+        }
+
+
+        .pet-top strong{
+
+            display:block;
+
+            color:#00303c;
+
+        }
+
+
+        .pet-top small{
+
+            color:#7b878b;
+
+            font-size:11px;
+
+        }
+
+
+        .avatar{
+
+            width:44px;
+
+            height:44px;
+
+            overflow:hidden;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+            border-radius:50%;
+
+            background:#00303c;
+
+            color:white;
+
+        }
+
+
+        .avatar img{
+
+            width:100%;
+
+            height:100%;
+
+            object-fit:cover;
+
+        }
+
+
+        /* =====================================================
+           CONTENIDO
+        ===================================================== */
+
+        .content{
+
+            max-width:1500px;
+
+            margin:auto;
+
+            padding:32px;
+
+        }
+
+
+        .eyebrow{
+
+            display:inline-block;
+
+            margin-bottom:10px;
+
+            padding:7px 13px;
+
+            border-radius:999px;
+
+            background:#073d49;
+
+            color:white;
+
+            font-size:11px;
+
+            font-weight:800;
+
+        }
+
+
+        .title{
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            color:#00303c;
+
+            font-size:
+                clamp(
+                    38px,
+                    5vw,
+                    52px
+                );
+
+        }
+
+
+        .subtitle{
+
+            margin-top:10px;
+
+            color:#687377;
+
+            line-height:1.7;
+
+        }
+
+
+        .subtitle strong{
+
+            color:#00303c;
+
+        }
+
+
+        /* =====================================================
+           MASCOTA
+        ===================================================== */
+
+        .pet-banner{
+
+            margin-top:25px;
+
+            padding:25px;
+
+            display:flex;
+
+            align-items:center;
+
+            gap:19px;
+
+            border-radius:22px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #00303c,
+                    #075263
+                );
+
+            color:white;
+
+        }
+
+
+        .pet-icon{
+
+            width:80px;
+
+            height:80px;
+
+            flex:0 0 80px;
+
+            overflow:hidden;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+            border-radius:50%;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    .10
+                );
+
+        }
+
+
+        .pet-icon span{
+
+            color:#ffd89a;
+
+            font-size:41px;
+
+        }
+
+
+        .pet-icon img{
+
+            width:100%;
+
+            height:100%;
+
+            object-fit:cover;
+
+        }
+
+
+        .pet-banner h2{
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            font-size:31px;
+
+        }
+
+
+        .pet-banner p{
+
+            margin-top:5px;
+
+            color:#d3e0e3;
+
+            font-size:13px;
+
+        }
+
+
+        .tracking{
+
+            margin-left:auto;
+
+            padding:9px 14px;
+
+            border-radius:999px;
+
+            background:#d8f7e7;
+
+            color:#176342;
+
+            font-size:12px;
+
+            font-weight:800;
+
+        }
+
+
+        .tracking.waiting{
+
+            background:#fff2d0;
+
+            color:#7d590b;
+
+        }
+
+
+        /* =====================================================
+           ESTADO
+        ===================================================== */
+
+        .status-grid{
+
+            display:grid;
+
+            grid-template-columns:
+                repeat(
+                    4,
+                    1fr
+                );
+
+            gap:14px;
+
+            margin-top:20px;
+
+        }
+
+
+        .status-card{
+
+            padding:18px;
+
+            border:
+                1px solid #e4ebed;
+
+            border-radius:16px;
+
+            background:white;
+
+        }
+
+
+        .status-header{
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:space-between;
+
+        }
+
+
+        .status-card small{
+
+            color:#758185;
+
+            font-size:10px;
+
+            font-weight:800;
+
+        }
+
+
+        .status-card span{
+
+            color:#0a5967;
+
+        }
+
+
+        .status-card strong{
+
+            display:block;
+
+            margin-top:8px;
+
+            color:#00303c;
+
+            font-size:17px;
+
+        }
+
+
+        .status-card p{
+
+            margin-top:5px;
+
+            color:#8a9598;
+
+            font-size:10px;
+
+        }
+
+
+        .battery{
+
+            height:6px;
+
+            margin-top:10px;
+
+            overflow:hidden;
+
+            border-radius:10px;
+
+            background:#e4eaec;
+
+        }
+
+
+        .battery div{
+
+            height:100%;
+
+            width:0%;
+
+            background:#269466;
+
+            transition:.3s;
+
+        }
+
+
+        /* =====================================================
+           CONTROL GPS
+        ===================================================== */
+
+        .gps-control{
+
+            margin-top:20px;
+
+            padding:20px;
+
+            border:
+                1px solid #dce5e7;
+
+            border-radius:18px;
+
+            background:white;
+
+        }
+
+
+        .gps-control h3{
+
+            color:#00303c;
+
+        }
+
+
+        .gps-control p{
+
+            margin-top:6px;
+
+            color:#687377;
+
+            font-size:12px;
+
+            line-height:1.6;
+
+        }
+
+
+        .control-buttons{
+
+            display:flex;
+
+            flex-wrap:wrap;
+
+            gap:10px;
+
+            margin-top:15px;
+
+        }
+
+
+        .gps-button{
+
+            border:0;
+
+            padding:11px 15px;
+
+            border-radius:10px;
+
+            background:#00303c;
+
+            color:white;
+
+            font-weight:800;
+
+        }
+
+
+        .gps-button.secondary{
+
+            border:
+                1px solid #dce5e7;
+
+            background:white;
+
+            color:#00303c;
+
+        }
+
+
+        .gps-button.danger{
+
+            background:#a33939;
+
+        }
+
+
+        .gps-button.safe{
+
+            background:#247653;
+
+        }
+
+
+        .zone-settings{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:10px;
+
+            margin-top:15px;
+
+            flex-wrap:wrap;
+
+        }
+
+
+        .zone-settings label{
+
+            color:#354247;
+
+            font-size:12px;
+
+            font-weight:700;
+
+        }
+
+
+        .zone-settings input{
+
+            width:110px;
+
+            padding:9px;
+
+            border:
+                1px solid #dce5e7;
+
+            border-radius:9px;
+
+        }
+
+
+        .gps-message{
+
+            margin-top:14px;
+
+            padding:12px;
+
+            border-radius:10px;
+
+            background:#eef6f8;
+
+            color:#30515a;
+
+            font-size:11px;
+
+            line-height:1.6;
+
+        }
+
+
+        /* =====================================================
+           MAPA
+        ===================================================== */
+
+        .tracking-layout{
+
+            display:grid;
+
+            grid-template-columns:
+                minmax(
+                    0,
+                    2fr
+                )
+                350px;
+
+            gap:18px;
+
+            margin-top:20px;
+
+        }
+
+
+        .map-panel{
+
+            overflow:hidden;
+
+            border:
+                1px solid #e4ebed;
+
+            border-radius:20px;
+
+            background:white;
+
+        }
+
+
+        .map-header{
+
+            padding:18px 20px;
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            border-bottom:
+                1px solid #edf1f2;
+
+        }
+
+
+        .map-title{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:9px;
+
+            color:#00303c;
+
+            font-weight:800;
+
+        }
+
+
+        .live{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:6px;
+
+            color:#176342;
+
+            font-size:10px;
+
+            font-weight:800;
+
+        }
+
+
+        .live-dot{
+
+            width:8px;
+
+            height:8px;
+
+            border-radius:50%;
+
+            background:#28a16d;
+
+        }
+
+
+        .live.offline{
+
+            color:#7d590b;
+
+        }
+
+
+        .live.offline .live-dot{
+
+            background:#c7952e;
+
+        }
+
+
+        .google-map{
+
+            width:100%;
+
+            height:520px;
+
+            border:0;
+
+            display:none;
+
+        }
+
+
+        .map-empty{
+
+            height:520px;
+
+            display:flex;
+
+            flex-direction:column;
+
+            align-items:center;
+
+            justify-content:center;
+
+            padding:30px;
+
+            background:#f7fafb;
+
+            color:#7c898d;
+
+            text-align:center;
+
+        }
+
+
+        .map-empty span{
+
+            font-size:55px;
+
+            color:#9eafb3;
+
+        }
+
+
+        .map-empty h3{
+
+            margin-top:10px;
+
+            color:#00303c;
+
+        }
+
+
+        .map-empty p{
+
+            max-width:430px;
+
+            margin-top:8px;
+
+            font-size:12px;
+
+            line-height:1.6;
+
+        }
+
+
+        .map-footer{
+
+            padding:15px 20px;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:space-between;
+
+            gap:10px;
+
+            flex-wrap:wrap;
+
+        }
+
+
+        .coordinates{
+
+            color:#6e7b7f;
+
+            font-size:11px;
+
+        }
+
+
+        .map-actions{
+
+            display:flex;
+
+            gap:8px;
+
+        }
+
+
+        .map-button{
+
+            border:
+                1px solid #dce5e7;
+
+            padding:9px 12px;
+
+            border-radius:9px;
+
+            background:white;
+
+            color:#00303c;
+
+            font-size:10px;
+
+            font-weight:800;
+
+        }
+
+
+        .map-button.primary{
+
+            background:#00303c;
+
+            color:white;
+
+        }
+
+
+        /* =====================================================
+           PANEL DERECHO
+        ===================================================== */
+
+        .side-panel{
+
+            display:flex;
+
+            flex-direction:column;
+
+            gap:14px;
+
+        }
+
+
+        .card{
+
+            padding:20px;
+
+            border:
+                1px solid #e4ebed;
+
+            border-radius:18px;
+
+            background:white;
+
+        }
+
+
+        .card-title{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:8px;
+
+            color:#00303c;
+
+            font-size:15px;
+
+            font-weight:800;
+
+        }
+
+
+        .location-address{
+
+            margin-top:15px;
+
+            color:#354247;
+
+            font-weight:800;
+
+        }
+
+
+        .location-time{
+
+            margin-top:5px;
+
+            color:#879296;
+
+            font-size:10px;
+
+        }
+
+
+        .location-info{
+
+            margin-top:14px;
+
+        }
+
+
+        .location-row{
+
+            display:flex;
+
+            justify-content:space-between;
+
+            gap:10px;
+
+            padding:10px 0;
+
+            border-bottom:
+                1px solid #edf1f2;
+
+            font-size:11px;
+
+        }
+
+
+        .location-row span{
+
+            color:#849094;
+
+        }
+
+
+        .location-row strong{
+
+            color:#354247;
+
+            text-align:right;
+
+        }
+
+
+        /* =====================================================
+           GEOFENCE
+        ===================================================== */
+
+        .geofence{
+
+            margin-top:14px;
+
+            padding:13px;
+
+            border:
+                1px solid #d5eddf;
+
+            border-radius:12px;
+
+            background:#e9f7ef;
+
+        }
+
+
+        .geofence.outside{
+
+            background:#fff2e4;
+
+            border-color:#f1d1a9;
+
+        }
+
+
+        .geofence-header{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:8px;
+
+            color:#176342;
+
+            font-size:11px;
+
+            font-weight:800;
+
+        }
+
+
+        .geofence.outside .geofence-header{
+
+            color:#a15e18;
+
+        }
+
+
+        .geofence p{
+
+            margin-top:5px;
+
+            color:#5f796c;
+
+            font-size:10px;
+
+            line-height:1.5;
+
+        }
+
+
+        /* =====================================================
+           ACTIVIDAD
+        ===================================================== */
+
+        .activity{
+
+            display:flex;
+
+            gap:10px;
+
+            padding:12px 0;
+
+            border-bottom:
+                1px solid #edf1f2;
+
+        }
+
+
+        .activity-icon{
+
+            width:36px;
+
+            height:36px;
+
+            min-width:36px;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+            border-radius:9px;
+
+            background:#edf5f7;
+
+            color:#07505e;
+
+        }
+
+
+        .activity h4{
+
+            color:#354247;
+
+            font-size:11px;
+
+        }
+
+
+        .activity p{
+
+            margin-top:3px;
+
+            color:#849094;
+
+            font-size:10px;
+
+        }
+
+
+        .empty-activity{
+
+            margin-top:14px;
+
+            padding:15px;
+
+            border-radius:10px;
+
+            background:#f7f9fa;
+
+            color:#879296;
+
+            font-size:11px;
+
+        }
+
+
+        /* =====================================================
+           TOAST
+        ===================================================== */
+
+        .toast{
+
+            position:fixed;
+
+            right:24px;
+
+            bottom:24px;
+
+            z-index:500;
+
+            padding:14px 18px;
+
+            border-radius:12px;
+
+            background:#00303c;
+
+            color:white;
+
+            font-size:13px;
+
+            font-weight:700;
+
+            opacity:0;
+
+            transform:
+                translateY(
+                    20px
+                );
+
+            pointer-events:none;
+
+            transition:.25s;
+
+        }
+
+
+        .toast.show{
+
+            opacity:1;
+
+            transform:
+                translateY(
+                    0
+                );
+
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media(max-width:1100px){
+
+            .tracking-layout{
+
+                grid-template-columns:1fr;
+
+            }
+
+
+            .status-grid{
+
+                grid-template-columns:
+                    repeat(
+                        2,
+                        1fr
+                    );
+
+            }
+
+        }
+
+
+        @media(max-width:700px){
+
+            .sidebar{
+
+                width:75px;
+
+                padding:20px 10px;
+
+            }
+
+
+            .brand-text,
+            .role,
+            .menu-title,
+            .menu a div,
+            .huella-settings-trigger span:not(.material-symbols-outlined){
+
+                display:none;
+
+            }
+
+
+            .menu a,
+            .huella-settings-trigger{
+
+                justify-content:center;
+
+            }
+
+
+            .main{
+
+                margin-left:75px;
+
+            }
+
+
+            .content{
+
+                padding:20px 15px;
+
+            }
+
+
+            .status-grid{
+
+                grid-template-columns:1fr;
+
+            }
+
+
+            .pet-banner{
+
+                flex-direction:column;
+
+                align-items:flex-start;
+
+            }
+
+
+            .tracking{
+
+                margin-left:0;
+
+            }
+
+
+            .google-map,
+            .map-empty{
+
+                height:400px;
+
+            }
+
+        }
+
+    </style>
+
+
+    <!-- TEMAS -->
+    <link
+        href="../../assets/huella-ui.css?v=30"
+        rel="stylesheet"
+    >
+
+    <script
+        src="../../assets/huella-ui.js?v=30"
+    ></script>
+
+      <script src="../../assets/huella-membership.js?v=1"></script>
+
+    <link
+        href="../../assets/dueno-modulos-tema.css?v=30"
+        rel="stylesheet"
+    >
+    <script src="../../assets/huella-db.js"></script>
+
+    <link
+        href="../../assets/dueno-theme-force.css?v=30"
+        rel="stylesheet"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside class="sidebar">
+
+
+    <div class="brand">
+
+
+        <div class="brand-logo">
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+        </div>
+
+
+        <div class="brand-text">
+
+            <h2>
+                Huella
+            </h2>
+
+            <small>
+               Digital
+            </small>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="role">
+
+        <span class="dot"></span>
+
+        Dueño / Tutor
+
+    </div>
+
+
+    <div class="menu-title">
+
+        PERFIL DE MASCOTA
+
+    </div>
+
+
+    <nav class="menu">
+
+
+        <a href="../dueno.html">
+
+            <span class="material-symbols-outlined">
+                home
+            </span>
+
+            <div>
+                Inicio
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goProfile(); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+            <div>
+                Perfil
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('expediente.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                clinical_notes
+            </span>
+
+            <div>
+                Expediente
+            </div>
+
+        </a>
+
+        <a
+    href="#"
+    onclick="goPage('consultas.html'); return false;"
+>
+
+    <span class="material-symbols-outlined">
+        medical_information
+    </span>
+
+    <div>
+        Consultas
+    </div>
+
+</a>
+
+
+<a
+    href="#"
+    onclick="goPage('tratamientos.html'); return false;"
+>
+
+    <span class="material-symbols-outlined">
+        medication
+    </span>
+
+    <div>
+        Tratamientos
+    </div>
+
+</a>
+
+
+        <a
+            href="#"
+            onclick="goPage('vacunas.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                vaccines
+            </span>
+
+            <div>
+                Vacunas
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('citas.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                calendar_month
+            </span>
+
+            <div>
+                Citas
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('telemedicina.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                video_call
+            </span>
+
+            <div>
+                Telemedicina
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('estudios.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                radiology
+            </span>
+
+            <div>
+                Estudios / Placas
+            </div>
+
+        </a>
+
+
+        <a
+            class="active"
+            href="#"
+        >
+
+            <span class="material-symbols-outlined">
+                location_on
+            </span>
+
+            <div>
+                GPS
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('recetas.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                prescriptions
+            </span>
+
+            <div>
+                Recetas
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('membresias.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                workspace_premium
+            </span>
+
+            <div>
+                Membresías
+            </div>
+
+        </a>
+
+
+        <button
+            class="huella-settings-trigger"
+            type="button"
+            onclick="goPage('ajustes.html')"
+        >
+
+            <span class="material-symbols-outlined">
+                settings
+            </span>
+
+            <span>
+                Ajustes
+            </span>
+
+        </button>
+
+
+    </nav>
+
+
+</aside>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="main">
+
+
+    <header class="topbar">
+
+
+        <button
+            class="back"
+            type="button"
+            onclick="goProfile()"
+        >
+
+            <span class="material-symbols-outlined">
+                arrow_back
+            </span>
+
+            Perfil de mascota
+
+        </button>
+
+
+        <div class="pet-top">
+
+
+            <div>
+
+                <strong id="topPetName">
+                    Mascota
+                </strong>
+
+                <small>
+                    Localización GPS
+                </small>
+
+            </div>
+
+
+            <div
+                class="avatar"
+                id="topPetAvatar"
+            >
+
+                <span class="material-symbols-outlined">
+                    pets
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+    </header>
+
+
+    <div class="content">
+
+
+        <div class="eyebrow">
+
+            VIDA · GPS REAL
+
+        </div>
+
+
+        <h1 class="title">
+
+            Localización de tu mascota
+
+        </h1>
+
+
+        <p class="subtitle">
+
+            Visualiza la ubicación real obtenida
+            desde el dispositivo asociado a
+
+            <strong id="subtitlePetName">
+                tu mascota
+            </strong>.
+
+        </p>
+
+
+        <!-- =================================================
+             MASCOTA
+        ================================================== -->
+
+        <section class="pet-banner">
+
+
+            <div
+                class="pet-icon"
+                id="petPhoto"
+            >
+
+                <span class="material-symbols-outlined">
+                    pets
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <h2 id="petName">
+
+                    Mascota
+
+                </h2>
+
+                <p id="petDescription">
+
+                    Localización GPS real
+
+                </p>
+
+            </div>
+
+
+            <div
+                class="tracking waiting"
+                id="trackingBadge"
+            >
+
+                ● GPS detenido
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             ESTADO
+        ================================================== -->
+
+        <section class="status-grid">
+
+
+            <article class="status-card">
+
+
+                <div class="status-header">
+
+                    <small>
+                        ESTADO GPS
+                    </small>
+
+                    <span class="material-symbols-outlined">
+                        satellite_alt
+                    </span>
+
+                </div>
+
+
+                <strong id="gpsStatus">
+
+                    Sin datos
+
+                </strong>
+
+
+                <p id="gpsStatusDescription">
+
+                    Esperando permiso
+
+                </p>
+
+
+            </article>
+
+
+            <article class="status-card">
+
+
+                <div class="status-header">
+
+                    <small>
+                        BATERÍA
+                    </small>
+
+                    <span class="material-symbols-outlined">
+                        battery_horiz_075
+                    </span>
+
+                </div>
+
+
+                <strong id="batteryValue">
+
+                    --
+
+                </strong>
+
+
+                <div class="battery">
+
+                    <div id="batteryBar"></div>
+
+                </div>
+
+
+                <p>
+
+                    Dispositivo actual
+
+                </p>
+
+
+            </article>
+
+
+            <article class="status-card">
+
+
+                <div class="status-header">
+
+                    <small>
+                        ÚLTIMA ACTUALIZACIÓN
+                    </small>
+
+                    <span class="material-symbols-outlined">
+                        schedule
+                    </span>
+
+                </div>
+
+
+                <strong id="lastUpdate">
+
+                    Sin datos
+
+                </strong>
+
+
+                <p>
+
+                    Última posición recibida
+
+                </p>
+
+
+            </article>
+
+
+            <article class="status-card">
+
+
+                <div class="status-header">
+
+                    <small>
+                        ZONA SEGURA
+                    </small>
+
+                    <span class="material-symbols-outlined">
+                        shield
+                    </span>
+
+                </div>
+
+
+                <strong id="zoneStatus">
+
+                    Sin configurar
+
+                </strong>
+
+
+                <p id="zoneDescription">
+
+                    Establece una geocerca
+
+                </p>
+
+
+            </article>
+
+
+        </section>
+
+
+        <!-- =================================================
+             CONTROLES GPS
+        ================================================== -->
+
+        <section class="gps-control">
+
+
+            <h3>
+
+                Seguimiento GPS real
+
+            </h3>
+
+
+            <p>
+
+                Huella utilizará la ubicación real del
+                teléfono o computadora donde se abra esta página.
+                El navegador solicitará permiso para acceder a la
+                ubicación.
+
+            </p>
+
+
+            <div class="control-buttons">
+
+
+                <button
+                    class="gps-button"
+                    type="button"
+                    onclick="startRealGps()"
+                >
+
+                    📍 Activar GPS real
+
+                </button>
+
+
+                <button
+                    class="gps-button secondary"
+                    type="button"
+                    onclick="getCurrentLocation()"
+                >
+
+                    ◎ Obtener ubicación ahora
+
+                </button>
+
+
+                <button
+                    class="gps-button danger"
+                    type="button"
+                    onclick="stopRealGps()"
+                >
+
+                    ■ Detener seguimiento
+
+                </button>
+
+
+            </div>
+
+
+            <div class="zone-settings">
+
+
+                <label for="safeRadius">
+
+                    Radio de zona segura:
+
+                </label>
+
+
+                <input
+                    type="number"
+                    id="safeRadius"
+                    min="20"
+                    max="10000"
+                    value="300"
+                >
+
+
+                <span>
+                    metros
+                </span>
+
+
+                <button
+                    class="gps-button safe"
+                    type="button"
+                    onclick="setSafeZoneHere()"
+                >
+
+                    🛡 Establecer zona segura aquí
+
+                </button>
+
+
+                <button
+                    class="gps-button secondary"
+                    type="button"
+                    onclick="removeSafeZone()"
+                >
+
+                    Quitar zona segura
+
+                </button>
+
+
+            </div>
+
+
+            <div
+                class="gps-message"
+                id="gpsMessage"
+            >
+
+                Presiona “Activar GPS real” y acepta
+                el permiso de ubicación del navegador.
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             MAPA
+        ================================================== -->
+
+        <div class="tracking-layout">
+
+
+            <section class="map-panel">
+
+
+                <div class="map-header">
+
+
+                    <div class="map-title">
+
+                        <span class="material-symbols-outlined">
+                            map
+                        </span>
+
+                        Google Maps
+
+                    </div>
+
+
+                    <div
+                        class="live offline"
+                        id="liveStatus"
+                    >
+
+                        <span class="live-dot"></span>
+
+                        <span id="liveText">
+
+                            GPS DETENIDO
+
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+                <div
+                    class="map-empty"
+                    id="mapEmpty"
+                >
+
+                    <span class="material-symbols-outlined">
+                        location_off
+                    </span>
+
+
+                    <h3>
+
+                        Sin ubicación
+
+                    </h3>
+
+
+                    <p>
+
+                        Activa el GPS para obtener
+                        las coordenadas reales del dispositivo.
+
+                    </p>
+
+
+                </div>
+
+
+                <iframe
+                    id="googleMap"
+                    class="google-map"
+                    loading="lazy"
+                    allowfullscreen
+                    referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+
+
+                <div class="map-footer">
+
+
+                    <div
+                        class="coordinates"
+                        id="coordinates"
+                    >
+
+                        Sin coordenadas
+
+                    </div>
+
+
+                    <div class="map-actions">
+
+
+                        <button
+                            class="map-button"
+                            type="button"
+                            onclick="getCurrentLocation()"
+                        >
+
+                            ↻ Actualizar
+
+                        </button>
+
+
+                        <button
+                            class="map-button primary"
+                            type="button"
+                            onclick="openGoogleMaps()"
+                        >
+
+                            Abrir en Google Maps
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+            <!-- =============================================
+                 PANEL DERECHO
+            ============================================== -->
+
+            <aside class="side-panel">
+
+
+                <section class="card">
+
+
+                    <div class="card-title">
+
+                        <span class="material-symbols-outlined">
+                            location_on
+                        </span>
+
+                        Ubicación actual
+
+                    </div>
+
+
+                    <div
+                        class="location-address"
+                        id="locationName"
+                    >
+
+                        Sin ubicación
+
+                    </div>
+
+
+                    <div
+                        class="location-time"
+                        id="locationTime"
+                    >
+
+                        Esperando GPS
+
+                    </div>
+
+
+                    <div class="location-info">
+
+
+                        <div class="location-row">
+
+                            <span>
+                                Latitud
+                            </span>
+
+                            <strong id="latitudeValue">
+
+                                --
+
+                            </strong>
+
+                        </div>
+
+
+                        <div class="location-row">
+
+                            <span>
+                                Longitud
+                            </span>
+
+                            <strong id="longitudeValue">
+
+                                --
+
+                            </strong>
+
+                        </div>
+
+
+                        <div class="location-row">
+
+                            <span>
+                                Precisión
+                            </span>
+
+                            <strong id="precisionValue">
+
+                                --
+
+                            </strong>
+
+                        </div>
+
+
+                        <div class="location-row">
+
+                            <span>
+                                Dispositivo
+                            </span>
+
+                            <strong id="deviceValue">
+
+                                Navegador
+
+                            </strong>
+
+                        </div>
+
+
+                        <div class="location-row">
+
+                            <span>
+                                Red
+                            </span>
+
+                            <strong id="networkValue">
+
+                                Sin datos
+
+                            </strong>
+
+                        </div>
+
+
+                        <div class="location-row">
+
+                            <span>
+                                Distancia de la zona
+                            </span>
+
+                            <strong id="distanceValue">
+
+                                --
+
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div
+                        class="geofence"
+                        id="geofenceBox"
+                    >
+
+
+                        <div class="geofence-header">
+
+                            <span class="material-symbols-outlined">
+
+                                shield
+
+                            </span>
+
+                            <span id="geofenceTitle">
+
+                                Zona segura sin configurar
+
+                            </span>
+
+                        </div>
+
+
+                        <p id="geofenceText">
+
+                            Primero obtén tu ubicación y después
+                            establece este punto como zona segura.
+
+                        </p>
+
+
+                    </div>
+
+
+                </section>
+
+
+                <!-- ACTIVIDAD -->
+
+                <section class="card">
+
+
+                    <div class="card-title">
+
+                        <span class="material-symbols-outlined">
+
+                            notifications
+
+                        </span>
+
+                        Actividad reciente
+
+                    </div>
+
+
+                    <div id="activityContainer">
+
+
+                        <div class="empty-activity">
+
+                            Sin actividad GPS registrada.
+
+                        </div>
+
+
+                    </div>
+
+
+                </section>
+
+
+            </aside>
+
+
+        </div>
+
+
+    </div>
+
+
+</main>
+
+
+<div
+    class="toast"
+    id="toast"
+></div>
+
+
+<!-- =========================================================
+     BASE DE DATOS
+========================================================= -->
+
+<script
+    src="../../assets/huella-db.js"
+></script>
+
+
+<script>
+
+/* ============================================================
+   GPS REAL HUELLA
+============================================================ */
+
+
+/* ============================================================
+   MASCOTA
+============================================================ */
+
+let selectedPet =
+    "Mascota";
+
+
+let selectedPetId =
+    null;
+
+
+let selectedPetData =
+    null;
+
+
+/* ============================================================
+   SEGUIMIENTO
+============================================================ */
+
+let gpsWatchId =
+    null;
+
+
+let lastSaveTime =
+    0;
+
+
+let previousZoneState =
+    null;
+
+
+/* ============================================================
+   DATOS GPS
+============================================================ */
+
+let gpsData = {
+
+    mascota_id:
+        null,
+
+    mascota:
+        "",
+
+    latitud:
+        null,
+
+    longitud:
+        null,
+
+    precision:
+        null,
+
+    altitud:
+        null,
+
+    velocidad:
+        null,
+
+    rumbo:
+        null,
+
+    bateria:
+        null,
+
+    dispositivo:
+        "",
+
+    red:
+        "",
+
+    estado:
+        "Sin datos",
+
+    fuente:
+        "",
+
+    ultimaActualizacion:
+        "",
+
+    seguimientoActivo:
+        false,
+
+    geocerca:{
+
+        activa:
+            false,
+
+        centroLatitud:
+            null,
+
+        centroLongitud:
+            null,
+
+        radioMetros:
+            300,
+
+        dentro:
+            null
+
+    },
+
+    historial:
+        []
+
+};
+
+
+/* ============================================================
+   INICIO
+============================================================ */
+document.addEventListener(
+    "DOMContentLoaded",
+    async function(){
+
+        /* ====================================================
+           VALIDAR GPS CONTRA FLASK / SQLITE
+        ==================================================== */
+
+        if(window.HuellaMembership){
+
+            const permitido =
+                await HuellaMembership
+                    .requireFeatureServer(
+                        "gps"
+                    );
+
+            if(!permitido){
+                return;
+            }
+
+        }
+
+
+        /* ====================================================
+           CARGAR GPS
+        ==================================================== */
+
+        try{
+
+            await loadPetInformation();
+
+            await loadGpsData();
+
+            await loadBatteryInformation();
+
+            updateSecureContextMessage();
+
+        }
+        catch(error){
+
+            console.error(
+                "No fue posible iniciar GPS:",
+                error
+            );
+
+            showToast(
+                "No fue posible cargar la información GPS."
+            );
+
+        }
+
+    }
+);
+
+
+/* ============================================================
+   CARGAR MASCOTA
+============================================================ */
+
+async function loadPet(){
+
+    if(!window.HuellaDB){
+
+        throw new Error(
+            "HuellaDB no disponible."
+        );
+
+    }
+
+
+    const ctx =
+        await HuellaDB.resolvePetContext(
+            true
+        );
+
+
+    selectedPetId =
+        Number(
+            ctx.id
+        );
+
+
+    selectedPet =
+        ctx.name;
+
+
+    selectedPetData =
+        ctx.pet || {};
+
+
+    localStorage.setItem(
+
+        "huella_mascota_activa_id",
+
+        String(
+            selectedPetId
+        )
+
+    );
+
+
+    localStorage.setItem(
+
+        "huella_mascota_activa",
+
+        selectedPet
+
+    );
+
+
+    HuellaDB.applyPetName(
+        selectedPet
+    );
+
+
+    setText(
+        "petName",
+        selectedPet
+    );
+
+
+    setText(
+        "topPetName",
+        selectedPet
+    );
+
+
+    setText(
+        "subtitlePetName",
+        selectedPet
+    );
+
+
+    const species =
+
+        selectedPetData.especie ||
+        selectedPetData.species ||
+        selectedPetData.tipo ||
+        "";
+
+
+    const breed =
+
+        selectedPetData.raza ||
+        selectedPetData.breed ||
+        "";
+
+
+    const description =
+
+        [
+            species,
+            breed
+        ]
+
+        .filter(Boolean)
+
+        .join(" · ");
+
+
+    setText(
+
+        "petDescription",
+
+        description
+            ?
+            description +
+            " · Localización GPS"
+            :
+            "Localización GPS"
+
+    );
+
+
+    renderPetPhoto();
+
+
+    /* ========================================================
+       URL REAL
+    ======================================================== */
+
+    const url =
+        new URL(
+            window.location.href
+        );
+
+
+    url.searchParams.set(
+
+        "mascota_id",
+
+        String(
+            selectedPetId
+        )
+
+    );
+
+
+    url.searchParams.set(
+
+        "mascota",
+
+        selectedPet
+
+    );
+
+
+    window.history.replaceState(
+
+        {},
+
+        "",
+
+        url.pathname +
+        url.search
+
+    );
+
+}
+
+
+/* ============================================================
+   FOTO
+============================================================ */
+
+function renderPetPhoto(){
+
+    const pet =
+        selectedPetData || {};
+
+
+    const photo =
+        getPetPhoto(
+            pet
+        );
+
+
+    const main =
+        document.getElementById(
+            "petPhoto"
+        );
+
+
+    const avatar =
+        document.getElementById(
+            "topPetAvatar"
+        );
+
+
+    const html =
+
+        photo
+
+        ?
+
+        `
+
+        <img
+            src="${escapeHTML(photo)}"
+            alt="Foto de ${escapeHTML(selectedPet)}"
+        >
+
+        `
+
+        :
+
+        `
+
+        <span class="material-symbols-outlined">
+            pets
+        </span>
+
+        `;
+
+
+    if(main){
+
+        main.innerHTML =
+            html;
+
+    }
+
+
+    if(avatar){
+
+        avatar.innerHTML =
+            html;
+
+    }
+
+}
+
+
+/* ============================================================
+   OBTENER FOTO
+============================================================ */
+
+function getPetPhoto(
+    pet
+){
+
+    if(
+        pet.foto ||
+        pet.photo
+    ){
+
+        return (
+            pet.foto ||
+            pet.photo
+        );
+
+    }
+
+
+    try{
+
+        const photos =
+            JSON.parse(
+
+                localStorage.getItem(
+                    "huella_mascota_fotos"
+                )
+
+                ||
+
+                "{}"
+
+            );
+
+
+        const id =
+            String(
+                pet.id ||
+                ""
+            );
+
+
+        if(
+            id &&
+            photos[
+                "id:" + id
+            ]
+        ){
+
+            return photos[
+                "id:" + id
+            ];
+
+        }
+
+
+        const name =
+            pet.nombre ||
+            pet.name ||
+            "";
+
+
+        if(
+            name &&
+            photos[name]
+        ){
+
+            return photos[
+                name
+            ];
+
+        }
+
+    }
+    catch(error){}
+
+
+    return "";
+
+}
+
+
+/* ============================================================
+   CARGAR GPS GUARDADO
+============================================================ */
+
+async function loadGps(){
+
+    const fallback =
+        JSON.parse(
+            JSON.stringify(
+                gpsData
+            )
+        );
+
+
+    fallback.mascota_id =
+        selectedPetId;
+
+
+    fallback.mascota =
+        selectedPet;
+
+
+    const loaded =
+        await HuellaDB.loadPetModule(
+
+            "gps",
+
+            fallback
+
+        );
+
+
+    if(
+        loaded &&
+        typeof loaded ===
+        "object"
+    ){
+
+        gpsData = {
+
+            ...fallback,
+
+            ...loaded,
+
+            geocerca:{
+
+                ...fallback.geocerca,
+
+                ...(
+                    loaded.geocerca ||
+                    {}
+                )
+
+            }
+
+        };
+
+    }
+
+
+    gpsData.mascota_id =
+        selectedPetId;
+
+
+    gpsData.mascota =
+        selectedPet;
+
+
+    if(
+        !Array.isArray(
+            gpsData.historial
+        )
+    ){
+
+        gpsData.historial =
+            [];
+
+    }
+
+
+    /*
+        El seguimiento del navegador
+        no debe aparecer activo después
+        de recargar la página.
+    */
+
+    gpsData.seguimientoActivo =
+        false;
+
+}
+
+
+/* ============================================================
+   GUARDAR GPS
+============================================================ */
+
+async function saveGps(){
+
+    gpsData.mascota_id =
+        Number(
+            selectedPetId
+        );
+
+
+    gpsData.mascota =
+        selectedPet;
+
+
+    try{
+
+        await HuellaDB.savePetModule(
+
+            "gps",
+
+            gpsData
+
+        );
+
+
+        return true;
+
+    }
+    catch(error){
+
+        console.error(
+            "Error guardando GPS:",
+            error
+        );
+
+
+        showToast(
+            "No fue posible guardar la ubicación."
+        );
+
+
+        return false;
+
+    }
+
+}
+
+
+/* ============================================================
+   COMPROBAR GPS
+============================================================ */
+
+function checkGeolocationSupport(){
+
+    if(
+        !navigator.geolocation
+    ){
+
+        setText(
+
+            "gpsMessage",
+
+            "Este navegador no tiene disponible la función de geolocalización."
+
+        );
+
+
+        return;
+
+    }
+
+
+    if(
+        !window.isSecureContext
+    ){
+
+        setText(
+
+            "gpsMessage",
+
+            "La ubicación requiere abrir Huella desde 127.0.0.1 o mediante HTTPS."
+
+        );
+
+
+        return;
+
+    }
+
+
+    setText(
+
+        "gpsMessage",
+
+        "GPS disponible. Presiona “Activar GPS real” y acepta el permiso de ubicación."
+
+    );
+
+}
+
+
+/* ============================================================
+   ACTIVAR GPS REAL
+============================================================ */
+
+function startRealGps(){
+
+    if(
+        !navigator.geolocation
+    ){
+
+        alert(
+            "Este navegador no permite utilizar geolocalización."
+        );
+
+        return;
+
+    }
+
+
+    if(gpsWatchId !== null){
+
+        showToast(
+            "El seguimiento GPS ya está activo."
+        );
+
+        return;
+
+    }
+
+
+    setText(
+
+        "gpsMessage",
+
+        "Solicitando permiso de ubicación..."
+
+    );
+
+
+    gpsWatchId =
+        navigator.geolocation.watchPosition(
+
+            handlePosition,
+
+            handleGpsError,
+
+            {
+
+                enableHighAccuracy:
+                    true,
+
+                timeout:
+                    20000,
+
+                maximumAge:
+                    3000
+
+            }
+
+        );
+
+
+    gpsData.seguimientoActivo =
+        true;
+
+
+    renderStatus();
+
+}
+
+
+/* ============================================================
+   UBICACIÓN ÚNICA
+============================================================ */
+
+function getCurrentLocation(){
+
+    if(
+        !navigator.geolocation
+    ){
+
+        alert(
+            "La geolocalización no está disponible."
+        );
+
+        return;
+
+    }
+
+
+    setText(
+
+        "gpsMessage",
+
+        "Obteniendo ubicación..."
+
+    );
+
+
+    navigator.geolocation.getCurrentPosition(
+
+        handlePosition,
+
+        handleGpsError,
+
+        {
+
+            enableHighAccuracy:
+                true,
+
+            timeout:
+                20000,
+
+            maximumAge:
+                0
+
+        }
+
+    );
+
+}
+
+
+/* ============================================================
+   DETENER GPS
+============================================================ */
+
+async function stopRealGps(){
+
+    if(
+        gpsWatchId !==
+        null
+    ){
+
+        navigator.geolocation.clearWatch(
+            gpsWatchId
+        );
+
+
+        gpsWatchId =
+            null;
+
+    }
+
+
+    gpsData.seguimientoActivo =
+        false;
+
+
+    await saveGps();
+
+
+    renderStatus();
+
+
+    setText(
+
+        "gpsMessage",
+
+        "Seguimiento GPS detenido. Se conserva la última ubicación conocida."
+
+    );
+
+
+    showToast(
+        "Seguimiento detenido."
+    );
+
+}
+
+
+/* ============================================================
+   RECIBIR POSICIÓN REAL
+============================================================ */
+
+async function handlePosition(
+    position
+){
+
+    const coords =
+        position.coords;
+
+
+    const oldZoneState =
+        gpsData.geocerca.dentro;
+
+
+    gpsData.latitud =
+        Number(
+            coords.latitude
+        );
+
+
+    gpsData.longitud =
+        Number(
+            coords.longitude
+        );
+
+
+    gpsData.precision =
+        coords.accuracy !==
+        null
+
+        ?
+
+        Math.round(
+            coords.accuracy
+        )
+
+        :
+
+        null;
+
+
+    gpsData.altitud =
+        coords.altitude;
+
+
+    gpsData.velocidad =
+        coords.speed;
+
+
+    gpsData.rumbo =
+        coords.heading;
+
+
+    gpsData.estado =
+        "Conectado";
+
+
+    gpsData.fuente =
+        "geolocation-real";
+
+
+    gpsData.ultimaActualizacion =
+        new Date(
+            position.timestamp
+        )
+        .toISOString();
+
+
+    gpsData.dispositivo =
+        detectDevice();
+
+
+    gpsData.red =
+        detectNetwork();
+
+
+    calculateGeofence();
+
+
+    addLocationActivity(
+        oldZoneState
+    );
+
+
+    renderAll();
+
+
+    setText(
+
+        "gpsMessage",
+
+        "Ubicación real recibida correctamente."
+
+    );
+
+
+    /*
+        No guardar demasiadas veces.
+        Se guarda como máximo aproximadamente
+        cada 8 segundos.
+    */
+
+    const now =
+        Date.now();
+
+
+    if(
+        now -
+        lastSaveTime >=
+        8000
+    ){
+
+        lastSaveTime =
+            now;
+
+
+        await saveGps();
+
+    }
+
+}
+
+
+/* ============================================================
+   ERROR GPS
+============================================================ */
+
+function handleGpsError(
+    error
+){
+
+    let message =
+        "No fue posible obtener la ubicación.";
+
+
+    if(
+        error.code ===
+        1
+    ){
+
+        message =
+            "El permiso de ubicación fue rechazado. Permite la ubicación desde el navegador.";
+
+    }
+
+
+    if(
+        error.code ===
+        2
+    ){
+
+        message =
+            "El dispositivo no pudo determinar la ubicación.";
+
+    }
+
+
+    if(
+        error.code ===
+        3
+    ){
+
+        message =
+            "La ubicación tardó demasiado tiempo en responder.";
+
+    }
+
+
+    setText(
+
+        "gpsMessage",
+
+        message
+
+    );
+
+
+    gpsData.estado =
+        "Sin señal";
+
+
+    renderStatus();
+
+
+    showToast(
+        message
+    );
+
+}
+
+
+/* ============================================================
+   BATERÍA
+============================================================ */
+
+async function loadBattery(){
+
+    if(
+        !navigator.getBattery
+    ){
+
+        return;
+
+    }
+
+
+    try{
+
+        const battery =
+            await navigator.getBattery();
+
+
+        function updateBattery(){
+
+            gpsData.bateria =
+                Math.round(
+                    battery.level *
+                    100
+                );
+
+
+            renderBattery();
+
+        }
+
+
+        updateBattery();
+
+
+        battery.addEventListener(
+            "levelchange",
+            updateBattery
+        );
+
+    }
+    catch(error){}
+
+}
+
+
+/* ============================================================
+   DISPOSITIVO
+============================================================ */
+
+function detectDevice(){
+
+    const agent =
+        navigator.userAgent.toLowerCase();
+
+
+    if(
+        agent.includes(
+            "iphone"
+        )
+    ){
+
+        return "iPhone";
+
+    }
+
+
+    if(
+        agent.includes(
+            "android"
+        )
+    ){
+
+        return "Android";
+
+    }
+
+
+    if(
+        agent.includes(
+            "windows"
+        )
+    ){
+
+        return "Windows";
+
+    }
+
+
+    if(
+        agent.includes(
+            "mac"
+        )
+    ){
+
+        return "Mac";
+
+    }
+
+
+    return "Dispositivo GPS";
+
+}
+
+
+/* ============================================================
+   RED
+============================================================ */
+
+function detectNetwork(){
+
+    const connection =
+
+        navigator.connection ||
+
+        navigator.mozConnection ||
+
+        navigator.webkitConnection;
+
+
+    if(connection){
+
+        return (
+
+            connection.effectiveType ||
+            connection.type ||
+            "Internet"
+
+        );
+
+    }
+
+
+    return navigator.onLine
+
+        ?
+
+        "Internet"
+
+        :
+
+        "Sin conexión";
+
+}
+
+
+/* ============================================================
+   ESTABLECER ZONA SEGURA
+============================================================ */
+
+async function setSafeZoneHere(){
+
+    if(
+        !hasCoordinates()
+    ){
+
+        alert(
+            "Primero obtén la ubicación GPS."
+        );
+
+        return;
+
+    }
+
+
+    const radius =
+        Number(
+            document.getElementById(
+                "safeRadius"
+            ).value
+        );
+
+
+    if(
+        !Number.isFinite(
+            radius
+        )
+        ||
+        radius <
+        20
+    ){
+
+        alert(
+            "Escribe un radio válido de al menos 20 metros."
+        );
+
+        return;
+
+    }
+
+
+    gpsData.geocerca = {
+
+        activa:
+            true,
+
+        centroLatitud:
+            gpsData.latitud,
+
+        centroLongitud:
+            gpsData.longitud,
+
+        radioMetros:
+            radius,
+
+        dentro:
+            true
+
+    };
+
+
+    addActivity(
+
+        "Zona segura creada",
+
+        "Se estableció una geocerca de " +
+        radius +
+        " metros.",
+
+        "shield"
+
+    );
+
+
+    await saveGps();
+
+
+    renderAll();
+
+
+    showToast(
+        "Zona segura configurada."
+    );
+
+}
+
+
+/* ============================================================
+   QUITAR ZONA SEGURA
+============================================================ */
+
+async function removeSafeZone(){
+
+    if(
+        !gpsData.geocerca.activa
+    ){
+
+        return;
+
+    }
+
+
+    if(
+        !confirm(
+            "¿Deseas quitar la zona segura?"
+        )
+    ){
+
+        return;
+
+    }
+
+
+    gpsData.geocerca = {
+
+        activa:
+            false,
+
+        centroLatitud:
+            null,
+
+        centroLongitud:
+            null,
+
+        radioMetros:
+            300,
+
+        dentro:
+            null
+
+    };
+
+
+    await saveGps();
+
+
+    renderAll();
+
+
+    showToast(
+        "Zona segura eliminada."
+    );
+
+}
+
+
+/* ============================================================
+   CALCULAR GEOFENCE
+============================================================ */
+
+function calculateGeofence(){
+
+    if(
+        !gpsData.geocerca.activa
+        ||
+        !hasCoordinates()
+        ||
+        gpsData.geocerca.centroLatitud ===
+        null
+        ||
+        gpsData.geocerca.centroLongitud ===
+        null
+    ){
+
+        gpsData.geocerca.dentro =
+            null;
+
+
+        return;
+
+    }
+
+
+    const distance =
+        calculateDistanceMeters(
+
+            gpsData.latitud,
+
+            gpsData.longitud,
+
+            gpsData.geocerca.centroLatitud,
+
+            gpsData.geocerca.centroLongitud
+
+        );
+
+
+    gpsData.geocerca.dentro =
+
+        distance <=
+
+        Number(
+            gpsData.geocerca.radioMetros
+        );
+
+}
+
+
+/* ============================================================
+   DISTANCIA HAVERSINE
+============================================================ */
+
+function calculateDistanceMeters(
+
+    lat1,
+    lon1,
+    lat2,
+    lon2
+
+){
+
+    const earthRadius =
+        6371000;
+
+
+    const latitude1 =
+        degreesToRadians(
+            lat1
+        );
+
+
+    const latitude2 =
+        degreesToRadians(
+            lat2
+        );
+
+
+    const latitudeDifference =
+        degreesToRadians(
+            lat2 -
+            lat1
+        );
+
+
+    const longitudeDifference =
+        degreesToRadians(
+            lon2 -
+            lon1
+        );
+
+
+    const a =
+
+        Math.sin(
+            latitudeDifference /
+            2
+        ) ** 2
+
+        +
+
+        Math.cos(
+            latitude1
+        )
+
+        *
+
+        Math.cos(
+            latitude2
+        )
+
+        *
+
+        Math.sin(
+            longitudeDifference /
+            2
+        ) ** 2;
+
+
+    const c =
+
+        2 *
+
+        Math.atan2(
+
+            Math.sqrt(a),
+
+            Math.sqrt(
+                1 -
+                a
+            )
+
+        );
+
+
+    return (
+        earthRadius *
+        c
+    );
+
+}
+
+
+/* ============================================================
+   GRADOS A RADIANES
+============================================================ */
+
+function degreesToRadians(
+    degrees
+){
+
+    return (
+
+        degrees *
+
+        Math.PI /
+
+        180
+
+    );
+
+}
+
+
+/* ============================================================
+   ACTIVIDAD DE UBICACIÓN
+============================================================ */
+
+function addLocationActivity(
+    oldZoneState
+){
+
+    if(
+        gpsData.historial.length ===
+        0
+    ){
+
+        addActivity(
+
+            "Ubicación recibida",
+
+            "Huella recibió una posición GPS real.",
+
+            "location_on"
+
+        );
+
+    }
+
+
+    if(
+        gpsData.geocerca.activa
+        &&
+        oldZoneState !==
+        null
+        &&
+        oldZoneState !==
+        gpsData.geocerca.dentro
+    ){
+
+        if(
+            gpsData.geocerca.dentro
+        ){
+
+            addActivity(
+
+                "Entró a zona segura",
+
+                selectedPet +
+                " volvió a entrar a la geocerca configurada.",
+
+                "shield"
+
+            );
+
+        }
+        else{
+
+            addActivity(
+
+                "Salió de zona segura",
+
+                selectedPet +
+                " está fuera de la geocerca configurada.",
+
+                "warning"
+
+            );
+
+        }
+
+    }
+
+}
+
+
+/* ============================================================
+   AGREGAR ACTIVIDAD
+============================================================ */
+
+function addActivity(
+
+    title,
+    description,
+    icon
+
+){
+
+    gpsData.historial.unshift({
+
+        id:
+            Date.now(),
+
+        titulo:
+            title,
+
+        descripcion:
+            description,
+
+        icono:
+            icon,
+
+        fecha:
+            new Date()
+            .toISOString()
+
+    });
+
+
+    gpsData.historial =
+        gpsData.historial.slice(
+            0,
+            30
+        );
+
+}
+
+
+/* ============================================================
+   RENDERIZAR TODO
+============================================================ */
+
+function renderAll(){
+
+    renderStatus();
+
+    renderBattery();
+
+    renderMap();
+
+    renderLocation();
+
+    renderGeofence();
+
+    renderActivity();
+
+}
+
+
+/* ============================================================
+   ESTADO GPS
+============================================================ */
+
+function renderStatus(){
+
+    const active =
+        gpsWatchId !==
+        null;
+
+
+    const hasLocation =
+        hasCoordinates();
+
+
+    const badge =
+        document.getElementById(
+            "trackingBadge"
+        );
+
+
+    const live =
+        document.getElementById(
+            "liveStatus"
+        );
+
+
+    if(active){
+
+        badge.classList.remove(
+            "waiting"
+        );
+
+
+        badge.textContent =
+            "● GPS real activo";
+
+
+        live.classList.remove(
+            "offline"
+        );
+
+
+        setText(
+
+            "liveText",
+
+            "UBICACIÓN ACTIVA"
+
+        );
+
+
+        setText(
+
+            "gpsStatus",
+
+            "Conectado"
+
+        );
+
+
+        setText(
+
+            "gpsStatusDescription",
+
+            "Seguimiento en tiempo real"
+
+        );
+
+    }
+    else{
+
+        badge.classList.add(
+            "waiting"
+        );
+
+
+        badge.textContent =
+            hasLocation
+
+            ?
+
+            "● Última ubicación"
+
+            :
+
+            "● GPS detenido";
+
+
+        live.classList.add(
+            "offline"
+        );
+
+
+        setText(
+
+            "liveText",
+
+            hasLocation
+
+            ?
+
+            "ÚLTIMA UBICACIÓN"
+
+            :
+
+            "GPS DETENIDO"
+
+        );
+
+
+        setText(
+
+            "gpsStatus",
+
+            hasLocation
+
+            ?
+
+            "Última posición"
+
+            :
+
+            "Sin datos"
+
+        );
+
+
+        setText(
+
+            "gpsStatusDescription",
+
+            active
+
+            ?
+
+            "GPS activo"
+
+            :
+
+            "Seguimiento detenido"
+
+        );
+
+    }
+
+
+    setText(
+
+        "lastUpdate",
+
+        gpsData.ultimaActualizacion
+
+        ?
+
+        formatRelativeTime(
+            gpsData.ultimaActualizacion
+        )
+
+        :
+
+        "Sin datos"
+
+    );
+
+}
+
+
+/* ============================================================
+   BATERÍA
+============================================================ */
+
+function renderBattery(){
+
+    const battery =
+        Number(
+            gpsData.bateria
+        );
+
+
+    const value =
+        document.getElementById(
+            "batteryValue"
+        );
+
+
+    const bar =
+        document.getElementById(
+            "batteryBar"
+        );
+
+
+    if(
+        Number.isFinite(
+            battery
+        )
+        &&
+        battery >=
+        0
+    ){
+
+        const safe =
+            Math.max(
+                0,
+                Math.min(
+                    100,
+                    battery
+                )
+            );
+
+
+        value.textContent =
+            safe +
+            "%";
+
+
+        bar.style.width =
+            safe +
+            "%";
+
+    }
+    else{
+
+        value.textContent =
+            "--";
+
+
+        bar.style.width =
+            "0%";
+
+    }
+
+}
+
+
+/* ============================================================
+   MAPA
+============================================================ */
+
+function renderMap(){
+
+    const map =
+        document.getElementById(
+            "googleMap"
+        );
+
+
+    const empty =
+        document.getElementById(
+            "mapEmpty"
+        );
+
+
+    if(
+        !hasCoordinates()
+    ){
+
+        map.style.display =
+            "none";
+
+
+        map.src =
+            "";
+
+
+        empty.style.display =
+            "flex";
+
+
+        setText(
+            "coordinates",
+            "Sin coordenadas"
+        );
+
+
+        return;
+
+    }
+
+
+    empty.style.display =
+        "none";
+
+
+    map.style.display =
+        "block";
+
+
+    const target =
+
+        gpsData.latitud +
+
+        "," +
+
+        gpsData.longitud;
+
+
+    map.src =
+
+        "https://www.google.com/maps?q="
+
+        +
+
+        encodeURIComponent(
+            target
+        )
+
+        +
+
+        "&z=17&output=embed";
+
+
+    setText(
+
+        "coordinates",
+
+        gpsData.latitud
+        .toFixed(
+            6
+        )
+
+        +
+
+        ", "
+
+        +
+
+        gpsData.longitud
+        .toFixed(
+            6
+        )
+
+    );
+
+}
+
+
+/* ============================================================
+   INFORMACIÓN UBICACIÓN
+============================================================ */
+
+function renderLocation(){
+
+    if(
+        !hasCoordinates()
+    ){
+
+        setText(
+            "locationName",
+            "Sin ubicación"
+        );
+
+
+        setText(
+            "locationTime",
+            "Esperando GPS"
+        );
+
+
+        setText(
+            "latitudeValue",
+            "--"
+        );
+
+
+        setText(
+            "longitudeValue",
+            "--"
+        );
+
+
+        setText(
+            "precisionValue",
+            "--"
+        );
+
+
+        setText(
+            "distanceValue",
+            "--"
+        );
+
+
+        return;
+
+    }
+
+
+    setText(
+
+        "locationName",
+
+        "Ubicación GPS actual de " +
+        selectedPet
+
+    );
+
+
+    setText(
+
+        "locationTime",
+
+        "Actualizado " +
+
+        formatDateTime(
+            gpsData.ultimaActualizacion
+        )
+
+    );
+
+
+    setText(
+
+        "latitudeValue",
+
+        gpsData.latitud
+        .toFixed(
+            6
+        )
+
+    );
+
+
+    setText(
+
+        "longitudeValue",
+
+        gpsData.longitud
+        .toFixed(
+            6
+        )
+
+    );
+
+
+    setText(
+
+        "precisionValue",
+
+        gpsData.precision !==
+        null
+
+        ?
+
+        "± " +
+        gpsData.precision +
+        " m"
+
+        :
+
+        "Sin datos"
+
+    );
+
+
+    setText(
+
+        "deviceValue",
+
+        gpsData.dispositivo ||
+        "Navegador"
+
+    );
+
+
+    setText(
+
+        "networkValue",
+
+        gpsData.red ||
+        "Internet"
+
+    );
+
+
+    if(
+        gpsData.geocerca.activa
+    ){
+
+        const distance =
+            calculateDistanceMeters(
+
+                gpsData.latitud,
+
+                gpsData.longitud,
+
+                gpsData.geocerca.centroLatitud,
+
+                gpsData.geocerca.centroLongitud
+
+            );
+
+
+        setText(
+
+            "distanceValue",
+
+            Math.round(
+                distance
+            )
+
+            +
+
+            " m"
+
+        );
+
+    }
+    else{
+
+        setText(
+            "distanceValue",
+            "--"
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   MOSTRAR GEOFENCE
+============================================================ */
+
+function renderGeofence(){
+
+    const box =
+        document.getElementById(
+            "geofenceBox"
+        );
+
+
+    if(
+        !gpsData.geocerca.activa
+    ){
+
+        box.classList.remove(
+            "outside"
+        );
+
+
+        setText(
+
+            "zoneStatus",
+
+            "Sin configurar"
+
+        );
+
+
+        setText(
+
+            "zoneDescription",
+
+            "Establece una geocerca"
+
+        );
+
+
+        setText(
+
+            "geofenceTitle",
+
+            "Zona segura sin configurar"
+
+        );
+
+
+        setText(
+
+            "geofenceText",
+
+            "Obtén una ubicación y establece ese punto como centro de la zona segura."
+
+        );
+
+
+        return;
+
+    }
+
+
+    document.getElementById(
+        "safeRadius"
+    ).value =
+        gpsData.geocerca.radioMetros;
+
+
+    if(
+        gpsData.geocerca.dentro ===
+        true
+    ){
+
+        box.classList.remove(
+            "outside"
+        );
+
+
+        setText(
+            "zoneStatus",
+            "Dentro"
+        );
+
+
+        setText(
+
+            "zoneDescription",
+
+            "Radio " +
+            gpsData.geocerca.radioMetros +
+            " m"
+
+        );
+
+
+        setText(
+
+            "geofenceTitle",
+
+            "Dentro de zona segura"
+
+        );
+
+
+        setText(
+
+            "geofenceText",
+
+            selectedPet +
+            " se encuentra dentro de la geocerca."
+
+        );
+
+    }
+    else if(
+        gpsData.geocerca.dentro ===
+        false
+    ){
+
+        box.classList.add(
+            "outside"
+        );
+
+
+        setText(
+            "zoneStatus",
+            "Fuera"
+        );
+
+
+        setText(
+
+            "zoneDescription",
+
+            "Radio " +
+            gpsData.geocerca.radioMetros +
+            " m"
+
+        );
+
+
+        setText(
+
+            "geofenceTitle",
+
+            "Fuera de zona segura"
+
+        );
+
+
+        setText(
+
+            "geofenceText",
+
+            selectedPet +
+            " está fuera de la geocerca configurada."
+
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   ACTIVIDAD
+============================================================ */
+
+function renderActivity(){
+
+    const container =
+        document.getElementById(
+            "activityContainer"
+        );
+
+
+    if(
+        !gpsData.historial ||
+        gpsData.historial.length ===
+        0
+    ){
+
+        container.innerHTML = `
+
+            <div class="empty-activity">
+
+                Sin actividad GPS registrada.
+
+            </div>
+
+        `;
+
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+        gpsData.historial
+
+        .slice(
+            0,
+            8
+        )
+
+        .map(
+            function(item){
+
+                return `
+
+                    <div class="activity">
+
+
+                        <div class="activity-icon">
+
+                            <span class="material-symbols-outlined">
+
+                                ${escapeHTML(
+                                    item.icono ||
+                                    "location_on"
+                                )}
+
+                            </span>
+
+                        </div>
+
+
+                        <div>
+
+                            <h4>
+
+                                ${escapeHTML(
+                                    item.titulo
+                                )}
+
+                            </h4>
+
+
+                            <p>
+
+                                ${escapeHTML(
+                                    item.descripcion
+                                )}
+
+                            </p>
+
+
+                            <p>
+
+                                ${formatDateTime(
+                                    item.fecha
+                                )}
+
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+                `;
+
+            }
+        )
+
+        .join("");
+
+}
+
+
+/* ============================================================
+   ABRIR GOOGLE MAPS
+============================================================ */
+
+function openGoogleMaps(){
+
+    if(
+        !hasCoordinates()
+    ){
+
+        alert(
+            "Todavía no existe una ubicación GPS."
+        );
+
+        return;
+
+    }
+
+
+    const target =
+
+        gpsData.latitud +
+
+        "," +
+
+        gpsData.longitud;
+
+
+    const url =
+
+        "https://www.google.com/maps/search/?api=1&query="
+
+        +
+
+        encodeURIComponent(
+            target
+        );
+
+
+    window.open(
+
+        url,
+
+        "_blank",
+
+        "noopener,noreferrer"
+
+    );
+
+}
+
+
+/* ============================================================
+   ¿HAY COORDENADAS?
+============================================================ */
+
+function hasCoordinates(){
+
+    return (
+
+        Number.isFinite(
+            Number(
+                gpsData.latitud
+            )
+        )
+
+        &&
+
+        Number.isFinite(
+            Number(
+                gpsData.longitud
+            )
+        )
+
+        &&
+
+        gpsData.latitud !==
+        null
+
+        &&
+
+        gpsData.longitud !==
+        null
+
+    );
+
+}
+
+
+/* ============================================================
+   NAVEGACIÓN
+============================================================ */
+
+function goProfile(){
+
+    if(
+        !selectedPetId
+    ){
+
+        return;
+
+    }
+
+
+    window.location.href =
+
+        "perfil-mascota.html"
+
+        +
+
+        "?mascota_id="
+
+        +
+
+        encodeURIComponent(
+            selectedPetId
+        )
+
+        +
+
+        "&mascota="
+
+        +
+
+        encodeURIComponent(
+            selectedPet
+        );
+
+}
+
+
+function goPage(
+    page
+){
+
+    if(
+        !selectedPetId
+    ){
+
+        return;
+
+    }
+
+
+    window.location.href =
+
+        page
+
+        +
+
+        "?mascota_id="
+
+        +
+
+        encodeURIComponent(
+            selectedPetId
+        )
+
+        +
+
+        "&mascota="
+
+        +
+
+        encodeURIComponent(
+            selectedPet
+        );
+
+}
+
+
+/* ============================================================
+   FECHA
+============================================================ */
+
+function formatDateTime(
+    value
+){
+
+    if(!value){
+
+        return "Sin datos";
+
+    }
+
+
+    const date =
+        new Date(
+            value
+        );
+
+
+    if(
+        Number.isNaN(
+            date.getTime()
+        )
+    ){
+
+        return "Sin datos";
+
+    }
+
+
+    return date.toLocaleString(
+
+        "es-MX",
+
+        {
+
+            dateStyle:
+                "short",
+
+            timeStyle:
+                "short"
+
+        }
+
+    );
+
+}
+
+
+/* ============================================================
+   FECHA RELATIVA
+============================================================ */
+
+function formatRelativeTime(
+    value
+){
+
+    const date =
+        new Date(
+            value
+        );
+
+
+    if(
+        Number.isNaN(
+            date.getTime()
+        )
+    ){
+
+        return "Sin datos";
+
+    }
+
+
+    const seconds =
+        Math.floor(
+
+            (
+                Date.now() -
+                date.getTime()
+            )
+
+            /
+
+            1000
+
+        );
+
+
+    if(
+        seconds <
+        60
+    ){
+
+        return "Ahora";
+
+    }
+
+
+    const minutes =
+        Math.floor(
+            seconds /
+            60
+        );
+
+
+    if(
+        minutes <
+        60
+    ){
+
+        return (
+
+            "Hace " +
+            minutes +
+            " min"
+
+        );
+
+    }
+
+
+    const hours =
+        Math.floor(
+            minutes /
+            60
+        );
+
+
+    if(
+        hours <
+        24
+    ){
+
+        return (
+
+            "Hace " +
+            hours +
+            " h"
+
+        );
+
+    }
+
+
+    return formatDateTime(
+        value
+    );
+
+}
+
+
+/* ============================================================
+   TEXTO
+============================================================ */
+
+function setText(
+    id,
+    text
+){
+
+    const element =
+        document.getElementById(
+            id
+        );
+
+
+    if(element){
+
+        element.textContent =
+            text;
+
+    }
+
+}
+
+
+/* ============================================================
+   ESCAPAR HTML
+============================================================ */
+
+function escapeHTML(
+    value
+){
+
+    return String(
+        value ??
+        ""
+    )
+
+    .replaceAll(
+        "&",
+        "&amp;"
+    )
+
+    .replaceAll(
+        "<",
+        "&lt;"
+    )
+
+    .replaceAll(
+        ">",
+        "&gt;"
+    )
+
+    .replaceAll(
+        '"',
+        "&quot;"
+    )
+
+    .replaceAll(
+        "'",
+        "&#039;"
+    );
+
+}
+
+
+/* ============================================================
+   TOAST
+============================================================ */
+
+let toastTimer =
+    null;
+
+
+function showToast(
+    message
+){
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    toast.textContent =
+        message;
+
+
+    toast.classList.add(
+        "show"
+    );
+
+
+    clearTimeout(
+        toastTimer
+    );
+
+
+    toastTimer =
+        setTimeout(
+
+            function(){
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+
+            2800
+
+        );
+
+}
+
+
+/* ============================================================
+   DETENER WATCH AL SALIR
+============================================================ */
+
+window.addEventListener(
+
+    "beforeunload",
+
+    function(){
+
+        if(
+            gpsWatchId !==
+            null
+        ){
+
+            navigator.geolocation.clearWatch(
+                gpsWatchId
+            );
+
+        }
+
+    }
+
+);
+
+</script>
+
+
+</body>
+
+</html>

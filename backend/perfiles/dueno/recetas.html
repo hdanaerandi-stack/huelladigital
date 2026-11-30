@@ -1,0 +1,3870 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Huella | Recetas
+    </title>
+
+
+    <!-- =====================================================
+         ICONOS
+    ====================================================== -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+        rel="stylesheet"
+    >
+
+
+    <!-- =====================================================
+         FUENTES
+    ====================================================== -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        *{
+            box-sizing:border-box;
+            margin:0;
+            padding:0;
+        }
+
+
+        html{
+            scroll-behavior:smooth;
+        }
+
+
+        body{
+
+            font-family:
+                "Plus Jakarta Sans",
+                sans-serif;
+
+            background:#f4f8fa;
+
+            color:#172126;
+
+            font-size:15px;
+
+        }
+
+
+        button,
+        input{
+
+            font:inherit;
+
+        }
+
+
+        button{
+            cursor:pointer;
+        }
+
+
+        /* =====================================================
+           SIDEBAR
+        ===================================================== */
+
+        .sidebar{
+
+            width:270px;
+
+            height:100vh;
+
+            position:fixed;
+
+            left:0;
+
+            top:0;
+
+            z-index:50;
+
+            padding:25px 18px;
+
+            overflow-y:auto;
+
+            background:#eef3f5;
+
+            border-right:
+                1px solid #dfe7e9;
+
+        }
+
+
+        .brand{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:12px;
+
+            margin-bottom:25px;
+
+        }
+
+
+        .brand-logo{
+
+            width:48px;
+
+            height:48px;
+
+            flex:0 0 48px;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+            border-radius:50%;
+
+            background:#00303c;
+
+            color:#ffd89a;
+
+        }
+
+
+        .brand-logo span{
+            font-size:29px;
+        }
+
+
+        .brand h2{
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            color:#00303c;
+
+            font-size:26px;
+
+        }
+
+
+        .brand small{
+
+            display:block;
+
+            margin-top:4px;
+
+            color:#946500;
+
+            font-size:10px;
+
+            font-weight:800;
+
+            letter-spacing:1px;
+
+        }
+
+
+        .role{
+
+            display:inline-flex;
+
+            align-items:center;
+
+            gap:8px;
+
+            margin-bottom:28px;
+
+            padding:8px 13px;
+
+            border-radius:999px;
+
+            background:#073d49;
+
+            color:white;
+
+            font-size:12px;
+
+            font-weight:800;
+
+        }
+
+
+        .dot{
+
+            width:7px;
+
+            height:7px;
+
+            border-radius:50%;
+
+            background:#ffd27d;
+
+        }
+
+
+        .menu-title{
+
+            margin-bottom:10px;
+
+            color:#687377;
+
+            font-size:11px;
+
+            font-weight:800;
+
+            letter-spacing:1px;
+
+        }
+
+
+        .menu{
+
+            display:flex;
+
+            flex-direction:column;
+
+            gap:6px;
+
+        }
+
+
+        .menu a,
+        .huella-settings-trigger{
+
+            width:100%;
+
+            display:flex;
+
+            align-items:center;
+
+            gap:12px;
+
+            padding:12px;
+
+            border:0;
+
+            border-radius:10px;
+
+            background:transparent;
+
+            color:#59666a;
+
+            text-decoration:none;
+
+            text-align:left;
+
+            font-size:14px;
+
+            font-weight:600;
+
+            transition:.2s;
+
+        }
+
+
+        .menu a:hover,
+        .menu a.active,
+        .huella-settings-trigger:hover{
+
+            background:white;
+
+            color:#00303c;
+
+            box-shadow:
+                0 4px 15px
+                rgba(
+                    0,
+                    40,
+                    50,
+                    .05
+                );
+
+        }
+
+
+        .menu a span,
+        .huella-settings-trigger .material-symbols-outlined{
+
+            font-size:22px;
+
+        }
+
+
+        /* =====================================================
+           MAIN
+        ===================================================== */
+
+        .main{
+
+            margin-left:270px;
+
+            min-height:100vh;
+
+        }
+
+
+        /* =====================================================
+           TOPBAR
+        ===================================================== */
+
+        .topbar{
+
+            min-height:82px;
+
+            position:sticky;
+
+            top:0;
+
+            z-index:30;
+
+            padding:15px 28px;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:space-between;
+
+            gap:20px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    .97
+                );
+
+            border-bottom:
+                1px solid #e6ecee;
+
+            backdrop-filter:
+                blur(14px);
+
+        }
+
+
+        .back{
+
+            border:0;
+
+            padding:11px 15px;
+
+            display:flex;
+
+            align-items:center;
+
+            gap:8px;
+
+            border-radius:10px;
+
+            background:#edf3f4;
+
+            color:#00303c;
+
+            font-weight:800;
+
+        }
+
+
+        .pet-top{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:11px;
+
+        }
+
+
+        .pet-top strong{
+
+            display:block;
+
+            color:#00303c;
+
+            font-size:14px;
+
+        }
+
+
+        .pet-top small{
+
+            display:block;
+
+            margin-top:2px;
+
+            color:#7b878b;
+
+            font-size:11px;
+
+        }
+
+
+        .avatar{
+
+            width:44px;
+
+            height:44px;
+
+            overflow:hidden;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+            border-radius:50%;
+
+            background:#00303c;
+
+            color:white;
+
+        }
+
+
+        .avatar img{
+
+            width:100%;
+
+            height:100%;
+
+            object-fit:cover;
+
+        }
+
+
+        /* =====================================================
+           CONTENIDO
+        ===================================================== */
+
+        .content{
+
+            max-width:1400px;
+
+            margin:0 auto;
+
+            padding:32px;
+
+        }
+
+
+        .eyebrow{
+
+            display:inline-block;
+
+            margin-bottom:10px;
+
+            padding:7px 13px;
+
+            border-radius:999px;
+
+            background:#073d49;
+
+            color:white;
+
+            font-size:11px;
+
+            font-weight:800;
+
+        }
+
+
+        .title{
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            color:#00303c;
+
+            font-size:
+                clamp(
+                    38px,
+                    5vw,
+                    52px
+                );
+
+            line-height:1.05;
+
+        }
+
+
+        .subtitle{
+
+            margin-top:10px;
+
+            color:#687377;
+
+            font-size:15px;
+
+            line-height:1.7;
+
+        }
+
+
+        .subtitle strong{
+            color:#00303c;
+        }
+
+
+        /* =====================================================
+           MASCOTA
+        ===================================================== */
+
+        .pet-banner{
+
+            margin-top:25px;
+
+            padding:25px;
+
+            display:flex;
+
+            align-items:center;
+
+            gap:19px;
+
+            border-radius:22px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #00303c,
+                    #075263
+                );
+
+            color:white;
+
+            box-shadow:
+                0 12px 30px
+                rgba(
+                    0,
+                    48,
+                    60,
+                    .15
+                );
+
+        }
+
+
+        .pet-icon{
+
+            width:80px;
+
+            height:80px;
+
+            flex:0 0 80px;
+
+            overflow:hidden;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+            border-radius:50%;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    .10
+                );
+
+            border:
+                2px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    .18
+                );
+
+        }
+
+
+        .pet-icon span{
+
+            color:#ffd89a;
+
+            font-size:41px;
+
+        }
+
+
+        .pet-icon img{
+
+            width:100%;
+
+            height:100%;
+
+            object-fit:cover;
+
+        }
+
+
+        .pet-banner h2{
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            font-size:31px;
+
+        }
+
+
+        .pet-banner p{
+
+            margin-top:5px;
+
+            color:#d3e0e3;
+
+            font-size:13px;
+
+        }
+
+
+        .pet-status{
+
+            margin-left:auto;
+
+            padding:9px 14px;
+
+            border-radius:999px;
+
+            background:#e5f4f7;
+
+            color:#07505e;
+
+            font-size:12px;
+
+            font-weight:800;
+
+            white-space:nowrap;
+
+        }
+
+
+        /* =====================================================
+           ESTADÍSTICAS
+        ===================================================== */
+
+        .stats{
+
+            display:grid;
+
+            grid-template-columns:
+                repeat(
+                    3,
+                    1fr
+                );
+
+            gap:14px;
+
+            margin-top:20px;
+
+        }
+
+
+        .stat{
+
+            padding:18px;
+
+            border:
+                1px solid #e4ebed;
+
+            border-radius:16px;
+
+            background:white;
+
+            box-shadow:
+                0 4px 15px
+                rgba(
+                    0,
+                    35,
+                    45,
+                    .04
+                );
+
+        }
+
+
+        .stat small{
+
+            display:block;
+
+            color:#687377;
+
+            font-size:10px;
+
+            font-weight:800;
+
+        }
+
+
+        .stat strong{
+
+            display:block;
+
+            margin-top:7px;
+
+            color:#00303c;
+
+            font-size:17px;
+
+        }
+
+
+        /* =====================================================
+           BUSCADOR
+        ===================================================== */
+
+        .toolbar{
+
+            margin-top:20px;
+
+            padding:17px;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:space-between;
+
+            gap:15px;
+
+            flex-wrap:wrap;
+
+            border:
+                1px solid #e4ebed;
+
+            border-radius:17px;
+
+            background:white;
+
+        }
+
+
+        .search{
+
+            min-width:320px;
+
+            flex:1;
+
+            padding:12px 14px;
+
+            border:
+                1px solid #dce5e7;
+
+            border-radius:10px;
+
+            outline:none;
+
+        }
+
+
+        .search:focus{
+
+            border-color:#0a5967;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(
+                    10,
+                    89,
+                    103,
+                    .10
+                );
+
+        }
+
+
+        .refresh{
+
+            border:0;
+
+            padding:10px 15px;
+
+            border-radius:10px;
+
+            background:#00303c;
+
+            color:white;
+
+            font-weight:800;
+
+        }
+
+
+        /* =====================================================
+           AVISO
+        ===================================================== */
+
+        .tip{
+
+            margin-top:17px;
+
+            padding:14px;
+
+            border:
+                1px solid #f2dda6;
+
+            border-radius:14px;
+
+            background:#fff7e5;
+
+            color:#7d5b13;
+
+            font-size:11px;
+
+            line-height:1.6;
+
+        }
+
+
+        /* =====================================================
+           RECETAS
+        ===================================================== */
+
+        .list{
+
+            display:grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fit,
+                    minmax(
+                        330px,
+                        1fr
+                    )
+                );
+
+            gap:16px;
+
+            margin-top:18px;
+
+        }
+
+
+        .recipe{
+
+            padding:21px;
+
+            border:
+                1px solid #e3eaec;
+
+            border-radius:20px;
+
+            background:white;
+
+            box-shadow:
+                0 4px 17px
+                rgba(
+                    0,
+                    35,
+                    45,
+                    .04
+                );
+
+        }
+
+
+        .recipe-header{
+
+            display:flex;
+
+            align-items:flex-start;
+
+            justify-content:space-between;
+
+            gap:12px;
+
+        }
+
+
+        .recipe-icon{
+
+            width:48px;
+
+            height:48px;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+            border-radius:13px;
+
+            background:#e7f2f5;
+
+            color:#07505e;
+
+        }
+
+
+        .recipe h2{
+
+            margin-top:14px;
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            color:#00303c;
+
+            font-size:23px;
+
+        }
+
+
+        .recipe-date{
+
+            margin-top:5px;
+
+            color:#8a969a;
+
+            font-size:10px;
+
+        }
+
+
+        .recipe-status{
+
+            padding:6px 9px;
+
+            border-radius:999px;
+
+            background:#d8f7e7;
+
+            color:#176342;
+
+            font-size:10px;
+
+            font-weight:800;
+
+        }
+
+
+        .recipe-info{
+
+            margin-top:15px;
+
+        }
+
+
+        .info-block{
+
+            margin-top:10px;
+
+            padding:12px;
+
+            border-radius:11px;
+
+            background:#f7f9fa;
+
+        }
+
+
+        .info-block small{
+
+            display:block;
+
+            color:#899397;
+
+            font-size:9px;
+
+            font-weight:800;
+
+        }
+
+
+        .info-block p{
+
+            margin-top:5px;
+
+            color:#536064;
+
+            font-size:12px;
+
+            line-height:1.6;
+
+            white-space:pre-line;
+
+        }
+
+
+        .vet{
+
+            margin-top:15px;
+
+            padding-top:13px;
+
+            border-top:
+                1px solid #e6ecee;
+
+            color:#687377;
+
+            font-size:11px;
+
+            line-height:1.6;
+
+        }
+
+
+        .vet strong{
+
+            color:#00303c;
+
+        }
+
+
+        .actions{
+
+            display:flex;
+
+            flex-wrap:wrap;
+
+            gap:8px;
+
+            margin-top:16px;
+
+        }
+
+
+        .actions button{
+
+            border:0;
+
+            padding:10px 12px;
+
+            border-radius:10px;
+
+            font-weight:800;
+
+        }
+
+
+        .primary{
+
+            background:#073d49;
+
+            color:white;
+
+        }
+
+
+        .secondary{
+
+            background:#edf3f5;
+
+            color:#00303c;
+
+        }
+
+
+        .empty{
+
+            grid-column:1/-1;
+
+            padding:48px 20px;
+
+            border:
+                1px dashed #dce5e7;
+
+            border-radius:18px;
+
+            background:white;
+
+            color:#778489;
+
+            text-align:center;
+
+        }
+
+
+        .empty span{
+
+            color:#aebdc1;
+
+            font-size:50px;
+
+        }
+
+
+        .empty h3{
+
+            margin-top:10px;
+
+            color:#00303c;
+
+        }
+
+
+        .empty p{
+
+            margin-top:7px;
+
+            font-size:12px;
+
+            line-height:1.6;
+
+        }
+
+
+        /* =====================================================
+           TOAST
+        ===================================================== */
+
+        .toast{
+
+            position:fixed;
+
+            right:24px;
+
+            bottom:24px;
+
+            z-index:300;
+
+            max-width:360px;
+
+            padding:14px 18px;
+
+            border-radius:12px;
+
+            background:#00303c;
+
+            color:white;
+
+            font-size:13px;
+
+            font-weight:700;
+
+            opacity:0;
+
+            transform:
+                translateY(
+                    20px
+                );
+
+            transition:.25s;
+
+            pointer-events:none;
+
+        }
+
+
+        .toast.show{
+
+            opacity:1;
+
+            transform:
+                translateY(
+                    0
+                );
+
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media(max-width:900px){
+
+            .stats{
+
+                grid-template-columns:1fr;
+
+            }
+
+        }
+
+
+        @media(max-width:700px){
+
+            .sidebar{
+
+                width:75px;
+
+                padding:20px 10px;
+
+            }
+
+
+            .brand-text,
+            .role,
+            .menu-title,
+            .menu a div,
+            .huella-settings-trigger span:not(.material-symbols-outlined){
+
+                display:none;
+
+            }
+
+
+            .brand{
+
+                justify-content:center;
+
+            }
+
+
+            .menu a,
+            .huella-settings-trigger{
+
+                justify-content:center;
+
+            }
+
+
+            .main{
+
+                margin-left:75px;
+
+            }
+
+
+            .content{
+
+                padding:20px 15px;
+
+            }
+
+
+            .title{
+
+                font-size:34px;
+
+            }
+
+
+            .pet-banner{
+
+                flex-direction:column;
+
+                align-items:flex-start;
+
+            }
+
+
+            .pet-status{
+
+                margin-left:0;
+
+            }
+
+
+            .search{
+
+                min-width:100%;
+
+            }
+
+        }
+
+    </style>
+
+
+    <!-- =====================================================
+         TEMAS HUELLA
+    ====================================================== -->
+
+    <link
+        href="../../assets/huella-ui.css?v=30"
+        rel="stylesheet"
+    >
+
+    <script
+        src="../../assets/huella-ui.js?v=30"
+    ></script>
+
+    <link
+        href="../../assets/dueno-modulos-tema.css?v=30"
+        rel="stylesheet"
+    >
+
+    <link
+        href="../../assets/dueno-theme-force.css?v=30"
+        rel="stylesheet"
+    >
+
+
+    <!-- =====================================================
+         PDF
+    ====================================================== -->
+
+    <script
+        src="../../assets/huella-pdf.js"
+    ></script>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside class="sidebar">
+
+
+    <div class="brand">
+
+
+        <div class="brand-logo">
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+        </div>
+
+
+        <div class="brand-text">
+
+            <h2>
+                Huella
+            </h2>
+
+            <small>
+                Digital
+            </small>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="role">
+
+        <span class="dot"></span>
+
+        Dueño / Tutor
+
+    </div>
+
+
+    <div class="menu-title">
+
+        PERFIL DE MASCOTA
+
+    </div>
+
+
+    <nav class="menu">
+
+
+        <a href="../dueno.html">
+
+            <span class="material-symbols-outlined">
+                home
+            </span>
+
+            <div>
+                Inicio
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goProfile(); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+            <div>
+                Perfil
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('expediente.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                clinical_notes
+            </span>
+
+            <div>
+                Expediente
+            </div>
+
+        </a>
+
+        <a
+    href="#"
+    onclick="goPage('consultas.html'); return false;"
+>
+
+    <span class="material-symbols-outlined">
+        medical_information
+    </span>
+
+    <div>
+        Consultas
+    </div>
+
+</a>
+
+
+<a
+    href="#"
+    onclick="goPage('tratamientos.html'); return false;"
+>
+
+    <span class="material-symbols-outlined">
+        medication
+    </span>
+
+    <div>
+        Tratamientos
+    </div>
+
+</a>
+
+
+        <a
+            href="#"
+            onclick="goPage('vacunas.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                vaccines
+            </span>
+
+            <div>
+                Vacunas
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('citas.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                calendar_month
+            </span>
+
+            <div>
+                Citas
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('telemedicina.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                video_call
+            </span>
+
+            <div>
+                Telemedicina
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('estudios.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                radiology
+            </span>
+
+            <div>
+                Estudios / Placas
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('gps.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                location_on
+            </span>
+
+            <div>
+                GPS
+            </div>
+
+        </a>
+
+
+        <a
+            class="active"
+            href="#"
+        >
+
+            <span class="material-symbols-outlined">
+                prescriptions
+            </span>
+
+            <div>
+                Recetas
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('membresias.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                workspace_premium
+            </span>
+
+            <div>
+                Membresías
+            </div>
+
+        </a>
+
+
+        <button
+            class="huella-settings-trigger"
+            type="button"
+            onclick="goPage('ajustes.html')"
+        >
+
+            <span class="material-symbols-outlined">
+                settings
+            </span>
+
+            <span>
+                Ajustes
+            </span>
+
+        </button>
+
+
+    </nav>
+
+
+</aside>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="main">
+
+
+    <header class="topbar">
+
+
+        <button
+            class="back"
+            type="button"
+            onclick="goProfile()"
+        >
+
+            <span class="material-symbols-outlined">
+                arrow_back
+            </span>
+
+            Perfil de mascota
+
+        </button>
+
+
+        <div class="pet-top">
+
+
+            <div>
+
+                <strong id="topPetName">
+                    Mascota
+                </strong>
+
+                <small>
+                    Recetas veterinarias
+                </small>
+
+            </div>
+
+
+            <div
+                class="avatar"
+                id="topPetAvatar"
+            >
+
+                <span class="material-symbols-outlined">
+                    pets
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+    </header>
+
+
+    <section class="content">
+
+
+        <div class="eyebrow">
+
+            SALUD · RECETAS
+
+        </div>
+
+
+        <h1 class="title">
+
+            Recetas veterinarias
+
+        </h1>
+
+
+        <p class="subtitle">
+
+            Consulta las prescripciones médicas
+            registradas para
+
+            <strong id="subtitlePetName">
+                tu mascota
+            </strong>.
+
+        </p>
+
+
+        <!-- =================================================
+             MASCOTA
+        ================================================== -->
+
+        <section class="pet-banner">
+
+
+            <div
+                class="pet-icon"
+                id="petPhoto"
+            >
+
+                <span class="material-symbols-outlined">
+                    pets
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <h2 id="petName">
+                    Mascota
+                </h2>
+
+                <p id="petDescription">
+                    Expediente individual · Prescripciones
+                </p>
+
+            </div>
+
+
+            <div class="pet-status">
+
+                Recetas digitales
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             ESTADÍSTICAS
+        ================================================== -->
+
+        <section class="stats">
+
+
+            <article class="stat">
+
+                <small>
+                    TOTAL DE RECETAS
+                </small>
+
+                <strong id="totalRecipes">
+                    0
+                </strong>
+
+            </article>
+
+
+            <article class="stat">
+
+                <small>
+                    ÚLTIMA RECETA
+                </small>
+
+                <strong id="lastRecipe">
+                    Sin registros
+                </strong>
+
+            </article>
+
+
+            <article class="stat">
+
+                <small>
+                    ÚLTIMO VETERINARIO
+                </small>
+
+                <strong id="lastVet">
+                    Sin registros
+                </strong>
+
+            </article>
+
+
+        </section>
+
+
+        <!-- =================================================
+             BUSCADOR
+        ================================================== -->
+
+        <section class="toolbar">
+
+
+            <input
+                id="search"
+                class="search"
+                type="text"
+                placeholder="Buscar diagnóstico, medicamento o veterinario..."
+                oninput="renderRecipes()"
+            >
+
+
+            <button
+                class="refresh"
+                type="button"
+                onclick="reloadRecipes()"
+            >
+
+                ↻ Actualizar
+
+            </button>
+
+
+        </section>
+
+
+        <div class="tip">
+
+            Las recetas de esta sección son creadas por
+            personal veterinario autorizado. Desde el perfil
+            del dueño pueden consultarse, imprimirse y guardarse
+            como PDF.
+
+        </div>
+
+
+        <!-- =================================================
+             LISTA
+        ================================================== -->
+
+        <section
+            class="list"
+            id="recipeList"
+        >
+
+            <div class="empty">
+
+                <span class="material-symbols-outlined">
+                    prescriptions
+                </span>
+
+                <h3>
+                    Sin recetas
+                </h3>
+
+                <p>
+                    Cuando el veterinario registre una receta
+                    para esta mascota aparecerá aquí.
+                </p>
+
+            </div>
+
+        </section>
+
+
+    </section>
+
+
+</main>
+
+
+<!-- =========================================================
+     TOAST
+========================================================= -->
+
+<div
+    class="toast"
+    id="toast"
+></div>
+
+
+<!-- =========================================================
+     BASE DE DATOS HUELLA
+========================================================= -->
+
+<script
+    src="../../assets/huella-db.js"
+></script>
+
+
+<script>
+
+/* ============================================================
+   RECETAS · DATOS REALES POR MASCOTA_ID
+============================================================ */
+
+
+/* ============================================================
+   MASCOTA
+============================================================ */
+
+let selectedPet =
+    "Mascota";
+
+
+let selectedPetId =
+    null;
+
+
+let selectedPetData =
+    null;
+
+
+/* ============================================================
+   RECETAS
+============================================================ */
+
+let recipes =
+    [];
+
+
+/* ============================================================
+   INICIO
+============================================================ */
+
+document.addEventListener(
+
+    "DOMContentLoaded",
+
+    async function(){
+
+        try{
+
+            await loadPetInformation();
+
+            await loadRecipes();
+
+        }
+        catch(error){
+
+            console.error(
+                "No fue posible iniciar Recetas:",
+                error
+            );
+
+
+            showToast(
+                "No fue posible cargar las recetas."
+            );
+
+        }
+
+    }
+
+);
+
+
+/* ============================================================
+   CARGAR MASCOTA REAL
+============================================================ */
+
+async function loadPetInformation(){
+
+    if(
+        !window.HuellaDB
+    ){
+
+        throw new Error(
+            "HuellaDB no está disponible."
+        );
+
+    }
+
+
+    const ctx =
+        await HuellaDB.resolvePetContext(
+            true
+        );
+
+
+    selectedPetId =
+        Number(
+            ctx.id
+        );
+
+
+    selectedPet =
+        ctx.name;
+
+
+    selectedPetData =
+        ctx.pet ||
+        {};
+
+
+    localStorage.setItem(
+
+        "huella_mascota_activa_id",
+
+        String(
+            selectedPetId
+        )
+
+    );
+
+
+    localStorage.setItem(
+
+        "huella_mascota_activa",
+
+        selectedPet
+
+    );
+
+
+    HuellaDB.applyPetName(
+        selectedPet
+    );
+
+
+    const pet =
+        selectedPetData;
+
+
+    const species =
+
+        pet.especie ||
+        pet.species ||
+        pet.tipo ||
+        pet.type ||
+        "Sin especie registrada";
+
+
+    const breed =
+
+        pet.raza ||
+        pet.breed ||
+        "Sin raza registrada";
+
+
+    const description = [
+
+        species,
+
+        breed
+
+    ]
+    .filter(Boolean)
+    .join(" · ");
+
+
+    setText(
+        "petName",
+        selectedPet
+    );
+
+
+    setText(
+        "topPetName",
+        selectedPet
+    );
+
+
+    setText(
+        "subtitlePetName",
+        selectedPet
+    );
+
+
+    setText(
+
+        "petDescription",
+
+        description
+
+        ?
+
+        description +
+        " · Prescripciones veterinarias"
+
+        :
+
+        "Prescripciones veterinarias"
+
+    );
+
+
+    renderPetPhoto(
+        pet
+    );
+
+
+    /* ========================================================
+       ACTUALIZAR URL
+    ======================================================== */
+
+    const url =
+        new URL(
+            window.location.href
+        );
+
+
+    url.searchParams.set(
+
+        "mascota_id",
+
+        String(
+            selectedPetId
+        )
+
+    );
+
+
+    url.searchParams.set(
+
+        "mascota",
+
+        selectedPet
+
+    );
+
+
+    window.history.replaceState(
+
+        {},
+
+        "",
+
+        url.pathname +
+        url.search
+
+    );
+
+}
+
+
+/* ============================================================
+   FOTO
+============================================================ */
+
+function renderPetPhoto(
+    pet
+){
+
+    const photo =
+        getPetPhoto(
+            pet
+        );
+
+
+    const main =
+        document.getElementById(
+            "petPhoto"
+        );
+
+
+    const avatar =
+        document.getElementById(
+            "topPetAvatar"
+        );
+
+
+    const content =
+
+        photo
+
+        ?
+
+        `
+
+            <img
+                src="${escapeHTML(photo)}"
+                alt="Foto de ${escapeHTML(selectedPet)}"
+            >
+
+        `
+
+        :
+
+        `
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+        `;
+
+
+    if(main){
+
+        main.innerHTML =
+            content;
+
+    }
+
+
+    if(avatar){
+
+        avatar.innerHTML =
+            content;
+
+    }
+
+}
+
+
+/* ============================================================
+   OBTENER FOTO
+============================================================ */
+
+function getPetPhoto(
+    pet
+){
+
+    if(!pet){
+
+        return "";
+
+    }
+
+
+    if(
+        pet.foto ||
+        pet.photo
+    ){
+
+        return (
+            pet.foto ||
+            pet.photo
+        );
+
+    }
+
+
+    try{
+
+        const photos =
+            JSON.parse(
+
+                localStorage.getItem(
+                    "huella_mascota_fotos"
+                )
+
+                ||
+
+                "{}"
+
+            );
+
+
+        const id =
+            String(
+                pet.id ||
+                ""
+            );
+
+
+        if(
+            id &&
+            photos[
+                "id:" + id
+            ]
+        ){
+
+            return photos[
+                "id:" + id
+            ];
+
+        }
+
+
+        const name =
+
+            pet.nombre ||
+            pet.name ||
+            "";
+
+
+        if(
+            name &&
+            photos[name]
+        ){
+
+            return photos[name];
+
+        }
+
+    }
+    catch(error){}
+
+
+    return "";
+
+}
+
+
+/* ============================================================
+   CARGAR RECETAS
+============================================================ */
+
+async function loadRecipes(){
+
+    try{
+
+        if(
+            !selectedPetId
+        ){
+
+            await loadPetInformation();
+
+        }
+
+
+        const loaded =
+            await HuellaDB.loadPetModule(
+
+                "recetas",
+
+                []
+
+            );
+
+
+        recipes =
+            Array.isArray(
+                loaded
+            )
+
+            ?
+
+            loaded
+
+            :
+
+            [];
+
+
+        /*
+            Normalizar datos para aceptar recetas
+            creadas con nombres de campos distintos.
+        */
+
+        recipes =
+            recipes.map(
+                function(recipe){
+
+                    return normalizeRecipe(
+                        recipe
+                    );
+
+                }
+            );
+
+
+        renderRecipes();
+
+        updateStats();
+
+
+        console.log(
+            "Recetas cargadas:",
+            {
+                mascotaId:
+                    selectedPetId,
+
+                mascota:
+                    selectedPet,
+
+                recetas:
+                    recipes.length
+            }
+        );
+
+    }
+    catch(error){
+
+        console.error(
+            "No fue posible cargar recetas:",
+            error
+        );
+
+
+        recipes =
+            [];
+
+
+        renderRecipes();
+
+        updateStats();
+
+
+        throw error;
+
+    }
+
+}
+
+
+/* ============================================================
+   ACTUALIZAR
+============================================================ */
+
+async function reloadRecipes(){
+
+    await loadRecipes();
+
+
+    showToast(
+        "Recetas actualizadas."
+    );
+
+}
+
+
+/* ============================================================
+   NORMALIZAR RECETA
+============================================================ */
+
+function normalizeRecipe(
+    recipe
+){
+
+    return {
+
+        ...recipe,
+
+
+        id:
+
+            recipe.id ??
+
+            recipe.receta_id ??
+
+            Date.now(),
+
+
+        mascota_id:
+
+            Number(
+                recipe.mascota_id ??
+                selectedPetId
+            ),
+
+
+        mascota:
+
+            recipe.mascota ||
+
+            recipe.pet ||
+
+            selectedPet,
+
+
+        fecha:
+
+            recipe.fecha ||
+
+            recipe.date ||
+
+            recipe.creadaEn ||
+
+            recipe.created_at ||
+
+            "",
+
+
+        diagnostico:
+
+            recipe.diagnostico ||
+
+            recipe.diagnosis ||
+
+            "",
+
+
+        medicamento:
+
+            recipe.medicamento ||
+
+            recipe.medication ||
+
+            recipe.tratamiento ||
+
+            recipe.treatment ||
+
+            "",
+
+
+        indicaciones:
+
+            recipe.indicaciones ||
+
+            recipe.instructions ||
+
+            "",
+
+
+        veterinario:
+
+            recipe.veterinario ||
+
+            recipe.vet ||
+
+            "",
+
+
+        cedula:
+
+            recipe.cedula ||
+
+            recipe.license ||
+
+            recipe.cedula_profesional ||
+
+            "",
+
+
+        tutor:
+
+            recipe.tutor ||
+
+            recipe.owner ||
+
+            "",
+
+
+        estado:
+
+            recipe.estado ||
+
+            "Emitida"
+
+    };
+
+}
+
+
+/* ============================================================
+   MOSTRAR RECETAS
+============================================================ */
+
+function renderRecipes(){
+
+    const container =
+        document.getElementById(
+            "recipeList"
+        );
+
+
+    const searchInput =
+        document.getElementById(
+            "search"
+        );
+
+
+    const query =
+        searchInput
+
+        ?
+
+        searchInput.value
+        .trim()
+        .toLowerCase()
+
+        :
+
+        "";
+
+
+    let filtered =
+        recipes.filter(
+            function(recipe){
+
+                const text = [
+
+                    recipe.mascota,
+
+                    recipe.diagnostico,
+
+                    recipe.medicamento,
+
+                    recipe.indicaciones,
+
+                    recipe.veterinario,
+
+                    recipe.cedula
+
+                ]
+
+                .join(" ")
+
+                .toLowerCase();
+
+
+                return text.includes(
+                    query
+                );
+
+            }
+        );
+
+
+    filtered =
+        filtered.sort(
+            function(a,b){
+
+                return getRecipeTimestamp(
+                    b
+                )
+
+                -
+
+                getRecipeTimestamp(
+                    a
+                );
+
+            }
+        );
+
+
+    if(
+        filtered.length ===
+        0
+    ){
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                <span class="material-symbols-outlined">
+                    prescriptions
+                </span>
+
+                <h3>
+                    No hay recetas disponibles
+                </h3>
+
+                <p>
+
+                    ${
+                        query
+
+                        ?
+
+                        "No se encontraron recetas que coincidan con la búsqueda."
+
+                        :
+
+                        "Cuando el veterinario registre una receta para " +
+                        escapeHTML(selectedPet) +
+                        ", aparecerá aquí."
+                    }
+
+                </p>
+
+            </div>
+
+        `;
+
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+        filtered
+
+        .map(
+            function(recipe){
+
+                const id =
+                    JSON.stringify(
+                        String(
+                            recipe.id
+                        )
+                    );
+
+
+                return `
+
+                    <article class="recipe">
+
+
+                        <div class="recipe-header">
+
+
+                            <div class="recipe-icon">
+
+                                <span class="material-symbols-outlined">
+                                    prescriptions
+                                </span>
+
+                            </div>
+
+
+                            <span class="recipe-status">
+
+                                ${escapeHTML(
+                                    recipe.estado ||
+                                    "Emitida"
+                                )}
+
+                            </span>
+
+
+                        </div>
+
+
+                        <h2>
+
+                            ${escapeHTML(
+                                recipe.mascota ||
+                                selectedPet
+                            )}
+
+                        </h2>
+
+
+                        <div class="recipe-date">
+
+                            ${formatDateTime(
+                                recipe.fecha
+                            )}
+
+                        </div>
+
+
+                        <div class="recipe-info">
+
+
+                            <div class="info-block">
+
+                                <small>
+                                    DIAGNÓSTICO
+                                </small>
+
+                                <p>
+
+                                    ${escapeHTML(
+                                        recipe.diagnostico ||
+                                        "Sin diagnóstico registrado"
+                                    )}
+
+                                </p>
+
+                            </div>
+
+
+                            <div class="info-block">
+
+                                <small>
+                                    MEDICAMENTO / TRATAMIENTO
+                                </small>
+
+                                <p>
+
+                                    ${escapeHTML(
+                                        recipe.medicamento ||
+                                        "Sin tratamiento registrado"
+                                    )}
+
+                                </p>
+
+                            </div>
+
+
+                            <div class="info-block">
+
+                                <small>
+                                    INDICACIONES
+                                </small>
+
+                                <p>
+
+                                    ${escapeHTML(
+                                        recipe.indicaciones ||
+                                        "Sin indicaciones registradas"
+                                    )}
+
+                                </p>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="vet">
+
+
+                            <strong>
+
+                                ${escapeHTML(
+
+                                    recipe.veterinario ||
+
+                                    "Veterinario no registrado"
+
+                                )}
+
+                            </strong>
+
+
+                            <br>
+
+
+                            Cédula profesional:
+
+                            ${escapeHTML(
+
+                                recipe.cedula ||
+
+                                "No registrada"
+
+                            )}
+
+
+                        </div>
+
+
+                        <div class="actions">
+
+
+                            <button
+                                class="primary"
+                                type="button"
+                                onclick='openRecipe(${id}, false)'
+                            >
+
+                                Ver receta
+
+                            </button>
+
+
+                            <button
+                                class="secondary"
+                                type="button"
+                                onclick='openRecipe(${id}, true)'
+                            >
+
+                                Imprimir
+
+                            </button>
+
+
+                            <button
+                                class="secondary"
+                                type="button"
+                                onclick='downloadPdf(${id})'
+                            >
+
+                                Guardar PDF
+
+                            </button>
+
+
+                        </div>
+
+
+                    </article>
+
+                `;
+
+            }
+        )
+
+        .join("");
+
+}
+
+
+/* ============================================================
+   ESTADÍSTICAS
+============================================================ */
+
+function updateStats(){
+
+    setText(
+
+        "totalRecipes",
+
+        recipes.length
+
+    );
+
+
+    if(
+        recipes.length ===
+        0
+    ){
+
+        setText(
+            "lastRecipe",
+            "Sin registros"
+        );
+
+
+        setText(
+            "lastVet",
+            "Sin registros"
+        );
+
+
+        return;
+
+    }
+
+
+    const sorted =
+        [
+            ...recipes
+        ]
+        .sort(
+            function(a,b){
+
+                return getRecipeTimestamp(
+                    b
+                )
+
+                -
+
+                getRecipeTimestamp(
+                    a
+                );
+
+            }
+        );
+
+
+    const latest =
+        sorted[0];
+
+
+    setText(
+
+        "lastRecipe",
+
+        latest.fecha
+
+        ?
+
+        formatDate(
+            latest.fecha
+        )
+
+        :
+
+        "Sin fecha"
+
+    );
+
+
+    setText(
+
+        "lastVet",
+
+        latest.veterinario ||
+
+        "No registrado"
+
+    );
+
+}
+
+
+/* ============================================================
+   ABRIR RECETA
+============================================================ */
+
+function openRecipe(
+    id,
+    autoPrint
+){
+
+    const recipe =
+        findRecipeById(
+            id
+        );
+
+
+    if(!recipe){
+
+        return;
+
+    }
+
+
+    const windowRecipe =
+        window.open(
+
+            "",
+
+            "_blank",
+
+            "width=850,height=720"
+
+        );
+
+
+    if(!windowRecipe){
+
+        alert(
+            "El navegador bloqueó la ventana de la receta."
+        );
+
+        return;
+
+    }
+
+
+    windowRecipe.document.write(
+
+        createRecipeHtml(
+            recipe,
+            autoPrint
+        )
+
+    );
+
+
+    windowRecipe.document.close();
+
+}
+
+
+/* ============================================================
+   GUARDAR PDF
+============================================================ */
+
+function downloadPdf(
+    id
+){
+
+    const recipe =
+        findRecipeById(
+            id
+        );
+
+
+    if(!recipe){
+
+        return;
+
+    }
+
+
+    /*
+        Si existe HuellaPDF usamos el generador
+        que ya tiene el proyecto.
+    */
+
+    if(
+        window.HuellaPDF &&
+        typeof HuellaPDF.downloadRecipe ===
+        "function"
+    ){
+
+        const compatibleRecipe = {
+
+            ...recipe,
+
+            pet:
+                recipe.mascota,
+
+            owner:
+                recipe.tutor,
+
+            diagnosis:
+                recipe.diagnostico,
+
+            medication:
+                recipe.medicamento,
+
+            instructions:
+                recipe.indicaciones,
+
+            vet:
+                recipe.veterinario,
+
+            license:
+                recipe.cedula,
+
+            date:
+                recipe.fecha
+
+        };
+
+
+        HuellaPDF.downloadRecipe(
+
+            compatibleRecipe,
+
+            "Receta_" +
+
+            fileSafeName(
+                selectedPet
+            )
+
+            +
+
+            ".pdf"
+
+        );
+
+
+        return;
+
+    }
+
+
+    /*
+        Fallback:
+        abre la receta para usar
+        Imprimir > Guardar como PDF.
+    */
+
+    openRecipe(
+        id,
+        true
+    );
+
+}
+
+
+/* ============================================================
+   BUSCAR POR ID
+============================================================ */
+
+function findRecipeById(
+    id
+){
+
+    return recipes.find(
+        function(recipe){
+
+            return (
+
+                String(
+                    recipe.id
+                )
+
+                ===
+
+                String(
+                    id
+                )
+
+            );
+
+        }
+    );
+
+}
+
+
+/* ============================================================
+   HTML DE RECETA
+============================================================ */
+
+function createRecipeHtml(
+    recipe,
+    autoPrint
+){
+
+    const pet =
+        escapeHTML(
+            recipe.mascota ||
+            selectedPet
+        );
+
+
+    const owner =
+        escapeHTML(
+            recipe.tutor ||
+            "No registrado"
+        );
+
+
+    const diagnosis =
+        escapeHTML(
+            recipe.diagnostico ||
+            "Sin diagnóstico registrado"
+        );
+
+
+    const medication =
+        escapeHTML(
+            recipe.medicamento ||
+            "Sin tratamiento registrado"
+        )
+        .replaceAll(
+            "\n",
+            "<br>"
+        );
+
+
+    const instructions =
+        escapeHTML(
+            recipe.indicaciones ||
+            "Sin indicaciones registradas"
+        )
+        .replaceAll(
+            "\n",
+            "<br>"
+        );
+
+
+    const veterinarian =
+        escapeHTML(
+            recipe.veterinario ||
+            "Veterinario no registrado"
+        );
+
+
+    const license =
+        escapeHTML(
+            recipe.cedula ||
+            "No registrada"
+        );
+
+
+    const date =
+        formatDate(
+            recipe.fecha
+        );
+
+
+    return `
+
+        <!DOCTYPE html>
+
+        <html lang="es">
+
+        <head>
+
+            <meta charset="UTF-8">
+
+            <title>
+                Receta ${pet}
+            </title>
+
+            <style>
+
+                body{
+
+                    max-width:820px;
+
+                    margin:auto;
+
+                    padding:38px;
+
+                    font-family:
+                        Arial,
+                        sans-serif;
+
+                    color:#15323a;
+
+                }
+
+
+                .head{
+
+                    padding-bottom:18px;
+
+                    display:flex;
+
+                    justify-content:space-between;
+
+                    gap:20px;
+
+                    border-bottom:
+                        3px solid #063d49;
+
+                }
+
+
+                .brand{
+
+                    color:#063d49;
+
+                    font-size:30px;
+
+                    font-weight:800;
+
+                }
+
+
+                .subtitle{
+
+                    margin-top:5px;
+
+                    font-weight:700;
+
+                }
+
+
+                .box{
+
+                    margin-top:22px;
+
+                    padding:19px;
+
+                    border:
+                        1px solid #ccd9dc;
+
+                    border-radius:12px;
+
+                }
+
+
+                h2{
+
+                    margin-top:0;
+
+                    color:#063d49;
+
+                }
+
+
+                p{
+
+                    line-height:1.6;
+
+                }
+
+
+                .vet{
+
+                    margin-top:24px;
+
+                    padding-top:18px;
+
+                    border-top:
+                        1px solid #ccd9dc;
+
+                }
+
+
+                .actions{
+
+                    margin-top:25px;
+
+                }
+
+
+                button{
+
+                    margin-right:8px;
+
+                    padding:10px 14px;
+
+                    border:0;
+
+                    border-radius:8px;
+
+                    cursor:pointer;
+
+                }
+
+
+                @media print{
+
+                    .actions{
+
+                        display:none;
+
+                    }
+
+                }
+
+            </style>
+
+        </head>
+
+
+        <body
+            ${
+                autoPrint
+
+                ?
+
+                `onload="setTimeout(function(){window.print();},250)"`
+
+                :
+
+                ""
+            }
+        >
+
+
+            <div class="head">
+
+
+                <div>
+
+                    <div class="brand">
+
+                        🐾 Huella
+
+                    </div>
+
+                    <div class="subtitle">
+
+                        Receta veterinaria
+
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    ${date}
+
+                </div>
+
+
+            </div>
+
+
+            <div class="box">
+
+
+                <h2>
+
+                    ${pet}
+
+                </h2>
+
+
+                <p>
+
+                    <strong>
+                        Tutor:
+                    </strong>
+
+                    ${owner}
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Diagnóstico:
+                    </strong>
+
+                    ${diagnosis}
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Medicamento / tratamiento:
+                    </strong>
+
+                    <br>
+
+                    ${medication}
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Indicaciones:
+                    </strong>
+
+                    <br>
+
+                    ${instructions}
+
+                </p>
+
+
+            </div>
+
+
+            <div class="box vet">
+
+
+                <strong>
+
+                    ${veterinarian}
+
+                </strong>
+
+
+                <br>
+
+
+                Cédula profesional:
+
+                ${license}
+
+
+            </div>
+
+
+            <div class="actions">
+
+
+                <button
+                    onclick="window.print()"
+                >
+
+                    Imprimir / Guardar como PDF
+
+                </button>
+
+
+                <button
+                    onclick="window.close()"
+                >
+
+                    Cerrar
+
+                </button>
+
+
+            </div>
+
+
+        </body>
+
+        </html>
+
+    `;
+
+}
+
+
+/* ============================================================
+   TIMESTAMP
+============================================================ */
+
+function getRecipeTimestamp(
+    recipe
+){
+
+    if(
+        !recipe ||
+        !recipe.fecha
+    ){
+
+        return 0;
+
+    }
+
+
+    const date =
+        new Date(
+            recipe.fecha
+        );
+
+
+    return Number.isNaN(
+        date.getTime()
+    )
+
+    ?
+
+    0
+
+    :
+
+    date.getTime();
+
+}
+
+
+/* ============================================================
+   FORMATO FECHA
+============================================================ */
+
+function formatDate(
+    value
+){
+
+    if(!value){
+
+        return "Sin fecha";
+
+    }
+
+
+    const date =
+        new Date(
+            value
+        );
+
+
+    if(
+        !Number.isNaN(
+            date.getTime()
+        )
+    ){
+
+        return date.toLocaleDateString(
+            "es-MX"
+        );
+
+    }
+
+
+    return value;
+
+}
+
+
+/* ============================================================
+   FECHA Y HORA
+============================================================ */
+
+function formatDateTime(
+    value
+){
+
+    if(!value){
+
+        return "Fecha no registrada";
+
+    }
+
+
+    const date =
+        new Date(
+            value
+        );
+
+
+    if(
+        Number.isNaN(
+            date.getTime()
+        )
+    ){
+
+        return value;
+
+    }
+
+
+    return date.toLocaleString(
+        "es-MX"
+    );
+
+}
+
+
+/* ============================================================
+   NOMBRE ARCHIVO
+============================================================ */
+
+function fileSafeName(
+    value
+){
+
+    return String(
+        value ||
+        "mascota"
+    )
+
+    .trim()
+
+    .replace(
+        /\s+/g,
+        "_"
+    )
+
+    .replace(
+        /[^\w\-]/g,
+        ""
+    );
+
+}
+
+
+/* ============================================================
+   NAVEGACIÓN REAL
+============================================================ */
+
+function goProfile(){
+
+    if(
+        !selectedPetId
+    ){
+
+        alert(
+            "No se encontró el ID de la mascota."
+        );
+
+        return;
+
+    }
+
+
+    window.location.href =
+
+        "perfil-mascota.html"
+
+        +
+
+        "?mascota_id="
+
+        +
+
+        encodeURIComponent(
+            selectedPetId
+        )
+
+        +
+
+        "&mascota="
+
+        +
+
+        encodeURIComponent(
+            selectedPet
+        );
+
+}
+
+
+function goPage(
+    page
+){
+
+    if(
+        !selectedPetId
+    ){
+
+        alert(
+            "No se encontró el ID de la mascota."
+        );
+
+        return;
+
+    }
+
+
+    window.location.href =
+
+        page
+
+        +
+
+        "?mascota_id="
+
+        +
+
+        encodeURIComponent(
+            selectedPetId
+        )
+
+        +
+
+        "&mascota="
+
+        +
+
+        encodeURIComponent(
+            selectedPet
+        );
+
+}
+
+
+/* ============================================================
+   UTILIDADES
+============================================================ */
+
+function setText(
+    id,
+    value
+){
+
+    const element =
+        document.getElementById(
+            id
+        );
+
+
+    if(element){
+
+        element.textContent =
+            value;
+
+    }
+
+}
+
+
+/* ============================================================
+   SEGURIDAD
+============================================================ */
+
+function escapeHTML(
+    value
+){
+
+    return String(
+        value ??
+        ""
+    )
+
+    .replaceAll(
+        "&",
+        "&amp;"
+    )
+
+    .replaceAll(
+        "<",
+        "&lt;"
+    )
+
+    .replaceAll(
+        ">",
+        "&gt;"
+    )
+
+    .replaceAll(
+        '"',
+        "&quot;"
+    )
+
+    .replaceAll(
+        "'",
+        "&#039;"
+    );
+
+}
+
+
+/* ============================================================
+   TOAST
+============================================================ */
+
+let toastTimer =
+    null;
+
+
+function showToast(
+    message
+){
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    if(!toast){
+
+        return;
+
+    }
+
+
+    toast.textContent =
+        message;
+
+
+    toast.classList.add(
+        "show"
+    );
+
+
+    clearTimeout(
+        toastTimer
+    );
+
+
+    toastTimer =
+        setTimeout(
+            function(){
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+
+            2600
+        );
+
+}
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,8963 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Huella | Pasaporte Biométrico Digital
+    </title>
+
+
+    <!-- =====================================================
+         FUENTES
+    ====================================================== -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- =====================================================
+         ICONOS
+    ====================================================== -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+        rel="stylesheet"
+    >
+
+
+    <!-- =====================================================
+         QR
+    ====================================================== -->
+
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
+    ></script>
+
+
+    <!-- =====================================================
+         CAPTURA PARA IMPRESIÓN / PDF
+    ====================================================== -->
+
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
+    ></script>
+
+
+    <!-- =====================================================
+         PDF
+    ====================================================== -->
+
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+    ></script>
+
+
+    <style>
+
+        /* =====================================================
+           VARIABLES
+        ====================================================== */
+
+        :root{
+
+            --primary:
+                #073f49;
+
+            --primary2:
+                #0a5662;
+
+            --primary-soft:
+                #e8f1f2;
+
+            --gold:
+                #b87926;
+
+            --gold-soft:
+                #f3cb84;
+
+            --blue:
+                #0284c7;
+
+            --green:
+                #059669;
+
+            --green-soft:
+                #dcfce7;
+
+            --bg:
+                #f3f7f8;
+
+            --white:
+                #ffffff;
+
+            --soft:
+                #f8fafb;
+
+            --soft2:
+                #edf3f4;
+
+            --border:
+                #dce6e8;
+
+            --text:
+                #123b43;
+
+            --dark:
+                #0f172a;
+
+            --muted:
+                #70858b;
+
+            --shadow:
+                0 12px 35px
+                rgba(
+                    7,
+                    63,
+                    73,
+                    .08
+                );
+
+        }
+
+
+        /* =====================================================
+           RESET
+        ====================================================== */
+
+        *{
+
+            box-sizing:
+                border-box;
+
+            margin:
+                0;
+
+            padding:
+                0;
+
+        }
+
+
+        html{
+
+            scroll-behavior:
+                smooth;
+
+        }
+
+
+        body{
+
+            min-height:
+                100vh;
+
+            background:
+                var(--bg);
+
+            color:
+                var(--text);
+
+            font-family:
+                "Inter",
+                sans-serif;
+
+        }
+
+
+        a{
+
+            text-decoration:
+                none;
+
+            color:
+                inherit;
+
+        }
+
+
+        button,
+        input,
+        select{
+
+            font-family:
+                inherit;
+
+        }
+
+
+        button{
+
+            cursor:
+                pointer;
+
+        }
+
+
+        img{
+
+            display:
+                block;
+
+            max-width:
+                100%;
+
+        }
+
+
+        /* =====================================================
+           HEADER
+        ====================================================== */
+
+        .top-header{
+
+            position:
+                sticky;
+
+            top:
+                0;
+
+            z-index:
+                1000;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    .97
+                );
+
+            backdrop-filter:
+                blur(
+                    14px
+                );
+
+            border-bottom:
+                1px solid
+                var(--border);
+
+        }
+
+
+        .header-main{
+
+            min-height:
+                76px;
+
+            padding:
+                0 25px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            gap:
+                20px;
+
+        }
+
+
+        /* =====================================================
+           LOGO
+        ====================================================== */
+
+        .brand{
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                12px;
+
+        }
+
+
+        .brand-circle{
+
+            width:
+                48px;
+
+            height:
+                48px;
+
+            border-radius:
+                50%;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            background:
+                var(--primary);
+
+            color:
+                var(--gold-soft);
+
+        }
+
+
+        .brand-circle span{
+
+            font-size:
+                28px;
+
+        }
+
+
+        .brand-name{
+
+            color:
+                var(--primary);
+
+            font-family:
+                "Space Grotesk",
+                sans-serif;
+
+            font-size:
+                23px;
+
+            font-weight:
+                700;
+
+            line-height:
+                1;
+
+        }
+
+
+        .brand-sub{
+
+            margin-top:
+                4px;
+
+            color:
+                var(--muted);
+
+            font-family:
+                "JetBrains Mono",
+                monospace;
+
+            font-size:
+                8px;
+
+            text-transform:
+                uppercase;
+
+            letter-spacing:
+                1px;
+
+        }
+
+
+        /* =====================================================
+           HEADER ACCIONES
+        ====================================================== */
+
+        .header-actions{
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                10px;
+
+        }
+
+
+        .mini-pet{
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                9px;
+
+            padding:
+                6px 10px;
+
+            background:
+                var(--soft);
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                13px;
+
+        }
+
+
+        .mini-photo{
+
+            width:
+                35px;
+
+            height:
+                35px;
+
+            flex-shrink:
+                0;
+
+            border-radius:
+                50%;
+
+            overflow:
+                hidden;
+
+            background:
+                var(--soft2);
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+        }
+
+
+        .mini-photo img{
+
+            width:
+                100%;
+
+            height:
+                100%;
+
+            object-fit:
+                cover;
+
+            display:
+                none;
+
+        }
+
+
+        .mini-photo span{
+
+            color:
+                var(--muted);
+
+            font-size:
+                20px;
+
+        }
+
+
+        .mini-info strong{
+
+            display:
+                block;
+
+            color:
+                var(--dark);
+
+            font-size:
+                11px;
+
+        }
+
+
+        .mini-info small{
+
+            display:
+                block;
+
+            margin-top:
+                2px;
+
+            color:
+                var(--muted);
+
+            font-family:
+                "JetBrains Mono",
+                monospace;
+
+            font-size:
+                7px;
+
+        }
+
+
+        .back-button{
+
+            min-height:
+                40px;
+
+            padding:
+                0 13px;
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            gap:
+                6px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                10px;
+
+            background:
+                #ffffff;
+
+            color:
+                var(--primary);
+
+            font-size:
+                10px;
+
+            font-weight:
+                700;
+
+        }
+
+
+        /* =====================================================
+           NAVEGACIÓN
+        ====================================================== */
+
+        .subnav{
+
+            padding:
+                7px 25px;
+
+            overflow-x:
+                auto;
+
+            background:
+                var(--soft);
+
+            border-top:
+                1px solid
+                #eef3f4;
+
+        }
+
+
+        .subnav-inner{
+
+            min-width:
+                max-content;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                5px;
+
+        }
+
+
+        .subnav a{
+
+            padding:
+                8px 13px;
+
+            border-radius:
+                8px;
+
+            color:
+                var(--muted);
+
+            font-size:
+                11px;
+
+            font-weight:
+                600;
+
+        }
+
+
+        .subnav a.active{
+
+            background:
+                var(--primary-soft);
+
+            color:
+                var(--primary);
+
+        }
+
+
+        /* =====================================================
+           PAGE
+        ====================================================== */
+
+        .page{
+
+            width:
+                min(
+                    1450px,
+                    calc(
+                        100% - 34px
+                    )
+                );
+
+            margin:
+                0 auto;
+
+            padding:
+                25px 0 50px;
+
+        }
+
+
+        /* =====================================================
+           SELECTOR
+        ====================================================== */
+
+        .selector-card{
+
+            margin-bottom:
+                17px;
+
+            padding:
+                14px 16px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            gap:
+                18px;
+
+            background:
+                #ffffff;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                14px;
+
+            box-shadow:
+                var(--shadow);
+
+        }
+
+
+        .selector-card strong{
+
+            display:
+                block;
+
+            color:
+                var(--dark);
+
+            font-size:
+                12px;
+
+        }
+
+
+        .selector-card p{
+
+            margin-top:
+                3px;
+
+            color:
+                var(--muted);
+
+            font-size:
+                9px;
+
+        }
+
+
+        #petSelector{
+
+            width:
+                min(
+                    420px,
+                    100%
+                );
+
+            height:
+                43px;
+
+            padding:
+                0 12px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                9px;
+
+            background:
+                var(--soft);
+
+            outline:
+                none;
+
+            color:
+                var(--text);
+
+            font-size:
+                11px;
+
+            font-weight:
+                600;
+
+        }
+
+
+        /* =====================================================
+           PASAPORTE
+        ====================================================== */
+
+        #passportOnePage{
+
+            background:
+                #ffffff;
+
+        }
+
+
+        /* =====================================================
+           ENCABEZADO DOCUMENTO
+        ====================================================== */
+
+        .passport-header{
+
+            position:
+                relative;
+
+            overflow:
+                hidden;
+
+            padding:
+                21px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ffffff,
+                    #f4f9fa
+                );
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                15px;
+
+            box-shadow:
+                var(--shadow);
+
+        }
+
+
+        .passport-header::before{
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            width:
+                300px;
+
+            height:
+                300px;
+
+            right:
+                -120px;
+
+            top:
+                -170px;
+
+            border-radius:
+                50%;
+
+            background:
+                rgba(
+                    7,
+                    63,
+                    73,
+                    .045
+                );
+
+        }
+
+
+        .passport-header-top{
+
+            position:
+                relative;
+
+            z-index:
+                2;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            gap:
+                18px;
+
+        }
+
+
+        .passport-title{
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                14px;
+
+        }
+
+
+        .fingerprint{
+
+            width:
+                64px;
+
+            height:
+                64px;
+
+            border-radius:
+                14px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            flex-shrink:
+                0;
+
+            background:
+                var(--soft2);
+
+            border:
+                1px solid
+                var(--border);
+
+            color:
+                var(--primary);
+
+        }
+
+
+        .fingerprint span{
+
+            font-size:
+                36px;
+
+        }
+
+
+        .security-row{
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            flex-wrap:
+                wrap;
+
+            gap:
+                6px;
+
+        }
+
+
+        .security-tag{
+
+            padding:
+                4px 7px;
+
+            border-radius:
+                5px;
+
+            background:
+                var(--soft2);
+
+            border:
+                1px solid
+                var(--border);
+
+            color:
+                var(--dark);
+
+            font-family:
+                "JetBrains Mono",
+                monospace;
+
+            font-size:
+                7px;
+
+            font-weight:
+                700;
+
+        }
+
+
+        .security-code{
+
+            color:
+                var(--blue);
+
+            font-family:
+                "JetBrains Mono",
+                monospace;
+
+            font-size:
+                8px;
+
+            font-weight:
+                700;
+
+        }
+
+
+        .passport-title h1{
+
+            margin-top:
+                4px;
+
+            color:
+                var(--dark);
+
+            font-family:
+                "Space Grotesk",
+                sans-serif;
+
+            font-size:
+                clamp(
+                    23px,
+                    3vw,
+                    33px
+                );
+
+            line-height:
+                1.08;
+
+            text-transform:
+                uppercase;
+
+        }
+
+
+        .passport-meta{
+
+            margin-top:
+                6px;
+
+            display:
+                flex;
+
+            flex-wrap:
+                wrap;
+
+            gap:
+                11px;
+
+            color:
+                var(--muted);
+
+            font-family:
+                "JetBrains Mono",
+                monospace;
+
+            font-size:
+                8px;
+
+        }
+
+
+        .passport-meta strong{
+
+            color:
+                var(--primary);
+
+        }
+
+
+        .active-status{
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            gap:
+                6px;
+
+            padding:
+                8px 11px;
+
+            border-radius:
+                999px;
+
+            background:
+                var(--green-soft);
+
+            border:
+                1px solid
+                #bcefd7;
+
+            color:
+                #047857;
+
+            font-family:
+                "JetBrains Mono",
+                monospace;
+
+            font-size:
+                8px;
+
+            font-weight:
+                700;
+
+            white-space:
+                nowrap;
+
+        }
+
+
+        .green-dot{
+
+            width:
+                8px;
+
+            height:
+                8px;
+
+            border-radius:
+                50%;
+
+            background:
+                var(--green);
+
+        }
+
+
+        /* =====================================================
+           TOOLBAR
+        ====================================================== */
+
+        .toolbar{
+
+            position:
+                relative;
+
+            z-index:
+                2;
+
+            margin:
+                18px -21px -21px;
+
+            padding:
+                12px 21px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            gap:
+                8px;
+
+            flex-wrap:
+                wrap;
+
+            background:
+                rgba(
+                    237,
+                    243,
+                    244,
+                    .75
+                );
+
+            border-top:
+                1px solid
+                var(--border);
+
+        }
+
+
+        .toolbar-group{
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                7px;
+
+            flex-wrap:
+                wrap;
+
+        }
+
+
+        .toolbar-button{
+
+            min-height:
+                36px;
+
+            padding:
+                0 10px;
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            gap:
+                6px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                8px;
+
+            background:
+                #ffffff;
+
+            color:
+                var(--dark);
+
+            font-family:
+                "JetBrains Mono",
+                monospace;
+
+            font-size:
+                7px;
+
+            font-weight:
+                700;
+
+        }
+
+
+        .toolbar-button span{
+
+            color:
+                var(--primary);
+
+            font-size:
+                16px;
+
+        }
+
+
+        .toolbar-button.primary{
+
+            background:
+                var(--primary);
+
+            border-color:
+                var(--primary);
+
+            color:
+                #ffffff;
+
+        }
+
+
+        .toolbar-button.primary span{
+
+            color:
+                #ffffff;
+
+        }
+
+
+        /* =====================================================
+           LAYOUT
+        ====================================================== */
+
+        .main-layout{
+
+            margin-top:
+                17px;
+
+            display:
+                grid;
+
+            grid-template-columns:
+                minmax(
+                    280px,
+                    4fr
+                )
+                minmax(
+                    0,
+                    8fr
+                );
+
+            gap:
+                17px;
+
+        }
+
+
+        .panel{
+
+            background:
+                var(--soft);
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                13px;
+
+            box-shadow:
+                var(--shadow);
+
+        }
+
+
+        .panel-header{
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            gap:
+                10px;
+
+            margin-bottom:
+                10px;
+
+        }
+
+
+        .panel-title{
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                6px;
+
+            color:
+                var(--muted);
+
+            font-family:
+                "JetBrains Mono",
+                monospace;
+
+            font-size:
+                7px;
+
+            font-weight:
+                700;
+
+            text-transform:
+                uppercase;
+
+        }
+
+
+        .panel-title span{
+
+            color:
+                var(--primary);
+
+            font-size:
+                17px;
+
+        }
+
+
+        .valid{
+
+            padding:
+                4px 6px;
+
+            border-radius:
+                5px;
+
+            color:
+                #047857;
+
+            background:
+                var(--green-soft);
+
+            border:
+                1px solid
+                #bcefd7;
+
+            font-family:
+                "JetBrains Mono",
+                monospace;
+
+            font-size:
+                7px;
+
+            font-weight:
+                700;
+
+        }
+
+
+        /* =====================================================
+           FOTO
+        ====================================================== */
+
+        .photo-panel{
+
+            padding:
+                16px;
+
+        }
+
+
+        .photo-box{
+
+            position:
+                relative;
+
+            width:
+                100%;
+
+            aspect-ratio:
+                1 / 1;
+
+            overflow:
+                hidden;
+
+            border-radius:
+                10px;
+
+            background:
+                var(--soft2);
+
+            border:
+                1px solid
+                var(--border);
+
+        }
+
+
+        .photo-box img{
+
+            width:
+                100%;
+
+            height:
+                100%;
+
+            object-fit:
+                cover;
+
+            display:
+                none;
+
+        }
+
+
+        .photo-placeholder{
+
+            position:
+                absolute;
+
+            inset:
+                0;
+
+            display:
+                flex;
+
+            flex-direction:
+                column;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            color:
+                var(--muted);
+
+        }
+
+
+        .photo-placeholder span{
+
+            font-size:
+                60px;
+
+        }
+
+
+        .photo-placeholder p{
+
+            margin-top:
+                6px;
+
+            font-size:
+                9px;
+
+        }
+
+
+        /* =====================================================
+           BIOMETRÍA VISUAL
+        ====================================================== */
+
+        .scanner-circle{
+
+            position:
+                absolute;
+
+            width:
+                96px;
+
+            height:
+                96px;
+
+            left:
+                50%;
+
+            top:
+                50%;
+
+            transform:
+                translate(
+                    -50%,
+                    -50%
+                );
+
+            border:
+                1px dashed
+                rgba(
+                    255,
+                    255,
+                    255,
+                    .9
+                );
+
+            border-radius:
+                50%;
+
+        }
+
+
+        .scanner-circle::after{
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            width:
+                6px;
+
+            height:
+                6px;
+
+            left:
+                50%;
+
+            top:
+                50%;
+
+            transform:
+                translate(
+                    -50%,
+                    -50%
+                );
+
+            background:
+                #ffffff;
+
+            border-radius:
+                50%;
+
+        }
+
+
+        .scan{
+
+            position:
+                absolute;
+
+            inset:
+                0;
+
+            padding:
+                11px;
+
+            pointer-events:
+                none;
+
+            display:
+                flex;
+
+            flex-direction:
+                column;
+
+            justify-content:
+                space-between;
+
+        }
+
+
+        .scan-row{
+
+            display:
+                flex;
+
+            justify-content:
+                space-between;
+
+            align-items:
+                flex-start;
+
+        }
+
+
+        .corner{
+
+            width:
+                21px;
+
+            height:
+                21px;
+
+        }
+
+
+        .tl{
+
+            border-top:
+                2px solid
+                white;
+
+            border-left:
+                2px solid
+                white;
+
+        }
+
+
+        .tr{
+
+            border-top:
+                2px solid
+                white;
+
+            border-right:
+                2px solid
+                white;
+
+        }
+
+
+        .bl{
+
+            border-bottom:
+                2px solid
+                white;
+
+            border-left:
+                2px solid
+                white;
+
+        }
+
+
+        .br{
+
+            border-bottom:
+                2px solid
+                white;
+
+            border-right:
+                2px solid
+                white;
+
+        }
+
+
+        .scan-tag{
+
+            padding:
+                3px 5px;
+
+            border-radius:
+                4px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    .94
+                );
+
+            color:
+                var(--primary);
+
+            font-family:
+                "JetBrains Mono",
+                monospace;
+
+            font-size:
+                6px;
+
+            font-weight:
+                700;
+
+        }
+
+
+        .pet-name{
+
+            margin-top:
+                12px;
+
+            text-align:
+                center;
+
+        }
+
+
+        .pet-name strong{
+
+            display:
+                block;
+
+            color:
+                var(--dark);
+
+            font-family:
+                "Space Grotesk",
+                sans-serif;
+
+            font-size:
+                24px;
+
+        }
+
+
+        .pet-name span{
+
+            display:
+                block;
+
+            margin-top:
+                3px;
+
+            color:
+                var(--muted);
+
+            font-size:
+                9px;
+
+        }
+
+
+        .huella-id-card{
+
+            margin-top:
+                13px;
+
+            padding:
+                11px;
+
+            border-radius:
+                9px;
+
+            background:
+                #ffffff;
+
+            border:
+                1px solid
+                var(--border);
+
+        }
+
+
+        .huella-id-head{
+
+            display:
+                flex;
+
+            justify-content:
+                space-between;
+
+            gap:
+                8px;
+
+            font-family:
+                "JetBrains Mono",
+                monospace;
+
+            font-size:
+                7px;
+
+            color:
+                var(--muted);
+
+            font-weight:
+                700;
+
+        }
+
+
+        .huella-id-head span:last-child{
+
+            color:
+                var(--green);
+
+        }
+
+
+        .huella-code{
+
+            margin-top:
+                7px;
+
+            padding:
+                8px;
+
+            background:
+                var(--soft);
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                7px;
+
+            color:
+                var(--primary);
+
+            text-align:
+                center;
+
+            font-family:
+                "JetBrains Mono",
+                monospace;
+
+            font-size:
+                11px;
+
+            font-weight:
+                700;
+
+            letter-spacing:
+                1px;
+
+            word-break:
+                break-word;
+
+        }
+
+
+        /* =====================================================
+           DATOS
+        ====================================================== */
+
+        .data-panel{
+
+            padding:
+                16px;
+
+            position:
+                relative;
+
+            overflow:
+                hidden;
+
+        }
+
+
+        .watermark{
+
+            position:
+                absolute;
+
+            right:
+                -50px;
+
+            bottom:
+                -50px;
+
+            color:
+                rgba(
+                    7,
+                    63,
+                    73,
+                    .025
+                );
+
+            font-size:
+                250px;
+
+            pointer-events:
+                none;
+
+        }
+
+
+        .data-content{
+
+            position:
+                relative;
+
+            z-index:
+                2;
+
+        }
+
+
+        .data-top{
+
+            padding:
+                10px 12px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            gap:
+                10px;
+
+            flex-wrap:
+                wrap;
+
+            background:
+                #ffffff;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                8px;
+
+        }
+
+
+        .data-top strong{
+
+            color:
+                var(--dark);
+
+            font-family:
+                "Space Grotesk",
+                sans-serif;
+
+            font-size:
+                16px;
+
+            text-transform:
+                uppercase;
+
+        }
+
+
+        .data-top small{
+
+            color:
+                var(--primary);
+
+            font-family:
+                "JetBrains Mono",
+                monospace;
+
+            font-size:
+                7px;
+
+            font-weight:
+                700;
+
+        }
+
+
+        .data-grid{
+
+            margin-top:
+                12px;
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(
+                    2,
+                    minmax(
+                        0,
+                        1fr
+                    )
+                );
+
+            gap:
+                10px;
+
+        }
+
+
+        .data-card{
+
+            min-height:
+                74px;
+
+            padding:
+                11px;
+
+            background:
+                #ffffff;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                8px;
+
+        }
+
+
+        .data-card.full{
+
+            grid-column:
+                1 / -1;
+
+        }
+
+
+        .data-label{
+
+            display:
+                block;
+
+            color:
+                var(--muted);
+
+            font-family:
+                "JetBrains Mono",
+                monospace;
+
+            font-size:
+                7px;
+
+            font-weight:
+                700;
+
+            text-transform:
+                uppercase;
+
+            letter-spacing:
+                .4px;
+
+        }
+
+
+        .data-value{
+
+            display:
+                block;
+
+            margin-top:
+                5px;
+
+            color:
+                var(--dark);
+
+            font-family:
+                "Space Grotesk",
+                sans-serif;
+
+            font-size:
+                14px;
+
+            font-weight:
+                700;
+
+        }
+
+
+        .data-extra{
+
+            display:
+                block;
+
+            margin-top:
+                3px;
+
+            color:
+                var(--muted);
+
+            font-size:
+                8px;
+
+        }
+
+
+        /* =====================================================
+           MRZ
+        ====================================================== */
+
+        .mrz{
+
+            margin-top:
+                11px;
+
+            padding:
+                10px;
+
+            background:
+                #ffffff;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                8px;
+
+        }
+
+
+        .mrz-title{
+
+            display:
+                flex;
+
+            justify-content:
+                space-between;
+
+            gap:
+                9px;
+
+            color:
+                var(--muted);
+
+            font-family:
+                "JetBrains Mono",
+                monospace;
+
+            font-size:
+                6px;
+
+            font-weight:
+                700;
+
+            text-transform:
+                uppercase;
+
+        }
+
+
+        .mrz-code{
+
+            margin-top:
+                7px;
+
+            padding:
+                7px;
+
+            overflow-x:
+                auto;
+
+            white-space:
+                nowrap;
+
+            background:
+                var(--soft);
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                6px;
+
+            color:
+                var(--dark);
+
+            font-family:
+                "JetBrains Mono",
+                monospace;
+
+            font-size:
+                9px;
+
+            line-height:
+                1.35;
+
+            letter-spacing:
+                .9px;
+
+        }
+
+
+        /* =====================================================
+           SECCIONES
+        ====================================================== */
+
+        .section{
+
+            margin-top:
+                16px;
+
+        }
+
+
+        .section-head{
+
+            margin-bottom:
+                9px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            gap:
+                10px;
+
+        }
+
+
+        .section-name{
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                7px;
+
+        }
+
+
+        .section-name span{
+
+            color:
+                var(--primary);
+
+            font-size:
+                19px;
+
+        }
+
+
+        .section-name h2{
+
+            color:
+                var(--dark);
+
+            font-family:
+                "Space Grotesk",
+                sans-serif;
+
+            font-size:
+                15px;
+
+            text-transform:
+                uppercase;
+
+        }
+
+
+        .sync-chip{
+
+            padding:
+                4px 6px;
+
+            border-radius:
+                5px;
+
+            background:
+                var(--green-soft);
+
+            border:
+                1px solid
+                #bcefd7;
+
+            color:
+                #047857;
+
+            font-family:
+                "JetBrains Mono",
+                monospace;
+
+            font-size:
+                6px;
+
+            font-weight:
+                700;
+
+        }
+
+
+        /* =====================================================
+           SALUD
+        ====================================================== */
+
+        .health-grid{
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(
+                    4,
+                    1fr
+                );
+
+            gap:
+                10px;
+
+        }
+
+
+        .health-card{
+
+            min-height:
+                112px;
+
+            padding:
+                11px;
+
+            background:
+                var(--soft);
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                10px;
+
+        }
+
+
+        .health-icon{
+
+            width:
+                35px;
+
+            height:
+                35px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border-radius:
+                8px;
+
+            background:
+                var(--primary-soft);
+
+            color:
+                var(--primary);
+
+        }
+
+
+        .health-icon.green{
+
+            background:
+                var(--green-soft);
+
+            color:
+                var(--green);
+
+        }
+
+
+        .health-icon span{
+
+            font-size:
+                19px;
+
+        }
+
+
+        .health-number{
+
+            margin-top:
+                8px;
+
+            color:
+                var(--dark);
+
+            font-family:
+                "Space Grotesk",
+                sans-serif;
+
+            font-size:
+                25px;
+
+            line-height:
+                1;
+
+            font-weight:
+                700;
+
+        }
+
+
+        .health-title{
+
+            margin-top:
+                4px;
+
+            color:
+                var(--dark);
+
+            font-size:
+                9px;
+
+            font-weight:
+                700;
+
+        }
+
+
+        .health-text{
+
+            margin-top:
+                2px;
+
+            color:
+                var(--muted);
+
+            font-size:
+                7px;
+
+        }
+
+
+        /* =====================================================
+           DETALLES MÉDICOS
+        ====================================================== */
+
+        .medical-detail-grid{
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(
+                    2,
+                    minmax(
+                        0,
+                        1fr
+                    )
+                );
+
+            gap:
+                10px;
+
+        }
+
+
+        .medical-detail{
+
+            padding:
+                12px;
+
+            background:
+                var(--soft);
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                10px;
+
+        }
+
+
+        .medical-detail-header{
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                7px;
+
+            margin-bottom:
+                8px;
+
+        }
+
+
+        .medical-detail-header span{
+
+            color:
+                var(--primary);
+
+            font-size:
+                18px;
+
+        }
+
+
+        .medical-detail-header strong{
+
+            color:
+                var(--dark);
+
+            font-family:
+                "Space Grotesk",
+                sans-serif;
+
+            font-size:
+                11px;
+
+            text-transform:
+                uppercase;
+
+        }
+
+
+        .medical-list{
+
+            list-style:
+                none;
+
+            display:
+                flex;
+
+            flex-wrap:
+                wrap;
+
+            gap:
+                5px;
+
+        }
+
+
+        .medical-list li{
+
+            padding:
+                5px 7px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                7px;
+
+            background:
+                #ffffff;
+
+            color:
+                var(--text);
+
+            font-size:
+                8px;
+
+            line-height:
+                1.25;
+
+        }
+
+
+        .medical-list li.empty{
+
+            color:
+                var(--muted);
+
+        }
+
+
+        /* =====================================================
+           VERIFICACIÓN
+        ====================================================== */
+
+        .verification-grid{
+
+            margin-top:
+                16px;
+
+            display:
+                grid;
+
+            grid-template-columns:
+                1.25fr
+                .75fr;
+
+            gap:
+                16px;
+
+        }
+
+
+        .verification-panel,
+        .qr-panel{
+
+            padding:
+                15px;
+
+        }
+
+
+        .verify-grid{
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(
+                    2,
+                    1fr
+                );
+
+            gap:
+                8px;
+
+        }
+
+
+        .verify-card{
+
+            padding:
+                10px;
+
+            background:
+                #ffffff;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                8px;
+
+        }
+
+
+        .verify-card small{
+
+            display:
+                block;
+
+            color:
+                var(--muted);
+
+            font-family:
+                "JetBrains Mono",
+                monospace;
+
+            font-size:
+                6px;
+
+            text-transform:
+                uppercase;
+
+        }
+
+
+        .verify-card strong{
+
+            display:
+                block;
+
+            margin-top:
+                4px;
+
+            color:
+                var(--dark);
+
+            font-size:
+                10px;
+
+        }
+
+
+        .verify-footer{
+
+            margin-top:
+                10px;
+
+            padding:
+                9px 10px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            gap:
+                9px;
+
+            flex-wrap:
+                wrap;
+
+            background:
+                var(--soft);
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                8px;
+
+        }
+
+
+        .document-number small{
+
+            display:
+                block;
+
+            color:
+                var(--muted);
+
+            font-family:
+                "JetBrains Mono",
+                monospace;
+
+            font-size:
+                6px;
+
+        }
+
+
+        .document-number strong{
+
+            display:
+                block;
+
+            margin-top:
+                3px;
+
+            color:
+                var(--primary);
+
+            font-family:
+                "JetBrains Mono",
+                monospace;
+
+            font-size:
+                11px;
+
+        }
+
+
+        .synchronized{
+
+            color:
+                var(--green);
+
+            font-family:
+                "JetBrains Mono",
+                monospace;
+
+            font-size:
+                6px;
+
+            font-weight:
+                700;
+
+        }
+
+
+        /* =====================================================
+           QR
+        ====================================================== */
+
+        .qr-box{
+
+            width:
+                215px;
+
+            height:
+                215px;
+
+            max-width:
+                100%;
+
+            margin:
+                10px auto 0;
+
+            padding:
+                10px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            background:
+                #ffffff;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                12px;
+
+        }
+
+
+        #passportQr{
+
+            width:
+                190px;
+
+            height:
+                190px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+        }
+
+
+        #passportQr img,
+        #passportQr canvas{
+
+            display:
+                block !important;
+
+            width:
+                190px !important;
+
+            height:
+                190px !important;
+
+            image-rendering:
+                pixelated;
+
+        }
+
+
+        .qr-title{
+
+            margin-top:
+                8px;
+
+            text-align:
+                center;
+
+            color:
+                var(--dark);
+
+            font-size:
+                11px;
+
+            font-weight:
+                700;
+
+        }
+
+
+        .qr-description{
+
+            max-width:
+                300px;
+
+            margin:
+                4px auto 0;
+
+            color:
+                var(--muted);
+
+            text-align:
+                center;
+
+            font-size:
+                7px;
+
+            line-height:
+                1.45;
+
+        }
+
+
+        .qr-mode{
+
+            width:
+                fit-content;
+
+            margin:
+                7px auto 0;
+
+            padding:
+                4px 6px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                5px;
+
+            background:
+                var(--soft);
+
+            color:
+                var(--muted);
+
+            font-family:
+                "JetBrains Mono",
+                monospace;
+
+            font-size:
+                6px;
+
+            font-weight:
+                700;
+
+        }
+
+
+        .qr-mode.ok{
+
+            background:
+                var(--green-soft);
+
+            border-color:
+                #bcefd7;
+
+            color:
+                #047857;
+
+        }
+
+
+        .host-config{
+
+            margin-top:
+                9px;
+
+            padding-top:
+                9px;
+
+            border-top:
+                1px solid
+                var(--border);
+
+        }
+
+
+        .host-config label{
+
+            display:
+                block;
+
+            color:
+                var(--muted);
+
+            font-family:
+                "JetBrains Mono",
+                monospace;
+
+            font-size:
+                6px;
+
+            font-weight:
+                700;
+
+            text-transform:
+                uppercase;
+
+        }
+
+
+        .host-row{
+
+            margin-top:
+                5px;
+
+            display:
+                flex;
+
+            gap:
+                5px;
+
+        }
+
+
+        #qrHostInput{
+
+            min-width:
+                0;
+
+            flex:
+                1;
+
+            height:
+                35px;
+
+            padding:
+                0 8px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                7px;
+
+            background:
+                #ffffff;
+
+            outline:
+                none;
+
+            font-family:
+                "JetBrains Mono",
+                monospace;
+
+            font-size:
+                7px;
+
+        }
+
+
+        .host-button{
+
+            min-height:
+                35px;
+
+            padding:
+                0 9px;
+
+            border:
+                none;
+
+            border-radius:
+                7px;
+
+            background:
+                var(--primary);
+
+            color:
+                #ffffff;
+
+            font-size:
+                7px;
+
+            font-weight:
+                700;
+
+        }
+
+
+        .qr-warning{
+
+            display:
+                none;
+
+            margin-top:
+                7px;
+
+            padding:
+                8px;
+
+            border:
+                1px solid
+                #fed7aa;
+
+            border-radius:
+                7px;
+
+            background:
+                #fff7ed;
+
+            color:
+                #9a3412;
+
+            font-size:
+                7px;
+
+            line-height:
+                1.4;
+
+        }
+
+
+        .qr-warning.show{
+
+            display:
+                block;
+
+        }
+
+
+        /* =====================================================
+           MENSAJE
+        ====================================================== */
+
+        #loadingMessage{
+
+            margin-top:
+                11px;
+
+            padding:
+                8px;
+
+            background:
+                #ffffff;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                8px;
+
+            color:
+                var(--muted);
+
+            text-align:
+                center;
+
+            font-size:
+                8px;
+
+        }
+
+
+        /* =====================================================
+           SNAPSHOT DE IMPRESIÓN
+        ====================================================== */
+
+        #printSnapshot{
+
+            display:
+                none;
+
+        }
+
+
+        /* =====================================================
+           MODO PÚBLICO
+        ====================================================== */
+
+        body.public-mode
+        .selector-card,
+
+        body.public-mode
+        .toolbar,
+
+        body.public-mode
+        .host-config,
+
+        body.public-mode
+        .back-button{
+
+            display:
+                none !important;
+
+        }
+
+
+        body.public-mode
+        .subnav{
+
+            margin-top:
+                0;
+
+        }
+
+
+        /* =====================================================
+           IMPRESIÓN
+        ====================================================== */
+
+        @page{
+
+            size:
+                A4 landscape;
+
+            margin:
+                5mm;
+
+        }
+
+
+        @media print{
+
+            body{
+
+                margin:
+                    0 !important;
+
+                padding:
+                    0 !important;
+
+                background:
+                    #ffffff !important;
+
+            }
+
+
+            body > *:not(#printSnapshot){
+
+                display:
+                    none !important;
+
+            }
+
+
+            #printSnapshot{
+
+                display:
+                    flex !important;
+
+                width:
+                    287mm;
+
+                height:
+                    200mm;
+
+                margin:
+                    0 auto;
+
+                align-items:
+                    center;
+
+                justify-content:
+                    center;
+
+                overflow:
+                    hidden;
+
+                background:
+                    #ffffff;
+
+            }
+
+
+            #printSnapshot img{
+
+                display:
+                    block;
+
+                max-width:
+                    100%;
+
+                max-height:
+                    100%;
+
+                object-fit:
+                    contain;
+
+            }
+
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ====================================================== */
+
+        @media(
+            max-width:
+            1050px
+        ){
+
+            .main-layout{
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .photo-panel{
+
+                width:
+                    min(
+                        520px,
+                        100%
+                    );
+
+                margin:
+                    0 auto;
+
+            }
+
+
+            .health-grid{
+
+                grid-template-columns:
+                    repeat(
+                        2,
+                        1fr
+                    );
+
+            }
+
+
+            .verification-grid{
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+        }
+
+
+        @media(
+            max-width:
+            760px
+        ){
+
+            .header-main{
+
+                padding:
+                    9px 13px;
+
+            }
+
+
+            .mini-info,
+            .brand-sub{
+
+                display:
+                    none;
+
+            }
+
+
+            .page{
+
+                width:
+                    calc(
+                        100% - 18px
+                    );
+
+            }
+
+
+            .selector-card{
+
+                flex-direction:
+                    column;
+
+                align-items:
+                    stretch;
+
+            }
+
+
+            #petSelector{
+
+                width:
+                    100%;
+
+            }
+
+
+            .passport-header-top{
+
+                flex-direction:
+                    column;
+
+                align-items:
+                    flex-start;
+
+            }
+
+
+            .data-grid,
+            .medical-detail-grid{
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .data-card.full{
+
+                grid-column:
+                    auto;
+
+            }
+
+
+            .verify-grid{
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+        }
+
+
+        @media(
+            max-width:
+            520px
+        ){
+
+            .back-button span:last-child{
+
+                display:
+                    none;
+
+            }
+
+
+            .passport-header{
+
+                padding:
+                    15px;
+
+            }
+
+
+            .passport-title{
+
+                align-items:
+                    flex-start;
+
+            }
+
+
+            .fingerprint{
+
+                width:
+                    53px;
+
+                height:
+                    53px;
+
+            }
+
+
+            .fingerprint span{
+
+                font-size:
+                    30px;
+
+            }
+
+
+            .toolbar{
+
+                margin:
+                    15px -15px -15px;
+
+                padding:
+                    10px 15px;
+
+            }
+
+
+            .toolbar-group{
+
+                width:
+                    100%;
+
+            }
+
+
+            .toolbar-button{
+
+                flex:
+                    1;
+
+            }
+
+
+            .health-grid{
+
+                grid-template-columns:
+                    1fr 1fr;
+
+            }
+
+
+            .host-row{
+
+                flex-direction:
+                    column;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header class="top-header">
+
+
+    <div class="header-main">
+
+
+        <a
+            href="../dueno.html"
+            class="brand"
+        >
+
+            <div class="brand-circle">
+
+                <span class="material-symbols-outlined">
+                    pets
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <div class="brand-name">
+                    Huella
+                </div>
+
+                <div class="brand-sub">
+                    Digital · Pasaporte Digital
+                </div>
+
+            </div>
+
+        </a>
+
+
+
+        <div class="header-actions">
+
+
+            <div class="mini-pet">
+
+
+                <div class="mini-photo">
+
+                    <img
+                        id="topPetPhoto"
+                        src=""
+                        alt="Mascota"
+                    >
+
+                    <span
+                        id="topPetPlaceholder"
+                        class="material-symbols-outlined"
+                    >
+                        pets
+                    </span>
+
+                </div>
+
+
+                <div class="mini-info">
+
+                    <strong id="topPetName">
+                        Mascota
+                    </strong>
+
+                    <small id="topPetId">
+                        HUELLA ID
+                    </small>
+
+                </div>
+
+
+            </div>
+
+
+
+            <button
+                type="button"
+                class="back-button"
+                onclick="goBackProfile()"
+            >
+
+                <span class="material-symbols-outlined">
+                    arrow_back
+                </span>
+
+                <span>
+                    Volver al perfil
+                </span>
+
+            </button>
+
+
+        </div>
+
+    </div>
+
+
+
+    <div class="subnav">
+
+        <div class="subnav-inner">
+
+            <a
+                href="#documento"
+                class="active"
+            >
+                Documento
+            </a>
+
+            <a href="#salud">
+                Resumen de salud
+            </a>
+
+            <a href="#detalle-medico">
+                Registros clínicos
+            </a>
+
+            <a href="#verificacion">
+                Verificación QR
+            </a>
+
+        </div>
+
+    </div>
+
+
+</header>
+
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main>
+
+
+    <div class="page">
+
+
+        <!-- =================================================
+             SELECTOR
+        ================================================== -->
+
+        <div class="selector-card">
+
+
+            <div>
+
+                <strong>
+                    Selecciona una mascota
+                </strong>
+
+                <p>
+                    Todos los datos y registros pertenecen a la mascota seleccionada.
+                </p>
+
+            </div>
+
+
+            <select id="petSelector">
+
+                <option value="">
+                    Cargando mascotas...
+                </option>
+
+            </select>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             TODO LO QUE SE IMPRIME / GUARDA PDF
+        ================================================== -->
+
+        <div id="passportOnePage">
+
+
+            <!-- =================================================
+                 ENCABEZADO
+            ================================================== -->
+
+            <section
+                class="passport-header"
+                id="documento"
+            >
+
+
+                <div class="passport-header-top">
+
+
+                    <div class="passport-title">
+
+
+                        <div class="fingerprint">
+
+                            <span class="material-symbols-outlined">
+                                fingerprint
+                            </span>
+
+                        </div>
+
+
+                        <div>
+
+
+                            <div class="security-row">
+
+                                <span class="security-tag">
+                                    DOCUMENTO HUELLA · PB-01
+                                </span>
+
+                                <span class="security-code">
+                                    REGISTRO DIGITAL VERIFICADO
+                                </span>
+
+                            </div>
+
+
+                            <h1>
+                                Pasaporte Biométrico Digital
+                            </h1>
+
+
+                            <div class="passport-meta">
+
+
+                                <span>
+
+                                    ID:
+
+                                    <strong id="documentHuellaId">
+                                        —
+                                    </strong>
+
+                                </span>
+
+
+                                <span>
+
+                                    DOCUMENTO:
+
+                                    <strong id="documentPassportNumber">
+                                        —
+                                    </strong>
+
+                                </span>
+
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="active-status">
+
+                        <span class="green-dot"></span>
+
+                        IDENTIDAD ACTIVA
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                     BOTONES
+                ================================================== -->
+
+                <div class="toolbar">
+
+
+                    <div class="toolbar-group">
+
+
+                        <button
+                            type="button"
+                            class="toolbar-button"
+                            onclick="scrollToQr()"
+                        >
+
+                            <span class="material-symbols-outlined">
+                                qr_code_2
+                            </span>
+
+                            VER QR
+
+                        </button>
+
+
+
+                        <button
+                            type="button"
+                            class="toolbar-button"
+                            onclick="printPassport()"
+                        >
+
+                            <span class="material-symbols-outlined">
+                                print
+                            </span>
+
+                            IMPRIMIR 1 HOJA
+
+                        </button>
+
+
+
+                        <button
+                            type="button"
+                            class="toolbar-button"
+                            onclick="downloadPDF()"
+                        >
+
+                            <span class="material-symbols-outlined">
+                                picture_as_pdf
+                            </span>
+
+                            GUARDAR PDF
+
+                        </button>
+
+
+                    </div>
+
+
+
+                    <div class="toolbar-group">
+
+
+                        <button
+                            type="button"
+                            class="toolbar-button primary"
+                            onclick="goBackProfile()"
+                        >
+
+                            <span class="material-symbols-outlined">
+                                pets
+                            </span>
+
+                            PERFIL DE MASCOTA
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 INFORMACIÓN PRINCIPAL
+            ================================================== -->
+
+            <div class="main-layout">
+
+
+                <!-- =================================================
+                     FOTO
+                ================================================== -->
+
+                <section class="panel photo-panel">
+
+
+                    <div class="panel-header">
+
+
+                        <div class="panel-title">
+
+                            <span class="material-symbols-outlined">
+                                camera_front
+                            </span>
+
+                            Identificación visual
+
+                        </div>
+
+
+                        <span class="valid">
+                            PERFIL VALIDADO
+                        </span>
+
+
+                    </div>
+
+
+
+                    <div class="photo-box">
+
+
+                        <img
+                            id="petPhoto"
+                            src=""
+                            alt="Foto de la mascota"
+                        >
+
+
+                        <div
+                            id="photoPlaceholder"
+                            class="photo-placeholder"
+                        >
+
+                            <span class="material-symbols-outlined">
+                                pets
+                            </span>
+
+                            <p>
+                                Sin fotografía registrada
+                            </p>
+
+                        </div>
+
+
+                        <div class="scanner-circle"></div>
+
+
+
+                        <div class="scan">
+
+
+                            <div class="scan-row">
+
+                                <div class="corner tl"></div>
+
+                                <span class="scan-tag">
+                                    HUELLA-ID
+                                </span>
+
+                                <div class="corner tr"></div>
+
+                            </div>
+
+
+                            <div class="scan-row">
+
+                                <div class="corner bl"></div>
+
+                                <span class="scan-tag">
+                                    PERFIL DIGITAL
+                                </span>
+
+                                <div class="corner br"></div>
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="pet-name">
+
+                        <strong id="petName">
+                            Mascota
+                        </strong>
+
+                        <span id="petDescription">
+                            Sin información
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="huella-id-card">
+
+
+                        <div class="huella-id-head">
+
+                            <span>
+                                IDENTIFICADOR HUELLA
+                            </span>
+
+                            <span>
+                                ACTIVO
+                            </span>
+
+                        </div>
+
+
+                        <div
+                            class="huella-code"
+                            id="rfidCode"
+                        >
+                            —
+                        </div>
+
+
+                    </div>
+
+
+                </section>
+
+
+
+                <!-- =================================================
+                     DATOS
+                ================================================== -->
+
+                <section class="panel data-panel">
+
+
+                    <span
+                        class="material-symbols-outlined watermark"
+                    >
+                        pets
+                    </span>
+
+
+                    <div class="data-content">
+
+
+                        <div class="data-top">
+
+                            <strong>
+                                Huella Pet Companions
+                            </strong>
+
+                            <small>
+                                REGISTRO DE IDENTIDAD DIGITAL
+                            </small>
+
+                        </div>
+
+
+
+                        <div class="data-grid">
+
+
+                            <div class="data-card">
+
+                                <span class="data-label">
+                                    Nombre
+                                </span>
+
+                                <strong
+                                    class="data-value"
+                                    id="dataName"
+                                >
+                                    —
+                                </strong>
+
+                            </div>
+
+
+
+                            <div class="data-card">
+
+                                <span class="data-label">
+                                    Especie / Raza
+                                </span>
+
+                                <strong
+                                    class="data-value"
+                                    id="dataSpeciesBreed"
+                                >
+                                    —
+                                </strong>
+
+                                <span
+                                    class="data-extra"
+                                    id="dataSpeciesDetail"
+                                >
+                                    —
+                                </span>
+
+                            </div>
+
+
+
+                            <div class="data-card">
+
+                                <span class="data-label">
+                                    Sexo
+                                </span>
+
+                                <strong
+                                    class="data-value"
+                                    id="dataSex"
+                                >
+                                    —
+                                </strong>
+
+                            </div>
+
+
+
+                            <div class="data-card">
+
+                                <span class="data-label">
+                                    Edad
+                                </span>
+
+                                <strong
+                                    class="data-value"
+                                    id="dataAge"
+                                >
+                                    —
+                                </strong>
+
+                            </div>
+
+
+
+                            <div class="data-card">
+
+                                <span class="data-label">
+                                    Peso
+                                </span>
+
+                                <strong
+                                    class="data-value"
+                                    id="dataWeight"
+                                >
+                                    —
+                                </strong>
+
+                            </div>
+
+
+
+                            <div class="data-card">
+
+                                <span class="data-label">
+                                    Esterilización
+                                </span>
+
+                                <strong
+                                    class="data-value"
+                                    id="dataSterilization"
+                                >
+                                    —
+                                </strong>
+
+                            </div>
+
+
+
+                            <div class="data-card">
+
+                                <span class="data-label">
+                                    Microchip
+                                </span>
+
+                                <strong
+                                    class="data-value"
+                                    id="dataMicrochip"
+                                >
+                                    —
+                                </strong>
+
+                            </div>
+
+
+
+                            <div class="data-card">
+
+                                <span class="data-label">
+                                    ID Huella
+                                </span>
+
+                                <strong
+                                    class="data-value"
+                                    id="dataHuellaId"
+                                >
+                                    —
+                                </strong>
+
+                            </div>
+
+
+
+                            <div class="data-card full">
+
+                                <span class="data-label">
+                                    Propietario / Tutor
+                                </span>
+
+                                <strong
+                                    class="data-value"
+                                    id="dataOwner"
+                                >
+                                    —
+                                </strong>
+
+                            </div>
+
+
+                        </div>
+
+
+
+                        <!-- =================================================
+                             MRZ
+                        ================================================== -->
+
+                        <div class="mrz">
+
+
+                            <div class="mrz-title">
+
+                                <span>
+                                    Zona de lectura digital · Huella MRZ
+                                </span>
+
+                                <span>
+                                    OCR READY
+                                </span>
+
+                            </div>
+
+
+                            <div
+                                class="mrz-code"
+                                id="mrzCode"
+                            >
+
+                                H&lt;HUELLA&lt;&lt;MASCOTA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>
+
+                                HU000000000000000000000000
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </section>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 RESUMEN SALUD
+            ================================================== -->
+
+            <section
+                class="section"
+                id="salud"
+            >
+
+
+                <div class="section-head">
+
+
+                    <div class="section-name">
+
+                        <span class="material-symbols-outlined">
+                            health_and_safety
+                        </span>
+
+                        <h2>
+                            Resumen de salud
+                        </h2>
+
+                    </div>
+
+
+                    <span class="sync-chip">
+                        DATOS SINCRONIZADOS
+                    </span>
+
+
+                </div>
+
+
+
+                <div class="health-grid">
+
+
+                    <article class="health-card">
+
+
+                        <div class="health-icon green">
+
+                            <span class="material-symbols-outlined">
+                                vaccines
+                            </span>
+
+                        </div>
+
+
+                        <div
+                            class="health-number"
+                            id="vaccinesCount"
+                        >
+                            0
+                        </div>
+
+
+                        <div class="health-title">
+                            Vacunas
+                        </div>
+
+
+                        <div class="health-text">
+                            Vacunas aplicadas registradas.
+                        </div>
+
+
+                    </article>
+
+
+
+                    <article class="health-card">
+
+
+                        <div class="health-icon">
+
+                            <span class="material-symbols-outlined">
+                                medical_information
+                            </span>
+
+                        </div>
+
+
+                        <div
+                            class="health-number"
+                            id="consultationsCount"
+                        >
+                            0
+                        </div>
+
+
+                        <div class="health-title">
+                            Consultas
+                        </div>
+
+
+                        <div class="health-text">
+                            Revisiones veterinarias.
+                        </div>
+
+
+                    </article>
+
+
+
+                    <article class="health-card">
+
+
+                        <div class="health-icon">
+
+                            <span class="material-symbols-outlined">
+                                science
+                            </span>
+
+                        </div>
+
+
+                        <div
+                            class="health-number"
+                            id="studiesCount"
+                        >
+                            0
+                        </div>
+
+
+                        <div class="health-title">
+                            Estudios
+                        </div>
+
+
+                        <div class="health-text">
+                            Análisis y estudios clínicos.
+                        </div>
+
+
+                    </article>
+
+
+
+                    <article class="health-card">
+
+
+                        <div class="health-icon green">
+
+                            <span class="material-symbols-outlined">
+                                medication
+                            </span>
+
+                        </div>
+
+
+                        <div
+                            class="health-number"
+                            id="treatmentsCount"
+                        >
+                            0
+                        </div>
+
+
+                        <div class="health-title">
+                            Tratamientos
+                        </div>
+
+
+                        <div class="health-text">
+                            Tratamientos registrados.
+                        </div>
+
+
+                    </article>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 NOMBRES DE REGISTROS
+            ================================================== -->
+
+            <section
+                class="section"
+                id="detalle-medico"
+            >
+
+
+                <div class="section-head">
+
+
+                    <div class="section-name">
+
+                        <span class="material-symbols-outlined">
+                            clinical_notes
+                        </span>
+
+                        <h2>
+                            Registros clínicos
+                        </h2>
+
+                    </div>
+
+
+                    <span class="sync-chip">
+                        NOMBRES REGISTRADOS
+                    </span>
+
+
+                </div>
+
+
+
+                <div class="medical-detail-grid">
+
+
+                    <!-- VACUNAS -->
+
+                    <article class="medical-detail">
+
+
+                        <div class="medical-detail-header">
+
+                            <span class="material-symbols-outlined">
+                                vaccines
+                            </span>
+
+                            <strong>
+                                Vacunas aplicadas
+                            </strong>
+
+                        </div>
+
+
+                        <ul
+                            class="medical-list"
+                            id="vaccinesList"
+                        >
+
+                            <li class="empty">
+                                Sin vacunas registradas
+                            </li>
+
+                        </ul>
+
+
+                    </article>
+
+
+
+                    <!-- CONSULTAS -->
+
+                    <article class="medical-detail">
+
+
+                        <div class="medical-detail-header">
+
+                            <span class="material-symbols-outlined">
+                                medical_information
+                            </span>
+
+                            <strong>
+                                Consultas
+                            </strong>
+
+                        </div>
+
+
+                        <ul
+                            class="medical-list"
+                            id="consultationsList"
+                        >
+
+                            <li class="empty">
+                                Sin consultas registradas
+                            </li>
+
+                        </ul>
+
+
+                    </article>
+
+
+
+                    <!-- ESTUDIOS -->
+
+                    <article class="medical-detail">
+
+
+                        <div class="medical-detail-header">
+
+                            <span class="material-symbols-outlined">
+                                science
+                            </span>
+
+                            <strong>
+                                Estudios
+                            </strong>
+
+                        </div>
+
+
+                        <ul
+                            class="medical-list"
+                            id="studiesList"
+                        >
+
+                            <li class="empty">
+                                Sin estudios registrados
+                            </li>
+
+                        </ul>
+
+
+                    </article>
+
+
+
+                    <!-- TRATAMIENTOS -->
+
+                    <article class="medical-detail">
+
+
+                        <div class="medical-detail-header">
+
+                            <span class="material-symbols-outlined">
+                                medication
+                            </span>
+
+                            <strong>
+                                Tratamientos aplicados
+                            </strong>
+
+                        </div>
+
+
+                        <ul
+                            class="medical-list"
+                            id="treatmentsList"
+                        >
+
+                            <li class="empty">
+                                Sin tratamientos registrados
+                            </li>
+
+                        </ul>
+
+
+                    </article>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 VERIFICACIÓN
+            ================================================== -->
+
+            <div
+                class="verification-grid"
+                id="verificacion"
+            >
+
+
+                <!-- DATOS -->
+
+                <section class="panel verification-panel">
+
+
+                    <div class="panel-header">
+
+
+                        <div class="panel-title">
+
+                            <span class="material-symbols-outlined">
+                                verified_user
+                            </span>
+
+                            Verificación del documento
+
+                        </div>
+
+
+                        <span class="valid">
+                            VÁLIDO
+                        </span>
+
+
+                    </div>
+
+
+
+                    <div class="verify-grid">
+
+
+                        <div class="verify-card">
+
+                            <small>
+                                Pasaporte
+                            </small>
+
+                            <strong id="verifyPassport">
+                                —
+                            </strong>
+
+                        </div>
+
+
+
+                        <div class="verify-card">
+
+                            <small>
+                                ID Huella
+                            </small>
+
+                            <strong id="verifyPetId">
+                                —
+                            </strong>
+
+                        </div>
+
+
+
+                        <div class="verify-card">
+
+                            <small>
+                                Tutor
+                            </small>
+
+                            <strong id="verifyOwner">
+                                —
+                            </strong>
+
+                        </div>
+
+
+
+                        <div class="verify-card">
+
+                            <small>
+                                Estado
+                            </small>
+
+                            <strong style="color:#059669;">
+                                Registro activo
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="verify-footer">
+
+
+                        <div class="document-number">
+
+                            <small>
+                                Número de documento
+                            </small>
+
+                            <strong id="passportNumber">
+                                HU-PASS-000000
+                            </strong>
+
+                        </div>
+
+
+                        <div class="synchronized">
+                            ● DATOS SINCRONIZADOS
+                        </div>
+
+
+                    </div>
+
+
+                </section>
+
+
+
+                <!-- =================================================
+                     QR
+                ================================================== -->
+
+                <section class="panel qr-panel">
+
+
+                    <div class="panel-header">
+
+
+                        <div class="panel-title">
+
+                            <span class="material-symbols-outlined">
+                                qr_code_2
+                            </span>
+
+                            QR del pasaporte digital
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="qr-box">
+
+                        <div id="passportQr"></div>
+
+                    </div>
+
+
+                    <div class="qr-title">
+                        Escanear Pasaporte Huella
+                    </div>
+
+
+                    <p class="qr-description">
+
+                        El QR abre este mismo diseño con los datos
+                        de la mascota, vacunas, consultas, estudios
+                        y tratamientos registrados.
+
+                    </p>
+
+
+                    <div
+                        class="qr-mode"
+                        id="qrMode"
+                    >
+                        CONFIGURACIÓN PENDIENTE
+                    </div>
+
+
+
+                    <div
+                        class="qr-warning"
+                        id="qrWarning"
+                    >
+
+                        Para abrir el pasaporte desde el teléfono
+                        debes indicar la IP de tu computadora,
+                        por ejemplo:
+                        <b>http://192.168.1.73:5000</b>
+
+                    </div>
+
+
+
+                    <div class="host-config">
+
+
+                        <label for="qrHostInput">
+
+                            Dirección de Huella para el teléfono
+
+                        </label>
+
+
+                        <div class="host-row">
+
+
+                            <input
+                                id="qrHostInput"
+                                type="text"
+                                placeholder="http://192.168.1.73:5000"
+                            >
+
+
+                            <button
+                                type="button"
+                                class="host-button"
+                                onclick="saveQrHost()"
+                            >
+                                Guardar
+                            </button>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </section>
+
+
+            </div>
+
+
+        </div>
+
+
+        <div id="loadingMessage">
+            Cargando información real de la mascota...
+        </div>
+
+
+    </div>
+
+
+</main>
+
+
+
+<!-- =========================================================
+     SNAPSHOT PARA IMPRIMIR 1 SOLA HOJA
+========================================================= -->
+
+<div id="printSnapshot"></div>
+
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+
+/* ============================================================
+   VARIABLES
+============================================================ */
+
+let passportPets =
+    [];
+
+
+let currentPassportPet =
+    null;
+
+
+let passportOwner = {
+
+    nombre:
+        "Tutor",
+
+    correo:
+        ""
+
+};
+
+
+let currentHealth = {
+
+    vacunas:
+        0,
+
+    consultas:
+        0,
+
+    estudios:
+        0,
+
+    tratamientos:
+        0
+
+};
+
+
+let currentDetails = {
+
+    vacunas:
+        [],
+
+    consultas:
+        [],
+
+    estudios:
+        [],
+
+    tratamientos:
+        []
+
+};
+
+
+const PHOTOS_KEY =
+    "huella_mascota_fotos";
+
+
+const QR_HOST_KEY =
+    "huella_qr_public_host";
+
+
+
+/* ============================================================
+   SHORTCUT
+============================================================ */
+
+function $(
+    id
+){
+
+    return document.getElementById(
+        id
+    );
+
+}
+
+
+
+/* ============================================================
+   DATOS MASCOTA
+============================================================ */
+
+function getPetName(
+    pet
+){
+
+    return (
+
+        pet?.nombre
+        ||
+        pet?.name
+        ||
+        "Mascota"
+
+    );
+
+}
+
+
+
+function getPetSpecies(
+    pet
+){
+
+    return (
+
+        pet?.especie
+        ||
+        pet?.species
+        ||
+        pet?.tipo
+        ||
+        pet?.type
+        ||
+        "Sin registrar"
+
+    );
+
+}
+
+
+
+function getPetBreed(
+    pet
+){
+
+    return (
+
+        pet?.raza
+        ||
+        pet?.breed
+        ||
+        "Sin registrar"
+
+    );
+
+}
+
+
+
+function getPetSex(
+    pet
+){
+
+    return (
+
+        pet?.sexo
+        ||
+        pet?.sex
+        ||
+        pet?.genero
+        ||
+        pet?.gender
+        ||
+        "Sin registrar"
+
+    );
+
+}
+
+
+
+function getPetSterilization(
+    pet
+){
+
+    return (
+
+        pet?.esterilizacion
+        ||
+        pet?.sterilization
+        ||
+        "Sin información registrada"
+
+    );
+
+}
+
+
+
+function getPetMicrochip(
+    pet
+){
+
+    return (
+
+        pet?.microchip
+        ||
+        "Sin información registrada"
+
+    );
+
+}
+
+
+
+function getPetAge(
+    pet
+){
+
+    const value =
+
+        pet?.edad
+        ??
+        pet?.age
+        ??
+        null;
+
+
+    if(
+        value === null
+        ||
+        value === ""
+    ){
+
+        return "Sin registrar";
+
+    }
+
+
+    const number =
+        Number(
+            value
+        );
+
+
+    if(
+        Number.isFinite(
+            number
+        )
+    ){
+
+        return (
+
+            number
+
+            +
+
+            (
+                number === 1
+                ?
+                " año"
+                :
+                " años"
+            )
+
+        );
+
+    }
+
+
+    return String(
+        value
+    );
+
+}
+
+
+
+function getPetWeight(
+    pet
+){
+
+    const value =
+
+        pet?.peso
+        ??
+        pet?.weight
+        ??
+        null;
+
+
+    if(
+        value === null
+        ||
+        value === ""
+    ){
+
+        return "Sin registrar";
+
+    }
+
+
+    const text =
+        String(
+            value
+        );
+
+
+    if(
+        text
+        .toLowerCase()
+        .includes(
+            "kg"
+        )
+    ){
+
+        return text;
+
+    }
+
+
+    return (
+        text
+        +
+        " kg"
+    );
+
+}
+
+
+
+function getHuellaId(
+    pet
+){
+
+    return (
+
+        pet?.huella_id
+        ||
+        pet?.id_huella
+        ||
+        pet?.huellaId
+        ||
+        (
+            pet?.id
+            ?
+            "HU-"
+            +
+            String(
+                pet.id
+            )
+            .padStart(
+                8,
+                "0"
+            )
+            :
+            "Sin registrar"
+        )
+
+    );
+
+}
+
+
+
+/* ============================================================
+   ESCAPAR HTML
+============================================================ */
+
+function escapeHTML(
+    value
+){
+
+    return String(
+        value
+        ||
+        ""
+    )
+    .replace(
+        /&/g,
+        "&amp;"
+    )
+    .replace(
+        /</g,
+        "&lt;"
+    )
+    .replace(
+        />/g,
+        "&gt;"
+    )
+    .replace(
+        /"/g,
+        "&quot;"
+    )
+    .replace(
+        /'/g,
+        "&#039;"
+    );
+
+}
+
+
+
+/* ============================================================
+   PRIMER VALOR DISPONIBLE
+============================================================ */
+
+function firstValue(
+    object,
+    keys
+){
+
+    if(
+        !object
+        ||
+        typeof object !==
+        "object"
+    ){
+
+        return "";
+
+    }
+
+
+    for(
+        const key of
+        keys
+    ){
+
+        const value =
+            object[
+                key
+            ];
+
+
+        if(
+            value !==
+            undefined
+
+            &&
+
+            value !==
+            null
+
+            &&
+
+            String(
+                value
+            )
+            .trim() !==
+            ""
+        ){
+
+            return String(
+                value
+            )
+            .trim();
+
+        }
+
+    }
+
+
+    return "";
+
+}
+
+
+
+/* ============================================================
+   NORMALIZAR
+============================================================ */
+
+function normalizeText(
+    value
+){
+
+    return String(
+        value
+        ||
+        ""
+    )
+    .trim()
+    .toLowerCase();
+
+}
+
+
+
+/* ============================================================
+   FOTOS
+============================================================ */
+
+function getLocalPhotos(){
+
+    try{
+
+        const photos =
+            JSON.parse(
+
+                localStorage.getItem(
+                    PHOTOS_KEY
+                )
+
+                ||
+
+                "{}"
+
+            );
+
+
+        return (
+
+            photos
+            &&
+            typeof photos ===
+            "object"
+
+            ?
+            photos
+
+            :
+            {}
+
+        );
+
+    }
+    catch(
+        error
+    ){
+
+        return {};
+
+    }
+
+}
+
+
+
+function getPetPhoto(
+    pet
+){
+
+    const direct =
+
+        pet?.foto
+        ||
+        pet?.photo
+        ||
+        pet?.imagen
+        ||
+        "";
+
+
+    if(
+        direct
+    ){
+
+        return direct;
+
+    }
+
+
+    const photos =
+        getLocalPhotos();
+
+
+    const id =
+        String(
+            pet?.id
+            ||
+            ""
+        );
+
+
+    const name =
+        getPetName(
+            pet
+        );
+
+
+    if(
+        id
+        &&
+        photos[
+            "id:" + id
+        ]
+    ){
+
+        return photos[
+            "id:" + id
+        ];
+
+    }
+
+
+    if(
+        photos[
+            name
+        ]
+    ){
+
+        return photos[
+            name
+        ];
+
+    }
+
+
+    const normalizedName =
+        normalizeText(
+            name
+        );
+
+
+    const key =
+        Object
+        .keys(
+            photos
+        )
+        .find(
+
+            function(
+                current
+            ){
+
+                return (
+
+                    !current.startsWith(
+                        "id:"
+                    )
+
+                    &&
+
+                    normalizeText(
+                        current
+                    )
+
+                    ===
+
+                    normalizedName
+
+                );
+
+            }
+
+        );
+
+
+    return (
+
+        key
+        ?
+        photos[
+            key
+        ]
+        :
+        ""
+
+    );
+
+}
+
+
+
+/* ============================================================
+   MOSTRAR FOTO
+============================================================ */
+
+function renderPhoto(
+    pet
+){
+
+    const photo =
+        getPetPhoto(
+            pet
+        );
+
+
+    const main =
+        $("petPhoto");
+
+
+    const placeholder =
+        $("photoPlaceholder");
+
+
+    const mini =
+        $("topPetPhoto");
+
+
+    const miniPlaceholder =
+        $("topPetPlaceholder");
+
+
+    if(
+        photo
+    ){
+
+        main.src =
+            photo;
+
+
+        main.style.display =
+            "block";
+
+
+        placeholder.style.display =
+            "none";
+
+
+        mini.src =
+            photo;
+
+
+        mini.style.display =
+            "block";
+
+
+        miniPlaceholder.style.display =
+            "none";
+
+    }
+    else{
+
+        main.removeAttribute(
+            "src"
+        );
+
+
+        main.style.display =
+            "none";
+
+
+        placeholder.style.display =
+            "flex";
+
+
+        mini.removeAttribute(
+            "src"
+        );
+
+
+        mini.style.display =
+            "none";
+
+
+        miniPlaceholder.style.display =
+            "inline";
+
+    }
+
+}
+
+
+
+/* ============================================================
+   PASAPORTE
+============================================================ */
+
+function generatePassportNumber(
+    pet
+){
+
+    return (
+
+        "HU-PASS-"
+
+        +
+
+        String(
+            pet?.id
+            ||
+            0
+        )
+        .padStart(
+            6,
+            "0"
+        )
+
+    );
+
+}
+
+
+
+/* ============================================================
+   MRZ
+============================================================ */
+
+function mrzValue(
+    value
+){
+
+    return String(
+        value
+        ||
+        ""
+    )
+    .normalize(
+        "NFD"
+    )
+    .replace(
+        /[\u0300-\u036f]/g,
+        ""
+    )
+    .toUpperCase()
+    .replace(
+        /[^A-Z0-9]/g,
+        "<"
+    );
+
+}
+
+
+
+function buildMRZ(
+    pet
+){
+
+    const line1 =
+
+        (
+            "H<HUELLA<"
+            +
+            mrzValue(
+                getPetName(
+                    pet
+                )
+            )
+            +
+            "<<"
+            +
+            mrzValue(
+                getPetSpecies(
+                    pet
+                )
+            )
+            +
+            "<"
+            +
+            mrzValue(
+                getPetBreed(
+                    pet
+                )
+            )
+            +
+            "<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<"
+        )
+        .substring(
+            0,
+            44
+        )
+        .padEnd(
+            44,
+            "<"
+        );
+
+
+    const line2 =
+
+        (
+            mrzValue(
+                getHuellaId(
+                    pet
+                )
+            )
+            +
+            "<<"
+            +
+            mrzValue(
+                getPetSex(
+                    pet
+                )
+            )
+            +
+            "<<"
+            +
+            mrzValue(
+                getPetAge(
+                    pet
+                )
+            )
+            +
+            "<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<"
+        )
+        .substring(
+            0,
+            44
+        )
+        .padEnd(
+            44,
+            "<"
+        );
+
+
+    return {
+
+        line1,
+        line2
+
+    };
+
+}
+
+
+
+/* ============================================================
+   OBTENER MÓDULO SQLITE
+============================================================ */
+
+async function getPetModule(
+    petId,
+    moduleName
+){
+
+    try{
+
+        const response =
+            await fetch(
+
+                "/api/mascotas/"
+                +
+                encodeURIComponent(
+                    petId
+                )
+                +
+                "/modulos/"
+                +
+                encodeURIComponent(
+                    moduleName
+                ),
+
+                {
+
+                    credentials:
+                        "same-origin",
+
+                    cache:
+                        "no-store",
+
+                    headers:{
+
+                        "Accept":
+                            "application/json"
+
+                    }
+
+                }
+
+            );
+
+
+        if(
+            !response.ok
+        ){
+
+            return null;
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        if(
+            data.ok === false
+            ||
+            data.existe === false
+        ){
+
+            return null;
+
+        }
+
+
+        return data.datos;
+
+    }
+    catch(
+        error
+    ){
+
+        console.warn(
+
+            "Error módulo:",
+            moduleName,
+
+            error
+
+        );
+
+
+        return null;
+
+    }
+
+}
+
+
+
+/* ============================================================
+   EXTRAER NOMBRES VACUNAS
+============================================================ */
+
+function vaccineName(
+    item
+){
+
+    return firstValue(
+
+        item,
+
+        [
+
+            "nombre",
+            "vacuna",
+            "vaccine",
+            "name",
+            "tipo",
+            "descripcion"
+
+        ]
+
+    );
+
+}
+
+
+
+/* ============================================================
+   EXTRAER CONSULTA
+============================================================ */
+
+function consultationName(
+    item
+){
+
+    return firstValue(
+
+        item,
+
+        [
+
+            "motivo",
+            "nombre",
+            "tipo",
+            "titulo",
+            "diagnostico",
+            "descripcion"
+
+        ]
+
+    )
+
+    ||
+
+    "Consulta veterinaria";
+
+}
+
+
+
+/* ============================================================
+   EXTRAER ESTUDIO
+============================================================ */
+
+function studyName(
+    item
+){
+
+    return firstValue(
+
+        item,
+
+        [
+
+            "nombre",
+            "estudio",
+            "study",
+            "tipo",
+            "name",
+            "descripcion"
+
+        ]
+
+    );
+
+}
+
+
+
+/* ============================================================
+   EXTRAER TRATAMIENTO
+============================================================ */
+
+function treatmentName(
+    item
+){
+
+    return firstValue(
+
+        item,
+
+        [
+
+            "nombre",
+            "tratamiento",
+            "treatment",
+            "medicamento",
+            "name",
+            "descripcion"
+
+        ]
+
+    );
+
+}
+
+
+
+/* ============================================================
+   RENDERIZAR LISTA COMPLETA
+============================================================ */
+
+function renderList(
+    elementId,
+    values,
+    emptyText
+){
+
+    const element =
+        $(
+            elementId
+        );
+
+
+    if(
+        !element
+    ){
+
+        return;
+
+    }
+
+
+    const clean =
+
+        (
+            Array.isArray(
+                values
+            )
+
+            ?
+            values
+
+            :
+            []
+        )
+        .map(
+
+            function(
+                item
+            ){
+
+                return String(
+                    item
+                    ||
+                    ""
+                )
+                .trim();
+
+            }
+
+        )
+        .filter(
+            Boolean
+        );
+
+
+    if(
+        clean.length ===
+        0
+    ){
+
+        element.innerHTML = `
+
+            <li class="empty">
+
+                ${escapeHTML(
+                    emptyText
+                )}
+
+            </li>
+
+        `;
+
+
+        return;
+
+    }
+
+
+    /*
+        MOSTRAMOS TODOS LOS REGISTROS.
+    */
+
+    element.innerHTML =
+
+        clean
+        .map(
+
+            function(
+                item
+            ){
+
+                return `
+
+                    <li>
+
+                        ${escapeHTML(
+                            item
+                        )}
+
+                    </li>
+
+                `;
+
+            }
+
+        )
+        .join(
+            ""
+        );
+
+}
+
+
+
+/* ============================================================
+   SALUD REAL
+============================================================ */
+
+async function loadHealth(
+    pet
+){
+
+    if(
+        !pet?.id
+    ){
+
+        return;
+
+    }
+
+
+    const petId =
+        pet.id;
+
+
+    $("vaccinesCount").textContent =
+        "...";
+
+    $("consultationsCount").textContent =
+        "...";
+
+    $("studiesCount").textContent =
+        "...";
+
+    $("treatmentsCount").textContent =
+        "...";
+
+
+    const [
+
+        vaccinesData,
+
+        studiesData,
+
+        treatmentsData,
+
+        recordData
+
+    ] =
+
+        await Promise.all([
+
+            getPetModule(
+                petId,
+                "vacunas"
+            ),
+
+            getPetModule(
+                petId,
+                "estudios"
+            ),
+
+            getPetModule(
+                petId,
+                "tratamientos"
+            ),
+
+            getPetModule(
+                petId,
+                "expediente"
+            )
+
+        ]);
+
+
+    const vaccines =
+
+        Array.isArray(
+            vaccinesData
+        )
+
+        ?
+        vaccinesData
+
+        :
+        [];
+
+
+    const studies =
+
+        Array.isArray(
+            studiesData
+        )
+
+        ?
+        studiesData
+
+        :
+        [];
+
+
+    const consultations =
+
+        recordData
+        &&
+        Array.isArray(
+            recordData.consultas
+        )
+
+        ?
+        recordData.consultas
+
+        :
+        [];
+
+
+    let treatments =
+
+        Array.isArray(
+            treatmentsData
+        )
+
+        ?
+        treatmentsData
+
+        :
+        [];
+
+
+    /*
+        Algunos tratamientos también pueden
+        existir dentro del expediente.
+    */
+
+    if(
+        treatments.length ===
+        0
+
+        &&
+
+        recordData
+
+        &&
+
+        Array.isArray(
+            recordData.tratamientos
+        )
+    ){
+
+        treatments =
+            recordData.tratamientos;
+
+    }
+
+
+    /*
+        EVITAR QUE UNA RESPUESTA ATRASADA
+        CAMBIE OTRA MASCOTA.
+    */
+
+    if(
+        String(
+            $("petSelector")?.value
+            ||
+            petId
+        )
+
+        !==
+
+        String(
+            petId
+        )
+
+        &&
+
+        !document.body.classList.contains(
+            "public-mode"
+        )
+    ){
+
+        return;
+
+    }
+
+
+    currentHealth = {
+
+        vacunas:
+            vaccines.length,
+
+        consultas:
+            consultations.length,
+
+        estudios:
+            studies.length,
+
+        tratamientos:
+            treatments.length
+
+    };
+
+
+    currentDetails = {
+
+        vacunas:
+
+            vaccines
+            .map(
+                vaccineName
+            )
+            .filter(
+                Boolean
+            ),
+
+        consultas:
+
+            consultations
+            .map(
+                consultationName
+            )
+            .filter(
+                Boolean
+            ),
+
+        estudios:
+
+            studies
+            .map(
+                studyName
+            )
+            .filter(
+                Boolean
+            ),
+
+        tratamientos:
+
+            treatments
+            .map(
+                treatmentName
+            )
+            .filter(
+                Boolean
+            )
+
+    };
+
+
+    $("vaccinesCount").textContent =
+        currentHealth.vacunas;
+
+
+    $("consultationsCount").textContent =
+        currentHealth.consultas;
+
+
+    $("studiesCount").textContent =
+        currentHealth.estudios;
+
+
+    $("treatmentsCount").textContent =
+        currentHealth.tratamientos;
+
+
+    renderList(
+
+        "vaccinesList",
+
+        currentDetails.vacunas,
+
+        "Sin vacunas registradas"
+
+    );
+
+
+    renderList(
+
+        "consultationsList",
+
+        currentDetails.consultas,
+
+        "Sin consultas registradas"
+
+    );
+
+
+    renderList(
+
+        "studiesList",
+
+        currentDetails.estudios,
+
+        "Sin estudios registrados"
+
+    );
+
+
+    renderList(
+
+        "treatmentsList",
+
+        currentDetails.tratamientos,
+
+        "Sin tratamientos registrados"
+
+    );
+
+
+    /*
+        AHORA QUE YA CONOCEMOS TODA LA
+        INFORMACIÓN, REGENERAMOS EL QR.
+    */
+
+    generateQR(
+        pet
+    );
+
+}
+
+
+
+/* ============================================================
+   HOST QR
+============================================================ */
+
+function normalizeHost(
+    value
+){
+
+    let host =
+        String(
+            value
+            ||
+            ""
+        )
+        .trim();
+
+
+    if(
+        !host
+    ){
+
+        return "";
+
+    }
+
+
+    host =
+        host.replace(
+            /\/+$/,
+            ""
+        );
+
+
+    if(
+        !/^https?:\/\//i
+        .test(
+            host
+        )
+    ){
+
+        host =
+            "http://"
+            +
+            host;
+
+    }
+
+
+    return host;
+
+}
+
+
+
+function isLocalHost(){
+
+    const host =
+        window.location.hostname
+        .toLowerCase();
+
+
+    return (
+
+        host ===
+        "localhost"
+
+        ||
+
+        host ===
+        "127.0.0.1"
+
+        ||
+
+        host ===
+        "::1"
+
+    );
+
+}
+
+
+
+function getPublicHost(){
+
+    const saved =
+        normalizeHost(
+
+            localStorage.getItem(
+                QR_HOST_KEY
+            )
+
+        );
+
+
+    if(
+        saved
+    ){
+
+        return saved;
+
+    }
+
+
+    if(
+        !isLocalHost()
+    ){
+
+        return window.location.origin;
+
+    }
+
+
+    return "";
+
+}
+
+
+
+/* ============================================================
+   FOTO PÚBLICA
+============================================================ */
+
+function getPublicPhoto(
+    pet
+){
+
+    const photo =
+        getPetPhoto(
+            pet
+        );
+
+
+    if(
+        !photo
+    ){
+
+        return "";
+
+    }
+
+
+    /*
+        EVITAR BASE64 EN EL QR,
+        PORQUE LO HARÍA DEMASIADO GRANDE.
+    */
+
+    if(
+        photo.startsWith(
+            "data:"
+        )
+    ){
+
+        return "";
+
+    }
+
+
+    return photo;
+
+}
+
+
+
+/* ============================================================
+   PAYLOAD QR
+============================================================ */
+
+function buildPublicData(
+    pet
+){
+
+    return {
+
+        document:
+            generatePassportNumber(
+                pet
+            ),
+
+        id:
+            pet?.id
+            ||
+            0,
+
+        huellaId:
+            getHuellaId(
+                pet
+            ),
+
+        name:
+            getPetName(
+                pet
+            ),
+
+        species:
+            getPetSpecies(
+                pet
+            ),
+
+        breed:
+            getPetBreed(
+                pet
+            ),
+
+        sex:
+            getPetSex(
+                pet
+            ),
+
+        age:
+            getPetAge(
+                pet
+            ),
+
+        weight:
+            getPetWeight(
+                pet
+            ),
+
+        sterilization:
+            getPetSterilization(
+                pet
+            ),
+
+        microchip:
+            getPetMicrochip(
+                pet
+            ),
+
+        owner:
+            passportOwner.nombre
+            ||
+            "Tutor",
+
+        vaccines:
+            currentHealth.vacunas,
+
+        consultations:
+            currentHealth.consultas,
+
+        studies:
+            currentHealth.estudios,
+
+        treatments:
+            currentHealth.tratamientos,
+
+        vaccineNames:
+            currentDetails.vacunas,
+
+        consultationNames:
+            currentDetails.consultas,
+
+        studyNames:
+            currentDetails.estudios,
+
+        treatmentNames:
+            currentDetails.tratamientos,
+
+        photo:
+            getPublicPhoto(
+                pet
+            )
+
+    };
+
+}
+
+
+
+/* ============================================================
+   BASE64 URL SAFE
+============================================================ */
+
+function encodePayload(
+    object
+){
+
+    const json =
+        JSON.stringify(
+            object
+        );
+
+
+    const bytes =
+        new TextEncoder()
+        .encode(
+            json
+        );
+
+
+    let binary =
+        "";
+
+
+    bytes.forEach(
+
+        function(
+            byte
+        ){
+
+            binary +=
+                String.fromCharCode(
+                    byte
+                );
+
+        }
+
+    );
+
+
+    return btoa(
+        binary
+    )
+    .replace(
+        /\+/g,
+        "-"
+    )
+    .replace(
+        /\//g,
+        "_"
+    )
+    .replace(
+        /=+$/g,
+        ""
+    );
+
+}
+
+
+
+/* ============================================================
+   DECODIFICAR PUBLIC
+============================================================ */
+
+function decodePayload(
+    encoded
+){
+
+    try{
+
+        let base64 =
+            encoded
+            .replace(
+                /-/g,
+                "+"
+            )
+            .replace(
+                /_/g,
+                "/"
+            );
+
+
+        while(
+            base64.length %
+            4
+        ){
+
+            base64 +=
+                "=";
+
+        }
+
+
+        const binary =
+            atob(
+                base64
+            );
+
+
+        const bytes =
+            Uint8Array.from(
+
+                binary,
+
+                function(
+                    char
+                ){
+
+                    return char.charCodeAt(
+                        0
+                    );
+
+                }
+
+            );
+
+
+        const json =
+            new TextDecoder()
+            .decode(
+                bytes
+            );
+
+
+        return JSON.parse(
+            json
+        );
+
+    }
+    catch(
+        error
+    ){
+
+        console.error(
+            "No se pudo leer el pasaporte:",
+            error
+        );
+
+
+        return null;
+
+    }
+
+}
+
+
+
+/* ============================================================
+   QR REAL
+============================================================ */
+
+function generateQR(
+    pet
+){
+
+    const container =
+        $("passportQr");
+
+
+    if(
+        !container
+        ||
+        !pet
+    ){
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+        "";
+
+
+    if(
+        typeof QRCode ===
+        "undefined"
+    ){
+
+        return;
+
+    }
+
+
+    const host =
+        getPublicHost();
+
+
+    const mode =
+        $("qrMode");
+
+
+    const warning =
+        $("qrWarning");
+
+
+    if(
+        !host
+    ){
+
+        /*
+            EL QR SIGUE SIENDO LEGIBLE,
+            PERO SOLO CONTENDRÁ UN MENSAJE
+            HASTA CONFIGURAR LA IP.
+        */
+
+        new QRCode(
+
+            container,
+
+            {
+
+                text:
+
+                    "HUELLA PET COMPANIONS\n"
+
+                    +
+
+                    "Configura la IP local de la computadora para abrir el Pasaporte Biométrico Digital.",
+
+                width:
+                    190,
+
+                height:
+                    190,
+
+                colorDark:
+                    "#000000",
+
+                colorLight:
+                    "#ffffff",
+
+                correctLevel:
+                    QRCode.CorrectLevel.L
+
+            }
+
+        );
+
+
+        mode.textContent =
+            "CONFIGURA LA IP DEL EQUIPO";
+
+
+        mode.classList.remove(
+            "ok"
+        );
+
+
+        warning.classList.add(
+            "show"
+        );
+
+
+        return;
+
+    }
+
+
+    const encoded =
+        encodePayload(
+
+            buildPublicData(
+                pet
+            )
+
+        );
+
+
+    const url =
+
+        host
+
+        +
+
+        "/pasaporte-publico"
+
+        +
+
+        "?data="
+
+        +
+
+        encodeURIComponent(
+            encoded
+        );
+
+
+    /*
+        CORRECTLEVEL L:
+        PERMITE MÁS INFORMACIÓN Y HACE
+        QUE EL QR NO SEA TAN DENSO.
+    */
+
+    new QRCode(
+
+        container,
+
+        {
+
+            text:
+                url,
+
+            width:
+                190,
+
+            height:
+                190,
+
+            colorDark:
+                "#000000",
+
+            colorLight:
+                "#ffffff",
+
+            correctLevel:
+                QRCode.CorrectLevel.L
+
+        }
+
+    );
+
+
+    mode.textContent =
+        "QR · PASAPORTE DIGITAL";
+
+
+    mode.classList.add(
+        "ok"
+    );
+
+
+    warning.classList.remove(
+        "show"
+    );
+
+}
+
+
+
+/* ============================================================
+   GUARDAR IP
+============================================================ */
+
+function saveQrHost(){
+
+    const value =
+        normalizeHost(
+
+            $("qrHostInput")
+            .value
+
+        );
+
+
+    if(
+        !value
+    ){
+
+        localStorage.removeItem(
+            QR_HOST_KEY
+        );
+
+
+        if(
+            currentPassportPet
+        ){
+
+            generateQR(
+                currentPassportPet
+            );
+
+        }
+
+
+        return;
+
+    }
+
+
+    localStorage.setItem(
+        QR_HOST_KEY,
+        value
+    );
+
+
+    $("qrHostInput").value =
+        value;
+
+
+    if(
+        currentPassportPet
+    ){
+
+        generateQR(
+            currentPassportPet
+        );
+
+    }
+
+
+    alert(
+
+        "Dirección guardada correctamente:\n\n"
+
+        +
+
+        value
+
+        +
+
+        "\n\nAhora vuelve a escanear el código QR."
+
+    );
+
+}
+
+
+
+/* ============================================================
+   ACTUALIZAR URL
+============================================================ */
+
+function updateUrl(
+    pet
+){
+
+    if(
+        document.body.classList.contains(
+            "public-mode"
+        )
+    ){
+
+        return;
+
+    }
+
+
+    const url =
+
+        window.location.pathname
+
+        +
+
+        "?mascota_id="
+
+        +
+
+        encodeURIComponent(
+            pet.id
+        )
+
+        +
+
+        "&mascota="
+
+        +
+
+        encodeURIComponent(
+            getPetName(
+                pet
+            )
+        );
+
+
+    window.history.replaceState(
+
+        {},
+
+        "",
+
+        url
+
+    );
+
+}
+
+
+
+/* ============================================================
+   MOSTRAR MASCOTA
+============================================================ */
+
+function renderPet(
+    pet
+){
+
+    if(
+        !pet
+    ){
+
+        return;
+
+    }
+
+
+    currentPassportPet =
+        pet;
+
+
+    localStorage.setItem(
+
+        "huella_mascota_activa_id",
+
+        String(
+            pet.id
+        )
+
+    );
+
+
+    localStorage.setItem(
+
+        "huella_mascota_activa",
+
+        getPetName(
+            pet
+        )
+
+    );
+
+
+    updateUrl(
+        pet
+    );
+
+
+    renderPhoto(
+        pet
+    );
+
+
+    const name =
+        getPetName(
+            pet
+        );
+
+
+    const species =
+        getPetSpecies(
+            pet
+        );
+
+
+    const breed =
+        getPetBreed(
+            pet
+        );
+
+
+    const sex =
+        getPetSex(
+            pet
+        );
+
+
+    const age =
+        getPetAge(
+            pet
+        );
+
+
+    const weight =
+        getPetWeight(
+            pet
+        );
+
+
+    const sterilization =
+        getPetSterilization(
+            pet
+        );
+
+
+    const microchip =
+        getPetMicrochip(
+            pet
+        );
+
+
+    const huellaId =
+        getHuellaId(
+            pet
+        );
+
+
+    const passport =
+        generatePassportNumber(
+            pet
+        );
+
+
+    /* HEADER */
+
+    $("topPetName").textContent =
+        name;
+
+
+    $("topPetId").textContent =
+        huellaId;
+
+
+    /* DOCUMENT */
+
+    $("documentHuellaId").textContent =
+        huellaId;
+
+
+    $("documentPassportNumber").textContent =
+        passport;
+
+
+    /* FOTO */
+
+    $("petName").textContent =
+        name;
+
+
+    $("petDescription").textContent =
+
+        species
+
+        +
+
+        " · "
+
+        +
+
+        breed;
+
+
+    $("rfidCode").textContent =
+        huellaId;
+
+
+    /* DATOS */
+
+    $("dataName").textContent =
+        name;
+
+
+    $("dataSpeciesBreed").textContent =
+
+        species
+
+        +
+
+        " / "
+
+        +
+
+        breed;
+
+
+    $("dataSpeciesDetail").textContent =
+
+        species
+
+        +
+
+        " registrado en Huella";
+
+
+    $("dataSex").textContent =
+        sex;
+
+
+    $("dataAge").textContent =
+        age;
+
+
+    $("dataWeight").textContent =
+        weight;
+
+
+    $("dataSterilization").textContent =
+        sterilization;
+
+
+    $("dataMicrochip").textContent =
+        microchip;
+
+
+    $("dataHuellaId").textContent =
+        huellaId;
+
+
+    $("dataOwner").textContent =
+        passportOwner.nombre
+        ||
+        "Tutor";
+
+
+    /* MRZ */
+
+    const mrz =
+        buildMRZ(
+            pet
+        );
+
+
+    $("mrzCode").innerHTML =
+
+        escapeHTML(
+            mrz.line1
+        )
+
+        +
+
+        "<br>"
+
+        +
+
+        escapeHTML(
+            mrz.line2
+        );
+
+
+    /* VERIFICACIÓN */
+
+    $("verifyPassport").textContent =
+        passport;
+
+
+    $("verifyPetId").textContent =
+        huellaId;
+
+
+    $("verifyOwner").textContent =
+        passportOwner.nombre
+        ||
+        "Tutor";
+
+
+    $("passportNumber").textContent =
+        passport;
+
+
+    /*
+        RESET TEMPORAL
+    */
+
+    currentHealth = {
+
+        vacunas:
+            0,
+
+        consultas:
+            0,
+
+        estudios:
+            0,
+
+        tratamientos:
+            0
+
+    };
+
+
+    currentDetails = {
+
+        vacunas:
+            [],
+
+        consultas:
+            [],
+
+        estudios:
+            [],
+
+        tratamientos:
+            []
+
+    };
+
+
+    generateQR(
+        pet
+    );
+
+
+    loadHealth(
+        pet
+    );
+
+
+    $("loadingMessage").textContent =
+
+        "Pasaporte cargado correctamente para "
+
+        +
+
+        name
+
+        +
+
+        ".";
+
+}
+
+
+
+/* ============================================================
+   TUTOR
+============================================================ */
+
+async function loadOwner(){
+
+    try{
+
+        const response =
+            await fetch(
+
+                "/api/sesion",
+
+                {
+
+                    credentials:
+                        "same-origin",
+
+                    cache:
+                        "no-store"
+
+                }
+
+            );
+
+
+        if(
+            !response.ok
+        ){
+
+            return;
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        const user =
+            data.usuario
+            ||
+            {};
+
+
+        passportOwner = {
+
+            nombre:
+
+                user.nombre
+                ||
+                user.name
+                ||
+                "Tutor",
+
+            correo:
+
+                user.correo
+                ||
+                user.email
+                ||
+                ""
+
+        };
+
+    }
+    catch(
+        error
+    ){
+
+        console.warn(
+            error
+        );
+
+    }
+
+}
+
+
+
+/* ============================================================
+   MASCOTAS
+============================================================ */
+
+async function loadPets(){
+
+    const selector =
+        $("petSelector");
+
+
+    selector.innerHTML = `
+
+        <option value="">
+            Cargando mascotas...
+        </option>
+
+    `;
+
+
+    try{
+
+        const response =
+            await fetch(
+
+                "/api/mascotas",
+
+                {
+
+                    credentials:
+                        "same-origin",
+
+                    cache:
+                        "no-store"
+
+                }
+
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(
+            !response.ok
+            ||
+            data.ok === false
+        ){
+
+            throw new Error(
+
+                data.mensaje
+                ||
+                data.error
+                ||
+                "No fue posible cargar las mascotas"
+
+            );
+
+        }
+
+
+        passportPets =
+
+            Array.isArray(
+                data.mascotas
+            )
+
+            ?
+            data.mascotas
+
+            :
+            [];
+
+
+        if(
+            passportPets.length ===
+            0
+        ){
+
+            selector.innerHTML = `
+
+                <option value="">
+                    Sin mascotas registradas
+                </option>
+
+            `;
+
+
+            return;
+
+        }
+
+
+        selector.innerHTML =
+
+            passportPets
+            .map(
+
+                function(
+                    pet
+                ){
+
+                    return `
+
+                        <option
+                            value="${escapeHTML(
+                                String(
+                                    pet.id
+                                )
+                            )}"
+                        >
+
+                            ${escapeHTML(
+                                getPetName(
+                                    pet
+                                )
+                            )}
+
+                            ·
+
+                            ${escapeHTML(
+                                getPetSpecies(
+                                    pet
+                                )
+                            )}
+
+                        </option>
+
+                    `;
+
+                }
+
+            )
+            .join(
+                ""
+            );
+
+
+        const params =
+            new URLSearchParams(
+                window.location.search
+            );
+
+
+        const urlId =
+            params.get(
+                "mascota_id"
+            );
+
+
+        const storedId =
+            localStorage.getItem(
+                "huella_mascota_activa_id"
+            );
+
+
+        const targetId =
+            urlId
+            ||
+            storedId;
+
+
+        let activePet =
+            null;
+
+
+        if(
+            targetId
+        ){
+
+            activePet =
+                passportPets
+                .find(
+
+                    function(
+                        pet
+                    ){
+
+                        return (
+
+                            String(
+                                pet.id
+                            )
+
+                            ===
+
+                            String(
+                                targetId
+                            )
+
+                        );
+
+                    }
+
+                );
+
+        }
+
+
+        if(
+            !activePet
+        ){
+
+            activePet =
+                passportPets[
+                    0
+                ];
+
+        }
+
+
+        selector.value =
+            String(
+                activePet.id
+            );
+
+
+        renderPet(
+            activePet
+        );
+
+    }
+    catch(
+        error
+    ){
+
+        console.error(
+            error
+        );
+
+
+        selector.innerHTML = `
+
+            <option value="">
+                Error al cargar mascotas
+            </option>
+
+        `;
+
+
+        $("loadingMessage").textContent =
+            error.message;
+
+    }
+
+}
+
+
+
+/* ============================================================
+   CAMBIAR MASCOTA
+============================================================ */
+
+$("petSelector")
+.addEventListener(
+
+    "change",
+
+    function(){
+
+        const selectedId =
+            this.value;
+
+
+        const pet =
+            passportPets
+            .find(
+
+                function(
+                    item
+                ){
+
+                    return (
+
+                        String(
+                            item.id
+                        )
+
+                        ===
+
+                        String(
+                            selectedId
+                        )
+
+                    );
+
+                }
+
+            );
+
+
+        if(
+            pet
+        ){
+
+            renderPet(
+                pet
+            );
+
+        }
+
+    }
+
+);
+
+
+
+/* ============================================================
+   VOLVER
+============================================================ */
+
+function goBackProfile(){
+
+    if(
+        !currentPassportPet
+    ){
+
+        window.location.href =
+            "perfil-mascota.html";
+
+
+        return;
+
+    }
+
+
+    window.location.href =
+
+        "perfil-mascota.html"
+
+        +
+
+        "?mascota_id="
+
+        +
+
+        encodeURIComponent(
+            currentPassportPet.id
+        )
+
+        +
+
+        "&mascota="
+
+        +
+
+        encodeURIComponent(
+            getPetName(
+                currentPassportPet
+            )
+        );
+
+}
+
+
+
+/* ============================================================
+   SCROLL QR
+============================================================ */
+
+function scrollToQr(){
+
+    $("verificacion")
+    .scrollIntoView({
+
+        behavior:
+            "smooth",
+
+        block:
+            "start"
+
+    });
+
+}
+
+
+
+/* ============================================================
+   CAPTURAR PASAPORTE COMPLETO
+============================================================ */
+
+async function capturePassport(){
+
+    const element =
+        $("passportOnePage");
+
+
+    /*
+        Esperamos un momento para asegurar
+        que imágenes y QR estén listos.
+    */
+
+    await new Promise(
+
+        function(
+            resolve
+        ){
+
+            setTimeout(
+                resolve,
+                250
+            );
+
+        }
+
+    );
+
+
+    return await html2canvas(
+
+        element,
+
+        {
+
+            scale:
+                2,
+
+            useCORS:
+                true,
+
+            allowTaint:
+                false,
+
+            backgroundColor:
+                "#ffffff",
+
+            logging:
+                false,
+
+            scrollX:
+                0,
+
+            scrollY:
+                -window.scrollY,
+
+            windowWidth:
+                document.documentElement.scrollWidth
+
+        }
+
+    );
+
+}
+
+
+
+/* ============================================================
+   IMPRIMIR 1 SOLA HOJA
+============================================================ */
+
+async function printPassport(){
+
+    try{
+
+        const canvas =
+            await capturePassport();
+
+
+        const image =
+            canvas.toDataURL(
+                "image/jpeg",
+                .96
+            );
+
+
+        const snapshot =
+            $("printSnapshot");
+
+
+        snapshot.innerHTML = `
+
+            <img
+                src="${image}"
+                alt="Pasaporte Biométrico"
+            >
+
+        `;
+
+
+        /*
+            AL IMPRIMIR SOLO SE MUESTRA
+            LA CAPTURA COMPLETA,
+            ESCALADA A UNA SOLA HOJA.
+        */
+
+        setTimeout(
+
+            function(){
+
+                window.print();
+
+            },
+
+            150
+
+        );
+
+    }
+    catch(
+        error
+    ){
+
+        console.error(
+            error
+        );
+
+
+        alert(
+            "No fue posible preparar el documento para imprimir."
+        );
+
+    }
+
+}
+
+
+
+/* ============================================================
+   PDF 1 SOLA HOJA
+============================================================ */
+
+async function downloadPDF(){
+
+    if(
+        !currentPassportPet
+    ){
+
+        return;
+
+    }
+
+
+    try{
+
+        const canvas =
+            await capturePassport();
+
+
+        const image =
+            canvas.toDataURL(
+                "image/jpeg",
+                .96
+            );
+
+
+        const {
+            jsPDF
+        } =
+            window.jspdf;
+
+
+        /*
+            A4 LANDSCAPE:
+            297 x 210 mm
+        */
+
+        const pdf =
+            new jsPDF({
+
+                orientation:
+                    "landscape",
+
+                unit:
+                    "mm",
+
+                format:
+                    "a4"
+
+            });
+
+
+        const pageWidth =
+            297;
+
+
+        const pageHeight =
+            210;
+
+
+        const margin =
+            5;
+
+
+        const maxWidth =
+            pageWidth
+            -
+            margin
+            *
+            2;
+
+
+        const maxHeight =
+            pageHeight
+            -
+            margin
+            *
+            2;
+
+
+        const canvasRatio =
+            canvas.width
+            /
+            canvas.height;
+
+
+        const availableRatio =
+            maxWidth
+            /
+            maxHeight;
+
+
+        let width;
+        let height;
+
+
+        if(
+            canvasRatio >
+            availableRatio
+        ){
+
+            width =
+                maxWidth;
+
+
+            height =
+                width
+                /
+                canvasRatio;
+
+        }
+        else{
+
+            height =
+                maxHeight;
+
+
+            width =
+                height
+                *
+                canvasRatio;
+
+        }
+
+
+        const x =
+            (
+                pageWidth
+                -
+                width
+            )
+            /
+            2;
+
+
+        const y =
+            (
+                pageHeight
+                -
+                height
+            )
+            /
+            2;
+
+
+        /*
+            SOLO CREAMOS UNA PÁGINA.
+            TODA LA INFORMACIÓN SE AJUSTA
+            PROPORCIONALMENTE.
+        */
+
+        pdf.addImage(
+
+            image,
+
+            "JPEG",
+
+            x,
+
+            y,
+
+            width,
+
+            height,
+
+            undefined,
+
+            "FAST"
+
+        );
+
+
+        const filename =
+
+            generatePassportNumber(
+                currentPassportPet
+            )
+
+            +
+
+            "_"
+
+            +
+
+            getPetName(
+                currentPassportPet
+            )
+            .replace(
+                /\s+/g,
+                "_"
+            )
+
+            +
+
+            ".pdf";
+
+
+        pdf.save(
+            filename
+        );
+
+    }
+    catch(
+        error
+    ){
+
+        console.error(
+            error
+        );
+
+
+        alert(
+            "No fue posible generar el PDF."
+        );
+
+    }
+
+}
+
+
+
+/* ============================================================
+   MODO PÚBLICO
+============================================================ */
+
+function isPublicMode(){
+
+    return (
+
+        window.location.pathname
+        .toLowerCase()
+        .includes(
+            "/pasaporte-publico"
+        )
+
+    );
+
+}
+
+
+
+/* ============================================================
+   CARGAR DATOS DEL QR
+============================================================ */
+
+function loadPublicPassport(){
+
+    const params =
+        new URLSearchParams(
+            window.location.search
+        );
+
+
+    const encoded =
+        params.get(
+            "data"
+        );
+
+
+    if(
+        !encoded
+    ){
+
+        $("loadingMessage").textContent =
+            "El código QR no contiene datos válidos.";
+
+
+        return;
+
+    }
+
+
+    const data =
+        decodePayload(
+            encoded
+        );
+
+
+    if(
+        !data
+    ){
+
+        $("loadingMessage").textContent =
+            "No fue posible leer la información del pasaporte.";
+
+
+        return;
+
+    }
+
+
+    document.body.classList.add(
+        "public-mode"
+    );
+
+
+    /*
+        RECONSTRUIMOS UNA MASCOTA
+        CON LOS DATOS DEL QR.
+    */
+
+    const pet = {
+
+        id:
+            data.id
+            ||
+            0,
+
+        nombre:
+            data.name,
+
+        especie:
+            data.species,
+
+        raza:
+            data.breed,
+
+        sexo:
+            data.sex,
+
+        edad:
+            data.age,
+
+        peso:
+            data.weight,
+
+        esterilizacion:
+            data.sterilization,
+
+        microchip:
+            data.microchip,
+
+        huella_id:
+            data.huellaId,
+
+        foto:
+            data.photo
+
+    };
+
+
+    currentPassportPet =
+        pet;
+
+
+    passportOwner = {
+
+        nombre:
+            data.owner
+            ||
+            "Tutor",
+
+        correo:
+            ""
+
+    };
+
+
+    currentHealth = {
+
+        vacunas:
+            Number(
+                data.vaccines
+                ||
+                0
+            ),
+
+        consultas:
+            Number(
+                data.consultations
+                ||
+                0
+            ),
+
+        estudios:
+            Number(
+                data.studies
+                ||
+                0
+            ),
+
+        tratamientos:
+            Number(
+                data.treatments
+                ||
+                0
+            )
+
+    };
+
+
+    currentDetails = {
+
+        vacunas:
+
+            Array.isArray(
+                data.vaccineNames
+            )
+            ?
+            data.vaccineNames
+            :
+            [],
+
+        consultas:
+
+            Array.isArray(
+                data.consultationNames
+            )
+            ?
+            data.consultationNames
+            :
+            [],
+
+        estudios:
+
+            Array.isArray(
+                data.studyNames
+            )
+            ?
+            data.studyNames
+            :
+            [],
+
+        tratamientos:
+
+            Array.isArray(
+                data.treatmentNames
+            )
+            ?
+            data.treatmentNames
+            :
+            []
+
+    };
+
+
+    /*
+        FOTO
+    */
+
+    renderPhoto(
+        pet
+    );
+
+
+    const passport =
+        data.document
+        ||
+        generatePassportNumber(
+            pet
+        );
+
+
+    /*
+        HEADER
+    */
+
+    $("topPetName").textContent =
+        getPetName(
+            pet
+        );
+
+
+    $("topPetId").textContent =
+        getHuellaId(
+            pet
+        );
+
+
+    /*
+        PRINCIPAL
+    */
+
+    $("documentHuellaId").textContent =
+        getHuellaId(
+            pet
+        );
+
+
+    $("documentPassportNumber").textContent =
+        passport;
+
+
+    $("petName").textContent =
+        getPetName(
+            pet
+        );
+
+
+    $("petDescription").textContent =
+
+        getPetSpecies(
+            pet
+        )
+
+        +
+
+        " · "
+
+        +
+
+        getPetBreed(
+            pet
+        );
+
+
+    $("rfidCode").textContent =
+        getHuellaId(
+            pet
+        );
+
+
+    /*
+        DATOS
+    */
+
+    $("dataName").textContent =
+        getPetName(
+            pet
+        );
+
+
+    $("dataSpeciesBreed").textContent =
+
+        getPetSpecies(
+            pet
+        )
+
+        +
+
+        " / "
+
+        +
+
+        getPetBreed(
+            pet
+        );
+
+
+    $("dataSpeciesDetail").textContent =
+
+        getPetSpecies(
+            pet
+        )
+
+        +
+
+        " registrado en Huella";
+
+
+    $("dataSex").textContent =
+        getPetSex(
+            pet
+        );
+
+
+    $("dataAge").textContent =
+        getPetAge(
+            pet
+        );
+
+
+    $("dataWeight").textContent =
+        getPetWeight(
+            pet
+        );
+
+
+    $("dataSterilization").textContent =
+        getPetSterilization(
+            pet
+        );
+
+
+    $("dataMicrochip").textContent =
+        getPetMicrochip(
+            pet
+        );
+
+
+    $("dataHuellaId").textContent =
+        getHuellaId(
+            pet
+        );
+
+
+    $("dataOwner").textContent =
+        passportOwner.nombre;
+
+
+    /*
+        MRZ
+    */
+
+    const mrz =
+        buildMRZ(
+            pet
+        );
+
+
+    $("mrzCode").innerHTML =
+
+        escapeHTML(
+            mrz.line1
+        )
+
+        +
+
+        "<br>"
+
+        +
+
+        escapeHTML(
+            mrz.line2
+        );
+
+
+    /*
+        SALUD
+    */
+
+    $("vaccinesCount").textContent =
+        currentHealth.vacunas;
+
+
+    $("consultationsCount").textContent =
+        currentHealth.consultas;
+
+
+    $("studiesCount").textContent =
+        currentHealth.estudios;
+
+
+    $("treatmentsCount").textContent =
+        currentHealth.tratamientos;
+
+
+    renderList(
+
+        "vaccinesList",
+
+        currentDetails.vacunas,
+
+        "Sin vacunas registradas"
+
+    );
+
+
+    renderList(
+
+        "consultationsList",
+
+        currentDetails.consultas,
+
+        "Sin consultas registradas"
+
+    );
+
+
+    renderList(
+
+        "studiesList",
+
+        currentDetails.estudios,
+
+        "Sin estudios registrados"
+
+    );
+
+
+    renderList(
+
+        "treatmentsList",
+
+        currentDetails.tratamientos,
+
+        "Sin tratamientos registrados"
+
+    );
+
+
+    /*
+        VERIFICACIÓN
+    */
+
+    $("verifyPassport").textContent =
+        passport;
+
+
+    $("verifyPetId").textContent =
+        getHuellaId(
+            pet
+        );
+
+
+    $("verifyOwner").textContent =
+        passportOwner.nombre;
+
+
+    $("passportNumber").textContent =
+        passport;
+
+
+    /*
+        EN MODO PÚBLICO OCULTAMOS EL QR
+        PARA EVITAR GENERAR OTRO QR DENTRO.
+    */
+
+    const qrPanel =
+        $("passportQr")
+        ?.closest(
+            ".qr-panel"
+        );
+
+
+    if(
+        qrPanel
+    ){
+
+        qrPanel.style.display =
+            "none";
+
+    }
+
+
+    /*
+        EXPANDIMOS LA VERIFICACIÓN
+        AL ANCHO COMPLETO.
+    */
+
+    const verification =
+        $("verificacion");
+
+
+    if(
+        verification
+    ){
+
+        verification.style.gridTemplateColumns =
+            "1fr";
+
+    }
+
+
+    $("loadingMessage").textContent =
+
+        "Pasaporte Biométrico Digital de "
+
+        +
+
+        getPetName(
+            pet
+        )
+
+        +
+
+        " · Huella Pet Companions";
+
+}
+
+
+
+/* ============================================================
+   INICIALIZAR
+============================================================ */
+
+document.addEventListener(
+
+    "DOMContentLoaded",
+
+    async function(){
+
+
+        /*
+            SI ESTAMOS EN LA RUTA DEL QR,
+            NO PEDIMOS SESIÓN NI APIs PRIVADAS.
+        */
+
+        if(
+            isPublicMode()
+        ){
+
+            loadPublicPassport();
+
+            return;
+
+        }
+
+
+        const savedHost =
+            localStorage.getItem(
+                QR_HOST_KEY
+            );
+
+
+        if(
+            savedHost
+        ){
+
+            $("qrHostInput").value =
+                savedHost;
+
+        }
+
+
+        await loadOwner();
+
+        await loadPets();
+
+    }
+
+);
+
+
+/* ============================================================
+   LIMPIAR SNAPSHOT DESPUÉS DE IMPRIMIR
+============================================================ */
+
+window.addEventListener(
+
+    "afterprint",
+
+    function(){
+
+        $("printSnapshot").innerHTML =
+            "";
+
+    }
+
+);
+
+</script>
+
+
+</body>
+
+</html>

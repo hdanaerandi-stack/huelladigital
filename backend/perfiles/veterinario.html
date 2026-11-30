@@ -1,0 +1,6410 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+><title>
+Huella | Portal Veterinario
+</title><link
+href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+rel="stylesheet"
+><link
+href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+rel="stylesheet"
+><style>
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+body{
+font-family:
+"Plus Jakarta Sans",
+sans-serif;
+background:
+#f4f8fa;
+color:
+#172126;
+}
+button,
+input,
+select,
+textarea{
+font:
+inherit;
+}
+button{
+cursor:
+pointer;
+}
+.sidebar{
+position:
+fixed;
+top:
+0;
+left:
+0;
+width:
+275px;
+height:
+100vh;
+background:
+#eef3f5;
+border-right:
+1px solid #dfe7e9;
+padding:
+25px 18px;
+overflow-y:
+auto;
+z-index:
+30;
+}
+.brand{
+display:
+flex;
+align-items:
+center;
+gap:
+12px;
+margin-bottom:
+24px;
+}
+.brand-logo{
+width:
+47px;
+height:
+47px;
+min-width:
+47px;
+border-radius:
+50%;
+background:
+#00303c;
+color:
+#ffd89a;
+display:
+flex;
+align-items:
+center;
+justify-content:
+center;
+}
+.brand-logo span{
+font-size:
+28px;
+}
+.brand h2{
+font-family:
+"Playfair Display",
+serif;
+color:
+#00303c;
+font-size:
+25px;
+}
+.brand small{
+display:
+block;
+color:
+#946500;
+font-size:
+9px;
+font-weight:
+700;
+letter-spacing:
+1px;
+}
+.role{
+display:
+inline-flex;
+align-items:
+center;
+gap:
+7px;
+background:
+#073d49;
+color:
+white;
+padding:
+7px 12px;
+border-radius:
+20px;
+font-size:
+10px;
+font-weight:
+700;
+margin-bottom:
+27px;
+}
+.role-dot{
+width:
+7px;
+height:
+7px;
+border-radius:
+50%;
+background:
+#70d6a8;
+}
+.menu-title{
+color:
+#7b878b;
+font-size:
+9px;
+font-weight:
+700;
+letter-spacing:
+1px;
+margin:
+15px 0 8px;
+}
+.menu{
+display:
+flex;
+flex-direction:
+column;
+gap:
+5px;
+}
+.menu a,
+.huella-settings-trigger{
+text-decoration:
+none;
+color:
+#59666a;
+display:
+flex;
+align-items:
+center;
+gap:
+12px;
+width:
+100%;
+padding:
+11px 12px;
+border-radius:
+10px;
+transition:
+.2s;
+font-size:
+11px;
+font-weight:
+600;
+border:
+0;
+background:
+transparent;
+text-align:
+left;
+}
+.menu a:hover,
+.menu a.active,
+.huella-settings-trigger:hover{
+background:
+white;
+color:
+#00303c;
+box-shadow:
+0 4px 15px
+rgba(
+0,
+40,
+50,
+.05
+);
+}
+.menu a span,
+.huella-settings-trigger span{
+font-size:
+21px;
+}
+.main{
+margin-left:
+275px;
+min-height:
+100vh;
+}
+.topbar{
+min-height:
+82px;
+background:
+white;
+border-bottom:
+1px solid #e6ecee;
+padding:
+14px 28px;
+display:
+flex;
+justify-content:
+space-between;
+align-items:
+center;
+position:
+sticky;
+top:
+0;
+z-index:
+20;
+}
+.clinic{
+display:
+flex;
+align-items:
+center;
+gap:
+10px;
+}
+.clinic-icon{
+width:
+40px;
+height:
+40px;
+background:
+#eaf3f5;
+color:
+#07505e;
+border-radius:
+10px;
+display:
+flex;
+align-items:
+center;
+justify-content:
+center;
+}
+.clinic small{
+color:
+#8a9699;
+font-size:
+8px;
+}
+.clinic strong{
+display:
+block;
+color:
+#00303c;
+font-size:
+11px;
+margin-top:
+2px;
+}
+.top-actions{
+display:
+flex;
+align-items:
+center;
+gap:
+10px;
+}
+.notification{
+position:
+relative;
+width:
+40px;
+height:
+40px;
+border:
+1px solid #e1e8ea;
+background:
+white;
+border-radius:
+10px;
+color:
+#00303c;
+}
+.notification-dot{
+position:
+absolute;
+width:
+8px;
+height:
+8px;
+border-radius:
+50%;
+background:
+#d64b4b;
+top:
+7px;
+right:
+7px;
+border:
+2px solid white;
+display:
+none;
+}
+.notification-dot.active{
+display:
+block;
+}
+.avatar{
+width:
+42px;
+height:
+42px;
+border-radius:
+50%;
+background:
+#00303c;
+color:
+white;
+display:
+flex;
+align-items:
+center;
+justify-content:
+center;
+}
+.content{
+padding:
+30px;
+}
+.eyebrow{
+display:
+inline-block;
+background:
+#073d49;
+color:
+white;
+padding:
+6px 11px;
+border-radius:
+20px;
+font-size:
+9px;
+font-weight:
+700;
+letter-spacing:
+.5px;
+}
+.title{
+font-family:
+"Playfair Display",
+serif;
+color:
+#00303c;
+font-size:
+40px;
+margin-top:
+10px;
+}
+.subtitle{
+color:
+#687377;
+font-size:
+11px;
+margin-top:
+6px;
+line-height:
+1.6;
+}
+.hero{
+margin-top:
+24px;
+background:
+#00303c;
+border-radius:
+22px;
+padding:
+28px;
+color:
+white;
+display:
+flex;
+justify-content:
+space-between;
+align-items:
+center;
+gap:
+20px;
+}
+.hero small{
+color:
+#ffd27d;
+font-weight:
+700;
+letter-spacing:
+1px;
+}
+.hero h2{
+font-family:
+"Playfair Display",
+serif;
+font-size:
+30px;
+margin-top:
+7px;
+}
+.hero p{
+color:
+#c8dcdf;
+font-size:
+10px;
+line-height:
+1.7;
+margin-top:
+7px;
+max-width:
+600px;
+}
+.hero-icon{
+width:
+100px;
+height:
+100px;
+min-width:
+100px;
+border-radius:
+50%;
+background:
+rgba(
+255,
+255,
+255,
+.06
+);
+display:
+flex;
+align-items:
+center;
+justify-content:
+center;
+}
+.hero-icon span{
+font-size:
+52px;
+color:
+#ffd27d;
+}
+.stats{
+display:
+grid;
+grid-template-columns:
+repeat(
+4,
+1fr
+);
+gap:
+14px;
+margin-top:
+18px;
+}
+.stat{
+background:
+white;
+border-radius:
+15px;
+padding:
+17px;
+box-shadow:
+0 3px 13px
+rgba(
+0,
+35,
+45,
+.04
+);
+}
+.stat-head{
+display:
+flex;
+justify-content:
+space-between;
+align-items:
+center;
+}
+.stat-icon{
+width:
+34px;
+height:
+34px;
+background:
+#edf5f6;
+color:
+#07505e;
+border-radius:
+9px;
+display:
+flex;
+align-items:
+center;
+justify-content:
+center;
+}
+.stat small{
+color:
+#7d898d;
+font-size:
+8px;
+font-weight:
+700;
+}
+.stat strong{
+display:
+block;
+color:
+#00303c;
+font-size:
+23px;
+margin-top:
+8px;
+}
+.stat p{
+color:
+#8a9699;
+font-size:
+8px;
+margin-top:
+3px;
+}
+.section-title{
+font-family:
+"Playfair Display",
+serif;
+color:
+#00303c;
+font-size:
+23px;
+margin-top:
+25px;
+}
+.quick{
+display:
+grid;
+grid-template-columns:
+repeat(
+4,
+1fr
+);
+gap:
+13px;
+margin-top:
+13px;
+}
+.quick-card{
+border:
+0;
+background:
+white;
+border-radius:
+15px;
+padding:
+17px;
+text-align:
+left;
+box-shadow:
+0 3px 13px
+rgba(
+0,
+35,
+45,
+.04
+);
+transition:
+.2s;
+}
+.quick-card:hover{
+transform:
+translateY(
+-2px
+);
+}
+.quick-icon{
+width:
+40px;
+height:
+40px;
+border-radius:
+10px;
+background:
+#edf5f6;
+color:
+#07505e;
+display:
+flex;
+align-items:
+center;
+justify-content:
+center;
+margin-bottom:
+10px;
+}
+.quick-card h3{
+color:
+#00303c;
+font-size:
+11px;
+}
+.quick-card p{
+color:
+#7d898d;
+font-size:
+8px;
+margin-top:
+4px;
+line-height:
+1.5;
+}
+.dashboard-grid{
+display:
+grid;
+grid-template-columns:
+1.2fr .8fr;
+gap:
+18px;
+margin-top:
+20px;
+}
+.panel{
+background:
+white;
+border-radius:
+18px;
+padding:
+21px;
+box-shadow:
+0 3px 15px
+rgba(
+0,
+35,
+45,
+.04
+);
+}
+.panel-header{
+display:
+flex;
+justify-content:
+space-between;
+align-items:
+center;
+margin-bottom:
+16px;
+}
+.panel-header h2{
+font-family:
+"Playfair Display",
+serif;
+color:
+#00303c;
+font-size:
+20px;
+}
+.panel-button{
+border:
+1px solid #dce5e7;
+background:
+white;
+color:
+#00303c;
+padding:
+7px 10px;
+border-radius:
+8px;
+font-size:
+8px;
+font-weight:
+700;
+}
+.appointment{
+display:
+flex;
+align-items:
+center;
+gap:
+12px;
+padding:
+13px 0;
+border-bottom:
+1px solid #edf1f2;
+}
+.appointment:last-child{
+border-bottom:
+0;
+}
+.time{
+width:
+58px;
+min-width:
+58px;
+color:
+#00303c;
+font-weight:
+700;
+font-size:
+11px;
+}
+.pet-avatar{
+width:
+43px;
+height:
+43px;
+min-width:
+43px;
+border-radius:
+11px;
+background:
+#edf5f6;
+color:
+#07505e;
+display:
+flex;
+align-items:
+center;
+justify-content:
+center;
+}
+.appointment-info{
+flex:
+1;
+}
+.appointment-info h3{
+color:
+#00303c;
+font-size:
+11px;
+}
+.appointment-info p{
+color:
+#7d898d;
+font-size:
+8px;
+margin-top:
+3px;
+}
+.badge{
+padding:
+5px 8px;
+border-radius:
+20px;
+font-size:
+7px;
+font-weight:
+700;
+}
+.badge-confirmada{
+background:
+#d8f7e7;
+color:
+#176342;
+}
+.badge-pendiente{
+background:
+#fff2d0;
+color:
+#7d590b;
+}
+.badge-telemedicina{
+background:
+#e7e4ff;
+color:
+#5141a0;
+}
+.badge-completada{
+background:
+#dff6e9;
+color:
+#176342;
+}
+.badge-cancelada{
+background:
+#fff0f0;
+color:
+#963939;
+}
+.patient{
+display:
+flex;
+align-items:
+center;
+gap:
+11px;
+padding:
+11px;
+background:
+#f8fafb;
+border-radius:
+12px;
+margin-bottom:
+9px;
+}
+.patient-icon{
+width:
+40px;
+height:
+40px;
+min-width:
+40px;
+border-radius:
+10px;
+background:
+#e9f3f5;
+color:
+#07505e;
+display:
+flex;
+align-items:
+center;
+justify-content:
+center;
+}
+.patient-info{
+flex:
+1;
+}
+.patient-info h3{
+color:
+#00303c;
+font-size:
+10px;
+}
+.patient-info p{
+color:
+#7d898d;
+font-size:
+8px;
+margin-top:
+3px;
+}
+.patient button{
+border:
+0;
+background:
+#00303c;
+color:
+white;
+padding:
+7px 9px;
+border-radius:
+7px;
+font-size:
+7px;
+font-weight:
+700;
+}
+.alert{
+display:
+flex;
+gap:
+10px;
+padding:
+12px;
+border-radius:
+11px;
+margin-top:
+9px;
+}
+.alert.warning{
+background:
+#fff7df;
+}
+.alert.info{
+background:
+#eaf4f7;
+}
+.alert.danger{
+background:
+#fff0f0;
+}
+.alert span{
+color:
+#07505e;
+}
+.alert h4{
+color:
+#00303c;
+font-size:
+9px;
+}
+.alert p{
+color:
+#6f7c80;
+font-size:
+8px;
+margin-top:
+3px;
+line-height:
+1.5;
+}
+.view{
+display:
+none;
+}
+.view.active{
+display:
+block;
+}
+.search{
+display:
+flex;
+align-items:
+center;
+gap:
+8px;
+background:
+white;
+border:
+1px solid #dfe7e9;
+border-radius:
+11px;
+padding:
+0 12px;
+max-width:
+450px;
+margin-top:
+17px;
+}
+.search input{
+border:
+0;
+outline:
+none;
+padding:
+12px 0;
+width:
+100%;
+background:
+transparent;
+}
+.access-request-card{
+margin-top:18px;
+background:white;
+border:1px solid #dfe7e9;
+border-radius:17px;
+padding:20px;
+box-shadow:0 3px 14px rgba(0,35,45,.04);
+max-width:760px;
+}
+.access-request-head{
+display:flex;
+align-items:flex-start;
+justify-content:space-between;
+gap:16px;
+}
+.access-request-title{
+display:flex;
+align-items:center;
+gap:10px;
+color:#00303c;
+}
+.access-request-title span{
+width:38px;
+height:38px;
+border-radius:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:#edf5f6;
+color:#07505e;
+}
+.access-request-title h2{
+font-family:"Playfair Display",serif;
+font-size:19px;
+}
+.access-request-card p{
+color:#687377;
+font-size:9px;
+line-height:1.6;
+margin-top:6px;
+}
+.access-search-row{
+display:flex;
+gap:9px;
+margin-top:16px;
+}
+.access-search-input{
+flex:1;
+display:flex;
+align-items:center;
+gap:8px;
+border:1px solid #dfe7e9;
+border-radius:10px;
+padding:0 12px;
+background:#f8fafb;
+}
+.access-search-input span{
+color:#07505e;
+}
+.access-search-input input{
+width:100%;
+border:0;
+outline:none;
+background:transparent;
+padding:11px 0;
+color:#172126;
+}
+.access-search-button{
+border:0;
+border-radius:10px;
+background:#00303c;
+color:white;
+padding:10px 16px;
+font-size:9px;
+font-weight:700;
+}
+.access-search-button:disabled{
+opacity:.55;
+cursor:not-allowed;
+}
+.access-result{
+display:none;
+margin-top:15px;
+}
+.access-result.show{
+display:block;
+}
+.access-pet-card{
+display:flex;
+align-items:center;
+gap:13px;
+background:#f8fafb;
+border:1px solid #e4eaec;
+border-radius:13px;
+padding:14px;
+}
+.access-pet-icon{
+width:48px;
+height:48px;
+min-width:48px;
+border-radius:12px;
+background:#e9f3f5;
+color:#07505e;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+.access-pet-info{
+flex:1;
+}
+.access-pet-info h3{
+color:#00303c;
+font-size:12px;
+}
+.access-pet-info p{
+margin-top:3px;
+font-size:8px;
+}
+.access-state{
+display:inline-flex;
+align-items:center;
+gap:5px;
+margin-top:7px;
+padding:5px 8px;
+border-radius:20px;
+background:#fff2d0;
+color:#7d590b;
+font-size:7px;
+font-weight:700;
+}
+.access-state.ok{
+background:#dff6e9;
+color:#176342;
+}
+.access-state.error{
+background:#fff0f0;
+color:#963939;
+}
+.access-send-button{
+border:0;
+border-radius:9px;
+padding:9px 12px;
+background:#00303c;
+color:white;
+font-size:8px;
+font-weight:700;
+white-space:nowrap;
+}
+.access-send-button:disabled{
+opacity:.5;
+cursor:not-allowed;
+}
+.access-message{
+margin-top:12px;
+border-radius:10px;
+padding:10px 12px;
+font-size:8px;
+display:none;
+}
+.access-message.show{
+display:block;
+}
+.access-message.info{
+background:#eaf4f7;
+color:#07505e;
+}
+.access-message.success{
+background:#dff6e9;
+color:#176342;
+}
+.access-message.error{
+background:#fff0f0;
+color:#963939;
+}
+.patient-grid{
+display:
+grid;
+grid-template-columns:
+repeat(
+3,
+1fr
+);
+gap:
+14px;
+margin-top:
+18px;
+}
+.patient-card{
+background:
+white;
+border-radius:
+17px;
+padding:
+18px;
+box-shadow:
+0 3px 14px
+rgba(
+0,
+35,
+45,
+.04
+);
+}
+.patient-card-top{
+display:
+flex;
+gap:
+12px;
+align-items:
+center;
+}
+.big-pet{
+width:
+52px;
+height:
+52px;
+border-radius:
+14px;
+background:
+#edf5f6;
+color:
+#07505e;
+display:
+flex;
+align-items:
+center;
+justify-content:
+center;
+}
+.patient-card h3{
+color:
+#00303c;
+font-size:
+13px;
+}
+.patient-card p{
+color:
+#7d898d;
+font-size:
+8px;
+margin-top:
+3px;
+}
+.patient-data{
+display:
+grid;
+grid-template-columns:
+1fr 1fr;
+gap:
+7px;
+margin-top:
+13px;
+}
+.patient-data div{
+background:
+#f7f9fa;
+padding:
+8px;
+border-radius:
+8px;
+}
+.patient-data small{
+color:
+#899397;
+font-size:
+7px;
+}
+.patient-data strong{
+display:
+block;
+color:
+#354247;
+font-size:
+8px;
+margin-top:
+2px;
+}
+.patient-actions{
+display:
+flex;
+gap:
+6px;
+margin-top:
+13px;
+}
+.patient-actions button{
+flex:
+1;
+border:
+0;
+border-radius:
+8px;
+padding:
+8px;
+font-size:
+7px;
+font-weight:
+700;
+}
+.primary{
+background:
+#00303c;
+color:
+white;
+}
+.secondary{
+background:
+#edf3f4;
+color:
+#00303c;
+}
+.main-button{
+border:
+0;
+padding:
+11px 15px;
+border-radius:
+9px;
+margin-top:
+18px;
+font-weight:
+700;
+background:
+#00303c;
+color:
+white;
+}
+.table-container{
+background:
+white;
+border-radius:
+17px;
+overflow:
+auto;
+margin-top:
+18px;
+box-shadow:
+0 3px 14px
+rgba(
+0,
+35,
+45,
+.04
+);
+}
+table{
+width:
+100%;
+border-collapse:
+collapse;
+min-width:
+800px;
+}
+th{
+background:
+#f7f9fa;
+color:
+#687377;
+font-size:
+8px;
+text-align:
+left;
+padding:
+13px;
+}
+td{
+padding:
+13px;
+border-top:
+1px solid #edf1f2;
+color:
+#354247;
+font-size:
+9px;
+}
+.table-action{
+border:
+0;
+background:
+#edf3f4;
+color:
+#00303c;
+border-radius:
+7px;
+padding:
+6px 8px;
+font-size:
+7px;
+font-weight:
+700;
+}
+.empty{
+background:
+#f8fafb;
+border-radius:
+13px;
+padding:
+28px;
+text-align:
+center;
+color:
+#7d898d;
+font-size:
+9px;
+}
+.empty span{
+font-size:
+36px;
+color:
+#91a4a8;
+display:
+block;
+margin-bottom:
+8px;
+}
+.modal{
+position:
+fixed;
+inset:
+0;
+background:
+rgba(
+0,
+30,
+40,
+.65
+);
+display:
+none;
+align-items:
+center;
+justify-content:
+center;
+padding:
+20px;
+z-index:
+100;
+}
+.modal.active{
+display:
+flex;
+}
+.modal-box{
+background:
+white;
+width:
+100%;
+max-width:
+650px;
+max-height:
+90vh;
+overflow-y:
+auto;
+border-radius:
+20px;
+padding:
+25px;
+}
+.modal-header{
+display:
+flex;
+justify-content:
+space-between;
+gap:
+15px;
+margin-bottom:
+20px;
+}
+.modal-header h2{
+font-family:
+"Playfair Display",
+serif;
+color:
+#00303c;
+}
+.close{
+width:
+36px;
+height:
+36px;
+border:
+0;
+border-radius:
+50%;
+background:
+#edf3f4;
+color:
+#00303c;
+}
+.form-grid{
+display:
+grid;
+grid-template-columns:
+1fr 1fr;
+gap:
+13px;
+}
+.group.full{
+grid-column:
+1 / -1;
+}
+.group label{
+display:
+block;
+color:
+#566469;
+font-size:
+9px;
+font-weight:
+700;
+margin-bottom:
+6px;
+}
+.group input,
+.group select,
+.group textarea{
+width:
+100%;
+border:
+1px solid #dce5e7;
+border-radius:
+9px;
+padding:
+11px;
+outline:
+none;
+background:
+white;
+}
+.group textarea{
+min-height:
+90px;
+resize:
+vertical;
+}
+.group input:focus,
+.group select:focus,
+.group textarea:focus{
+border-color:
+#07505e;
+}
+.modal-actions{
+display:
+flex;
+justify-content:
+flex-end;
+gap:
+8px;
+margin-top:
+18px;
+}
+.modal-actions button{
+padding:
+10px 14px;
+border-radius:
+9px;
+font-weight:
+700;
+}
+.cancel{
+border:
+1px solid #dce5e7;
+background:
+white;
+color:
+#00303c;
+}
+.save{
+border:
+0;
+background:
+#00303c;
+color:
+white;
+}
+@media(
+max-width:
+1100px
+){
+.stats,
+.quick{
+grid-template-columns:
+repeat(
+2,
+1fr
+);
+}
+.dashboard-grid{
+grid-template-columns:
+1fr;
+}
+.patient-grid{
+grid-template-columns:
+repeat(
+2,
+1fr
+);
+}
+}
+@media(
+max-width:
+700px
+){
+.sidebar{
+width:
+75px;
+padding:
+20px 10px;
+}
+.brand-text,
+.role,
+.menu-title,
+.menu a div,
+.huella-settings-trigger span:last-child{
+display:
+none;
+}
+.brand{
+justify-content:
+center;
+}
+.menu a,
+.huella-settings-trigger{
+justify-content:
+center;
+}
+.main{
+margin-left:
+75px;
+}
+.content{
+padding:
+20px 15px;
+}
+.title{
+font-size:
+31px;
+}
+.hero-icon{
+display:
+none;
+}
+.stats,
+.quick,
+.patient-grid,
+.form-grid{
+grid-template-columns:
+1fr;
+}
+.group.full{
+grid-column:
+auto;
+}
+.access-search-row{
+flex-direction:
+column;
+}
+.access-search-button{
+width:
+100%;
+}
+.access-pet-card{
+align-items:
+flex-start;
+flex-wrap:
+wrap;
+}
+.access-pet-info{
+min-width:
+180px;
+}
+.access-send-button{
+width:
+100%;
+}
+
+/* ============================================================
+   ESTUDIO CREATIVO IA
+============================================================ */
+
+.creative-hub-panel{
+    background:white;
+    border:1px solid #e2eaec;
+    border-radius:20px;
+    padding:22px;
+    box-shadow:0 8px 24px rgba(0,40,50,.06);
+}
+
+.creative-hub-head{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:18px;
+}
+
+.creative-hub-head h2{
+    font-family:"Playfair Display",serif;
+    color:#00303c;
+    font-size:27px;
+}
+
+.creative-hub-head p{
+    color:#687377;
+    margin-top:4px;
+    font-size:11px;
+}
+
+.creative-hub-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+}
+
+.creative-hub-box{
+    border:1px solid #e1e9eb;
+    border-radius:15px;
+    padding:16px;
+    background:#f9fbfc;
+}
+
+.creative-hub-box.full{
+    grid-column:1/-1;
+}
+
+.creative-hub-box label,
+.creative-label{
+    display:block;
+    color:#405158;
+    font-size:10px;
+    font-weight:800;
+    margin-bottom:7px;
+}
+
+.creative-hub-box select,
+.creative-hub-box textarea{
+    width:100%;
+    border:1px solid #d8e3e6;
+    border-radius:10px;
+    padding:11px 12px;
+    background:white;
+    outline:none;
+}
+
+.creative-hub-box textarea{
+    min-height:100px;
+    resize:vertical;
+}
+
+.creative-preview{
+    min-height:240px;
+    border:1px dashed #bed3d8;
+    border-radius:14px;
+    background:#edf6f8;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    text-align:center;
+    color:#6c7d82;
+    padding:15px;
+}
+
+.creative-preview img{
+    width:100%;
+    height:240px;
+    object-fit:contain;
+    display:none;
+}
+
+.creative-preview .material-symbols-outlined{
+    display:block;
+    font-size:50px;
+    color:#77aab3;
+}
+
+.creative-upload{
+    margin-top:10px;
+}
+
+.creative-upload input{
+    display:none;
+}
+
+.creative-upload button{
+    border:0;
+    border-radius:9px;
+    padding:9px 12px;
+    background:#e9f1f3;
+    color:#00303c;
+    font-weight:800;
+}
+
+.creative-scenes{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+}
+
+.creative-scene{
+    border:1px solid #dbe5e8;
+    background:white;
+    color:#33484f;
+    padding:10px 8px;
+    border-radius:10px;
+    font-size:10px;
+    font-weight:800;
+}
+
+.creative-scene.active{
+    background:#00303c;
+    color:white;
+    border-color:#00303c;
+}
+
+.creative-options{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.creative-create{
+    margin-top:16px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+}
+
+.creative-create button{
+    border:0;
+    border-radius:11px;
+    background:#00303c;
+    color:white;
+    padding:12px 18px;
+    font-weight:800;
+}
+
+.creative-status{
+    color:#687377;
+    font-size:10px;
+}
+
+@media(max-width:800px){
+
+    .creative-hub-grid{
+        grid-template-columns:1fr;
+    }
+
+    .creative-hub-box.full{
+        grid-column:auto;
+    }
+
+    .creative-scenes{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .creative-options{
+        grid-template-columns:1fr;
+    }
+}
+
+
+}
+</style><link
+href="../assets/huella-ui.css?v=26"
+rel="stylesheet"
+><script
+src="../assets/huella-ui.js?v=26"
+></script></head><body><aside class="sidebar"><div class="brand"><div class="brand-logo"><span class="material-symbols-outlined">
+pets
+</span></div><div class="brand-text"><h2>
+Huella
+</h2><small>
+Digital
+</small></div></div><div class="role"><span class="role-dot"></span>
+Veterinario
+</div><div class="menu-title">
+PORTAL CLÍNICO
+</div><nav class="menu"><a
+class="active"
+data-view="inicio"
+href="#"
+onclick="showView('inicio',this);return false;"
+><span class="material-symbols-outlined">
+dashboard
+</span><div>
+Inicio
+</div></a><a
+data-view="pacientes"
+href="#"
+onclick="showView('pacientes',this);return false;"
+><span class="material-symbols-outlined">
+pets
+</span><div>
+Pacientes
+</div></a><a
+data-view="agenda"
+href="#"
+onclick="showView('agenda',this);return false;"
+><span class="material-symbols-outlined">
+calendar_month
+</span><div>
+Agenda
+</div></a><a
+data-view="expedientes"
+href="#"
+onclick="showView('expedientes',this);return false;"
+><span class="material-symbols-outlined">
+clinical_notes
+</span><div>
+Expedientes
+</div></a><a
+data-view="telemedicina"
+href="#"
+onclick="showView('telemedicina',this);return false;"
+><span class="material-symbols-outlined">
+video_call
+</span><div>
+Telemedicina
+</div></a><a
+data-view="estudios"
+href="#"
+onclick="showView('estudios',this);return false;"
+><span class="material-symbols-outlined">
+radiology
+</span><div>
+Estudios
+</div></a><a
+data-view="vacunas"
+href="#"
+onclick="showView('vacunas',this);return false;"
+><span class="material-symbols-outlined">
+vaccines
+</span><div>
+Vacunas
+</div></a><a
+data-view="tratamientos"
+href="#"
+onclick="showView('tratamientos',this);return false;"
+><span class="material-symbols-outlined">
+medication
+</span><div>
+Tratamientos
+</div></a><a
+href="#"
+onclick="openRecipesFromMenu();return false;"
+><span class="material-symbols-outlined">
+prescriptions
+</span><div>
+Recetas
+</div></a><a href="veterinario/verificar-cedula.html"><span class="material-symbols-outlined">
+verified_user
+</span><div>
+Validar cédula
+</div></a><div class="menu-title">
+CUENTA
+</div><a
+href="veterinario/perfil-profesional.html"
+><span class="material-symbols-outlined">
+badge
+</span><div>
+Perfil profesional
+</div></a><a
+href="#"
+onclick="logout();return false;"
+><span class="material-symbols-outlined">
+logout
+</span><div>
+Cerrar sesión
+</div></a><a
+href="/seguridad-acceso"
+><span class="material-symbols-outlined">
+passkey
+</span><div>
+Seguridad y acceso
+</div></a><button
+class="huella-settings-trigger"
+onclick="window.location.href='veterinario/ajustes.html'"
+type="button"
+><span class="material-symbols-outlined">
+settings
+</span><span>
+Ajustes
+</span></button></nav></aside><main class="main"><header class="topbar"><div class="clinic"><div class="clinic-icon"><span class="material-symbols-outlined">
+local_hospital
+</span></div><div><small>
+CENTRO VETERINARIO
+</small><strong id="clinicName">
+Hospital Veterinario Huella
+</strong></div></div><div class="top-actions"><button
+class="notification"
+onclick="notificationInfo()"
+type="button"
+><span class="material-symbols-outlined">
+notifications
+</span><span
+class="notification-dot"
+id="notificationDot"
+></span></button><div class="avatar"><span class="material-symbols-outlined">
+stethoscope
+</span></div></div></header><div class="content"><section
+class="view active"
+id="inicio"
+><div class="eyebrow">
+PORTAL CLÍNICO · VETERINARIO
+</div><h1 class="title">
+Centro de Atención Veterinaria
+</h1><p class="subtitle">
+Gestión de pacientes, expedientes clínicos,
+consultas, estudios y seguimiento médico
+desde Huella.
+</p><section class="hero"><div><small>
+HUELLA · SALUD ANIMAL
+</small><h2 id="vetWelcome">
+Bienvenido
+</h2><p>
+Revisa tus pacientes vinculados,
+consultas programadas, solicitudes
+de telemedicina y alertas clínicas.
+</p></div><div class="hero-icon"><span class="material-symbols-outlined">
+stethoscope
+</span></div></section><div class="stats"><div class="stat"><div class="stat-head"><small>
+PACIENTES
+</small><div class="stat-icon"><span class="material-symbols-outlined">
+pets
+</span></div></div><strong id="patientCount">
+0
+</strong><p>
+Pacientes vinculados
+</p></div><div class="stat"><div class="stat-head"><small>
+CITAS HOY
+</small><div class="stat-icon"><span class="material-symbols-outlined">
+calendar_month
+</span></div></div><strong id="todayAppointmentCount">
+0
+</strong><p>
+Consultas programadas
+</p></div><div class="stat"><div class="stat-head"><small>
+TELEMEDICINA
+</small><div class="stat-icon"><span class="material-symbols-outlined">
+video_call
+</span></div></div><strong id="telemedicineCount">
+0
+</strong><p>
+Solicitudes activas
+</p></div><div class="stat"><div class="stat-head"><small>
+ALERTAS
+</small><div class="stat-icon"><span class="material-symbols-outlined">
+notifications_active
+</span></div></div><strong id="alertCount">
+0
+
+</strong><p>
+Requieren revisión
+</p></div></div><h2 class="section-title">
+Acceso rápido
+</h2><div class="quick">
+    <button
+    class="quick-card"
+    onclick="openVetCreativeStudio()"
+    type="button"
+>
+
+    <div class="quick-icon">
+
+        <span class="material-symbols-outlined">
+            movie
+        </span>
+
+    </div>
+
+    <h3>
+        Estudio Creativo IA
+    </h3>
+
+    <p>
+        Crea contenido con pacientes autorizados.
+    </p>
+
+</button>
+    
+    <button
+class="quick-card"
+onclick="showViewByName('pacientes')"
+type="button"
+><div class="quick-icon"><span class="material-symbols-outlined">
+pets
+</span></div><h3>
+Pacientes
+</h3><p>
+Consulta las mascotas vinculadas.
+</p></button><button
+class="quick-card"
+onclick="openAppointmentModal()"
+type="button"
+><div class="quick-icon"><span class="material-symbols-outlined">
+event_available
+</span></div><h3>
+Nueva cita
+</h3><p>
+Registra una consulta en SQLite.
+</p></button><button
+class="quick-card"
+onclick="showViewByName('telemedicina')"
+type="button"
+><div class="quick-icon"><span class="material-symbols-outlined">
+video_camera_front
+</span></div><h3>
+Telemedicina
+</h3><p>
+Revisa solicitudes de atención remota.
+</p></button><button
+class="quick-card"
+onclick="showViewByName('estudios')"
+type="button"
+><div class="quick-icon"><span class="material-symbols-outlined">
+radiology
+</span></div><h3>
+Estudios
+</h3><p>
+Consulta estudios de tus pacientes.
+</p></button></div><div class="dashboard-grid"><section class="panel"><div class="panel-header"><h2>
+Agenda de hoy
+</h2><button
+class="panel-button"
+onclick="showViewByName('agenda')"
+type="button"
+>
+Ver agenda
+</button></div><div id="todayAgenda"></div></section><section class="panel"><div class="panel-header"><h2>
+Pacientes recientes
+</h2></div><div id="recentPatients"></div></section></div><div class="dashboard-grid"><section class="panel"><div class="panel-header"><h2>
+Alertas clínicas
+</h2></div><div id="clinicalAlerts"></div></section><section class="panel"><div class="panel-header"><h2>
+Actividad clínica
+</h2></div><div class="alert info"><span class="material-symbols-outlined">
+clinical_notes
+</span><div><h4>
+Expedientes
+</h4><p>
+Consulta antecedentes,
+vacunas, estudios y tratamientos
+de los pacientes vinculados.
+</p></div></div><div class="alert info"><span class="material-symbols-outlined">
+medication
+</span><div><h4>
+Tratamientos
+</h4><p>
+Los registros clínicos se almacenan
+en la base de datos de Huella.
+</p></div></div></section></div></section><section
+class="view"
+id="pacientes"
+><div class="eyebrow">
+SALUD · PACIENTES
+</div><h1 class="title">
+Mis Pacientes
+</h1><p class="subtitle">
+Mascotas vinculadas actualmente a tu cuenta veterinaria.
+</p><section class="access-request-card"><div class="access-request-head"><div><div class="access-request-title"><span class="material-symbols-outlined">
+person_add
+</span><h2>
+Solicitar acceso a una mascota
+</h2></div><p>
+Busca una mascota por su ID Huella. El dueño recibirá
+una solicitud y deberá aceptarla antes de que puedas
+consultar su expediente clínico.
+</p></div></div><div class="access-search-row"><div class="access-search-input"><span class="material-symbols-outlined">
+fingerprint
+</span><input
+id="accessHuellaInput"
+type="text"
+autocomplete="off"
+placeholder="Ej. HU-384831BF06"
+onkeydown="handleAccessSearchKey(event)"
+></div><button
+class="access-search-button"
+id="accessSearchButton"
+type="button"
+onclick="searchPetForAccess()"
+>
+Buscar mascota
+</button></div><div
+class="access-message"
+id="accessMessage"
+></div><div
+class="access-result"
+id="accessSearchResult"
+></div></section><h2
+class="section-title"
+style="margin-top:24px;"
+>
+Pacientes vinculados
+</h2><p class="subtitle">
+Solo aparecen las mascotas cuyo dueño ya autorizó el acceso.
+</p><div class="search"><span class="material-symbols-outlined">
+search
+</span><input
+id="patientSearch"
+oninput="renderPatients()"
+placeholder="Buscar paciente..."
+type="text"
+></div><div
+class="patient-grid"
+id="patientGrid"
+></div></section>
+
+<!-- ============================================================
+     ESTUDIO CREATIVO IA
+============================================================ -->
+
+<section
+    class="view"
+    id="estudioCreativo"
+>
+
+    <div class="eyebrow">
+        CREATIVIDAD · PACIENTES AUTORIZADOS
+    </div>
+
+
+    <h1 class="title">
+        Estudio Creativo IA
+    </h1>
+
+
+    <p class="subtitle">
+        Crea proyectos visuales utilizando únicamente
+        pacientes vinculados y autorizados.
+    </p>
+
+
+    <section
+        class="creative-hub-panel"
+        style="margin-top:22px;"
+    >
+
+        <div class="creative-hub-head">
+
+            <div>
+
+                <h2>
+                    Proyecto creativo del paciente
+                </h2>
+
+                <p>
+                    Selecciona un paciente, una fotografía,
+                    una escena y configura el video.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="creative-hub-grid">
+
+
+            <!-- PACIENTE -->
+
+            <div class="creative-hub-box">
+
+                <label for="vetCreativePet">
+                    1. Paciente
+                </label>
+
+                <select
+                    id="vetCreativePet"
+                    onchange="vetCreativePetChanged()"
+                >
+                    <option value="">
+                        Selecciona un paciente autorizado
+                    </option>
+                </select>
+
+
+                <div class="creative-upload">
+
+                    <input
+                        id="vetCreativeUpload"
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        onchange="vetCreativePreviewUpload(this)"
+                    >
+
+                    <button
+                        type="button"
+                        onclick="document.getElementById('vetCreativeUpload').click()"
+                    >
+                        Elegir foto temporal
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOTO -->
+
+            <div class="creative-hub-box">
+
+                <span class="creative-label">
+                    2. Fotografía
+                </span>
+
+                <div class="creative-preview">
+
+                    <img
+                        id="vetCreativeImage"
+                        src=""
+                        alt="Vista previa"
+                    >
+
+                    <div id="vetCreativeEmpty">
+
+                        <span class="material-symbols-outlined">
+                            add_photo_alternate
+                        </span>
+
+                        <p>
+                            Selecciona un paciente
+                            o una fotografía.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ESCENAS -->
+
+            <div class="creative-hub-box full">
+
+                <span class="creative-label">
+                    3. Escena
+                </span>
+
+                <div
+                    class="creative-scenes"
+                    id="vetCreativeScenes"
+                >
+
+                    <button
+                        class="creative-scene active"
+                        type="button"
+                        onclick="vetSelectCreativeScene(this,'Saludo')"
+                    >
+                        👋 Saludo
+                    </button>
+
+                    <button
+                        class="creative-scene"
+                        type="button"
+                        onclick="vetSelectCreativeScene(this,'Cumpleaños')"
+                    >
+                        🎂 Cumpleaños
+                    </button>
+
+                    <button
+                        class="creative-scene"
+                        type="button"
+                        onclick="vetSelectCreativeScene(this,'Baile')"
+                    >
+                        💃 Baile
+                    </button>
+
+                    <button
+                        class="creative-scene"
+                        type="button"
+                        onclick="vetSelectCreativeScene(this,'Cocina')"
+                    >
+                        🍳 Cocina
+                    </button>
+
+                    <button
+                        class="creative-scene"
+                        type="button"
+                        onclick="vetSelectCreativeScene(this,'Vacaciones')"
+                    >
+                        🏖️ Vacaciones
+                    </button>
+
+                    <button
+                        class="creative-scene"
+                        type="button"
+                        onclick="vetSelectCreativeScene(this,'Superhéroe')"
+                    >
+                        🦸 Superhéroe
+                    </button>
+
+                    <button
+                        class="creative-scene"
+                        type="button"
+                        onclick="vetSelectCreativeScene(this,'Saludo de la clínica')"
+                    >
+                        🩺 Clínica
+                    </button>
+
+                    <button
+                        class="creative-scene"
+                        type="button"
+                        onclick="vetSelectCreativeScene(this,'Personalizada')"
+                    >
+                        ✨ Personalizada
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- FORMATO Y DURACIÓN -->
+
+            <div class="creative-hub-box full">
+
+                <div class="creative-options">
+
+                    <div>
+
+                        <label for="vetCreativeFormat">
+                            Formato
+                        </label>
+
+                        <select id="vetCreativeFormat">
+
+                            <option value="9:16">
+                                Vertical 9:16
+                            </option>
+
+                            <option value="1:1">
+                                Cuadrado 1:1
+                            </option>
+
+                            <option value="16:9">
+                                Horizontal 16:9
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div>
+
+                        <label for="vetCreativeDuration">
+                            Duración
+                        </label>
+
+                        <select id="vetCreativeDuration">
+
+                            <option value="5">
+                                5 segundos
+                            </option>
+
+                            <option value="8">
+                                8 segundos
+                            </option>
+
+                            <option value="10">
+                                10 segundos
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DESCRIPCIÓN -->
+
+            <div class="creative-hub-box full">
+
+                <label for="vetCreativePrompt">
+                    4. Describe el video
+                </label>
+
+                <textarea
+                    id="vetCreativePrompt"
+                    placeholder="Ej. El paciente saluda desde una clínica veterinaria, manteniendo sus rasgos reales."
+                ></textarea>
+
+
+                <div class="creative-create">
+
+                    <div
+                        class="creative-status"
+                        id="vetCreativeStatus"
+                    >
+                        Selecciona un paciente autorizado.
+                    </div>
+
+                    <button
+                        type="button"
+                        onclick="vetPrepareCreativeProject()"
+                    >
+                        🎬 Crear video con IA
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</section>
+
+<section
+class="view"
+id="agenda"
+><div class="eyebrow">
+CLÍNICA · AGENDA
+</div><h1 class="title">
+Agenda de Citas
+</h1><p class="subtitle">
+Consulta las citas registradas para todos
+tus pacientes vinculados.
+</p><button
+class="main-button"
+onclick="openAppointmentModal()"
+type="button"
+>
++ Nueva cita
+</button><div class="table-container"><table><thead><tr><th>
+FECHA
+</th><th>
+HORA
+</th><th>
+PACIENTE
+</th><th>
+TIPO
+</th><th>
+MODALIDAD
+</th><th>
+TUTOR
+</th><th>
+ESTADO
+</th><th>
+ACCIÓN
+</th></tr></thead><tbody id="appointmentTable"></tbody></table></div></section><section
+class="view"
+id="expedientes"
+><div class="eyebrow">
+SALUD · EXPEDIENTES
+</div><h1 class="title">
+Expedientes Clínicos
+</h1><p class="subtitle">
+Acceso al historial clínico de cada paciente
+vinculado.
+</p><div
+class="patient-grid"
+id="recordsGrid"
+></div></section><section
+class="view"
+id="telemedicina"
+><div class="eyebrow">
+SALUD · TELEMEDICINA
+</div><h1 class="title">
+Telemedicina
+</h1><p class="subtitle">
+Solicitudes reales de orientación veterinaria
+registradas en Huella.
+</p><div class="table-container"><table><thead><tr><th>
+PACIENTE
+</th><th>
+FECHA
+</th><th>
+HORA
+</th><th>
+MOTIVO
+</th><th>
+PRIORIDAD
+</th><th>
+ESTADO
+</th><th>
+ACCIÓN
+</th></tr></thead><tbody id="telemedicineTable"></tbody></table></div></section><section
+class="view"
+id="estudios"
+><div class="eyebrow">
+SALUD · ESTUDIOS
+</div><h1 class="title">
+Estudios y Placas
+</h1><p class="subtitle">
+Selecciona un paciente para consultar sus
+estudios reales.
+</p><div
+class="patient-grid"
+id="studiesGrid"
+></div></section><section
+class="view"
+id="vacunas"
+><div class="eyebrow">
+PREVENCIÓN · VACUNACIÓN
+</div><h1 class="title">
+Vacunas
+</h1><p class="subtitle">
+Consulta el historial preventivo de los
+pacientes vinculados.
+</p><div
+class="patient-grid"
+id="vaccinesGrid"
+></div></section><section
+class="view"
+id="tratamientos"
+><div class="eyebrow">
+SALUD · SEGUIMIENTO
+</div><h1 class="title">
+Tratamientos
+</h1><p class="subtitle">
+Registra indicaciones y seguimiento clínico
+directamente en SQLite.
+</p><button
+class="main-button"
+onclick="openTreatmentModal()"
+type="button"
+>
++ Registrar tratamiento
+</button><div class="table-container"><table><thead><tr><th>
+PACIENTE
+</th><th>
+TRATAMIENTO
+</th><th>
+INDICACIONES
+</th><th>
+FECHA
+</th><th>
+ESTADO
+</th></tr></thead><tbody id="treatmentTable"></tbody></table></div></section></div></main><div
+class="modal"
+id="appointmentModal"
+><div class="modal-box"><div class="modal-header"><div><h2>
+Nueva cita
+</h2><p class="subtitle">
+La cita se guardará en el expediente real de la mascota.
+</p></div><button
+class="close"
+onclick="closeAppointmentModal()"
+type="button"
+><span class="material-symbols-outlined">
+close
+</span></button></div><div class="form-grid"><div class="group"><label>
+PACIENTE *
+</label><select
+id="appointmentPet"
+onchange="fillAppointmentTutor()"
+><option value="">
+Selecciona
+</option></select></div><div class="group"><label>
+TUTOR
+</label><input
+id="appointmentTutor"
+type="text"
+readonly
+></div><div class="group"><label>
+FECHA *
+</label><input
+id="appointmentDate"
+type="date"
+></div><div class="group"><label>
+HORA *
+</label><input
+id="appointmentTime"
+type="time"
+></div><div class="group"><label>
+TIPO *
+</label><select id="appointmentType"><option>
+Consulta general
+</option><option>
+Seguimiento
+</option><option>
+Vacunación
+</option><option>
+Revisión de estudios
+</option><option>
+Control preventivo
+</option></select></div><div class="group"><label>
+MODALIDAD
+</label><select id="appointmentMode"><option>
+Presencial
+</option><option>
+Telemedicina
+</option></select></div><div class="group full"><label>
+MOTIVO
+</label><textarea
+id="appointmentReason"
+placeholder="Motivo de la consulta..."
+></textarea></div></div><div class="modal-actions"><button
+class="cancel"
+onclick="closeAppointmentModal()"
+type="button"
+>
+Cancelar
+</button><button
+class="save"
+onclick="saveAppointment()"
+type="button"
+>
+Guardar cita
+</button></div></div></div><div
+class="modal"
+id="treatmentModal"
+><div class="modal-box"><div class="modal-header"><div><h2>
+Registrar tratamiento
+</h2><p class="subtitle">
+El tratamiento quedará ligado al expediente real.
+</p></div><button
+class="close"
+onclick="closeTreatmentModal()"
+type="button"
+><span class="material-symbols-outlined">
+close
+</span></button></div><div class="form-grid"><div class="group"><label>
+PACIENTE *
+</label><select id="treatmentPet"><option value="">
+Selecciona
+</option></select></div><div class="group"><label>
+FECHA *
+</label><input
+id="treatmentDate"
+type="date"
+></div><div class="group full"><label>
+NOMBRE DEL TRATAMIENTO *
+</label><input
+id="treatmentName"
+type="text"
+placeholder="Nombre o descripción"
+></div><div class="group full"><label>
+INDICACIONES *
+</label><textarea
+id="treatmentInstructions"
+placeholder="Indicaciones registradas por el veterinario..."
+></textarea></div><div class="group"><label>
+ESTADO
+</label><select id="treatmentStatus"><option>
+Activo
+</option><option>
+Seguimiento
+</option><option>
+Finalizado
+</option></select></div></div><div class="modal-actions"><button
+class="cancel"
+onclick="closeTreatmentModal()"
+type="button"
+>
+Cancelar
+</button><button
+class="save"
+onclick="saveTreatment()"
+type="button"
+>
+Guardar
+</button></div></div></div><script>
+let patients = [];
+let appointments = [];
+let todayAppointments = [];
+let telemedicine = [];
+let alerts = [];
+let treatments = [];
+let veterinarian = null;
+let accessLookupPet = null;
+document.addEventListener(
+"DOMContentLoaded",
+async function(){
+setMinimumDates();
+await loadVeterinarianPortal();
+}
+);
+async function loadVeterinarianPortal(){
+try{
+const response =
+await fetch(
+"/api/veterinario/resumen",
+{
+method:
+"GET",
+credentials:
+"same-origin",
+headers:{
+"Accept":
+"application/json"
+}
+}
+);
+const data =
+await response.json();
+if(
+!response.ok
+||
+data.ok === false
+){
+throw new Error(
+data.mensaje
+||
+"No fue posible cargar el portal veterinario."
+);
+}
+veterinarian =
+data.veterinario
+||
+null;
+patients =
+normalizePatients(
+data.pacientes
+||
+[]
+);
+appointments =
+Array.isArray(
+data.citas
+)
+?
+data.citas
+:
+[];
+todayAppointments =
+Array.isArray(
+data.citas_hoy
+)
+?
+data.citas_hoy
+:
+[];
+telemedicine =
+Array.isArray(
+data.telemedicina
+)
+?
+data.telemedicina
+:
+[];
+alerts =
+Array.isArray(
+data.alertas
+)
+?
+data.alertas
+:
+[];
+updateHeader(
+data
+);
+populatePatientSelects();
+renderPatients();
+renderRecentPatients();
+renderTodayAgenda();
+renderClinicalAlerts();
+renderAppointments();
+renderTelemedicine();
+renderRecords();
+renderStudies();
+renderVaccines();
+await loadAllTreatments();
+renderTreatments();
+}
+catch(error){
+console.error(
+"ERROR CARGANDO PORTAL VETERINARIO:",
+error
+);
+await loadPatientsFallback();
+populatePatientSelects();
+renderPatients();
+renderRecentPatients();
+renderRecords();
+renderStudies();
+renderVaccines();
+renderTodayAgenda();
+renderClinicalAlerts();
+renderAppointments();
+renderTelemedicine();
+renderTreatments();
+alert(
+error.message
+||
+"No fue posible cargar toda la información."
+);
+}
+}
+async function loadPatientsFallback(){
+try{
+const response =
+await fetch(
+"/api/veterinario/pacientes",
+{
+credentials:
+"same-origin"
+}
+);
+const data =
+await response.json();
+if(
+!response.ok
+||
+data.ok === false
+){
+return;
+}
+patients =
+normalizePatients(
+data.pacientes
+||
+[]
+);
+document
+.getElementById(
+"patientCount"
+)
+.textContent =
+patients.length;
+}
+catch(error){
+console.error(
+error
+);
+}
+}
+function normalizePatients(
+list
+){
+if(
+!Array.isArray(
+list
+)
+){
+return [];
+}
+return list.map(
+pet => {
+return {
+mascota_id:
+Number(
+pet.mascota_id
+??
+pet.id
+??
+0
+),
+nombre:
+String(
+pet.nombre
+??
+pet.name
+??
+"Mascota"
+),
+especie:
+String(
+pet.especie
+??
+pet.species
+??
+"Sin especie"
+),
+raza:
+String(
+pet.raza
+??
+pet.breed
+??
+"Sin raza"
+),
+
+
+foto:
+    String(
+        pet.foto
+        ??
+        pet.photo
+        ??
+        ""
+    ),
+
+edad:
+formatPatientAge(
+pet.edad
+??
+pet.age
+),
+peso:
+formatPatientWeight(
+pet.peso
+??
+pet.weight
+),
+sexo:
+String(
+pet.sexo
+??
+pet.sex
+??
+"Sin registrar"
+),
+tutor:
+String(
+pet.tutor
+??
+pet.propietario?.nombre
+??
+"Propietario"
+),
+id:
+String(
+pet.huella_id
+??
+pet.huellaId
+??
+pet.id_huella
+??
+"Sin ID"
+),
+estado_vinculo:
+String(
+pet.estado_vinculo
+??
+"Activo"
+)
+};
+}
+);
+}
+function formatPatientAge(
+value
+){
+if(
+value === null
+||
+value === undefined
+||
+value === ""
+){
+return "Sin registrar";
+}
+const text =
+String(
+value
+);
+if(
+text
+.toLowerCase()
+.includes(
+"año"
+)
+){
+return text;
+}
+return (
+text
++
+" años"
+);
+}
+function formatPatientWeight(
+value
+){
+if(
+value === null
+||
+value === undefined
+||
+value === ""
+){
+return "Sin registrar";
+}
+const text =
+String(
+value
+);
+if(
+text
+.toLowerCase()
+.includes(
+"kg"
+)
+){
+return text;
+}
+return (
+text
++
+" kg"
+);
+}
+function updateHeader(
+data
+){
+const summary =
+data.resumen
+||
+{};
+document
+.getElementById(
+"patientCount"
+)
+.textContent =
+Number(
+summary.pacientes
+??
+patients.length
+??
+0
+);
+document
+.getElementById(
+"todayAppointmentCount"
+)
+.textContent =
+Number(
+summary.citas_hoy
+??
+todayAppointments.length
+??
+0
+);
+const estadosTelemedicinaTerminados =
+new Set([
+"completada",
+"completado",
+"cancelada",
+"cancelado",
+"finalizada",
+"finalizado",
+"rechazada",
+"rechazado"
+]);
+const telemedicineActive =
+telemedicine.filter(
+request => {
+const estado =
+String(
+request?.estado
+??
+request?.status
+??
+""
+)
+.trim()
+.toLowerCase();
+return !estadosTelemedicinaTerminados.has(
+estado
+);
+}
+);
+document
+.getElementById(
+"telemedicineCount"
+)
+.textContent =
+Number(
+telemedicineActive.length
+);
+document
+.getElementById(
+"alertCount"
+)
+.textContent =
+Number(
+summary.alertas
+??
+alerts.length
+??
+0
+);
+if(
+veterinarian
+&&
+veterinarian.nombre
+){
+document
+.getElementById(
+"vetWelcome"
+)
+.textContent =
+"Bienvenido, "
++
+veterinarian.nombre;
+}
+const hasNotifications =
+(
+telemedicineActive.length
++
+alerts.length
+)
+>
+0;
+document
+.getElementById(
+"notificationDot"
+)
+.classList.toggle(
+"active",
+hasNotifications
+);
+}
+function showView(
+name,
+element
+){
+document
+.querySelectorAll(
+".view"
+)
+.forEach(
+view => {
+view
+.classList
+.remove(
+"active"
+);
+}
+);
+const view =
+document
+.getElementById(
+name
+);
+if(view){
+view
+.classList
+.add(
+"active"
+);
+}
+document
+.querySelectorAll(
+".menu a[data-view]"
+)
+.forEach(
+item => {
+item
+.classList
+.remove(
+"active"
+);
+}
+);
+if(element){
+element
+.classList
+.add(
+"active"
+);
+}
+window.scrollTo({
+top:
+0,
+behavior:
+"smooth"
+});
+}
+function showViewByName(
+name
+){
+const menuItem =
+document.querySelector(
+`.menu a[data-view="${name}"]`
+);
+showView(
+name,
+menuItem
+);
+}
+function populatePatientSelects(){
+const appointmentSelect =
+document
+.getElementById(
+"appointmentPet"
+);
+const treatmentSelect =
+document
+.getElementById(
+"treatmentPet"
+);
+const options =
+patients
+.map(
+patient => `
+<option
+value="${Number(
+patient.mascota_id
+)}"
+>
+${escapeHTML(
+patient.nombre
+)}
+</option>
+`
+)
+.join("");
+if(appointmentSelect){
+appointmentSelect.innerHTML =
+`
+<option value="">
+Selecciona
+</option>
+`
++
+options;
+}
+if(treatmentSelect){
+treatmentSelect.innerHTML =
+`
+<option value="">
+Selecciona
+</option>
+`
++
+options;
+}
+}
+function handleAccessSearchKey(event){
+if(
+event.key ===
+"Enter"
+){
+event.preventDefault();
+searchPetForAccess();
+}
+}
+function setAccessMessage(
+message,
+type = "info"
+){
+const box =
+document.getElementById(
+"accessMessage"
+);
+if(!box){
+return;
+}
+if(!message){
+box.textContent =
+"";
+box.className =
+"access-message";
+return;
+}
+box.textContent =
+message;
+box.className =
+"access-message show "
++
+type;
+}
+function clearAccessResult(){
+accessLookupPet =
+null;
+const result =
+document.getElementById(
+"accessSearchResult"
+);
+if(result){
+result.innerHTML =
+"";
+result.classList.remove(
+"show"
+);
+}
+}
+function normalizeHuellaId(value){
+return String(
+value || ""
+)
+.trim()
+.toUpperCase();
+}
+function findLinkedPatientByHuella(
+huellaId
+){
+const normalized =
+normalizeHuellaId(
+huellaId
+);
+return patients.find(
+patient =>
+normalizeHuellaId(
+patient.id
+)
+===
+normalized
+)
+||
+null;
+}
+async function readAccessJson(response){
+let data = {};
+try{
+data =
+await response.json();
+}
+catch(error){}
+if(
+!response.ok
+||
+data.ok === false
+){
+const error =
+new Error(
+data.mensaje
+||
+data.message
+||
+(
+"Error HTTP "
++
+response.status
+)
+);
+error.status =
+response.status;
+throw error;
+}
+return data;
+}
+async function searchPetForAccess(){
+const input =
+document.getElementById(
+"accessHuellaInput"
+);
+const button =
+document.getElementById(
+"accessSearchButton"
+);
+const huellaId =
+normalizeHuellaId(
+input?.value
+);
+clearAccessResult();
+setAccessMessage("");
+if(!huellaId){
+setAccessMessage(
+"Escribe el ID Huella de la mascota.",
+"error"
+);
+input?.focus();
+return;
+}
+const linked =
+findLinkedPatientByHuella(
+huellaId
+);
+if(linked){
+accessLookupPet = {
+mascota_id:
+linked.mascota_id,
+nombre:
+linked.nombre,
+especie:
+linked.especie,
+raza:
+linked.raza,
+huella_id:
+linked.id,
+tutor:
+linked.tutor,
+ya_vinculada:
+true
+};
+renderAccessPet(
+accessLookupPet
+);
+return;
+}
+if(button){
+button.disabled =
+true;
+button.textContent =
+"Buscando...";
+}
+setAccessMessage(
+"Buscando la mascota en Huella...",
+"info"
+);
+try{
+const response =
+await fetch(
+"/api/veterinario/solicitudes-acceso/buscar"
++
+"?huella_id="
++
+encodeURIComponent(
+huellaId
+),
+{
+method:
+"GET",
+credentials:
+"same-origin",
+cache:
+"no-store",
+headers:{
+"Accept":
+"application/json"
+}
+}
+);
+const data =
+await readAccessJson(
+response
+);
+const pet =
+data.mascota
+||
+data.pet
+||
+data.resultado
+||
+null;
+if(!pet){
+throw new Error(
+"No se encontró una mascota con ese ID Huella."
+);
+}
+accessLookupPet = {
+mascota_id:
+Number(
+pet.mascota_id
+??
+pet.id
+??
+0
+),
+nombre:
+String(
+pet.nombre
+??
+pet.name
+??
+"Mascota"
+),
+especie:
+String(
+pet.especie
+??
+pet.species
+??
+"Sin especie"
+),
+raza:
+String(
+pet.raza
+??
+pet.breed
+??
+"Sin raza registrada"
+),
+huella_id:
+String(
+pet.huella_id
+??
+pet.huellaId
+??
+huellaId
+),
+tutor:
+String(
+pet.tutor
+??
+pet.propietario?.nombre
+??
+"Tutor de la mascota"
+),
+ya_vinculada:
+Boolean(
+data.ya_vinculada
+??
+pet.ya_vinculada
+??
+false
+),
+solicitud_pendiente:
+Boolean(
+data.solicitud_pendiente
+??
+pet.solicitud_pendiente
+??
+false
+)
+};
+setAccessMessage("");
+renderAccessPet(
+accessLookupPet
+);
+}
+catch(error){
+console.error(
+"Error buscando mascota para vincular:",
+error
+);
+clearAccessResult();
+if(
+error.status ===
+404
+){
+setAccessMessage(
+"No se encontró una mascota con ese ID Huella.",
+"error"
+);
+}
+else{
+setAccessMessage(
+error.message
+||
+"No fue posible buscar la mascota.",
+"error"
+);
+}
+}
+finally{
+if(button){
+button.disabled =
+false;
+button.textContent =
+"Buscar mascota";
+}
+}
+}
+function renderAccessPet(pet){
+const result =
+document.getElementById(
+"accessSearchResult"
+);
+if(
+!result
+||
+!pet
+){
+return;
+}
+const linked =
+Boolean(
+pet.ya_vinculada
+);
+const pending =
+Boolean(
+pet.solicitud_pendiente
+);
+let stateText =
+"Lista para solicitar acceso";
+let stateClass =
+"";
+let buttonText =
+"Solicitar acceso";
+let disabled =
+false;
+if(linked){
+stateText =
+"Ya es un paciente vinculado";
+stateClass =
+"ok";
+buttonText =
+"Acceso autorizado";
+disabled =
+true;
+}
+else if(pending){
+stateText =
+"Solicitud pendiente de respuesta";
+buttonText =
+"Solicitud enviada";
+disabled =
+true;
+}
+result.innerHTML = `
+<div class="access-pet-card"><div class="access-pet-icon"><span class="material-symbols-outlined">
+pets
+</span></div><div class="access-pet-info"><h3>
+${escapeHTML(
+pet.nombre
+)}
+</h3><p>
+${escapeHTML(
+pet.especie
+)}
+·
+${escapeHTML(
+pet.raza
+)}
+</p><p>
+ID Huella:
+<strong>
+${escapeHTML(
+pet.huella_id
+)}
+</strong></p><p>
+Tutor:
+${escapeHTML(
+pet.tutor
+)}
+</p><span class="access-state ${stateClass}">
+${escapeHTML(
+stateText
+)}
+</span></div><button
+class="access-send-button"
+id="accessSendButton"
+type="button"
+onclick="sendAccessRequest()"
+${disabled ? "disabled" : ""}
+>
+${escapeHTML(
+buttonText
+)}
+</button></div>
+`;
+result.classList.add(
+"show"
+);
+}
+async function sendAccessRequest(){
+if(!accessLookupPet){
+setAccessMessage(
+"Primero busca una mascota por su ID Huella.",
+"error"
+);
+return;
+}
+if(
+accessLookupPet.ya_vinculada
+||
+accessLookupPet.solicitud_pendiente
+){
+return;
+}
+const button =
+document.getElementById(
+"accessSendButton"
+);
+if(button){
+button.disabled =
+true;
+button.textContent =
+"Enviando...";
+}
+try{
+const response =
+await fetch(
+"/api/veterinario/solicitudes-acceso",
+{
+method:
+"POST",
+credentials:
+"same-origin",
+headers:{
+"Content-Type":
+"application/json",
+"Accept":
+"application/json"
+},
+body:
+JSON.stringify({
+mascota_id:
+accessLookupPet.mascota_id,
+huella_id:
+accessLookupPet.huella_id
+})
+}
+);
+const data =
+await readAccessJson(
+response
+);
+accessLookupPet.solicitud_pendiente =
+true;
+renderAccessPet(
+accessLookupPet
+);
+setAccessMessage(
+data.mensaje
+||
+"Solicitud enviada. El dueño deberá aceptarla antes de que puedas acceder al expediente.",
+"success"
+);
+}
+catch(error){
+console.error(
+"Error enviando solicitud de acceso:",
+error
+);
+if(button){
+button.disabled =
+false;
+button.textContent =
+"Solicitar acceso";
+}
+setAccessMessage(
+error.message
+||
+"No fue posible enviar la solicitud.",
+"error"
+);
+}
+}
+function renderPatients(){
+const container =
+document
+.getElementById(
+"patientGrid"
+);
+if(!container){
+return;
+}
+const search =
+(
+document
+.getElementById(
+"patientSearch"
+)
+?.value
+||
+""
+)
+.trim()
+.toLowerCase();
+const filtered =
+patients.filter(
+patient => {
+const text =
+(
+patient.nombre
++
+" "
++
+patient.raza
++
+" "
++
+patient.especie
++
+" "
++
+patient.tutor
+)
+.toLowerCase();
+return text.includes(
+search
+);
+}
+);
+if(
+filtered.length ===
+0
+){
+container.innerHTML =
+emptyCard(
+"pets",
+"No hay pacientes vinculados."
+);
+return;
+}
+container.innerHTML =
+filtered
+.map(
+patient =>
+patientCard(
+patient
+)
+)
+.join("");
+}
+function patientCard(
+patient
+){
+return `
+<article class="patient-card"><div class="patient-card-top"><div class="big-pet"><span class="material-symbols-outlined">
+pets
+</span></div><div><h3>
+${escapeHTML(
+patient.nombre
+)}
+</h3><p>
+${escapeHTML(
+patient.especie
+)}
+·
+${escapeHTML(
+patient.raza
+)}
+</p></div></div><div class="patient-data"><div><small>
+ID HUELLA
+</small><strong>
+${escapeHTML(
+patient.id
+)}
+</strong></div><div><small>
+EDAD
+</small><strong>
+${escapeHTML(
+patient.edad
+)}
+</strong></div><div><small>
+PESO
+</small><strong>
+${escapeHTML(
+patient.peso
+)}
+</strong></div><div><small>
+TUTOR
+</small><strong>
+${escapeHTML(
+patient.tutor
+)}
+</strong></div></div><div class="patient-actions"><button
+class="primary"
+type="button"
+onclick="openPatient(
+${Number(
+patient.mascota_id
+)},
+'${escapeJS(
+patient.nombre
+)}'
+)"
+>
+Expediente
+</button><button
+class="secondary"
+type="button"
+onclick="openPatientModule(
+'estudios.html',
+${Number(
+patient.mascota_id
+)},
+'${escapeJS(
+patient.nombre
+)}'
+)"
+>
+Estudios
+</button></div></article>
+`;
+}
+function renderRecentPatients(){
+const container =
+document
+.getElementById(
+"recentPatients"
+);
+if(!container){
+return;
+}
+const recent =
+patients.slice(
+0,
+5
+);
+if(
+recent.length ===
+0
+){
+container.innerHTML =
+emptyCard(
+"pets",
+"No hay pacientes vinculados."
+);
+return;
+}
+container.innerHTML =
+recent
+.map(
+patient => `
+<div class="patient"><div class="patient-icon"><span class="material-symbols-outlined">
+pets
+</span></div><div class="patient-info"><h3>
+${escapeHTML(
+patient.nombre
+)}
+</h3><p>
+${escapeHTML(
+patient.especie
+)}
+·
+${escapeHTML(
+patient.raza
+)}
+</p></div><button
+type="button"
+onclick="openPatient(
+${Number(
+patient.mascota_id
+)},
+'${escapeJS(
+patient.nombre
+)}'
+)"
+>
+Ver
+</button></div>
+`
+)
+.join("");
+}
+function renderTodayAgenda(){
+const container =
+document
+.getElementById(
+"todayAgenda"
+);
+if(!container){
+return;
+}
+if(
+todayAppointments.length ===
+0
+){
+container.innerHTML =
+emptyCard(
+"event_busy",
+"No hay citas programadas para hoy."
+);
+return;
+}
+const sorted =
+[
+...todayAppointments
+]
+.sort(
+(
+first,
+second
+) =>
+String(
+first.hora
+||
+""
+)
+.localeCompare(
+String(
+second.hora
+||
+""
+)
+)
+);
+container.innerHTML =
+sorted
+.map(
+appointment => {
+const modality =
+String(
+appointment.modalidad
+||
+""
+)
+.toLowerCase();
+const status =
+String(
+appointment.estado
+||
+"Pendiente"
+);
+let badgeClass =
+"badge-pendiente";
+if(
+modality ===
+"telemedicina"
+){
+badgeClass =
+"badge-telemedicina";
+}
+else if(
+status
+.toLowerCase()
+.includes(
+"complet"
+)
+){
+badgeClass =
+"badge-completada";
+}
+else if(
+status
+.toLowerCase()
+.includes(
+"confirm"
+)
+){
+badgeClass =
+"badge-confirmada";
+}
+return `
+<div class="appointment"><div class="time">
+${escapeHTML(
+appointment.hora
+||
+"--:--"
+)}
+</div><div class="pet-avatar"><span class="material-symbols-outlined">
+pets
+</span></div><div class="appointment-info"><h3>
+${escapeHTML(
+appointment.mascota
+||
+"Paciente"
+)}
+</h3><p>
+${escapeHTML(
+appointment.tipo
+||
+"Consulta"
+)}
+· Tutor:
+${escapeHTML(
+appointment.tutor
+||
+"Propietario"
+)}
+</p></div><span
+class="badge ${badgeClass}"
+>
+${escapeHTML(
+status
+)}
+</span></div>
+`;
+}
+)
+.join("");
+}
+function renderClinicalAlerts(){
+const container =
+document
+.getElementById(
+"clinicalAlerts"
+);
+if(!container){
+return;
+}
+if(
+alerts.length ===
+0
+){
+container.innerHTML =
+emptyCard(
+"check_circle",
+"No hay alertas clínicas pendientes."
+);
+return;
+}
+container.innerHTML =
+alerts
+.slice(
+0,
+6
+)
+.map(
+alertItem => {
+const type =
+String(
+alertItem.tipo
+||
+""
+)
+.toLowerCase();
+let icon =
+"notifications_active";
+let alertClass =
+"info";
+if(
+type ===
+"vacuna"
+){
+icon =
+"vaccines";
+alertClass =
+"warning";
+}
+if(
+type ===
+"estudio"
+){
+icon =
+"radiology";
+}
+return `
+<div class="alert ${alertClass}"><span class="material-symbols-outlined">
+${icon}
+</span><div><h4>
+${escapeHTML(
+alertItem.titulo
+||
+"Alerta clínica"
+)}
+·
+${escapeHTML(
+alertItem.mascota
+||
+"Paciente"
+)}
+</h4><p>
+Estado:
+${escapeHTML(
+alertItem.estado
+||
+"Pendiente"
+)}
+</p></div></div>
+`;
+}
+)
+.join("");
+}
+function renderRecords(){
+const container =
+document
+.getElementById(
+"recordsGrid"
+);
+if(!container){
+return;
+}
+if(
+patients.length ===
+0
+){
+container.innerHTML =
+emptyCard(
+"clinical_notes",
+"No hay pacientes vinculados."
+);
+return;
+}
+container.innerHTML =
+patients
+.map(
+patient => `
+<article class="patient-card"><div class="patient-card-top"><div class="big-pet"><span class="material-symbols-outlined">
+clinical_notes
+</span></div><div><h3>
+${escapeHTML(
+patient.nombre
+)}
+</h3><p>
+${escapeHTML(
+patient.id
+)}
+·
+${escapeHTML(
+patient.raza
+)}
+</p></div></div><div class="patient-actions"><button
+class="primary"
+type="button"
+onclick="openPatient(
+${Number(
+patient.mascota_id
+)},
+'${escapeJS(
+patient.nombre
+)}'
+)"
+>
+Abrir expediente
+</button></div></article>
+`
+)
+.join("");
+}
+function renderStudies(){
+const container =
+document
+.getElementById(
+"studiesGrid"
+);
+if(!container){
+return;
+}
+if(
+patients.length ===
+0
+){
+container.innerHTML =
+emptyCard(
+"radiology",
+"No hay pacientes vinculados."
+);
+return;
+}
+container.innerHTML =
+patients
+.map(
+patient => `
+<article class="patient-card"><div class="patient-card-top"><div class="big-pet"><span class="material-symbols-outlined">
+radiology
+</span></div><div><h3>
+${escapeHTML(
+patient.nombre
+)}
+</h3><p>
+Estudios clínicos
+</p></div></div><div class="patient-actions"><button
+class="primary"
+type="button"
+onclick="openPatientModule(
+'estudios.html',
+${Number(
+patient.mascota_id
+)},
+'${escapeJS(
+patient.nombre
+)}'
+)"
+>
+Revisar estudios
+</button></div></article>
+`
+)
+.join("");
+}
+function renderVaccines(){
+const container =
+document
+.getElementById(
+"vaccinesGrid"
+);
+if(!container){
+return;
+}
+if(
+patients.length ===
+0
+){
+container.innerHTML =
+emptyCard(
+"vaccines",
+"No hay pacientes vinculados."
+);
+return;
+}
+container.innerHTML =
+patients
+.map(
+patient => `
+<article class="patient-card"><div class="patient-card-top"><div class="big-pet"><span class="material-symbols-outlined">
+vaccines
+</span></div><div><h3>
+${escapeHTML(
+patient.nombre
+)}
+</h3><p>
+Historial preventivo
+</p></div></div><div class="patient-actions"><button
+class="primary"
+type="button"
+onclick="openPatientModule(
+'vacunas.html',
+${Number(
+patient.mascota_id
+)},
+'${escapeJS(
+patient.nombre
+)}'
+)"
+>
+Ver vacunas
+</button></div></article>
+`
+)
+.join("");
+}
+function renderTelemedicine(){
+const table =
+document
+.getElementById(
+"telemedicineTable"
+);
+if(!table){
+return;
+}
+if(
+telemedicine.length ===
+0
+){
+table.innerHTML = `
+<tr><td
+colspan="7"
+style="
+text-align:center;
+padding:35px;
+color:#7d898d;
+"
+>
+No hay solicitudes activas de telemedicina.
+</td></tr>
+`;
+return;
+}
+table.innerHTML =
+telemedicine
+.map(
+request => `
+<tr><td><strong>
+${escapeHTML(
+request.mascota
+||
+"Paciente"
+)}
+</strong></td><td>
+${formatDate(
+request.fecha
+)}
+</td><td>
+${escapeHTML(
+request.hora
+||
+"Sin hora"
+)}
+</td><td>
+${escapeHTML(
+request.motivo
+||
+request.descripcion
+||
+"Orientación veterinaria"
+)}
+</td><td>
+${escapeHTML(
+request.prioridad
+||
+"Normal"
+)}
+</td><td>
+${escapeHTML(
+request.estado
+||
+"Pendiente"
+)}
+</td><td><button
+class="table-action"
+type="button"
+onclick="openPatient(
+${Number(
+request.mascota_id
+||
+0
+)},
+'${escapeJS(
+request.mascota
+||
+"Paciente"
+)}'
+)"
+>
+Revisar
+</button></td></tr>
+`
+)
+.join("");
+}
+function renderAppointments(){
+const table =
+document
+.getElementById(
+"appointmentTable"
+);
+if(!table){
+return;
+}
+if(
+appointments.length ===
+0
+){
+table.innerHTML = `
+<tr><td
+colspan="8"
+style="
+text-align:center;
+padding:35px;
+color:#7d898d;
+"
+>
+No hay citas registradas.
+</td></tr>
+`;
+return;
+}
+const sorted =
+[
+...appointments
+]
+.sort(
+(
+first,
+second
+) => {
+const a =
+String(
+first.fecha
+||
+""
+)
++
+String(
+first.hora
+||
+""
+);
+const b =
+String(
+second.fecha
+||
+""
+)
++
+String(
+second.hora
+||
+""
+);
+return a.localeCompare(
+b
+);
+}
+);
+table.innerHTML =
+sorted
+.map(
+appointment => {
+const completed =
+String(
+appointment.estado
+||
+""
+)
+.toLowerCase()
+.includes(
+"complet"
+);
+return `
+<tr><td>
+${formatDate(
+appointment.fecha
+)}
+</td><td>
+${escapeHTML(
+appointment.hora
+||
+""
+)}
+</td><td><strong>
+${escapeHTML(
+appointment.mascota
+||
+"Paciente"
+)}
+</strong></td><td>
+${escapeHTML(
+appointment.tipo
+||
+"Consulta"
+)}
+</td><td>
+${escapeHTML(
+appointment.modalidad
+||
+"Presencial"
+)}
+</td><td>
+${escapeHTML(
+appointment.tutor
+||
+"Propietario"
+)}
+</td><td>
+${escapeHTML(
+appointment.estado
+||
+"Pendiente"
+)}
+</td><td>
+${
+completed
+?
+"Completada"
+:
+`
+<button
+class="table-action"
+type="button"
+onclick="completeAppointment(
+'${escapeJS(
+String(
+appointment.id
+??
+""
+)
+)}',
+${Number(
+appointment.mascota_id
+||
+0
+)}
+)"
+>
+Completar
+</button>
+`
+}
+</td></tr>
+`;
+}
+)
+.join("");
+}
+function openAppointmentModal(){
+if(
+patients.length ===
+0
+){
+alert(
+"No tienes pacientes vinculados."
+);
+return;
+}
+clearAppointmentForm();
+document
+.getElementById(
+"appointmentModal"
+)
+.classList.add(
+"active"
+);
+}
+function closeAppointmentModal(){
+document
+.getElementById(
+"appointmentModal"
+)
+.classList.remove(
+"active"
+);
+}
+function fillAppointmentTutor(){
+const petId =
+Number(
+document
+.getElementById(
+"appointmentPet"
+)
+.value
+);
+const patient =
+patients.find(
+item =>
+Number(
+item.mascota_id
+)
+===
+petId
+);
+document
+.getElementById(
+"appointmentTutor"
+)
+.value =
+patient
+?
+patient.tutor
+:
+"";
+}
+async function saveAppointment(){
+const petId =
+Number(
+document
+.getElementById(
+"appointmentPet"
+)
+.value
+);
+const date =
+document
+.getElementById(
+"appointmentDate"
+)
+.value;
+const time =
+document
+.getElementById(
+"appointmentTime"
+)
+.value;
+const type =
+document
+.getElementById(
+"appointmentType"
+)
+.value;
+const mode =
+document
+.getElementById(
+"appointmentMode"
+)
+.value;
+const reason =
+document
+.getElementById(
+"appointmentReason"
+)
+.value
+.trim();
+const patient =
+patients.find(
+item =>
+Number(
+item.mascota_id
+)
+===
+petId
+);
+if(
+!patient
+||
+!date
+||
+!time
+){
+alert(
+"Selecciona paciente, fecha y hora."
+);
+return;
+}
+try{
+const current =
+await getPatientModule(
+petId,
+"citas"
+);
+const appointment = {
+id:
+Date.now(),
+mascota_id:
+petId,
+mascota:
+patient.nombre,
+tutor:
+patient.tutor,
+fecha:
+date,
+hora:
+time,
+tipo:
+type,
+modalidad:
+mode,
+motivo:
+reason,
+veterinario:
+veterinarian?.nombre
+||
+"Veterinario",
+estado:
+"Pendiente"
+};
+current.push(
+appointment
+);
+await savePatientModule(
+petId,
+"citas",
+current
+);
+closeAppointmentModal();
+await loadVeterinarianPortal();
+showViewByName(
+"agenda"
+);
+alert(
+"Cita guardada correctamente."
+);
+}
+catch(error){
+console.error(
+error
+);
+alert(
+error.message
+||
+"No fue posible guardar la cita."
+);
+}
+}
+async function completeAppointment(
+appointmentId,
+petId
+){
+if(
+!petId
+){
+alert(
+"No se encontró la mascota asociada."
+);
+return;
+}
+try{
+const current =
+await getPatientModule(
+petId,
+"citas"
+);
+const appointment =
+current.find(
+item =>
+String(
+item.id
+)
+===
+String(
+appointmentId
+)
+);
+if(
+!appointment
+){
+throw new Error(
+"No se encontró la cita en el expediente."
+);
+}
+appointment.estado =
+"Completada";
+await savePatientModule(
+petId,
+"citas",
+current
+);
+await loadVeterinarianPortal();
+showViewByName(
+"agenda"
+);
+}
+catch(error){
+console.error(
+error
+);
+alert(
+error.message
+||
+"No fue posible actualizar la cita."
+);
+}
+}
+function clearAppointmentForm(){
+document
+.getElementById(
+"appointmentPet"
+)
+.value =
+"";
+document
+.getElementById(
+"appointmentTutor"
+)
+.value =
+"";
+document
+.getElementById(
+"appointmentDate"
+)
+.value =
+"";
+document
+.getElementById(
+"appointmentTime"
+)
+.value =
+"";
+document
+.getElementById(
+"appointmentReason"
+)
+.value =
+"";
+}
+async function loadAllTreatments(){
+treatments =
+[];
+for(
+const patient of
+patients
+){
+try{
+const data =
+await getPatientModule(
+patient.mascota_id,
+"tratamientos"
+);
+data.forEach(
+treatment => {
+treatments.push({
+...treatment,
+mascota_id:
+patient.mascota_id,
+mascota:
+treatment.mascota
+||
+patient.nombre
+});
+}
+);
+}
+catch(error){
+console.error(
+"Error cargando tratamiento:",
+error
+);
+}
+}
+}
+function renderTreatments(){
+const table =
+document
+.getElementById(
+"treatmentTable"
+);
+if(!table){
+return;
+}
+if(
+treatments.length ===
+0
+){
+table.innerHTML = `
+<tr><td
+colspan="5"
+style="
+text-align:center;
+padding:35px;
+color:#7d898d;
+"
+>
+No hay tratamientos registrados.
+</td></tr>
+`;
+return;
+}
+const sorted =
+[
+...treatments
+]
+.sort(
+(
+first,
+second
+) =>
+String(
+second.fecha
+||
+""
+)
+.localeCompare(
+String(
+first.fecha
+||
+""
+)
+)
+);
+table.innerHTML =
+sorted
+.map(
+treatment => `
+<tr><td><strong>
+${escapeHTML(
+treatment.mascota
+||
+"Paciente"
+)}
+</strong></td><td>
+${escapeHTML(
+treatment.nombre
+||
+"Tratamiento"
+)}
+</td><td>
+${escapeHTML(
+treatment.indicaciones
+||
+""
+)}
+</td><td>
+${formatDate(
+treatment.fecha
+)}
+</td><td>
+${escapeHTML(
+treatment.estado
+||
+"Activo"
+)}
+</td></tr>
+`
+)
+.join("");
+}
+function openTreatmentModal(){
+if(
+patients.length ===
+0
+){
+alert(
+"No tienes pacientes vinculados."
+);
+return;
+}
+clearTreatmentForm();
+document
+.getElementById(
+"treatmentModal"
+)
+.classList.add(
+"active"
+);
+}
+function closeTreatmentModal(){
+document
+.getElementById(
+"treatmentModal"
+)
+.classList.remove(
+"active"
+);
+}
+async function saveTreatment(){
+const petId =
+Number(
+document
+.getElementById(
+"treatmentPet"
+)
+.value
+);
+const date =
+document
+.getElementById(
+"treatmentDate"
+)
+.value;
+const name =
+document
+.getElementById(
+"treatmentName"
+)
+.value
+.trim();
+const instructions =
+document
+.getElementById(
+"treatmentInstructions"
+)
+.value
+.trim();
+const status =
+document
+.getElementById(
+"treatmentStatus"
+)
+.value;
+const patient =
+patients.find(
+item =>
+Number(
+item.mascota_id
+)
+===
+petId
+);
+if(
+!patient
+||
+!date
+||
+!name
+||
+!instructions
+){
+alert(
+"Completa todos los campos obligatorios."
+);
+return;
+}
+try{
+const current =
+await getPatientModule(
+petId,
+"tratamientos"
+);
+current.unshift({
+id:
+Date.now(),
+mascota_id:
+petId,
+mascota:
+patient.nombre,
+fecha:
+date,
+nombre:
+name,
+indicaciones:
+instructions,
+estado:
+status,
+veterinario:
+veterinarian?.nombre
+||
+"Veterinario"
+});
+await savePatientModule(
+petId,
+"tratamientos",
+current
+);
+clearTreatmentForm();
+closeTreatmentModal();
+await loadAllTreatments();
+renderTreatments();
+showViewByName(
+"tratamientos"
+);
+alert(
+"Tratamiento guardado correctamente."
+);
+}
+catch(error){
+console.error(
+error
+);
+alert(
+error.message
+||
+"No fue posible guardar el tratamiento."
+);
+}
+}
+function clearTreatmentForm(){
+document
+.getElementById(
+"treatmentPet"
+)
+.value =
+"";
+document
+.getElementById(
+"treatmentName"
+)
+.value =
+"";
+document
+.getElementById(
+"treatmentInstructions"
+)
+.value =
+"";
+document
+.getElementById(
+"treatmentStatus"
+)
+.value =
+"Activo";
+document
+.getElementById(
+"treatmentDate"
+)
+.value =
+getToday();
+}
+async function getPatientModule(
+petId,
+moduleName
+){
+const response =
+await fetch(
+"/api/veterinario/pacientes/"
++
+encodeURIComponent(
+petId
+)
++
+"/modulos/"
++
+encodeURIComponent(
+moduleName
+),
+{
+method:
+"GET",
+credentials:
+"same-origin",
+headers:{
+"Accept":
+"application/json"
+}
+}
+);
+const data =
+await response.json();
+if(
+!response.ok
+||
+data.ok === false
+){
+throw new Error(
+data.mensaje
+||
+"No fue posible consultar el expediente."
+);
+}
+if(
+!data.existe
+||
+data.datos ===
+null
+||
+data.datos ===
+undefined
+){
+return [];
+}
+return normalizeModuleArray(
+data.datos
+);
+}
+function normalizeModuleArray(
+data
+){
+if(
+Array.isArray(
+data
+)
+){
+return data;
+}
+if(
+data
+&&
+typeof data ===
+"object"
+){
+const possibleKeys = [
+"items",
+"registros",
+"citas",
+"appointments",
+"tratamientos",
+"vacunas",
+"estudios",
+"solicitudes",
+"datos"
+];
+for(
+const key of
+possibleKeys
+){
+if(
+Array.isArray(
+data[key]
+)
+){
+return data[key];
+}
+}
+return [
+data
+];
+}
+return [];
+}
+async function savePatientModule(
+petId,
+moduleName,
+records
+){
+const response =
+await fetch(
+"/api/veterinario/pacientes/"
++
+encodeURIComponent(
+petId
+)
++
+"/modulos/"
++
+encodeURIComponent(
+moduleName
+),
+{
+method:
+"PUT",
+credentials:
+"same-origin",
+headers:{
+"Content-Type":
+"application/json",
+"Accept":
+"application/json"
+},
+body:
+JSON.stringify({
+datos:
+records
+})
+}
+);
+const data =
+await response.json();
+if(
+!response.ok
+||
+data.ok === false
+){
+throw new Error(
+data.mensaje
+||
+"No fue posible guardar los datos."
+);
+}
+return data;
+}
+function openPatient(
+petId,
+name
+){
+if(
+!petId
+){
+alert(
+"No se encontró el ID real de la mascota."
+);
+return;
+}
+window.location.href =
+"veterinario/perfil-paciente.html"
++
+"?mascota_id="
++
+encodeURIComponent(
+petId
+)
++
+"&mascota="
++
+encodeURIComponent(
+name
+);
+}
+function openPatientModule(
+page,
+petId,
+name
+){
+if(
+!petId
+){
+alert(
+"No se encontró el ID real de la mascota."
+);
+return;
+}
+window.location.href =
+"veterinario/"
++
+page
++
+"?mascota_id="
++
+encodeURIComponent(
+petId
+)
++
+"&mascota="
++
+encodeURIComponent(
+name
+);
+}
+function openRecipesFromMenu(){
+if(
+!Array.isArray(
+patients
+)
+||
+patients.length === 0
+){
+alert(
+"No tienes pacientes vinculados."
+);
+return;
+}
+if(
+patients.length === 1
+){
+const patient =
+patients[0];
+openPatientModule(
+"recetas.html",
+patient.mascota_id,
+patient.nombre
+);
+return;
+}
+showViewByName(
+"pacientes"
+);
+alert(
+"Selecciona el paciente para consultar sus recetas."
+);
+}
+function notificationInfo(){
+const total =
+Number(
+alerts.length
+)
++
+Number(
+telemedicine.length
+);
+if(
+total ===
+0
+){
+alert(
+"No tienes alertas clínicas pendientes."
+);
+return;
+}
+alert(
+"Tienes "
++
+total
++
+" alerta(s) o solicitud(es) pendiente(s) de revisión."
+);
+}
+function getToday(){
+const now =
+new Date();
+const year =
+now.getFullYear();
+const month =
+String(
+now.getMonth()
++
+1
+)
+.padStart(
+2,
+"0"
+);
+const day =
+String(
+now.getDate()
+)
+.padStart(
+2,
+"0"
+);
+return (
+year
++
+"-"
++
+month
++
+"-"
++
+day
+);
+}
+function setMinimumDates(){
+const today =
+getToday();
+const appointmentDate =
+document
+.getElementById(
+"appointmentDate"
+);
+const treatmentDate =
+document
+.getElementById(
+"treatmentDate"
+);
+if(appointmentDate){
+appointmentDate.min =
+today;
+}
+if(treatmentDate){
+treatmentDate.value =
+today;
+}
+}
+function formatDate(
+date
+){
+if(
+!date
+){
+return "Sin fecha";
+}
+const text =
+String(
+date
+);
+const parts =
+text
+.split(
+"-"
+);
+if(
+parts.length !==
+3
+){
+return text;
+}
+return (
+parts[2]
++
+"/"
++
+parts[1]
++
+"/"
++
+parts[0]
+);
+}
+function emptyCard(
+icon,
+message
+){
+return `
+<div class="empty"><span class="material-symbols-outlined">
+${escapeHTML(
+icon
+)}
+</span>
+${escapeHTML(
+message
+)}
+</div>
+`;
+}
+async function logout(){
+const confirmed =
+confirm(
+"¿Deseas cerrar sesión?"
+);
+if(
+!confirmed
+){
+return;
+}
+try{
+await fetch(
+"/api/logout",
+{
+method:
+"POST",
+credentials:
+"same-origin"
+}
+);
+}
+catch(error){
+console.error(
+error
+);
+}
+localStorage.removeItem(
+"huella_sesion"
+);
+localStorage.removeItem(
+"huella_usuario_actual"
+);
+localStorage.removeItem(
+"huellaSession"
+);
+window.location.href =
+"../index.html";
+}
+function escapeHTML(
+value
+){
+return String(
+value
+??
+""
+)
+.replaceAll(
+"&",
+"&amp;"
+)
+.replaceAll(
+"<",
+"&lt;"
+)
+.replaceAll(
+">",
+"&gt;"
+)
+.replaceAll(
+'"',
+"&quot;"
+)
+.replaceAll(
+"'",
+"&#039;"
+);
+}
+function escapeJS(
+value
+){
+return String(
+value
+??
+""
+)
+.replaceAll(
+"\\",
+"\\\\"
+)
+.replaceAll(
+"'",
+"\\'"
+)
+.replaceAll(
+"\n",
+" "
+)
+.replaceAll(
+"\r",
+" "
+);
+}
+let veterinarianPortalRefreshInProgress = false;
+async function refreshVeterinarianPortalWhenReturning(){
+if(veterinarianPortalRefreshInProgress){
+return;
+}
+veterinarianPortalRefreshInProgress =
+true;
+try{
+await loadVeterinarianPortal();
+}
+catch(error){
+console.warn(
+"No fue posible refrescar el portal veterinario:",
+error
+);
+}
+finally{
+veterinarianPortalRefreshInProgress =
+false;
+}
+}
+window.addEventListener(
+"pageshow",
+async function(){
+await refreshVeterinarianPortalWhenReturning();
+}
+);
+window.addEventListener(
+"focus",
+async function(){
+await refreshVeterinarianPortalWhenReturning();
+}
+);
+
+/* ============================================================
+   ESTUDIO CREATIVO IA · VETERINARIO
+============================================================ */
+
+let vetCreativeScene =
+    "Saludo";
+
+let vetCreativeTempPhoto =
+    "";
+
+
+/* ============================================================
+   ABRIR ESTUDIO
+============================================================ */
+
+function openVetCreativeStudio(
+    menuItem
+){
+
+    populateVetCreativePatients();
+
+
+    showView(
+
+        "estudioCreativo",
+
+        menuItem
+
+        ||
+
+        document.querySelector(
+            '.menu a[data-view="estudioCreativo"]'
+        )
+
+    );
+
+
+    vetCreativePetChanged();
+
+}
+
+
+/* ============================================================
+   LLENAR PACIENTES
+============================================================ */
+
+function populateVetCreativePatients(){
+
+    const select =
+        document.getElementById(
+            "vetCreativePet"
+        );
+
+
+    if(!select){
+        return;
+    }
+
+
+    const previous =
+        select.value
+        ||
+        "";
+
+
+    select.innerHTML =
+        '<option value="">Selecciona un paciente autorizado</option>';
+
+
+    (
+        Array.isArray(
+            patients
+        )
+
+        ?
+
+        patients
+
+        :
+
+        []
+    )
+    .forEach(
+
+        function(patient){
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+
+            option.value =
+                String(
+                    patient.mascota_id
+                    ||
+                    ""
+                );
+
+
+            option.textContent =
+
+                String(
+                    patient.nombre
+                    ||
+                    "Paciente"
+                )
+
+                +
+
+                " · "
+
+                +
+
+                String(
+                    patient.especie
+                    ||
+                    "Sin especie"
+                );
+
+
+            select.appendChild(
+                option
+            );
+
+        }
+
+    );
+
+
+    if(
+        previous
+        &&
+        Array.from(
+            select.options
+        )
+        .some(
+
+            function(option){
+
+                return (
+                    option.value
+                    ===
+                    String(previous)
+                );
+
+            }
+
+        )
+    ){
+
+        select.value =
+            String(previous);
+
+    }
+    else if(
+        patients.length === 1
+    ){
+
+        select.value =
+            String(
+                patients[0].mascota_id
+            );
+
+    }
+
+}
+
+
+/* ============================================================
+   PACIENTE ACTUAL
+============================================================ */
+
+function vetCreativeSelectedPet(){
+
+    const id =
+        document
+        .getElementById(
+            "vetCreativePet"
+        )
+        ?.value
+        ||
+        "";
+
+
+    return (
+
+        Array.isArray(
+            patients
+        )
+
+        ?
+
+        patients
+
+        :
+
+        []
+    )
+    .find(
+
+        function(patient){
+
+            return (
+
+                String(
+                    patient.mascota_id
+                )
+
+                ===
+
+                String(id)
+
+            );
+
+        }
+
+    )
+
+    ||
+
+    null;
+
+}
+
+
+/* ============================================================
+   VISTA PREVIA
+============================================================ */
+
+function vetSetCreativePreview(
+    source
+){
+
+    const image =
+        document.getElementById(
+            "vetCreativeImage"
+        );
+
+
+    const empty =
+        document.getElementById(
+            "vetCreativeEmpty"
+        );
+
+
+    const src =
+        String(
+            source
+            ||
+            ""
+        )
+        .trim();
+
+
+    if(src){
+
+        image.src =
+            src;
+
+        image.style.display =
+            "block";
+
+        empty.style.display =
+            "none";
+
+    }
+    else{
+
+        image.src =
+            "";
+
+        image.style.display =
+            "none";
+
+        empty.style.display =
+            "block";
+
+    }
+
+}
+
+
+/* ============================================================
+   CAMBIAR PACIENTE
+============================================================ */
+
+async function vetCreativePetChanged(){
+
+    vetCreativeTempPhoto =
+        "";
+
+
+    const patient =
+        vetCreativeSelectedPet();
+
+
+    const status =
+        document.getElementById(
+            "vetCreativeStatus"
+        );
+
+
+    if(!patient){
+
+        vetSetCreativePreview(
+            ""
+        );
+
+
+        if(status){
+
+            status.textContent =
+                "Selecciona un paciente autorizado.";
+
+        }
+
+
+        return;
+
+    }
+
+
+    let photo =
+
+        patient.foto
+
+        ||
+
+        patient.photo
+
+        ||
+
+        "";
+
+
+    /* Consultar detalle autorizado del paciente */
+
+    if(
+        !photo
+        &&
+        patient.mascota_id
+    ){
+
+        try{
+
+            const response =
+                await fetch(
+
+                    "/api/veterinario/pacientes/"
+
+                    +
+
+                    encodeURIComponent(
+                        patient.mascota_id
+                    ),
+
+                    {
+
+                        credentials:
+                            "same-origin",
+
+                        cache:
+                            "no-store",
+
+                        headers:{
+
+                            "Accept":
+                                "application/json"
+
+                        }
+
+                    }
+
+                );
+
+
+            const data =
+                await response.json();
+
+
+            if(
+                response.ok
+                &&
+                data.ok !== false
+            ){
+
+                const pet =
+                    data.paciente
+                    ||
+                    {};
+
+
+                photo =
+
+                    pet.foto
+
+                    ||
+
+                    pet.photo
+
+                    ||
+
+                    "";
+
+
+                patient.foto =
+                    photo;
+
+            }
+
+        }
+        catch(error){
+
+            console.warn(
+                "No fue posible cargar la fotografía:",
+                error
+            );
+
+        }
+
+    }
+
+
+    vetSetCreativePreview(
+        photo
+    );
+
+
+    if(status){
+
+        status.textContent =
+
+            "Paciente autorizado: "
+
+            +
+
+            String(
+                patient.nombre
+                ||
+                "Paciente"
+            );
+
+    }
+
+}
+
+
+/* ============================================================
+   FOTO TEMPORAL
+============================================================ */
+
+function vetCreativePreviewUpload(
+    input
+){
+
+    const file =
+        input?.files?.[0];
+
+
+    if(!file){
+        return;
+    }
+
+
+    const allowed = [
+
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+
+    ];
+
+
+    if(
+        !allowed.includes(
+            file.type
+        )
+    ){
+
+        alert(
+            "Selecciona una imagen JPG, PNG o WEBP."
+        );
+
+
+        input.value =
+            "";
+
+
+        return;
+
+    }
+
+
+    const reader =
+        new FileReader();
+
+
+    reader.onload =
+        function(event){
+
+            vetCreativeTempPhoto =
+                String(
+                    event.target?.result
+                    ||
+                    ""
+                );
+
+
+            vetSetCreativePreview(
+                vetCreativeTempPhoto
+            );
+
+
+            const status =
+                document.getElementById(
+                    "vetCreativeStatus"
+                );
+
+
+            if(status){
+
+                status.textContent =
+                    "Fotografía temporal lista.";
+
+            }
+
+        };
+
+
+    reader.readAsDataURL(
+        file
+    );
+
+}
+
+
+/* ============================================================
+   ESCENA
+============================================================ */
+
+function vetSelectCreativeScene(
+    button,
+    scene
+){
+
+    vetCreativeScene =
+        scene;
+
+
+    document
+    .querySelectorAll(
+        "#vetCreativeScenes .creative-scene"
+    )
+    .forEach(
+
+        function(item){
+
+            item.classList.remove(
+                "active"
+            );
+
+        }
+
+    );
+
+
+    button
+    ?.classList
+    .add(
+        "active"
+    );
+
+
+    const prompt =
+        document.getElementById(
+            "vetCreativePrompt"
+        );
+
+
+    if(
+        prompt
+        &&
+        !prompt.value.trim()
+        &&
+        scene !== "Personalizada"
+    ){
+
+        prompt.value =
+
+            "Crear una escena de "
+
+            +
+
+            scene.toLowerCase()
+
+            +
+
+            " con el paciente, manteniendo sus rasgos reales y una apariencia natural.";
+
+    }
+
+
+    if(
+        scene ===
+        "Personalizada"
+    ){
+
+        prompt?.focus();
+
+    }
+
+}
+
+
+/* ============================================================
+   PREPARAR PROYECTO
+============================================================ */
+
+function vetPrepareCreativeProject(){
+
+    const patient =
+        vetCreativeSelectedPet();
+
+
+    if(!patient){
+
+        alert(
+            "Selecciona un paciente autorizado."
+        );
+
+        return;
+
+    }
+
+
+    const source =
+
+        vetCreativeTempPhoto
+
+        ||
+
+        patient.foto
+
+        ||
+
+        patient.photo
+
+        ||
+
+        "";
+
+
+    if(!source){
+
+        alert(
+            "Selecciona una fotografía."
+        );
+
+        return;
+
+    }
+
+
+    const project = {
+
+        role:
+            "veterinario",
+
+        mascota_id:
+            patient.mascota_id,
+
+        mascota:
+            String(
+                patient.nombre
+                ||
+                "Paciente"
+            ),
+
+        escena:
+            vetCreativeScene,
+
+        formato:
+            document
+            .getElementById(
+                "vetCreativeFormat"
+            )
+            ?.value
+
+            ||
+
+            "9:16",
+
+        duracion:
+            Number(
+                document
+                .getElementById(
+                    "vetCreativeDuration"
+                )
+                ?.value
+
+                ||
+
+                5
+            ),
+
+        prompt:
+            String(
+                document
+                .getElementById(
+                    "vetCreativePrompt"
+                )
+                ?.value
+
+                ||
+
+                ""
+            )
+            .trim(),
+
+        source:
+            source,
+
+        creado_en:
+            new Date()
+            .toISOString()
+
+    };
+
+
+    localStorage.setItem(
+
+        "huella_creative_project_vet",
+
+        JSON.stringify(
+            project
+        )
+
+    );
+
+
+    document
+    .getElementById(
+        "vetCreativeStatus"
+    )
+    .textContent =
+
+        "Proyecto listo: "
+
+        +
+
+        project.mascota
+
+        +
+
+        " · "
+
+        +
+
+        project.escena
+
+        +
+
+        " · "
+
+        +
+
+        project.formato;
+
+}
+
+</script></body></html>

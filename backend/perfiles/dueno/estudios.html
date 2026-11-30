@@ -1,0 +1,5813 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Huella | Estudios y Placas
+    </title>
+
+
+    <!-- =====================================================
+         ICONOS
+    ====================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    >
+
+
+    <!-- =====================================================
+         FUENTES
+    ====================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    >
+
+
+    <style>
+
+        /* =====================================================
+           GENERAL
+        ===================================================== */
+
+        *{
+            box-sizing:border-box;
+            margin:0;
+            padding:0;
+        }
+
+
+        html{
+            scroll-behavior:smooth;
+        }
+
+
+        body{
+
+            font-family:
+                "Plus Jakarta Sans",
+                sans-serif;
+
+            background:
+                #f4f8fa;
+
+            color:
+                #172126;
+
+            font-size:
+                15px;
+
+        }
+
+
+        button,
+        input,
+        select,
+        textarea{
+
+            font:
+                inherit;
+
+        }
+
+
+        button{
+
+            cursor:
+                pointer;
+
+        }
+
+
+        /* =====================================================
+           SIDEBAR
+        ===================================================== */
+
+        .sidebar{
+
+            position:
+                fixed;
+
+            top:
+                0;
+
+            left:
+                0;
+
+            z-index:
+                50;
+
+            width:
+                270px;
+
+            height:
+                100vh;
+
+            padding:
+                25px 18px;
+
+            overflow-y:
+                auto;
+
+            background:
+                #eef3f5;
+
+            border-right:
+                1px solid #dfe7e9;
+
+        }
+
+
+        .brand{
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                12px;
+
+            margin-bottom:
+                25px;
+
+        }
+
+
+        .brand-logo{
+
+            width:
+                48px;
+
+            height:
+                48px;
+
+            flex:
+                0 0 48px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border-radius:
+                50%;
+
+            background:
+                #00303c;
+
+            color:
+                #ffd89a;
+
+        }
+
+
+        .brand-logo span{
+
+            font-size:
+                29px;
+
+        }
+
+
+        .brand h2{
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            color:
+                #00303c;
+
+            font-size:
+                26px;
+
+        }
+
+
+        .brand small{
+
+            display:
+                block;
+
+            margin-top:
+                4px;
+
+            color:
+                #946500;
+
+            font-size:
+                10px;
+
+            font-weight:
+                800;
+
+            letter-spacing:
+                1px;
+
+        }
+
+
+        .role{
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            gap:
+                8px;
+
+            margin-bottom:
+                28px;
+
+            padding:
+                8px 13px;
+
+            border-radius:
+                999px;
+
+            background:
+                #073d49;
+
+            color:
+                white;
+
+            font-size:
+                12px;
+
+            font-weight:
+                800;
+
+        }
+
+
+        .dot{
+
+            width:
+                7px;
+
+            height:
+                7px;
+
+            border-radius:
+                50%;
+
+            background:
+                #ffd27d;
+
+        }
+
+
+        .menu-title{
+
+            margin-bottom:
+                10px;
+
+            color:
+                #687377;
+
+            font-size:
+                11px;
+
+            font-weight:
+                800;
+
+            letter-spacing:
+                1px;
+
+        }
+
+
+        .menu{
+
+            display:
+                flex;
+
+            flex-direction:
+                column;
+
+            gap:
+                6px;
+
+        }
+
+
+        .menu a,
+        .huella-settings-trigger{
+
+            width:
+                100%;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                12px;
+
+            padding:
+                12px;
+
+            border:
+                0;
+
+            border-radius:
+                10px;
+
+            background:
+                transparent;
+
+            color:
+                #59666a;
+
+            text-decoration:
+                none;
+
+            text-align:
+                left;
+
+            font-size:
+                14px;
+
+            font-weight:
+                600;
+
+            transition:
+                .2s;
+
+        }
+
+
+        .menu a:hover,
+        .menu a.active,
+        .huella-settings-trigger:hover{
+
+            background:
+                white;
+
+            color:
+                #00303c;
+
+            box-shadow:
+                0 4px 15px
+                rgba(
+                    0,
+                    40,
+                    50,
+                    .05
+                );
+
+        }
+
+
+        .menu a span,
+        .huella-settings-trigger .material-symbols-outlined{
+
+            font-size:
+                22px;
+
+        }
+
+
+        /* =====================================================
+           MAIN
+        ===================================================== */
+
+        .main{
+
+            margin-left:
+                270px;
+
+            min-height:
+                100vh;
+
+        }
+
+
+        /* =====================================================
+           TOPBAR
+        ===================================================== */
+
+        .topbar{
+
+            position:
+                sticky;
+
+            top:
+                0;
+
+            z-index:
+                30;
+
+            min-height:
+                82px;
+
+            padding:
+                15px 28px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            gap:
+                20px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    .97
+                );
+
+            border-bottom:
+                1px solid #e6ecee;
+
+            backdrop-filter:
+                blur(14px);
+
+        }
+
+
+        .back{
+
+            border:
+                0;
+
+            padding:
+                11px 15px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                8px;
+
+            border-radius:
+                10px;
+
+            background:
+                #edf3f4;
+
+            color:
+                #00303c;
+
+            font-weight:
+                800;
+
+        }
+
+
+        .pet-top{
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                11px;
+
+        }
+
+
+        .pet-top strong{
+
+            display:
+                block;
+
+            color:
+                #00303c;
+
+            font-size:
+                14px;
+
+        }
+
+
+        .pet-top small{
+
+            display:
+                block;
+
+            margin-top:
+                2px;
+
+            color:
+                #7b878b;
+
+            font-size:
+                11px;
+
+        }
+
+
+        .avatar{
+
+            width:
+                44px;
+
+            height:
+                44px;
+
+            overflow:
+                hidden;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border-radius:
+                50%;
+
+            background:
+                #00303c;
+
+            color:
+                white;
+
+        }
+
+
+        .avatar img{
+
+            width:
+                100%;
+
+            height:
+                100%;
+
+            object-fit:
+                cover;
+
+        }
+
+
+        /* =====================================================
+           CONTENIDO
+        ===================================================== */
+
+        .content{
+
+            max-width:
+                1400px;
+
+            margin:
+                0 auto;
+
+            padding:
+                32px;
+
+        }
+
+
+        .eyebrow{
+
+            display:
+                inline-block;
+
+            margin-bottom:
+                10px;
+
+            padding:
+                7px 13px;
+
+            border-radius:
+                999px;
+
+            background:
+                #073d49;
+
+            color:
+                white;
+
+            font-size:
+                11px;
+
+            font-weight:
+                800;
+
+        }
+
+
+        .title{
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            color:
+                #00303c;
+
+            font-size:
+                clamp(
+                    38px,
+                    5vw,
+                    52px
+                );
+
+            line-height:
+                1.05;
+
+        }
+
+
+        .subtitle{
+
+            margin-top:
+                10px;
+
+            color:
+                #687377;
+
+            font-size:
+                15px;
+
+            line-height:
+                1.7;
+
+        }
+
+
+        .subtitle strong{
+
+            color:
+                #00303c;
+
+        }
+
+
+        /* =====================================================
+           MASCOTA
+        ===================================================== */
+
+        .pet-banner{
+
+            margin-top:
+                25px;
+
+            padding:
+                25px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                19px;
+
+            border-radius:
+                22px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #00303c,
+                    #075263
+                );
+
+            color:
+                white;
+
+            box-shadow:
+                0 12px 30px
+                rgba(
+                    0,
+                    48,
+                    60,
+                    .15
+                );
+
+        }
+
+
+        .pet-icon{
+
+            width:
+                80px;
+
+            height:
+                80px;
+
+            flex:
+                0 0 80px;
+
+            overflow:
+                hidden;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border:
+                2px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    .18
+                );
+
+            border-radius:
+                50%;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    .10
+                );
+
+        }
+
+
+        .pet-icon span{
+
+            color:
+                #ffd89a;
+
+            font-size:
+                41px;
+
+        }
+
+
+        .pet-icon img{
+
+            width:
+                100%;
+
+            height:
+                100%;
+
+            object-fit:
+                cover;
+
+        }
+
+
+        .pet-banner h2{
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            color:
+                white;
+
+            font-size:
+                31px;
+
+        }
+
+
+        .pet-banner p{
+
+            margin-top:
+                5px;
+
+            color:
+                #d3e0e3;
+
+            font-size:
+                13px;
+
+        }
+
+
+        .pet-status{
+
+            margin-left:
+                auto;
+
+            padding:
+                9px 14px;
+
+            border-radius:
+                999px;
+
+            background:
+                #e1f2f6;
+
+            color:
+                #07505e;
+
+            font-size:
+                12px;
+
+            font-weight:
+                800;
+
+            white-space:
+                nowrap;
+
+        }
+
+
+        /* =====================================================
+           ESTADÍSTICAS
+        ===================================================== */
+
+        .stats{
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(
+                    4,
+                    minmax(
+                        0,
+                        1fr
+                    )
+                );
+
+            gap:
+                14px;
+
+            margin-top:
+                19px;
+
+        }
+
+
+        .stat{
+
+            min-height:
+                100px;
+
+            padding:
+                18px;
+
+            border:
+                1px solid #e4ebed;
+
+            border-radius:
+                16px;
+
+            background:
+                white;
+
+            box-shadow:
+                0 4px 15px
+                rgba(
+                    0,
+                    35,
+                    45,
+                    .04
+                );
+
+        }
+
+
+        .stat small{
+
+            display:
+                block;
+
+            color:
+                #687377;
+
+            font-size:
+                11px;
+
+            font-weight:
+                800;
+
+        }
+
+
+        .stat strong{
+
+            display:
+                block;
+
+            margin-top:
+                7px;
+
+            color:
+                #00303c;
+
+            font-size:
+                17px;
+
+        }
+
+
+        /* =====================================================
+           TIPOS DE ESTUDIO
+        ===================================================== */
+
+        .study-types{
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(
+                    4,
+                    minmax(
+                        0,
+                        1fr
+                    )
+                );
+
+            gap:
+                14px;
+
+            margin-top:
+                21px;
+
+        }
+
+
+        .study-type{
+
+            padding:
+                19px;
+
+            border:
+                1px solid #e4ebed;
+
+            border-radius:
+                16px;
+
+            background:
+                white;
+
+        }
+
+
+        .study-type-icon{
+
+            width:
+                46px;
+
+            height:
+                46px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border-radius:
+                12px;
+
+            background:
+                #e8f3f5;
+
+            color:
+                #07505e;
+
+        }
+
+
+        .study-type h3{
+
+            margin-top:
+                12px;
+
+            color:
+                #00303c;
+
+            font-size:
+                14px;
+
+        }
+
+
+        .study-type p{
+
+            margin-top:
+                6px;
+
+            color:
+                #7a8589;
+
+            font-size:
+                11px;
+
+            line-height:
+                1.5;
+
+        }
+
+
+        /* =====================================================
+           PANEL
+        ===================================================== */
+
+        .panel{
+
+            margin-top:
+                21px;
+
+            padding:
+                23px;
+
+            border:
+                1px solid #e4ebed;
+
+            border-radius:
+                20px;
+
+            background:
+                white;
+
+            box-shadow:
+                0 4px 18px
+                rgba(
+                    0,
+                    35,
+                    45,
+                    .04
+                );
+
+        }
+
+
+        .panel-header{
+
+            margin-bottom:
+                20px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            gap:
+                15px;
+
+        }
+
+
+        .panel-title{
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                9px;
+
+            color:
+                #00303c;
+
+            font-size:
+                18px;
+
+            font-weight:
+                800;
+
+        }
+
+
+        .panel-title span{
+
+            color:
+                #0a5967;
+
+        }
+
+
+        .primary{
+
+            border:
+                0;
+
+            padding:
+                10px 15px;
+
+            border-radius:
+                10px;
+
+            background:
+                #00303c;
+
+            color:
+                white;
+
+            font-weight:
+                800;
+
+        }
+
+
+        .primary:hover{
+
+            background:
+                #074958;
+
+        }
+
+
+        .secondary{
+
+            border:
+                1px solid #dce5e7;
+
+            padding:
+                10px 15px;
+
+            border-radius:
+                10px;
+
+            background:
+                white;
+
+            color:
+                #00303c;
+
+            font-weight:
+                800;
+
+        }
+
+
+        /* =====================================================
+           ESTUDIOS
+        ===================================================== */
+
+        .studies{
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(
+                    2,
+                    minmax(
+                        0,
+                        1fr
+                    )
+                );
+
+            gap:
+                15px;
+
+        }
+
+
+        .study-card{
+
+            padding:
+                19px;
+
+            border:
+                1px solid #e2e9eb;
+
+            border-radius:
+                17px;
+
+            background:
+                #fbfcfd;
+
+        }
+
+
+        .study-card-top{
+
+            display:
+                flex;
+
+            align-items:
+                flex-start;
+
+            justify-content:
+                space-between;
+
+            gap:
+                10px;
+
+        }
+
+
+        .study-main{
+
+            display:
+                flex;
+
+            align-items:
+                flex-start;
+
+            gap:
+                12px;
+
+        }
+
+
+        .study-icon{
+
+            width:
+                49px;
+
+            height:
+                49px;
+
+            min-width:
+                49px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border-radius:
+                13px;
+
+            background:
+                #e6f2f4;
+
+            color:
+                #07505e;
+
+        }
+
+
+        .study-icon span{
+
+            font-size:
+                26px;
+
+        }
+
+
+        .study-card h3{
+
+            color:
+                #00303c;
+
+            font-size:
+                16px;
+
+        }
+
+
+        .type{
+
+            margin-top:
+                4px;
+
+            color:
+                #798589;
+
+            font-size:
+                11px;
+
+        }
+
+
+        .status{
+
+            padding:
+                6px 9px;
+
+            border-radius:
+                999px;
+
+            font-size:
+                10px;
+
+            font-weight:
+                800;
+
+            white-space:
+                nowrap;
+
+        }
+
+
+        .status-normal{
+
+            background:
+                #d8f7e7;
+
+            color:
+                #176342;
+
+        }
+
+
+        .status-review{
+
+            background:
+                #fff2d0;
+
+            color:
+                #7d590b;
+
+        }
+
+
+        .status-important{
+
+            background:
+                #ffe4e4;
+
+            color:
+                #a12828;
+
+        }
+
+
+        .study-info{
+
+            margin-top:
+                15px;
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(
+                    2,
+                    minmax(
+                        0,
+                        1fr
+                    )
+                );
+
+            gap:
+                9px;
+
+        }
+
+
+        .info{
+
+            padding:
+                10px;
+
+            border-radius:
+                10px;
+
+            background:
+                white;
+
+        }
+
+
+        .info small{
+
+            display:
+                block;
+
+            color:
+                #899397;
+
+            font-size:
+                9px;
+
+            font-weight:
+                800;
+
+        }
+
+
+        .info strong{
+
+            display:
+                block;
+
+            margin-top:
+                4px;
+
+            color:
+                #354247;
+
+            font-size:
+                11px;
+
+            line-height:
+                1.4;
+
+        }
+
+
+        .result-box{
+
+            margin-top:
+                13px;
+
+            padding:
+                12px;
+
+            border-radius:
+                11px;
+
+            background:
+                #f5f8f9;
+
+        }
+
+
+        .result-box small{
+
+            color:
+                #899397;
+
+            font-size:
+                9px;
+
+            font-weight:
+                800;
+
+        }
+
+
+        .result-box p{
+
+            margin-top:
+                5px;
+
+            color:
+                #536064;
+
+            font-size:
+                12px;
+
+            line-height:
+                1.6;
+
+        }
+
+
+        .file-box{
+
+            margin-top:
+                12px;
+
+            padding:
+                11px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                10px;
+
+            border:
+                1px solid #e3e9eb;
+
+            border-radius:
+                10px;
+
+            background:
+                white;
+
+        }
+
+
+        .file-box span{
+
+            color:
+                #07505e;
+
+        }
+
+
+        .file-box div{
+
+            min-width:
+                0;
+
+        }
+
+
+        .file-box strong{
+
+            display:
+                block;
+
+            overflow:
+                hidden;
+
+            color:
+                #354247;
+
+            font-size:
+                11px;
+
+            text-overflow:
+                ellipsis;
+
+            white-space:
+                nowrap;
+
+        }
+
+
+        .file-box small{
+
+            color:
+                #8b9699;
+
+            font-size:
+                9px;
+
+        }
+
+
+        .card-actions{
+
+            margin-top:
+                14px;
+
+            display:
+                flex;
+
+            justify-content:
+                flex-end;
+
+            gap:
+                8px;
+
+        }
+
+
+        .action{
+
+            border:
+                1px solid #dce5e7;
+
+            padding:
+                8px 11px;
+
+            border-radius:
+                9px;
+
+            background:
+                white;
+
+            color:
+                #00303c;
+
+            font-size:
+                11px;
+
+            font-weight:
+                800;
+
+        }
+
+
+        .action.delete{
+
+            border-color:
+                #eed0d0;
+
+            background:
+                #fff3f3;
+
+            color:
+                #a12828;
+
+        }
+
+
+        .empty{
+
+            grid-column:
+                1 / -1;
+
+            padding:
+                45px 20px;
+
+            border:
+                1px dashed #dce5e7;
+
+            border-radius:
+                14px;
+
+            background:
+                #f8fafb;
+
+            color:
+                #788589;
+
+            text-align:
+                center;
+
+        }
+
+
+        .empty span{
+
+            color:
+                #b7c4c7;
+
+            font-size:
+                45px;
+
+        }
+
+
+        .empty h3{
+
+            margin-top:
+                8px;
+
+            color:
+                #00303c;
+
+        }
+
+
+        .empty p{
+
+            margin-top:
+                6px;
+
+            font-size:
+                12px;
+
+        }
+
+
+        /* =====================================================
+           MODAL
+        ===================================================== */
+
+        .modal{
+
+            position:
+                fixed;
+
+            inset:
+                0;
+
+            z-index:
+                200;
+
+            display:
+                none;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            padding:
+                20px;
+
+            background:
+                rgba(
+                    0,
+                    30,
+                    40,
+                    .65
+                );
+
+            backdrop-filter:
+                blur(5px);
+
+        }
+
+
+        .modal.active{
+
+            display:
+                flex;
+
+        }
+
+
+        .modal-box{
+
+            width:
+                100%;
+
+            max-width:
+                680px;
+
+            max-height:
+                90vh;
+
+            overflow-y:
+                auto;
+
+            padding:
+                26px;
+
+            border-radius:
+                21px;
+
+            background:
+                white;
+
+            box-shadow:
+                0 25px 70px
+                rgba(
+                    0,
+                    20,
+                    30,
+                    .30
+                );
+
+        }
+
+
+        .modal-box h2{
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            color:
+                #00303c;
+
+            font-size:
+                28px;
+
+        }
+
+
+        .modal-description{
+
+            margin-top:
+                5px;
+
+            margin-bottom:
+                20px;
+
+            color:
+                #788589;
+
+            font-size:
+                12px;
+
+        }
+
+
+        .form-grid{
+
+            display:
+                grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap:
+                13px;
+
+        }
+
+
+        .form-group{
+
+            margin-bottom:
+                12px;
+
+        }
+
+
+        .form-group.full{
+
+            grid-column:
+                1 / -1;
+
+        }
+
+
+        .form-group label{
+
+            display:
+                block;
+
+            margin-bottom:
+                7px;
+
+            color:
+                #354247;
+
+            font-size:
+                12px;
+
+            font-weight:
+                800;
+
+        }
+
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea{
+
+            width:
+                100%;
+
+            padding:
+                12px;
+
+            border:
+                1px solid #dce5e7;
+
+            border-radius:
+                10px;
+
+            outline:
+                none;
+
+            background:
+                white;
+
+        }
+
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus{
+
+            border-color:
+                #0a5967;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(
+                    10,
+                    89,
+                    103,
+                    .10
+                );
+
+        }
+
+
+        .form-group textarea{
+
+            min-height:
+                90px;
+
+            resize:
+                vertical;
+
+        }
+
+
+        /* =====================================================
+           ARCHIVOS
+        ===================================================== */
+
+        .upload-area{
+
+            padding:
+                22px;
+
+            border:
+                2px dashed #cbd8db;
+
+            border-radius:
+                13px;
+
+            background:
+                #f8fbfc;
+
+            text-align:
+                center;
+
+        }
+
+
+        .upload-area span{
+
+            color:
+                #0a5967;
+
+            font-size:
+                35px;
+
+        }
+
+
+        .upload-area p{
+
+            margin-top:
+                7px;
+
+            color:
+                #526064;
+
+            font-size:
+                12px;
+
+        }
+
+
+        .upload-area small{
+
+            display:
+                block;
+
+            margin-top:
+                5px;
+
+            color:
+                #8b9699;
+
+            font-size:
+                10px;
+
+        }
+
+
+        .upload-area input{
+
+            margin-top:
+                12px;
+
+        }
+
+
+        .selected-file{
+
+            display:
+                none;
+
+            margin-top:
+                10px;
+
+            padding:
+                9px;
+
+            border-radius:
+                8px;
+
+            background:
+                #e8f4f6;
+
+            color:
+                #07505e;
+
+            font-size:
+                10px;
+
+        }
+
+
+        .modal-actions{
+
+            display:
+                flex;
+
+            justify-content:
+                flex-end;
+
+            gap:
+                9px;
+
+            margin-top:
+                19px;
+
+        }
+
+
+        /* =====================================================
+           DETALLE
+        ===================================================== */
+
+        .detail-row{
+
+            padding:
+                13px 0;
+
+            border-bottom:
+                1px solid #edf1f2;
+
+        }
+
+
+        .detail-row:last-child{
+
+            border-bottom:
+                0;
+
+        }
+
+
+        .detail-row small{
+
+            display:
+                block;
+
+            color:
+                #899397;
+
+            font-size:
+                9px;
+
+            font-weight:
+                800;
+
+        }
+
+
+        .detail-row strong,
+        .detail-row p{
+
+            display:
+                block;
+
+            margin-top:
+                5px;
+
+            color:
+                #354247;
+
+            font-size:
+                12px;
+
+            line-height:
+                1.6;
+
+        }
+
+
+        /* =====================================================
+           TOAST
+        ===================================================== */
+
+        .toast{
+
+            position:
+                fixed;
+
+            right:
+                24px;
+
+            bottom:
+                24px;
+
+            z-index:
+                300;
+
+            max-width:
+                370px;
+
+            padding:
+                14px 18px;
+
+            border-radius:
+                12px;
+
+            background:
+                #00303c;
+
+            color:
+                white;
+
+            font-size:
+                13px;
+
+            font-weight:
+                700;
+
+            box-shadow:
+                0 14px 35px
+                rgba(
+                    0,
+                    30,
+                    40,
+                    .25
+                );
+
+            opacity:
+                0;
+
+            transform:
+                translateY(
+                    20px
+                );
+
+            pointer-events:
+                none;
+
+            transition:
+                .25s;
+
+        }
+
+
+        .toast.show{
+
+            opacity:
+                1;
+
+            transform:
+                translateY(
+                    0
+                );
+
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media(max-width:1050px){
+
+            .stats,
+            .study-types{
+
+                grid-template-columns:
+                    repeat(
+                        2,
+                        1fr
+                    );
+
+            }
+
+        }
+
+
+        @media(max-width:800px){
+
+            .studies{
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+        }
+
+
+        @media(max-width:700px){
+
+            .sidebar{
+
+                width:
+                    75px;
+
+                padding:
+                    20px 10px;
+
+            }
+
+
+            .brand-text,
+            .role,
+            .menu-title,
+            .menu a div,
+            .huella-settings-trigger span:not(.material-symbols-outlined){
+
+                display:
+                    none;
+
+            }
+
+
+            .brand{
+
+                justify-content:
+                    center;
+
+            }
+
+
+            .menu a,
+            .huella-settings-trigger{
+
+                justify-content:
+                    center;
+
+            }
+
+
+            .main{
+
+                margin-left:
+                    75px;
+
+            }
+
+
+            .content{
+
+                padding:
+                    20px 15px;
+
+            }
+
+
+            .title{
+
+                font-size:
+                    34px;
+
+            }
+
+
+            .pet-banner{
+
+                flex-direction:
+                    column;
+
+                align-items:
+                    flex-start;
+
+            }
+
+
+            .pet-status{
+
+                margin-left:
+                    0;
+
+            }
+
+
+            .stats,
+            .study-types,
+            .form-grid{
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .form-group.full{
+
+                grid-column:
+                    auto;
+
+            }
+
+
+            .modal-actions{
+
+                flex-direction:
+                    column-reverse;
+
+            }
+
+
+            .modal-actions button{
+
+                width:
+                    100%;
+
+            }
+
+        }
+
+    </style>
+
+
+    <!-- =====================================================
+         TEMAS HUELLA
+    ====================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="../../assets/huella-ui.css?v=30"
+    >
+
+    <script
+        src="../../assets/huella-ui.js?v=30"
+    ></script>
+
+
+     <script src="../../assets/huella-membership.js?v=1"></script>
+     <script src="../../assets/huella-db.js"></script>
+
+    <link
+        rel="stylesheet"
+        href="../../assets/dueno-modulos-tema.css?v=30"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../../assets/dueno-theme-force.css?v=30"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside class="sidebar">
+
+
+    <div class="brand">
+
+
+        <div class="brand-logo">
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+        </div>
+
+
+        <div class="brand-text">
+
+            <h2>
+                Huella
+            </h2>
+
+            <small>
+                Digital
+            </small>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="role">
+
+        <span class="dot"></span>
+
+        Dueño / Tutor
+
+    </div>
+
+
+    <div class="menu-title">
+        PERFIL DE MASCOTA
+    </div>
+
+
+    <nav class="menu">
+
+
+        <a href="../dueno.html">
+
+            <span class="material-symbols-outlined">
+                home
+            </span>
+
+            <div>
+                Inicio
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goProfile(); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+            <div>
+                Perfil
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('expediente.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                clinical_notes
+            </span>
+
+            <div>
+                Expediente
+            </div>
+
+        </a>
+
+<a
+    href="#"
+    onclick="goPage('consultas.html'); return false;"
+>
+
+    <span class="material-symbols-outlined">
+        medical_information
+    </span>
+
+    <div>
+        Consultas
+    </div>
+
+</a>
+
+
+<a
+    href="#"
+    onclick="goPage('tratamientos.html'); return false;"
+>
+
+    <span class="material-symbols-outlined">
+        medication
+    </span>
+
+    <div>
+        Tratamientos
+    </div>
+
+</a>
+        <a
+            href="#"
+            onclick="goPage('vacunas.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                vaccines
+            </span>
+
+            <div>
+                Vacunas
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('citas.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                calendar_month
+            </span>
+
+            <div>
+                Citas
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('telemedicina.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                video_call
+            </span>
+
+            <div>
+                Telemedicina
+            </div>
+
+        </a>
+
+
+        <a
+            class="active"
+            href="#"
+        >
+
+            <span class="material-symbols-outlined">
+                radiology
+            </span>
+
+            <div>
+                Estudios / Placas
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('gps.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                location_on
+            </span>
+
+            <div>
+                GPS
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('recetas.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                prescriptions
+            </span>
+
+            <div>
+                Recetas
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('membresias.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                workspace_premium
+            </span>
+
+            <div>
+                Membresías
+            </div>
+
+        </a>
+
+
+        <button
+            class="huella-settings-trigger"
+            type="button"
+            onclick="goPage('ajustes.html')"
+        >
+
+            <span class="material-symbols-outlined">
+                settings
+            </span>
+
+            <span>
+                Ajustes
+            </span>
+
+        </button>
+
+
+    </nav>
+
+
+</aside>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="main">
+
+
+    <!-- =====================================================
+         TOPBAR
+    ====================================================== -->
+
+    <header class="topbar">
+
+
+        <button
+            class="back"
+            type="button"
+            onclick="goProfile()"
+        >
+
+            <span class="material-symbols-outlined">
+                arrow_back
+            </span>
+
+            Perfil de mascota
+
+        </button>
+
+
+        <div class="pet-top">
+
+
+            <div>
+
+                <strong id="topPetName">
+                    Mascota
+                </strong>
+
+                <small>
+                    Estudios clínicos
+                </small>
+
+            </div>
+
+
+            <div
+                class="avatar"
+                id="topPetAvatar"
+            >
+
+                <span class="material-symbols-outlined">
+                    pets
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+    </header>
+
+
+    <!-- =====================================================
+         CONTENIDO
+    ====================================================== -->
+
+    <div class="content">
+
+
+        <div class="eyebrow">
+            SALUD · ESTUDIOS CLÍNICOS
+        </div>
+
+
+        <h1 class="title">
+            Estudios y Placas
+        </h1>
+
+
+        <p class="subtitle">
+
+            Organiza los estudios clínicos,
+            análisis y documentos médicos de
+
+            <strong id="subtitlePetName">
+                tu mascota
+            </strong>.
+
+        </p>
+
+
+        <!-- =================================================
+             MASCOTA
+        ================================================== -->
+
+        <section class="pet-banner">
+
+
+            <div
+                class="pet-icon"
+                id="petPhoto"
+            >
+
+                <span class="material-symbols-outlined">
+                    pets
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <h2 id="petName">
+                    Mascota
+                </h2>
+
+                <p id="petDescription">
+                    Expediente individual · Estudios clínicos
+                </p>
+
+            </div>
+
+
+            <div class="pet-status">
+                Expediente digital
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             ESTADÍSTICAS
+        ================================================== -->
+
+        <section class="stats">
+
+
+            <article class="stat">
+
+                <small>
+                    TOTAL DE ESTUDIOS
+                </small>
+
+                <strong id="totalStudies">
+                    0
+                </strong>
+
+            </article>
+
+
+            <article class="stat">
+
+                <small>
+                    LABORATORIO
+                </small>
+
+                <strong id="labStudies">
+                    0
+                </strong>
+
+            </article>
+
+
+            <article class="stat">
+
+                <small>
+                    IMAGENOLOGÍA
+                </small>
+
+                <strong id="imageStudies">
+                    0
+                </strong>
+
+            </article>
+
+
+            <article class="stat">
+
+                <small>
+                    ÚLTIMO ESTUDIO
+                </small>
+
+                <strong id="lastStudy">
+                    Sin registros
+                </strong>
+
+            </article>
+
+
+        </section>
+
+
+        <!-- =================================================
+             TIPOS
+        ================================================== -->
+
+        <section class="study-types">
+
+
+            <article class="study-type">
+
+                <div class="study-type-icon">
+
+                    <span class="material-symbols-outlined">
+                        radiology
+                    </span>
+
+                </div>
+
+                <h3>
+                    Radiografías
+                </h3>
+
+                <p>
+                    Registro de placas y estudios radiográficos.
+                </p>
+
+            </article>
+
+
+            <article class="study-type">
+
+                <div class="study-type-icon">
+
+                    <span class="material-symbols-outlined">
+                        monitor_heart
+                    </span>
+
+                </div>
+
+                <h3>
+                    Ultrasonidos
+                </h3>
+
+                <p>
+                    Estudios de ultrasonido y reportes relacionados.
+                </p>
+
+            </article>
+
+
+            <article class="study-type">
+
+                <div class="study-type-icon">
+
+                    <span class="material-symbols-outlined">
+                        science
+                    </span>
+
+                </div>
+
+                <h3>
+                    Laboratorio
+                </h3>
+
+                <p>
+                    Resultados de sangre, orina y otros análisis.
+                </p>
+
+            </article>
+
+
+            <article class="study-type">
+
+                <div class="study-type-icon">
+
+                    <span class="material-symbols-outlined">
+                        description
+                    </span>
+
+                </div>
+
+                <h3>
+                    Documentos
+                </h3>
+
+                <p>
+                    Reportes, resultados y documentos complementarios.
+                </p>
+
+            </article>
+
+
+        </section>
+
+
+        <!-- =================================================
+             HISTORIAL
+        ================================================== -->
+
+        <section class="panel">
+
+
+            <div class="panel-header">
+
+
+                <div class="panel-title">
+
+                    <span class="material-symbols-outlined">
+                        folder_open
+                    </span>
+
+                    Historial de estudios
+
+                </div>
+
+
+                <button
+                    class="primary"
+                    type="button"
+                    onclick="openStudyModal()"
+                >
+
+                    + Registrar estudio
+
+                </button>
+
+
+            </div>
+
+
+            <div
+                class="studies"
+                id="studyContainer"
+            >
+
+                <div class="empty">
+
+                    <span class="material-symbols-outlined">
+                        radiology
+                    </span>
+
+                    <h3>
+                        Sin estudios registrados
+                    </h3>
+
+                    <p>
+                        No existen estudios registrados.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+    </div>
+
+
+</main>
+
+
+<!-- =========================================================
+     MODAL NUEVO ESTUDIO
+========================================================= -->
+
+<div
+    class="modal"
+    id="studyModal"
+>
+
+
+    <div class="modal-box">
+
+
+        <h2>
+            Registrar estudio
+        </h2>
+
+
+        <p class="modal-description">
+
+            Nuevo estudio para
+
+            <strong id="modalPetName">
+                Mascota
+            </strong>.
+
+        </p>
+
+
+        <div class="form-grid">
+
+
+            <div class="form-group">
+
+                <label>
+                    Nombre del estudio *
+                </label>
+
+                <input
+                    id="studyName"
+                    type="text"
+                    placeholder="Ej. Biometría hemática"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Tipo de estudio *
+                </label>
+
+                <select id="studyType">
+
+                    <option value="Laboratorio">
+                        Laboratorio
+                    </option>
+
+                    <option value="Radiografía">
+                        Radiografía
+                    </option>
+
+                    <option value="Ultrasonido">
+                        Ultrasonido
+                    </option>
+
+                    <option value="Tomografía">
+                        Tomografía
+                    </option>
+
+                    <option value="Resonancia">
+                        Resonancia
+                    </option>
+
+                    <option value="Electrocardiograma">
+                        Electrocardiograma
+                    </option>
+
+                    <option value="Otro">
+                        Otro
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Fecha del estudio *
+                </label>
+
+                <input
+                    id="studyDate"
+                    type="date"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Estado del resultado
+                </label>
+
+                <select id="studyStatus">
+
+                    <option value="Normal">
+                        Normal
+                    </option>
+
+                    <option value="Requiere revisión">
+                        Requiere revisión
+                    </option>
+
+                    <option value="Seguimiento">
+                        Seguimiento
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Veterinario
+                </label>
+
+                <input
+                    id="veterinarian"
+                    type="text"
+                    placeholder="Nombre del veterinario"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Clínica / Laboratorio
+                </label>
+
+                <input
+                    id="clinic"
+                    type="text"
+                    placeholder="Nombre de la institución"
+                >
+
+            </div>
+
+
+            <div class="form-group full">
+
+                <label>
+                    Resultado / interpretación
+                </label>
+
+                <textarea
+                    id="result"
+                    placeholder="Escribe el resultado registrado por el profesional..."
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-group full">
+
+                <label>
+                    Observaciones
+                </label>
+
+                <textarea
+                    id="observations"
+                    placeholder="Notas adicionales..."
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-group full">
+
+                <label>
+                    Archivo del estudio
+                </label>
+
+
+                <div class="upload-area">
+
+                    <span class="material-symbols-outlined">
+                        cloud_upload
+                    </span>
+
+                    <p>
+                        Selecciona una imagen o documento PDF
+                    </p>
+
+                    <small>
+                        Radiografía, resultado de laboratorio,
+                        ultrasonido o reporte clínico.
+                    </small>
+
+
+                    <input
+                        id="studyFile"
+                        type="file"
+                        accept="image/*,.pdf"
+                        onchange="showSelectedFile()"
+                    >
+
+
+                    <div
+                        class="selected-file"
+                        id="selectedFile"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="modal-actions">
+
+
+            <button
+                class="secondary"
+                type="button"
+                onclick="closeStudyModal()"
+            >
+                Cancelar
+            </button>
+
+
+            <button
+                class="primary"
+                type="button"
+                onclick="saveStudy()"
+            >
+                Guardar estudio
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================================================
+     MODAL DETALLES
+========================================================= -->
+
+<div
+    class="modal"
+    id="detailModal"
+>
+
+
+    <div class="modal-box">
+
+
+        <h2 id="detailTitle">
+            Detalles del estudio
+        </h2>
+
+
+        <div id="detailContent"></div>
+
+
+        <div class="modal-actions">
+
+
+            <button
+                class="primary"
+                type="button"
+                onclick="closeDetailModal()"
+            >
+                Cerrar
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================================================
+     TOAST
+========================================================= -->
+
+<div
+    class="toast"
+    id="toast"
+></div>
+
+
+<!-- =========================================================
+     BASE DE DATOS HUELLA
+========================================================= -->
+
+<script
+    src="../../assets/huella-db.js"
+></script>
+
+
+<script>
+
+/* ============================================================
+   ESTUDIOS / PLACAS
+   DATOS REALES POR mascota_id
+============================================================ */
+
+
+/* ============================================================
+   CONFIGURACIÓN
+============================================================ */
+
+const params =
+    new URLSearchParams(
+        window.location.search
+    );
+
+
+let selectedPet =
+    "Mascota";
+
+
+let selectedPetId =
+    null;
+
+
+let selectedPetData =
+    null;
+
+
+let studies =
+    [];
+
+
+/* ============================================================
+   INICIO
+============================================================ */
+document.addEventListener(
+    "DOMContentLoaded",
+    async function(){
+
+        /* ====================================================
+           VALIDAR ESTUDIOS CONTRA FLASK / SQLITE
+        ==================================================== */
+
+        if(window.HuellaMembership){
+
+            const permitido =
+                await HuellaMembership
+                    .requireFeatureServer(
+                        "documentos"
+                    );
+
+            if(!permitido){
+
+                return;
+
+            }
+
+        }
+
+
+        /* ====================================================
+           DATOS DE LA MASCOTA
+        ==================================================== */
+
+        document.getElementById(
+            "petName"
+        ).textContent =
+            selectedPet;
+
+
+        document.getElementById(
+            "topPetName"
+        ).textContent =
+            selectedPet;
+
+
+        document.getElementById(
+            "subtitlePetName"
+        ).textContent =
+            selectedPet;
+
+
+        document.getElementById(
+            "modalPetName"
+        ).textContent =
+            selectedPet;
+
+
+        /* ====================================================
+           CARGAR ESTUDIOS
+        ==================================================== */
+
+        await loadStudies();
+
+        renderStudies();
+
+    }
+);
+/* ============================================================
+   CARGAR MASCOTA REAL
+============================================================ */
+
+async function loadPetInformation(){
+
+    if(
+        !window.HuellaDB
+    ){
+
+        throw new Error(
+            "HuellaDB no está disponible."
+        );
+
+    }
+
+
+    const ctx =
+        await HuellaDB.resolvePetContext(
+            true
+        );
+
+
+    selectedPetId =
+        Number(
+            ctx.id
+        );
+
+
+    selectedPet =
+        ctx.name;
+
+
+    selectedPetData =
+        ctx.pet;
+
+
+    localStorage.setItem(
+
+        "huella_mascota_activa_id",
+
+        String(
+            selectedPetId
+        )
+
+    );
+
+
+    localStorage.setItem(
+
+        "huella_mascota_activa",
+
+        selectedPet
+
+    );
+
+
+    HuellaDB.applyPetName(
+        selectedPet
+    );
+
+
+    const pet =
+        selectedPetData;
+
+
+    const species =
+
+        pet.especie ||
+        pet.species ||
+        pet.tipo ||
+        pet.type ||
+        "Sin especie registrada";
+
+
+    const breed =
+
+        pet.raza ||
+        pet.breed ||
+        "Sin raza registrada";
+
+
+    const age =
+
+        pet.edad ??
+        pet.age ??
+        "";
+
+
+    const description = [
+
+        species,
+
+        breed,
+
+        age !== ""
+            ?
+            age + " años"
+            :
+            ""
+
+    ]
+    .filter(Boolean)
+    .join(" · ");
+
+
+    setText(
+        "petName",
+        selectedPet
+    );
+
+
+    setText(
+        "topPetName",
+        selectedPet
+    );
+
+
+    setText(
+        "subtitlePetName",
+        selectedPet
+    );
+
+
+    setText(
+        "modalPetName",
+        selectedPet
+    );
+
+
+    setText(
+
+        "petDescription",
+
+        description ||
+        "Expediente individual · Estudios clínicos"
+
+    );
+
+
+    renderPetPhoto(
+        pet
+    );
+
+
+    /* ========================================================
+       URL REAL
+    ======================================================== */
+
+    const url =
+        new URL(
+            window.location.href
+        );
+
+
+    url.searchParams.set(
+
+        "mascota_id",
+
+        String(
+            selectedPetId
+        )
+
+    );
+
+
+    url.searchParams.set(
+
+        "mascota",
+
+        selectedPet
+
+    );
+
+
+    window.history.replaceState(
+
+        {},
+
+        "",
+
+        url.pathname +
+        url.search
+
+    );
+
+
+    console.log(
+        "Mascota cargada en Estudios:",
+        {
+            mascotaId:
+                selectedPetId,
+
+            mascota:
+                selectedPet
+        }
+    );
+
+}
+
+
+/* ============================================================
+   FOTO
+============================================================ */
+
+function renderPetPhoto(
+    pet
+){
+
+    const photo =
+        getPetPhoto(
+            pet
+        );
+
+
+    const mainPhoto =
+        document.getElementById(
+            "petPhoto"
+        );
+
+
+    const topPhoto =
+        document.getElementById(
+            "topPetAvatar"
+        );
+
+
+    if(photo){
+
+        if(mainPhoto){
+
+            mainPhoto.innerHTML = `
+
+                <img
+                    src="${photo}"
+                    alt="Foto de ${escapeHTML(selectedPet)}"
+                >
+
+            `;
+
+        }
+
+
+        if(topPhoto){
+
+            topPhoto.innerHTML = `
+
+                <img
+                    src="${photo}"
+                    alt="Foto de ${escapeHTML(selectedPet)}"
+                >
+
+            `;
+
+        }
+
+    }
+    else{
+
+        if(mainPhoto){
+
+            mainPhoto.innerHTML = `
+
+                <span class="material-symbols-outlined">
+                    pets
+                </span>
+
+            `;
+
+        }
+
+
+        if(topPhoto){
+
+            topPhoto.innerHTML = `
+
+                <span class="material-symbols-outlined">
+                    pets
+                </span>
+
+            `;
+
+        }
+
+    }
+
+}
+
+
+function getPetPhoto(
+    pet
+){
+
+    if(!pet){
+
+        return "";
+
+    }
+
+
+    const backendPhoto =
+
+        pet.foto ||
+        pet.photo ||
+        "";
+
+
+    if(backendPhoto){
+
+        return backendPhoto;
+
+    }
+
+
+    try{
+
+        const photos =
+            JSON.parse(
+
+                localStorage.getItem(
+                    "huella_mascota_fotos"
+                )
+
+                ||
+
+                "{}"
+
+            );
+
+
+        const id =
+            String(
+                pet.id ||
+                ""
+            );
+
+
+        if(
+            id &&
+            photos[
+                "id:" + id
+            ]
+        ){
+
+            return photos[
+                "id:" + id
+            ];
+
+        }
+
+
+        const name =
+
+            pet.nombre ||
+            pet.name ||
+            "";
+
+
+        if(
+            name &&
+            photos[name]
+        ){
+
+            return photos[name];
+
+        }
+
+
+        const normalized =
+            normalizeText(
+                name
+            );
+
+
+        const key =
+            Object.keys(
+                photos
+            )
+            .find(
+                function(item){
+
+                    return (
+
+                        !item.startsWith(
+                            "id:"
+                        )
+
+                        &&
+
+                        normalizeText(
+                            item
+                        ) ===
+                        normalized
+
+                    );
+
+                }
+            );
+
+
+        if(key){
+
+            return photos[key];
+
+        }
+
+    }
+    catch(error){}
+
+
+    return "";
+
+}
+
+
+/* ============================================================
+   CARGAR ESTUDIOS
+============================================================ */
+
+async function loadStudies(){
+
+    try{
+
+        if(
+            !selectedPetId
+        ){
+
+            await loadPetInformation();
+
+        }
+
+
+        const loaded =
+            await HuellaDB.loadPetModule(
+
+                "estudios",
+
+                []
+
+            );
+
+
+        studies =
+            Array.isArray(
+                loaded
+            )
+
+            ?
+
+            loaded
+
+            :
+
+            [];
+
+
+        studies =
+            studies.map(
+                function(study){
+
+                    return {
+
+                        ...study,
+
+                        mascota_id:
+                            selectedPetId,
+
+                        mascota:
+                            selectedPet
+
+                    };
+
+                }
+            );
+
+
+        renderStudies();
+
+
+        console.log(
+            "Estudios cargados:",
+            {
+                mascotaId:
+                    selectedPetId,
+
+                mascota:
+                    selectedPet,
+
+                estudios:
+                    studies.length
+            }
+        );
+
+    }
+    catch(error){
+
+        console.error(
+            "No fue posible cargar estudios:",
+            error
+        );
+
+
+        studies =
+            [];
+
+
+        renderStudies();
+
+
+        throw error;
+
+    }
+
+}
+
+
+/* ============================================================
+   GUARDAR ESTUDIOS
+============================================================ */
+
+async function persistStudies(){
+
+    try{
+
+        if(
+            !selectedPetId
+        ){
+
+            await loadPetInformation();
+
+        }
+
+
+        await HuellaDB.savePetModule(
+
+            "estudios",
+
+            studies
+
+        );
+
+
+        console.log(
+            "Estudios guardados:",
+            {
+                mascotaId:
+                    selectedPetId,
+
+                mascota:
+                    selectedPet,
+
+                estudios:
+                    studies.length
+            }
+        );
+
+
+        return true;
+
+    }
+    catch(error){
+
+        console.error(
+            "No fue posible guardar estudios:",
+            error
+        );
+
+
+        showToast(
+            "No fue posible guardar los cambios."
+        );
+
+
+        return false;
+
+    }
+
+}
+
+
+/* ============================================================
+   ABRIR MODAL
+============================================================ */
+
+function openStudyModal(){
+
+    clearForm();
+
+
+    setText(
+        "modalPetName",
+        selectedPet
+    );
+
+
+    document.getElementById(
+        "studyDate"
+    ).value =
+        getToday();
+
+
+    document.getElementById(
+        "studyModal"
+    )
+    .classList.add(
+        "active"
+    );
+
+}
+
+
+/* ============================================================
+   CERRAR MODAL
+============================================================ */
+
+function closeStudyModal(){
+
+    document.getElementById(
+        "studyModal"
+    )
+    .classList.remove(
+        "active"
+    );
+
+}
+
+
+/* ============================================================
+   ARCHIVO SELECCIONADO
+============================================================ */
+
+function showSelectedFile(){
+
+    const input =
+        document.getElementById(
+            "studyFile"
+        );
+
+
+    const display =
+        document.getElementById(
+            "selectedFile"
+        );
+
+
+    if(
+        input.files &&
+        input.files.length >
+        0
+    ){
+
+        const file =
+            input.files[0];
+
+
+        display.style.display =
+            "block";
+
+
+        display.textContent =
+
+            "Archivo seleccionado: "
+
+            +
+
+            file.name;
+
+    }
+    else{
+
+        display.style.display =
+            "none";
+
+
+        display.textContent =
+            "";
+
+    }
+
+}
+
+
+/* ============================================================
+   GUARDAR ESTUDIO
+============================================================ */
+
+async function saveStudy(){
+
+    if(
+        !selectedPetId
+    ){
+
+        try{
+
+            await loadPetInformation();
+
+        }
+        catch(error){
+
+            alert(
+                "No fue posible identificar la mascota."
+            );
+
+            return;
+
+        }
+
+    }
+
+
+    const name =
+        document.getElementById(
+            "studyName"
+        )
+        .value
+        .trim();
+
+
+    const type =
+        document.getElementById(
+            "studyType"
+        )
+        .value;
+
+
+    const date =
+        document.getElementById(
+            "studyDate"
+        )
+        .value;
+
+
+    const status =
+        document.getElementById(
+            "studyStatus"
+        )
+        .value;
+
+
+    const veterinarian =
+        document.getElementById(
+            "veterinarian"
+        )
+        .value
+        .trim();
+
+
+    const clinic =
+        document.getElementById(
+            "clinic"
+        )
+        .value
+        .trim();
+
+
+    const result =
+        document.getElementById(
+            "result"
+        )
+        .value
+        .trim();
+
+
+    const observations =
+        document.getElementById(
+            "observations"
+        )
+        .value
+        .trim();
+
+
+    const fileInput =
+        document.getElementById(
+            "studyFile"
+        );
+
+
+    let fileName =
+        "";
+
+
+    let fileType =
+        "";
+
+
+    let fileSize =
+        0;
+
+
+    if(
+        fileInput.files &&
+        fileInput.files.length >
+        0
+    ){
+
+        const file =
+            fileInput.files[0];
+
+
+        fileName =
+            file.name;
+
+
+        fileType =
+            file.type;
+
+
+        fileSize =
+            file.size;
+
+    }
+
+
+    if(!name){
+
+        alert(
+            "Escribe el nombre del estudio."
+        );
+
+        return;
+
+    }
+
+
+    if(!date){
+
+        alert(
+            "Selecciona la fecha del estudio."
+        );
+
+        return;
+
+    }
+
+
+    /* ========================================================
+       CREAR REGISTRO
+    ======================================================== */
+
+    const study = {
+
+        id:
+            Date.now(),
+
+        mascota_id:
+            Number(
+                selectedPetId
+            ),
+
+        mascota:
+            selectedPet,
+
+        nombre:
+            name,
+
+        tipo:
+            type,
+
+        fecha:
+            date,
+
+        estado:
+            status,
+
+        veterinario:
+            veterinarian,
+
+        clinica:
+            clinic,
+
+        resultado:
+            result,
+
+        observaciones:
+            observations,
+
+        archivo:
+            fileName,
+
+        tipoArchivo:
+            fileType,
+
+        tamanoArchivo:
+            fileSize,
+
+        creadoEn:
+            new Date()
+                .toISOString()
+
+    };
+
+
+    studies.push(
+        study
+    );
+
+
+    const saved =
+        await persistStudies();
+
+
+    if(!saved){
+
+        studies =
+            studies.filter(
+                item =>
+                    String(item.id) !==
+                    String(study.id)
+            );
+
+
+        renderStudies();
+
+
+        return;
+
+    }
+
+
+    renderStudies();
+
+
+    closeStudyModal();
+
+
+    showToast(
+        "Estudio registrado correctamente."
+    );
+
+}
+
+
+/* ============================================================
+   MOSTRAR ESTUDIOS
+============================================================ */
+
+function renderStudies(){
+
+    const container =
+        document.getElementById(
+            "studyContainer"
+        );
+
+
+    if(
+        studies.length ===
+        0
+    ){
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                <span class="material-symbols-outlined">
+                    radiology
+                </span>
+
+                <h3>
+                    Sin estudios registrados
+                </h3>
+
+                <p>
+
+                    Todavía no existen estudios
+                    clínicos registrados para
+
+                    <strong>
+                        ${escapeHTML(selectedPet)}
+                    </strong>.
+
+                </p>
+
+            </div>
+
+        `;
+
+
+        updateStats();
+
+
+        return;
+
+    }
+
+
+    const ordered =
+        [
+            ...studies
+        ]
+        .sort(
+            function(a,b){
+
+                return String(
+                    b.fecha ||
+                    ""
+                )
+                .localeCompare(
+                    String(
+                        a.fecha ||
+                        ""
+                    )
+                );
+
+            }
+        );
+
+
+    container.innerHTML =
+        ordered
+
+        .map(
+            function(study){
+
+                const status =
+                    getStatus(
+                        study.estado
+                    );
+
+
+                const icon =
+                    getStudyIcon(
+                        study.tipo
+                    );
+
+
+                const id =
+                    JSON.stringify(
+                        String(
+                            study.id
+                        )
+                    );
+
+
+                return `
+
+                    <article class="study-card">
+
+
+                        <div class="study-card-top">
+
+
+                            <div class="study-main">
+
+
+                                <div class="study-icon">
+
+                                    <span class="material-symbols-outlined">
+                                        ${icon}
+                                    </span>
+
+                                </div>
+
+
+                                <div>
+
+                                    <h3>
+
+                                        ${escapeHTML(
+                                            study.nombre ||
+                                            "Estudio"
+                                        )}
+
+                                    </h3>
+
+
+                                    <div class="type">
+
+                                        ${escapeHTML(
+                                            study.tipo ||
+                                            "Otro"
+                                        )}
+
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+
+
+                            <span
+                                class="status ${status.className}"
+                            >
+
+                                ${status.text}
+
+                            </span>
+
+
+                        </div>
+
+
+                        <div class="study-info">
+
+
+                            <div class="info">
+
+                                <small>
+                                    FECHA
+                                </small>
+
+                                <strong>
+
+                                    ${formatDate(
+                                        study.fecha
+                                    )}
+
+                                </strong>
+
+                            </div>
+
+
+                            <div class="info">
+
+                                <small>
+                                    VETERINARIO
+                                </small>
+
+                                <strong>
+
+                                    ${escapeHTML(
+
+                                        study.veterinario ||
+
+                                        "No registrado"
+
+                                    )}
+
+                                </strong>
+
+                            </div>
+
+
+                            <div class="info">
+
+                                <small>
+                                    CLÍNICA / LAB.
+                                </small>
+
+                                <strong>
+
+                                    ${escapeHTML(
+
+                                        study.clinica ||
+
+                                        "No registrada"
+
+                                    )}
+
+                                </strong>
+
+                            </div>
+
+
+                            <div class="info">
+
+                                <small>
+                                    MASCOTA
+                                </small>
+
+                                <strong>
+
+                                    ${escapeHTML(
+                                        selectedPet
+                                    )}
+
+                                </strong>
+
+                            </div>
+
+
+                        </div>
+
+
+                        ${
+                            study.resultado
+
+                            ?
+
+                            `
+
+                            <div class="result-box">
+
+                                <small>
+                                    RESULTADO
+                                </small>
+
+                                <p>
+
+                                    ${escapeHTML(
+                                        study.resultado
+                                    )}
+
+                                </p>
+
+                            </div>
+
+                            `
+
+                            :
+
+                            ""
+                        }
+
+
+                        ${
+                            study.archivo
+
+                            ?
+
+                            `
+
+                            <div class="file-box">
+
+                                <span class="material-symbols-outlined">
+                                    attach_file
+                                </span>
+
+                                <div>
+
+                                    <strong>
+
+                                        ${escapeHTML(
+                                            study.archivo
+                                        )}
+
+                                    </strong>
+
+                                    <small>
+                                        Archivo asociado al registro
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                            `
+
+                            :
+
+                            ""
+                        }
+
+
+                        <div class="card-actions">
+
+
+                            <button
+                                class="action"
+                                type="button"
+                                onclick='viewStudy(${id})'
+                            >
+
+                                Ver detalles
+
+                            </button>
+
+
+                            <button
+                                class="action delete"
+                                type="button"
+                                onclick='deleteStudy(${id})'
+                            >
+
+                                Eliminar
+
+                            </button>
+
+
+                        </div>
+
+
+                    </article>
+
+                `;
+
+            }
+        )
+
+        .join("");
+
+
+    updateStats();
+
+}
+
+
+/* ============================================================
+   VER DETALLES
+============================================================ */
+
+function viewStudy(
+    id
+){
+
+    const study =
+        studies.find(
+            item =>
+                String(item.id) ===
+                String(id)
+        );
+
+
+    if(!study){
+
+        return;
+
+    }
+
+
+    setText(
+        "detailTitle",
+
+        study.nombre ||
+        "Detalles del estudio"
+
+    );
+
+
+    document.getElementById(
+        "detailContent"
+    )
+    .innerHTML = `
+
+
+        <div class="detail-row">
+
+            <small>
+                MASCOTA
+            </small>
+
+            <strong>
+                ${escapeHTML(selectedPet)}
+            </strong>
+
+        </div>
+
+
+        <div class="detail-row">
+
+            <small>
+                ID DE MASCOTA
+            </small>
+
+            <strong>
+                ${escapeHTML(selectedPetId)}
+            </strong>
+
+        </div>
+
+
+        <div class="detail-row">
+
+            <small>
+                TIPO DE ESTUDIO
+            </small>
+
+            <strong>
+                ${escapeHTML(study.tipo)}
+            </strong>
+
+        </div>
+
+
+        <div class="detail-row">
+
+            <small>
+                FECHA
+            </small>
+
+            <strong>
+                ${formatDate(study.fecha)}
+            </strong>
+
+        </div>
+
+
+        <div class="detail-row">
+
+            <small>
+                ESTADO
+            </small>
+
+            <strong>
+                ${escapeHTML(study.estado)}
+            </strong>
+
+        </div>
+
+
+        <div class="detail-row">
+
+            <small>
+                VETERINARIO
+            </small>
+
+            <strong>
+
+                ${escapeHTML(
+
+                    study.veterinario ||
+
+                    "No registrado"
+
+                )}
+
+            </strong>
+
+        </div>
+
+
+        <div class="detail-row">
+
+            <small>
+                CLÍNICA / LABORATORIO
+            </small>
+
+            <strong>
+
+                ${escapeHTML(
+
+                    study.clinica ||
+
+                    "No registrada"
+
+                )}
+
+            </strong>
+
+        </div>
+
+
+        <div class="detail-row">
+
+            <small>
+                RESULTADO
+            </small>
+
+            <p>
+
+                ${escapeHTML(
+
+                    study.resultado ||
+
+                    "Sin resultado registrado"
+
+                )}
+
+            </p>
+
+        </div>
+
+
+        <div class="detail-row">
+
+            <small>
+                OBSERVACIONES
+            </small>
+
+            <p>
+
+                ${escapeHTML(
+
+                    study.observaciones ||
+
+                    "Sin observaciones"
+
+                )}
+
+            </p>
+
+        </div>
+
+
+        <div class="detail-row">
+
+            <small>
+                ARCHIVO
+            </small>
+
+            <strong>
+
+                ${escapeHTML(
+
+                    study.archivo ||
+
+                    "Sin archivo"
+
+                )}
+
+            </strong>
+
+        </div>
+
+
+    `;
+
+
+    document.getElementById(
+        "detailModal"
+    )
+    .classList.add(
+        "active"
+    );
+
+}
+
+
+/* ============================================================
+   CERRAR DETALLE
+============================================================ */
+
+function closeDetailModal(){
+
+    document.getElementById(
+        "detailModal"
+    )
+    .classList.remove(
+        "active"
+    );
+
+}
+
+
+/* ============================================================
+   ELIMINAR ESTUDIO
+============================================================ */
+
+async function deleteStudy(
+    id
+){
+
+    const confirmed =
+        confirm(
+            "¿Deseas eliminar este estudio?"
+        );
+
+
+    if(!confirmed){
+
+        return;
+
+    }
+
+
+    const previous =
+        [
+            ...studies
+        ];
+
+
+    studies =
+        studies.filter(
+            item =>
+                String(item.id) !==
+                String(id)
+        );
+
+
+    const saved =
+        await persistStudies();
+
+
+    if(!saved){
+
+        studies =
+            previous;
+
+
+        renderStudies();
+
+
+        return;
+
+    }
+
+
+    renderStudies();
+
+
+    showToast(
+        "Estudio eliminado."
+    );
+
+}
+
+
+/* ============================================================
+   ESTADO
+============================================================ */
+
+function getStatus(
+    status
+){
+
+    if(
+        status ===
+        "Requiere revisión"
+    ){
+
+        return {
+
+            text:
+                "Revisión",
+
+            className:
+                "status-important"
+
+        };
+
+    }
+
+
+    if(
+        status ===
+        "Seguimiento"
+    ){
+
+        return {
+
+            text:
+                "Seguimiento",
+
+            className:
+                "status-review"
+
+        };
+
+    }
+
+
+    return {
+
+        text:
+            "Normal",
+
+        className:
+            "status-normal"
+
+    };
+
+}
+
+
+/* ============================================================
+   ICONO DE ESTUDIO
+============================================================ */
+
+function getStudyIcon(
+    type
+){
+
+    if(
+        type ===
+        "Radiografía"
+    ){
+
+        return "radiology";
+
+    }
+
+
+    if(
+        type ===
+        "Ultrasonido"
+    ){
+
+        return "monitor_heart";
+
+    }
+
+
+    if(
+        type ===
+        "Laboratorio"
+    ){
+
+        return "science";
+
+    }
+
+
+    if(
+        type ===
+        "Tomografía"
+    ){
+
+        return "neurology";
+
+    }
+
+
+    if(
+        type ===
+        "Resonancia"
+    ){
+
+        return "body_system";
+
+    }
+
+
+    if(
+        type ===
+        "Electrocardiograma"
+    ){
+
+        return "ecg_heart";
+
+    }
+
+
+    return "description";
+
+}
+
+
+/* ============================================================
+   ESTADÍSTICAS
+============================================================ */
+
+function updateStats(){
+
+    setText(
+
+        "totalStudies",
+
+        studies.length
+
+    );
+
+
+    const laboratory =
+        studies.filter(
+            study =>
+                study.tipo ===
+                "Laboratorio"
+        );
+
+
+    const images =
+        studies.filter(
+            function(study){
+
+                return (
+
+                    study.tipo ===
+                    "Radiografía"
+
+                    ||
+
+                    study.tipo ===
+                    "Ultrasonido"
+
+                    ||
+
+                    study.tipo ===
+                    "Tomografía"
+
+                    ||
+
+                    study.tipo ===
+                    "Resonancia"
+
+                );
+
+            }
+        );
+
+
+    setText(
+
+        "labStudies",
+
+        laboratory.length
+
+    );
+
+
+    setText(
+
+        "imageStudies",
+
+        images.length
+
+    );
+
+
+    updateLastStudy();
+
+}
+
+
+/* ============================================================
+   ÚLTIMO ESTUDIO
+============================================================ */
+
+function updateLastStudy(){
+
+    const element =
+        document.getElementById(
+            "lastStudy"
+        );
+
+
+    if(!element){
+
+        return;
+
+    }
+
+
+    if(
+        studies.length ===
+        0
+    ){
+
+        element.textContent =
+            "Sin registros";
+
+
+        return;
+
+    }
+
+
+    const valid =
+        studies.filter(
+            study =>
+                study.fecha
+        );
+
+
+    if(
+        valid.length ===
+        0
+    ){
+
+        element.textContent =
+            "Sin registros";
+
+
+        return;
+
+    }
+
+
+    const ordered =
+        [
+            ...valid
+        ]
+        .sort(
+            function(a,b){
+
+                return String(
+                    b.fecha
+                )
+                .localeCompare(
+                    String(
+                        a.fecha
+                    )
+                );
+
+            }
+        );
+
+
+    element.textContent =
+        formatDate(
+            ordered[0].fecha
+        );
+
+}
+
+
+/* ============================================================
+   LIMPIAR FORMULARIO
+============================================================ */
+
+function clearForm(){
+
+    setValue(
+        "studyName",
+        ""
+    );
+
+
+    setValue(
+        "studyType",
+        "Laboratorio"
+    );
+
+
+    setValue(
+        "studyDate",
+        ""
+    );
+
+
+    setValue(
+        "studyStatus",
+        "Normal"
+    );
+
+
+    setValue(
+        "veterinarian",
+        ""
+    );
+
+
+    setValue(
+        "clinic",
+        ""
+    );
+
+
+    setValue(
+        "result",
+        ""
+    );
+
+
+    setValue(
+        "observations",
+        ""
+    );
+
+
+    const fileInput =
+        document.getElementById(
+            "studyFile"
+        );
+
+
+    if(fileInput){
+
+        fileInput.value =
+            "";
+
+    }
+
+
+    const selectedFile =
+        document.getElementById(
+            "selectedFile"
+        );
+
+
+    if(selectedFile){
+
+        selectedFile.style.display =
+            "none";
+
+
+        selectedFile.textContent =
+            "";
+
+    }
+
+}
+
+
+/* ============================================================
+   NAVEGACIÓN REAL
+============================================================ */
+
+function goProfile(){
+
+    if(
+        !selectedPetId
+    ){
+
+        alert(
+            "No se encontró el ID de la mascota."
+        );
+
+
+        return;
+
+    }
+
+
+    window.location.href =
+
+        "perfil-mascota.html"
+
+        +
+
+        "?mascota_id="
+
+        +
+
+        encodeURIComponent(
+            selectedPetId
+        )
+
+        +
+
+        "&mascota="
+
+        +
+
+        encodeURIComponent(
+            selectedPet
+        );
+
+}
+
+
+function goPage(
+    page
+){
+
+    if(
+        !selectedPetId
+    ){
+
+        alert(
+            "No se encontró el ID de la mascota."
+        );
+
+
+        return;
+
+    }
+
+
+    window.location.href =
+
+        page
+
+        +
+
+        "?mascota_id="
+
+        +
+
+        encodeURIComponent(
+            selectedPetId
+        )
+
+        +
+
+        "&mascota="
+
+        +
+
+        encodeURIComponent(
+            selectedPet
+        );
+
+}
+
+
+/* ============================================================
+   FECHA
+============================================================ */
+
+function getToday(){
+
+    const date =
+        new Date();
+
+
+    const year =
+        date.getFullYear();
+
+
+    const month =
+        String(
+            date.getMonth() +
+            1
+        )
+        .padStart(
+            2,
+            "0"
+        );
+
+
+    const day =
+        String(
+            date.getDate()
+        )
+        .padStart(
+            2,
+            "0"
+        );
+
+
+    return (
+
+        year
+
+        +
+
+        "-"
+
+        +
+
+        month
+
+        +
+
+        "-"
+
+        +
+
+        day
+
+    );
+
+}
+
+
+/* ============================================================
+   FORMATEAR FECHA
+============================================================ */
+
+function formatDate(
+    value
+){
+
+    if(!value){
+
+        return "Sin fecha";
+
+    }
+
+
+    const clean =
+        String(
+            value
+        )
+        .substring(
+            0,
+            10
+        );
+
+
+    const parts =
+        clean.split(
+            "-"
+        );
+
+
+    if(
+        parts.length !==
+        3
+    ){
+
+        return value;
+
+    }
+
+
+    return (
+
+        parts[2]
+
+        +
+
+        "/"
+
+        +
+
+        parts[1]
+
+        +
+
+        "/"
+
+        +
+
+        parts[0]
+
+    );
+
+}
+
+
+/* ============================================================
+   UTILIDADES
+============================================================ */
+
+function setText(
+    id,
+    value
+){
+
+    const element =
+        document.getElementById(
+            id
+        );
+
+
+    if(element){
+
+        element.textContent =
+            value;
+
+    }
+
+}
+
+
+function setValue(
+    id,
+    value
+){
+
+    const element =
+        document.getElementById(
+            id
+        );
+
+
+    if(element){
+
+        element.value =
+            value;
+
+    }
+
+}
+
+
+function normalizeText(
+    value
+){
+
+    return String(
+        value ||
+        ""
+    )
+    .trim()
+    .toLowerCase();
+
+}
+
+
+/* ============================================================
+   SEGURIDAD
+============================================================ */
+
+function escapeHTML(
+    value
+){
+
+    return String(
+        value ??
+        ""
+    )
+
+    .replaceAll(
+        "&",
+        "&amp;"
+    )
+
+    .replaceAll(
+        "<",
+        "&lt;"
+    )
+
+    .replaceAll(
+        ">",
+        "&gt;"
+    )
+
+    .replaceAll(
+        '"',
+        "&quot;"
+    )
+
+    .replaceAll(
+        "'",
+        "&#039;"
+    );
+
+}
+
+
+/* ============================================================
+   MENSAJES
+============================================================ */
+
+let toastTimer =
+    null;
+
+
+function showToast(
+    message
+){
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    if(!toast){
+
+        return;
+
+    }
+
+
+    toast.textContent =
+        message;
+
+
+    toast.classList.add(
+        "show"
+    );
+
+
+    if(toastTimer){
+
+        clearTimeout(
+            toastTimer
+        );
+
+    }
+
+
+    toastTimer =
+        setTimeout(
+            function(){
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+
+            2600
+        );
+
+}
+
+
+/* ============================================================
+   CERRAR MODALES AL TOCAR FUERA
+============================================================ */
+
+document
+    .getElementById(
+        "studyModal"
+    )
+    .addEventListener(
+
+        "click",
+
+        function(event){
+
+            if(
+                event.target ===
+                this
+            ){
+
+                closeStudyModal();
+
+            }
+
+        }
+
+    );
+
+
+document
+    .getElementById(
+        "detailModal"
+    )
+    .addEventListener(
+
+        "click",
+
+        function(event){
+
+            if(
+                event.target ===
+                this
+            ){
+
+                closeDetailModal();
+
+            }
+
+        }
+
+    );
+
+
+/* ============================================================
+   ESC
+============================================================ */
+
+document.addEventListener(
+
+    "keydown",
+
+    function(event){
+
+        if(
+            event.key ===
+            "Escape"
+        ){
+
+            closeStudyModal();
+
+            closeDetailModal();
+
+        }
+
+    }
+
+);
+
+</script>
+
+
+</body>
+
+</html>

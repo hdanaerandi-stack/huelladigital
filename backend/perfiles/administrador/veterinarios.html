@@ -1,0 +1,3590 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Huella | Administración de Veterinarios
+    </title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        href="../../assets/huella-ui.css?v=26"
+        rel="stylesheet"
+    >
+
+    <script
+        src="../../assets/huella-ui.js?v=26"
+    ></script>
+
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:"Plus Jakarta Sans",sans-serif;
+    background:#f4f8fa;
+    color:#172126;
+}
+
+button,
+input,
+select{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+
+/* ============================================================
+   SIDEBAR
+============================================================ */
+
+.sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:270px;
+    height:100vh;
+    background:#eef3f5;
+    border-right:1px solid #dfe7e9;
+    padding:25px 18px;
+    overflow-y:auto;
+    z-index:30;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:25px;
+}
+
+.brand-logo{
+    width:46px;
+    height:46px;
+    min-width:46px;
+    border-radius:50%;
+    background:#00303c;
+    color:#ffd89a;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.brand-logo span{
+    font-size:28px;
+}
+
+.brand-text h2{
+    font-family:"Playfair Display",serif;
+    color:#00303c;
+    font-size:25px;
+}
+
+.brand-text small{
+    color:#946500;
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+.role{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    background:#073d49;
+    color:white;
+    padding:7px 12px;
+    border-radius:20px;
+    font-size:10px;
+    font-weight:700;
+    margin-bottom:28px;
+}
+
+.dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#ffd27d;
+}
+
+.menu-title{
+    color:#788589;
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:1px;
+    margin:17px 0 9px;
+}
+
+.menu{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+}
+
+.menu a,
+.huella-settings-trigger{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:11px 12px;
+    border-radius:10px;
+    text-decoration:none;
+    color:#59666a;
+    font-size:11px;
+    font-weight:600;
+    border:0;
+    background:transparent;
+    width:100%;
+    text-align:left;
+}
+
+.menu a:hover,
+.menu a.active,
+.huella-settings-trigger:hover{
+    background:white;
+    color:#00303c;
+    box-shadow:0 4px 15px rgba(0,40,50,.05);
+}
+
+.logout{
+    width:100%;
+    margin-top:25px;
+    border:0;
+    border-radius:10px;
+    padding:12px;
+    background:#fff1f1;
+    color:#993737;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+}
+
+
+/* ============================================================
+   MAIN
+============================================================ */
+
+.main{
+    margin-left:270px;
+    min-height:100vh;
+}
+
+.topbar{
+    height:82px;
+    padding:0 30px;
+    background:white;
+    border-bottom:1px solid #e4ebed;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;
+    top:0;
+    z-index:20;
+}
+
+.topbar small{
+    color:#879397;
+    font-size:9px;
+}
+
+.topbar strong{
+    display:block;
+    color:#00303c;
+    font-size:12px;
+    margin-top:3px;
+}
+
+.back-button{
+    width:42px;
+    height:42px;
+    border:0;
+    border-radius:11px;
+    background:#edf5f6;
+    color:#00303c;
+}
+
+
+/* ============================================================
+   CONTENIDO
+============================================================ */
+
+.content{
+    padding:30px;
+    max-width:1450px;
+    margin:auto;
+}
+
+.eyebrow{
+    display:inline-flex;
+    background:#073d49;
+    color:white;
+    padding:6px 11px;
+    border-radius:20px;
+    font-size:9px;
+    font-weight:700;
+}
+
+.title{
+    font-family:"Playfair Display",serif;
+    color:#00303c;
+    font-size:39px;
+    margin-top:10px;
+}
+
+.subtitle{
+    color:#687377;
+    font-size:11px;
+    margin-top:6px;
+    line-height:1.6;
+}
+
+
+/* ============================================================
+   AVISO
+============================================================ */
+
+.notice{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    margin-top:20px;
+    padding:16px;
+    border:1px solid #ead69b;
+    border-radius:15px;
+    background:#fff7df;
+    color:#725500;
+}
+
+.notice span{
+    font-size:22px;
+}
+
+.notice strong{
+    display:block;
+    font-size:11px;
+}
+
+.notice p{
+    font-size:9px;
+    line-height:1.6;
+    margin-top:4px;
+}
+
+
+/* ============================================================
+   ESTADÍSTICAS
+============================================================ */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+    margin-top:22px;
+}
+
+.stat{
+    background:white;
+    padding:18px;
+    border-radius:16px;
+    border:1px solid #e4ebed;
+}
+
+.stat-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.stat small{
+    color:#7c888c;
+    font-size:8px;
+    font-weight:700;
+}
+
+.stat-icon{
+    width:39px;
+    height:39px;
+    border-radius:10px;
+    background:#edf5f6;
+    color:#07505e;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.stat strong{
+    display:block;
+    color:#00303c;
+    font-family:"Playfair Display",serif;
+    font-size:26px;
+    margin-top:8px;
+}
+
+
+/* ============================================================
+   FILTROS
+============================================================ */
+
+.toolbar{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:22px;
+    padding:15px;
+    border-radius:15px;
+    background:white;
+    border:1px solid #e4ebed;
+}
+
+.search{
+    position:relative;
+    flex:1;
+    min-width:280px;
+}
+
+.search span{
+    position:absolute;
+    top:50%;
+    left:12px;
+    transform:translateY(-50%);
+    color:#879397;
+}
+
+.search input{
+    width:100%;
+    height:43px;
+    border:1px solid #dbe5e8;
+    border-radius:10px;
+    outline:none;
+    padding:0 12px 0 42px;
+}
+
+.filter{
+    height:43px;
+    border:1px solid #dbe5e8;
+    border-radius:10px;
+    background:white;
+    padding:0 14px;
+}
+
+.refresh{
+    height:43px;
+    border:0;
+    border-radius:10px;
+    padding:0 16px;
+    background:#00303c;
+    color:white;
+    display:flex;
+    align-items:center;
+    gap:7px;
+    font-weight:700;
+}
+
+.results{
+    color:#7c888c;
+    font-size:9px;
+    margin-top:15px;
+}
+
+
+/* ============================================================
+   TARJETAS
+============================================================ */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin-top:13px;
+}
+
+.card{
+    background:white;
+    border:1px solid #e4ebed;
+    border-radius:17px;
+    padding:18px;
+}
+
+.card.pending{
+    border-color:#e8cd77;
+}
+
+.card.rejected{
+    border-color:#e6aaaa;
+}
+
+.card.verified{
+    border-color:#b9dfcb;
+}
+
+.card-head{
+    display:flex;
+    align-items:center;
+    gap:11px;
+}
+
+.avatar{
+    width:51px;
+    height:51px;
+    min-width:51px;
+    border-radius:13px;
+    background:#00303c;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.avatar span{
+    font-size:28px;
+}
+
+.name{
+    flex:1;
+    min-width:0;
+}
+
+.name h3{
+    color:#00303c;
+    font-size:13px;
+    word-break:break-word;
+}
+
+.name p{
+    color:#849094;
+    font-size:8px;
+    margin-top:3px;
+}
+
+.badge{
+    display:inline-block;
+    padding:5px 8px;
+    border-radius:20px;
+    font-size:7px;
+    font-weight:800;
+}
+
+.badge-verified{
+    background:#dff7ea;
+    color:#176342;
+}
+
+.badge-pending{
+    background:#fff0c3;
+    color:#755500;
+}
+
+.badge-rejected{
+    background:#fde5e5;
+    color:#963939;
+}
+
+.info-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    margin-top:15px;
+}
+
+.info{
+    background:#f7f9fa;
+    border-radius:9px;
+    padding:10px;
+}
+
+.info small{
+    display:block;
+    color:#869296;
+    font-size:7px;
+    font-weight:700;
+}
+
+.info strong{
+    display:block;
+    color:#344449;
+    margin-top:4px;
+    font-size:8px;
+    word-break:break-word;
+}
+
+.status-message{
+    padding:10px;
+    border-radius:10px;
+    margin-top:13px;
+    font-size:8px;
+    line-height:1.6;
+}
+
+.status-message.verified{
+    background:#e4f8ec;
+    color:#176342;
+}
+
+.status-message.pending{
+    background:#fff7df;
+    color:#735600;
+}
+
+.status-message.rejected{
+    background:#fff0f0;
+    color:#963939;
+}
+
+.actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:7px;
+    margin-top:14px;
+}
+
+.actions button{
+    border:0;
+    border-radius:9px;
+    padding:9px;
+    font-size:8px;
+    font-weight:700;
+}
+
+.view{
+    background:#edf3f4;
+    color:#00303c;
+}
+
+.consult{
+    background:#e6f2f5;
+    color:#07505e;
+}
+
+.approve{
+    background:#00303c;
+    color:white;
+}
+
+.reject{
+    background:#fff0f0;
+    color:#963939;
+}
+
+.disable{
+    background:#fff0f0;
+    color:#963939;
+    grid-column:1/-1;
+}
+
+.reactivate{
+    background:#e3f7eb;
+    color:#176342;
+    grid-column:1/-1;
+}
+
+.empty{
+    grid-column:1/-1;
+    padding:45px;
+    text-align:center;
+    background:white;
+    border-radius:16px;
+    border:1px solid #e4ebed;
+    color:#7d898d;
+}
+
+
+/* ============================================================
+   MODAL
+============================================================ */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,28,38,.65);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:100;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-box{
+    width:100%;
+    max-width:650px;
+    max-height:90vh;
+    overflow-y:auto;
+    background:white;
+    border-radius:19px;
+    padding:23px;
+}
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+}
+
+.modal-header h2{
+    font-family:"Playfair Display",serif;
+    color:#00303c;
+}
+
+.close{
+    width:37px;
+    height:37px;
+    border:0;
+    border-radius:9px;
+    background:#edf3f4;
+    color:#00303c;
+}
+
+.modal-avatar{
+    width:76px;
+    height:76px;
+    border-radius:19px;
+    background:#00303c;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:20px auto 10px;
+}
+
+.modal-avatar span{
+    font-size:40px;
+}
+
+.modal-name{
+    text-align:center;
+    color:#00303c;
+    font-weight:700;
+    font-size:19px;
+}
+
+.modal-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:20px;
+}
+
+.modal-info{
+    background:#f7f9fa;
+    border-radius:10px;
+    padding:12px;
+}
+
+.modal-info small{
+    display:block;
+    color:#869296;
+    font-size:7px;
+    font-weight:700;
+}
+
+.modal-info strong{
+    display:block;
+    color:#344449;
+    margin-top:5px;
+    font-size:9px;
+    word-break:break-word;
+}
+
+.modal-warning{
+    padding:13px;
+    border-radius:10px;
+    background:#fff7df;
+    color:#725500;
+    font-size:9px;
+    line-height:1.6;
+    margin-top:15px;
+}
+
+.modal-actions{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:18px;
+}
+
+.modal-actions button{
+    flex:1;
+    min-width:120px;
+    border:0;
+    border-radius:9px;
+    padding:11px;
+    font-size:9px;
+    font-weight:700;
+}
+
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media(max-width:1100px){
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:700px){
+
+    .sidebar{
+        width:75px;
+        padding:20px 10px;
+    }
+
+    .brand-text,
+    .role,
+    .menu-title,
+    .menu a div,
+    .logout div,
+    .huella-settings-trigger span:last-child{
+        display:none;
+    }
+
+    .menu a,
+    .huella-settings-trigger,
+    .brand{
+        justify-content:center;
+    }
+
+    .main{
+        margin-left:75px;
+    }
+
+    .content{
+        padding:20px 14px;
+    }
+
+    .stats,
+    .grid,
+    .modal-grid{
+        grid-template-columns:1fr;
+    }
+
+    .actions{
+        grid-template-columns:1fr;
+    }
+
+    .disable,
+    .reactivate{
+        grid-column:auto;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ============================================================
+     SIDEBAR
+============================================================ -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <div class="brand-logo">
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+        </div>
+
+        <div class="brand-text">
+
+            <h2>
+                Huella
+            </h2>
+
+            <small>
+              Digital
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <div class="role">
+
+        <span class="dot"></span>
+
+        Administrador
+
+    </div>
+
+
+    <div class="menu-title">
+        ADMINISTRACIÓN
+    </div>
+
+
+    <nav class="menu">
+
+        <a href="../administrador.html">
+
+            <span class="material-symbols-outlined">
+                dashboard
+            </span>
+
+            <div>
+                Inicio
+            </div>
+
+        </a>
+
+
+        <a href="usuarios.html">
+
+            <span class="material-symbols-outlined">
+                group
+            </span>
+
+            <div>
+                Usuarios
+            </div>
+
+        </a>
+
+
+        <a href="mascotas.html">
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+            <div>
+                Mascotas
+            </div>
+
+        </a>
+
+
+        <a
+            class="active"
+            href="veterinarios.html"
+        >
+
+            <span class="material-symbols-outlined">
+                stethoscope
+            </span>
+
+            <div>
+                Veterinarios
+            </div>
+
+        </a>
+
+
+        <a href="proveedores.html">
+
+            <span class="material-symbols-outlined">
+                storefront
+            </span>
+
+            <div>
+                Proveedores
+            </div>
+
+        </a>
+
+
+        <a href="productos.html">
+
+            <span class="material-symbols-outlined">
+                inventory_2
+            </span>
+
+            <div>
+                Productos
+            </div>
+
+        </a>
+
+
+        <a href="pedidos.html">
+
+            <span class="material-symbols-outlined">
+                package_2
+            </span>
+
+            <div>
+                Pedidos
+            </div>
+
+        </a>
+
+
+        <a href="reportes.html">
+
+            <span class="material-symbols-outlined">
+                monitoring
+            </span>
+
+            <div>
+                Reportes
+            </div>
+
+        </a>
+
+
+        <button
+            type="button"
+            class="huella-settings-trigger"
+            onclick="window.location.href='ajustes.html'"
+        >
+
+            <span class="material-symbols-outlined">
+                settings
+            </span>
+
+            <span>
+                Ajustes
+            </span>
+
+        </button>
+
+    </nav>
+
+
+    <button
+        type="button"
+        class="logout"
+        onclick="logout()"
+    >
+
+        <span class="material-symbols-outlined">
+            logout
+        </span>
+
+        <div>
+            Cerrar sesión
+        </div>
+
+    </button>
+
+</aside>
+
+
+<!-- ============================================================
+     MAIN
+============================================================ -->
+
+<main class="main">
+
+    <header class="topbar">
+
+        <div>
+
+            <small>
+                ADMINISTRACIÓN
+            </small>
+
+            <strong>
+                Verificación profesional
+            </strong>
+
+        </div>
+
+
+        <button
+            type="button"
+            class="back-button"
+            onclick="window.location.href='../administrador.html'"
+        >
+
+            <span class="material-symbols-outlined">
+                arrow_back
+            </span>
+
+        </button>
+
+    </header>
+
+
+    <div class="content">
+
+        <div class="eyebrow">
+            PERSONAL VETERINARIO
+        </div>
+
+
+        <h1 class="title">
+            Veterinarios
+        </h1>
+
+
+        <p class="subtitle">
+
+            Revisa las cuentas veterinarias,
+            consulta su cédula profesional
+            y controla su acceso a Huella.
+
+        </p>
+
+
+        <div class="notice">
+
+            <span class="material-symbols-outlined">
+                verified_user
+            </span>
+
+            <div>
+
+                <strong>
+                    Verificación obligatoria
+                </strong>
+
+                <p>
+
+                    Una cédula escrita durante el registro
+                    no significa que haya sido verificada.
+                    Antes de aprobar una cuenta se debe
+                    comprobar el número, el nombre y la
+                    profesión del solicitante.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ====================================================
+             ESTADÍSTICAS
+        ===================================================== -->
+
+        <section class="stats">
+
+            <article class="stat">
+
+                <div class="stat-head">
+
+                    <small>
+                        VETERINARIOS
+                    </small>
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            stethoscope
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <strong id="totalVets">
+                    0
+                </strong>
+
+            </article>
+
+
+            <article class="stat">
+
+                <div class="stat-head">
+
+                    <small>
+                        VERIFICADOS / ACTIVOS
+                    </small>
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            verified
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <strong id="verifiedVets">
+                    0
+                </strong>
+
+            </article>
+
+
+            <article class="stat">
+
+                <div class="stat-head">
+
+                    <small>
+                        PENDIENTES / BLOQUEADOS
+                    </small>
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            pending_actions
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <strong id="pendingVets">
+                    0
+                </strong>
+
+            </article>
+
+
+            <article class="stat">
+
+                <div class="stat-head">
+
+                    <small>
+                        CÉDULAS REGISTRADAS
+                    </small>
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            badge
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <strong id="licensedVets">
+                    0
+                </strong>
+
+            </article>
+
+        </section>
+
+
+        <!-- ====================================================
+             FILTROS
+        ===================================================== -->
+
+        <section class="toolbar">
+
+            <div class="search">
+
+                <span class="material-symbols-outlined">
+                    search
+                </span>
+
+                <input
+                    id="searchInput"
+                    type="text"
+                    placeholder="Buscar nombre, cédula, correo o teléfono..."
+                    oninput="renderVeterinarians()"
+                >
+
+            </div>
+
+
+            <select
+                id="statusFilter"
+                class="filter"
+                onchange="renderVeterinarians()"
+            >
+
+                <option value="Todos">
+                    Todos
+                </option>
+
+                <option value="Verificado">
+                    Verificados
+                </option>
+
+                <option value="Pendiente">
+                    Pendientes
+                </option>
+
+                <option value="Rechazado">
+                    Rechazados
+                </option>
+
+            </select>
+
+
+            <button
+                type="button"
+                class="refresh"
+                onclick="loadVeterinarians()"
+            >
+
+                <span class="material-symbols-outlined">
+                    refresh
+                </span>
+
+                Actualizar
+
+            </button>
+
+        </section>
+
+
+        <div
+            id="resultsText"
+            class="results"
+        >
+            0 veterinarios encontrados
+        </div>
+
+
+        <section
+            id="vetGrid"
+            class="grid"
+        ></section>
+
+    </div>
+
+</main>
+
+
+<!-- ============================================================
+     MODAL
+============================================================ -->
+
+<div
+    id="vetModal"
+    class="modal"
+    onclick="closeModalBackground(event)"
+>
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <div>
+
+                <small>
+                    PERFIL PROFESIONAL
+                </small>
+
+                <h2>
+                    Información del veterinario
+                </h2>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="close"
+                onclick="closeModal()"
+            >
+
+                <span class="material-symbols-outlined">
+                    close
+                </span>
+
+            </button>
+
+        </div>
+
+
+        <div id="modalContent">
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+/* ============================================================
+   HUELLA · ADMINISTRADOR · VETERINARIOS
+   FLASK + SQLITE
+============================================================ */
+
+let veterinarians = [];
+
+let loadingVeterinarians = false;
+
+
+/* ============================================================
+   INICIAR
+============================================================ */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    async function(){
+
+        await loadVeterinarians();
+
+    }
+);
+
+
+/* ============================================================
+   CARGAR VETERINARIOS DESDE SQLITE
+============================================================ */
+
+async function loadVeterinarians(){
+
+    if(
+        loadingVeterinarians
+    ){
+
+        return;
+
+    }
+
+
+    loadingVeterinarians =
+        true;
+
+
+    const grid =
+        document.getElementById(
+            "vetGrid"
+        );
+
+
+    if(grid){
+
+        grid.innerHTML = `
+
+            <div class="empty">
+
+                <span
+                    class="material-symbols-outlined"
+                    style="font-size:45px;"
+                >
+                    sync
+                </span>
+
+                <p style="margin-top:10px;">
+                    Consultando veterinarios en SQLite...
+                </p>
+
+            </div>
+
+        `;
+
+    }
+
+
+    try{
+
+        const response =
+            await fetch(
+                "/api/administrador/veterinarios",
+                {
+
+                    method:
+                        "GET",
+
+                    credentials:
+                        "same-origin",
+
+                    headers:{
+
+                        "Accept":
+                            "application/json"
+
+                    }
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(
+            !response.ok
+            ||
+            data.ok === false
+        ){
+
+            throw new Error(
+                data.mensaje
+                ||
+                "No fue posible cargar los veterinarios."
+            );
+
+        }
+
+
+        const lista =
+            Array.isArray(
+                data.veterinarios
+            )
+            ?
+            data.veterinarios
+            :
+            [];
+
+
+        veterinarians =
+            lista.map(
+                normalizeVeterinarian
+            );
+
+
+        updateStatistics();
+
+        renderVeterinarians();
+
+
+        console.log(
+            "VETERINARIOS:",
+            veterinarians
+        );
+
+
+    }
+    catch(error){
+
+        console.error(
+            "ERROR CARGANDO VETERINARIOS:",
+            error
+        );
+
+
+        veterinarians =
+            [];
+
+
+        updateStatistics();
+
+        renderVeterinarians();
+
+
+        alert(
+            error.message
+            ||
+            "No fue posible cargar los veterinarios."
+        );
+
+    }
+    finally{
+
+        loadingVeterinarians =
+            false;
+
+    }
+
+}
+
+
+/* ============================================================
+   NORMALIZAR VETERINARIO
+============================================================ */
+
+function normalizeVeterinarian(
+    user
+){
+
+    const active =
+        user.activo === true;
+
+
+    const cedula =
+        String(
+            user.cedula_profesional
+            ||
+            ""
+        ).trim();
+
+
+    let estadoVerificacion =
+        String(
+            user.estado_verificacion
+            ||
+            ""
+        )
+        .trim();
+
+
+    /* ========================================================
+       SI EL BACKEND NO ENVÍA ESTADO
+    ======================================================== */
+
+    if(
+        ![
+            "Pendiente",
+            "Verificado",
+            "Rechazado"
+        ]
+        .includes(
+            estadoVerificacion
+        )
+    ){
+
+        estadoVerificacion =
+            active
+            ?
+            "Verificado"
+            :
+            "Pendiente";
+
+    }
+
+
+    return {
+
+        id:
+            Number(
+                user.id
+                ||
+                0
+            ),
+
+        nombre:
+            String(
+                user.nombre
+                ||
+                "Veterinario"
+            ),
+
+        cedula:
+            cedula
+            ||
+            "Sin registrar",
+
+        tieneCedula:
+            Boolean(
+                cedula
+            ),
+
+        correo:
+            String(
+                user.correo
+                ||
+                "Sin registrar"
+            ),
+
+        telefono:
+            String(
+                user.telefono
+                ||
+                "Sin registrar"
+            ),
+
+        activo:
+            active,
+
+        estado:
+            estadoVerificacion,
+
+        estadoVerificacion:
+            estadoVerificacion,
+
+        motivo:
+            String(
+                user.motivo_verificacion
+                ||
+                user.motivo
+                ||
+                ""
+            ),
+
+        fechaRegistro:
+            user.fecha_registro
+            ||
+            "",
+
+        fechaRevision:
+            user.fecha_revision
+            ||
+            "",
+
+        especialidad:
+            "Profesional veterinario"
+
+    };
+
+}
+
+
+/* ============================================================
+   ESTADÍSTICAS
+============================================================ */
+
+function updateStatistics(){
+
+    const verifiedActive =
+        veterinarians.filter(
+            vet =>
+
+                vet.estado ===
+                "Verificado"
+
+                &&
+
+                vet.activo ===
+                true
+
+        ).length;
+
+
+    const blocked =
+        veterinarians.filter(
+            vet =>
+
+                vet.activo !==
+                true
+
+        ).length;
+
+
+    const licensed =
+        veterinarians.filter(
+            vet =>
+
+                vet.tieneCedula
+
+        ).length;
+
+
+    setText(
+        "totalVets",
+        veterinarians.length
+    );
+
+
+    setText(
+        "verifiedVets",
+        verifiedActive
+    );
+
+
+    setText(
+        "pendingVets",
+        blocked
+    );
+
+
+    setText(
+        "licensedVets",
+        licensed
+    );
+
+}
+
+
+/* ============================================================
+   RENDERIZAR
+============================================================ */
+
+function renderVeterinarians(){
+
+    const grid =
+        document.getElementById(
+            "vetGrid"
+        );
+
+
+    if(!grid){
+
+        return;
+
+    }
+
+
+    const search =
+        String(
+            document.getElementById(
+                "searchInput"
+            )?.value
+            ||
+            ""
+        )
+        .trim()
+        .toLowerCase();
+
+
+    const filter =
+        document.getElementById(
+            "statusFilter"
+        )?.value
+        ||
+        "Todos";
+
+
+    const filtered =
+        veterinarians.filter(
+            vet => {
+
+
+                const text = [
+
+                    vet.nombre,
+
+                    vet.cedula,
+
+                    vet.correo,
+
+                    vet.telefono,
+
+                    vet.estado
+
+                ]
+                .join(
+                    " "
+                )
+                .toLowerCase();
+
+
+                const matchesSearch =
+                    !search
+                    ||
+                    text.includes(
+                        search
+                    );
+
+
+                const matchesFilter =
+                    filter ===
+                    "Todos"
+                    ||
+                    vet.estado ===
+                    filter;
+
+
+                return (
+                    matchesSearch
+                    &&
+                    matchesFilter
+                );
+
+            }
+        );
+
+
+    setText(
+
+        "resultsText",
+
+        filtered.length
+        +
+        (
+            filtered.length ===
+            1
+            ?
+            " veterinario encontrado"
+            :
+            " veterinarios encontrados"
+        )
+
+    );
+
+
+    if(
+        filtered.length ===
+        0
+    ){
+
+        grid.innerHTML = `
+
+            <div class="empty">
+
+                <span
+                    class="material-symbols-outlined"
+                    style="font-size:42px;"
+                >
+                    stethoscope
+                </span>
+
+                <p style="margin-top:10px;">
+                    No hay veterinarios para mostrar.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    grid.innerHTML =
+        filtered
+
+        .map(
+            vet => {
+
+
+                const badgeClass =
+                    getBadgeClass(
+                        vet.estado
+                    );
+
+
+                const cardClass =
+                    getCardClass(
+                        vet.estado
+                    );
+
+
+                const messageClass =
+                    getMessageClass(
+                        vet.estado
+                    );
+
+
+                return `
+
+                    <article
+                        class="card ${cardClass}"
+                    >
+
+
+                        <div class="card-head">
+
+
+                            <div class="avatar">
+
+                                <span class="material-symbols-outlined">
+                                    stethoscope
+                                </span>
+
+                            </div>
+
+
+                            <div class="name">
+
+                                <h3>
+
+                                    ${escapeHTML(
+                                        vet.nombre
+                                    )}
+
+                                </h3>
+
+                                <p>
+
+                                    ${escapeHTML(
+                                        vet.especialidad
+                                    )}
+
+                                </p>
+
+                            </div>
+
+
+                            <span
+                                class="badge ${badgeClass}"
+                            >
+
+                                ${escapeHTML(
+                                    vet.estado
+                                )}
+
+                            </span>
+
+
+                        </div>
+
+
+                        <div class="info-grid">
+
+
+                            <div class="info">
+
+                                <small>
+                                    CÉDULA
+                                </small>
+
+                                <strong>
+
+                                    ${escapeHTML(
+                                        vet.cedula
+                                    )}
+
+                                </strong>
+
+                            </div>
+
+
+                            <div class="info">
+
+                                <small>
+                                    TELÉFONO
+                                </small>
+
+                                <strong>
+
+                                    ${escapeHTML(
+                                        vet.telefono
+                                    )}
+
+                                </strong>
+
+                            </div>
+
+
+                            <div class="info">
+
+                                <small>
+                                    CORREO
+                                </small>
+
+                                <strong>
+
+                                    ${escapeHTML(
+                                        vet.correo
+                                    )}
+
+                                </strong>
+
+                            </div>
+
+
+                            <div class="info">
+
+                                <small>
+                                    REGISTRO
+                                </small>
+
+                                <strong>
+
+                                    ${escapeHTML(
+                                        formatDate(
+                                            vet.fechaRegistro
+                                        )
+                                    )}
+
+                                </strong>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <div
+                            class="status-message ${messageClass}"
+                        >
+
+                            ${getStatusMessage(
+                                vet
+                            )}
+
+                        </div>
+
+
+                        <div class="actions">
+
+
+                            <button
+                                type="button"
+                                class="view"
+                                onclick="viewVeterinarian(
+                                    ${vet.id}
+                                )"
+                            >
+                                Ver perfil
+                            </button>
+
+
+                            <button
+                                type="button"
+                                class="consult"
+                                onclick="consultSEP(
+                                    '${escapeJS(
+                                        vet.cedula
+                                    )}'
+                                )"
+                            >
+                                Consultar cédula
+                            </button>
+
+
+                            ${
+                                vet.estado ===
+                                "Pendiente"
+                                &&
+                                vet.tieneCedula
+
+                                ?
+
+                                `
+
+                                <button
+                                    type="button"
+                                    class="approve"
+                                    onclick="approveVeterinarian(
+                                        ${vet.id}
+                                    )"
+                                >
+                                    Aprobar
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    class="reject"
+                                    onclick="rejectVeterinarian(
+                                        ${vet.id}
+                                    )"
+                                >
+                                    Rechazar
+                                </button>
+
+                                `
+
+                                :
+
+                                ""
+                            }
+
+
+                            ${
+                                vet.estado ===
+                                "Verificado"
+                                &&
+                                vet.activo ===
+                                true
+
+                                ?
+
+                                `
+
+                                <button
+                                    type="button"
+                                    class="disable"
+                                    onclick="disableVeterinarian(
+                                        ${vet.id}
+                                    )"
+                                >
+                                    Desactivar cuenta
+                                </button>
+
+                                `
+
+                                :
+
+                                ""
+                            }
+
+
+                            ${
+                                vet.estado ===
+                                "Verificado"
+                                &&
+                                vet.activo !==
+                                true
+
+                                ?
+
+                                `
+
+                                <button
+                                    type="button"
+                                    class="reactivate"
+                                    onclick="reactivateVeterinarian(
+                                        ${vet.id}
+                                    )"
+                                >
+                                    Reactivar cuenta
+                                </button>
+
+                                `
+
+                                :
+
+                                ""
+                            }
+
+
+                        </div>
+
+
+                    </article>
+
+                `;
+
+            }
+        )
+
+        .join("");
+
+}
+
+
+/* ============================================================
+   VER PERFIL
+============================================================ */
+
+function viewVeterinarian(
+    id
+){
+
+    const vet =
+        veterinarians.find(
+            item =>
+
+                Number(
+                    item.id
+                )
+                ===
+                Number(
+                    id
+                )
+        );
+
+
+    if(!vet){
+
+        return;
+
+    }
+
+
+    const container =
+        document.getElementById(
+            "modalContent"
+        );
+
+
+    if(!container){
+
+        return;
+
+    }
+
+
+    container.innerHTML = `
+
+
+        <div class="modal-avatar">
+
+            <span class="material-symbols-outlined">
+                stethoscope
+            </span>
+
+        </div>
+
+
+        <div class="modal-name">
+
+            ${escapeHTML(
+                vet.nombre
+            )}
+
+        </div>
+
+
+        <div class="modal-grid">
+
+
+            <div class="modal-info">
+
+                <small>
+                    ID DE USUARIO
+                </small>
+
+                <strong>
+                    #${escapeHTML(
+                        vet.id
+                    )}
+                </strong>
+
+            </div>
+
+
+            <div class="modal-info">
+
+                <small>
+                    ESTADO DE VERIFICACIÓN
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+                        vet.estado
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="modal-info">
+
+                <small>
+                    ACCESO
+                </small>
+
+                <strong>
+
+                    ${
+                        vet.activo
+                        ?
+                        "Activo"
+                        :
+                        "Bloqueado"
+                    }
+
+                </strong>
+
+            </div>
+
+
+            <div class="modal-info">
+
+                <small>
+                    CÉDULA PROFESIONAL
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+                        vet.cedula
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="modal-info">
+
+                <small>
+                    CORREO
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+                        vet.correo
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="modal-info">
+
+                <small>
+                    TELÉFONO
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+                        vet.telefono
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="modal-info">
+
+                <small>
+                    FECHA DE REGISTRO
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+                        formatDate(
+                            vet.fechaRegistro
+                        )
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            <div class="modal-info">
+
+                <small>
+                    FECHA DE REVISIÓN
+                </small>
+
+                <strong>
+
+                    ${escapeHTML(
+                        formatDate(
+                            vet.fechaRevision
+                        )
+                    )}
+
+                </strong>
+
+            </div>
+
+
+            ${
+                vet.motivo
+
+                ?
+
+                `
+
+                <div
+                    class="modal-info"
+                    style="grid-column:1/-1;"
+                >
+
+                    <small>
+                        OBSERVACIÓN
+                    </small>
+
+                    <strong>
+
+                        ${escapeHTML(
+                            vet.motivo
+                        )}
+
+                    </strong>
+
+                </div>
+
+                `
+
+                :
+
+                ""
+            }
+
+
+        </div>
+
+
+        ${
+            vet.estado ===
+            "Pendiente"
+
+            ?
+
+            `
+
+            <div class="modal-warning">
+
+                Antes de aprobar esta cuenta,
+                consulta la cédula y confirma
+                que coincidan el número,
+                el nombre y la profesión.
+
+            </div>
+
+            `
+
+            :
+
+            ""
+        }
+
+
+        <div class="modal-actions">
+
+
+            <button
+                type="button"
+                class="view"
+                onclick="closeModal()"
+            >
+                Cerrar
+            </button>
+
+
+            <button
+                type="button"
+                class="consult"
+                onclick="consultSEP(
+                    '${escapeJS(
+                        vet.cedula
+                    )}'
+                )"
+            >
+                Consultar cédula
+            </button>
+
+
+            ${
+                vet.estado ===
+                "Pendiente"
+                &&
+                vet.tieneCedula
+
+                ?
+
+                `
+
+                <button
+                    type="button"
+                    class="reject"
+                    onclick="rejectVeterinarian(
+                        ${vet.id}
+                    )"
+                >
+                    Rechazar
+                </button>
+
+
+                <button
+                    type="button"
+                    class="approve"
+                    onclick="approveVeterinarian(
+                        ${vet.id}
+                    )"
+                >
+                    Aprobar
+                </button>
+
+                `
+
+                :
+
+                ""
+            }
+
+
+        </div>
+
+
+    `;
+
+
+    document
+        .getElementById(
+            "vetModal"
+        )
+        .classList
+        .add(
+            "show"
+        );
+
+}
+
+
+/* ============================================================
+   CONSULTAR CÉDULA
+============================================================ */
+
+function consultSEP(
+    cedula
+){
+
+    if(
+        !cedula
+        ||
+        cedula ===
+        "Sin registrar"
+    ){
+
+        alert(
+            "El veterinario no tiene una cédula registrada."
+        );
+
+        return;
+
+    }
+
+
+    const confirmed =
+        confirm(
+
+            "Se abrirá el portal oficial para consultar "
+            +
+            "la información profesional.\n\n"
+            +
+            "Cédula registrada en Huella: "
+            +
+            cedula
+            +
+            "\n\n"
+            +
+            "Comprueba que coincidan el número, "
+            +
+            "el nombre y la profesión."
+
+        );
+
+
+    if(
+        !confirmed
+    ){
+
+        return;
+
+    }
+
+
+    window.open(
+
+        "https://siurp.sep.gob.mx/",
+
+        "_blank",
+
+        "noopener,noreferrer"
+
+    );
+
+}
+
+
+/* ============================================================
+   APROBAR
+============================================================ */
+
+async function approveVeterinarian(
+    id
+){
+
+    const vet =
+        veterinarians.find(
+            item =>
+
+                Number(
+                    item.id
+                )
+                ===
+                Number(
+                    id
+                )
+        );
+
+
+    if(!vet){
+
+        return;
+
+    }
+
+
+    if(
+        vet.estado !==
+        "Pendiente"
+    ){
+
+        alert(
+            "Esta solicitud ya fue revisada."
+        );
+
+        return;
+
+    }
+
+
+    if(
+        !vet.tieneCedula
+    ){
+
+        alert(
+            "El veterinario no tiene cédula registrada."
+        );
+
+        return;
+
+    }
+
+
+    const confirmed =
+        confirm(
+
+            "¿Ya comprobaste que la cédula "
+            +
+            vet.cedula
+            +
+            " corresponde a "
+            +
+            vet.nombre
+            +
+            " y a una profesión veterinaria?\n\n"
+            +
+            "Si los datos coinciden, presiona Aceptar."
+
+        );
+
+
+    if(
+        !confirmed
+    ){
+
+        return;
+
+    }
+
+
+    try{
+
+        const response =
+            await fetch(
+
+                "/api/administrador/veterinarios/"
+                +
+                encodeURIComponent(
+                    vet.id
+                )
+                +
+                "/verificar",
+
+                {
+
+                    method:
+                        "POST",
+
+                    credentials:
+                        "same-origin",
+
+                    headers:{
+
+                        "Content-Type":
+                            "application/json",
+
+                        "Accept":
+                            "application/json"
+
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            confirmado:
+                                true
+
+                        })
+
+                }
+
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(
+            !response.ok
+            ||
+            data.ok === false
+        ){
+
+            throw new Error(
+                data.mensaje
+                ||
+                "No fue posible aprobar al veterinario."
+            );
+
+        }
+
+
+        closeModal();
+
+
+        await loadVeterinarians();
+
+
+        alert(
+            data.mensaje
+            ||
+            "Veterinario aprobado correctamente."
+        );
+
+
+    }
+    catch(error){
+
+        console.error(
+            error
+        );
+
+
+        alert(
+            error.message
+            ||
+            "No fue posible aprobar al veterinario."
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   RECHAZAR
+============================================================ */
+
+async function rejectVeterinarian(
+    id
+){
+
+    const vet =
+        veterinarians.find(
+            item =>
+
+                Number(
+                    item.id
+                )
+                ===
+                Number(
+                    id
+                )
+        );
+
+
+    if(!vet){
+
+        return;
+
+    }
+
+
+    if(
+        vet.estado !==
+        "Pendiente"
+    ){
+
+        alert(
+            "Esta solicitud ya fue revisada."
+        );
+
+        return;
+
+    }
+
+
+    const confirmed =
+        confirm(
+
+            "¿Deseas rechazar la verificación de "
+            +
+            vet.nombre
+            +
+            "?\n\n"
+            +
+            "La cuenta permanecerá bloqueada "
+            +
+            "y no podrá iniciar sesión."
+
+        );
+
+
+    if(
+        !confirmed
+    ){
+
+        return;
+
+    }
+
+
+    try{
+
+        const response =
+            await fetch(
+
+                "/api/administrador/veterinarios/"
+                +
+                encodeURIComponent(
+                    vet.id
+                )
+                +
+                "/rechazar",
+
+                {
+
+                    method:
+                        "POST",
+
+                    credentials:
+                        "same-origin",
+
+                    headers:{
+
+                        "Content-Type":
+                            "application/json",
+
+                        "Accept":
+                            "application/json"
+
+                    },
+
+                    body:
+                        JSON.stringify({})
+
+                }
+
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(
+            !response.ok
+            ||
+            data.ok === false
+        ){
+
+            throw new Error(
+                data.mensaje
+                ||
+                "No fue posible rechazar la verificación."
+            );
+
+        }
+
+
+        closeModal();
+
+
+        /*
+            IMPORTANTE:
+            Volvemos a consultar SQLite.
+            No dejamos el estado solamente
+            guardado visualmente en JavaScript.
+        */
+
+        await loadVeterinarians();
+
+
+        alert(
+            data.mensaje
+            ||
+            "La verificación fue rechazada."
+        );
+
+
+    }
+    catch(error){
+
+        console.error(
+            error
+        );
+
+
+        alert(
+            error.message
+            ||
+            "No fue posible rechazar la verificación."
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   DESACTIVAR CUENTA YA VERIFICADA
+============================================================ */
+
+async function disableVeterinarian(
+    id
+){
+
+    const vet =
+        veterinarians.find(
+            item =>
+
+                Number(
+                    item.id
+                )
+                ===
+                Number(
+                    id
+                )
+        );
+
+
+    if(
+        !vet
+        ||
+        !vet.activo
+    ){
+
+        return;
+
+    }
+
+
+    const confirmed =
+        confirm(
+
+            "¿Deseas desactivar la cuenta de "
+            +
+            vet.nombre
+            +
+            "?\n\n"
+            +
+            "No podrá iniciar sesión hasta que "
+            +
+            "se reactive nuevamente."
+
+        );
+
+
+    if(
+        !confirmed
+    ){
+
+        return;
+
+    }
+
+
+    await changeAccountAccess(
+        vet,
+        false
+    );
+
+}
+
+
+/* ============================================================
+   REACTIVAR CUENTA YA VERIFICADA
+============================================================ */
+
+async function reactivateVeterinarian(
+    id
+){
+
+    const vet =
+        veterinarians.find(
+            item =>
+
+                Number(
+                    item.id
+                )
+                ===
+                Number(
+                    id
+                )
+        );
+
+
+    if(!vet){
+
+        return;
+
+    }
+
+
+    if(
+        vet.estado !==
+        "Verificado"
+    ){
+
+        alert(
+            "Solo puede reactivarse una cuenta que ya fue verificada."
+        );
+
+        return;
+
+    }
+
+
+    const confirmed =
+        confirm(
+
+            "¿Deseas reactivar la cuenta de "
+            +
+            vet.nombre
+            +
+            "?"
+
+        );
+
+
+    if(
+        !confirmed
+    ){
+
+        return;
+
+    }
+
+
+    await changeAccountAccess(
+        vet,
+        true
+    );
+
+}
+
+
+/* ============================================================
+   CAMBIAR ACCESO
+============================================================ */
+
+async function changeAccountAccess(
+    vet,
+    active
+){
+
+    try{
+
+        const response =
+            await fetch(
+
+                "/api/administrador/usuarios/"
+                +
+                encodeURIComponent(
+                    vet.id
+                )
+                +
+                "/estado",
+
+                {
+
+                    method:
+                        "PATCH",
+
+                    credentials:
+                        "same-origin",
+
+                    headers:{
+
+                        "Content-Type":
+                            "application/json",
+
+                        "Accept":
+                            "application/json"
+
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            activo:
+                                active
+
+                        })
+
+                }
+
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(
+            !response.ok
+            ||
+            data.ok === false
+        ){
+
+            throw new Error(
+                data.mensaje
+                ||
+                "No fue posible actualizar la cuenta."
+            );
+
+        }
+
+
+        closeModal();
+
+
+        await loadVeterinarians();
+
+
+        alert(
+            data.mensaje
+            ||
+            "Cuenta actualizada correctamente."
+        );
+
+
+    }
+    catch(error){
+
+        console.error(
+            error
+        );
+
+
+        alert(
+            error.message
+            ||
+            "No fue posible actualizar la cuenta."
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   CLASE DE BADGE
+============================================================ */
+
+function getBadgeClass(
+    estado
+){
+
+    if(
+        estado ===
+        "Verificado"
+    ){
+
+        return "badge-verified";
+
+    }
+
+
+    if(
+        estado ===
+        "Rechazado"
+    ){
+
+        return "badge-rejected";
+
+    }
+
+
+    return "badge-pending";
+
+}
+
+
+/* ============================================================
+   CLASE DE TARJETA
+============================================================ */
+
+function getCardClass(
+    estado
+){
+
+    if(
+        estado ===
+        "Verificado"
+    ){
+
+        return "verified";
+
+    }
+
+
+    if(
+        estado ===
+        "Rechazado"
+    ){
+
+        return "rejected";
+
+    }
+
+
+    return "pending";
+
+}
+
+
+/* ============================================================
+   CLASE MENSAJE
+============================================================ */
+
+function getMessageClass(
+    estado
+){
+
+    if(
+        estado ===
+        "Verificado"
+    ){
+
+        return "verified";
+
+    }
+
+
+    if(
+        estado ===
+        "Rechazado"
+    ){
+
+        return "rejected";
+
+    }
+
+
+    return "pending";
+
+}
+
+
+/* ============================================================
+   MENSAJE DEL ESTADO
+============================================================ */
+
+function getStatusMessage(
+    vet
+){
+
+    if(
+        vet.estado ===
+        "Verificado"
+    ){
+
+        if(
+            vet.activo
+        ){
+
+            return (
+                "✓ Cédula profesional verificada. "
+                +
+                "La cuenta está activa y puede iniciar sesión."
+            );
+
+        }
+
+
+        return (
+            "✓ Cédula profesional verificada. "
+            +
+            "La cuenta está desactivada temporalmente."
+        );
+
+    }
+
+
+    if(
+        vet.estado ===
+        "Rechazado"
+    ){
+
+        return (
+            "✕ Verificación rechazada. "
+            +
+            "La cuenta permanece bloqueada y no puede iniciar sesión."
+        );
+
+    }
+
+
+    return (
+        "Pendiente de verificación. "
+        +
+        "La cuenta permanece bloqueada hasta revisar la cédula."
+    );
+
+}
+
+
+/* ============================================================
+   FECHA
+============================================================ */
+
+function formatDate(
+    value
+){
+
+    if(!value){
+
+        return "Sin registrar";
+
+    }
+
+
+    const date =
+        new Date(
+            value
+        );
+
+
+    if(
+        Number.isNaN(
+            date.getTime()
+        )
+    ){
+
+        return String(
+            value
+        );
+
+    }
+
+
+    return new Intl.DateTimeFormat(
+        "es-MX",
+        {
+
+            day:
+                "2-digit",
+
+            month:
+                "short",
+
+            year:
+                "numeric"
+
+        }
+    )
+    .format(
+        date
+    );
+
+}
+
+
+/* ============================================================
+   MODAL
+============================================================ */
+
+function closeModal(){
+
+    const modal =
+        document.getElementById(
+            "vetModal"
+        );
+
+
+    if(modal){
+
+        modal
+            .classList
+            .remove(
+                "show"
+            );
+
+    }
+
+}
+
+
+function closeModalBackground(
+    event
+){
+
+    if(
+        event.target.id ===
+        "vetModal"
+    ){
+
+        closeModal();
+
+    }
+
+}
+
+
+/* ============================================================
+   UTILIDADES
+============================================================ */
+
+function setText(
+    id,
+    value
+){
+
+    const element =
+        document.getElementById(
+            id
+        );
+
+
+    if(element){
+
+        element.textContent =
+            value;
+
+    }
+
+}
+
+
+function escapeHTML(
+    value
+){
+
+    return String(
+        value
+        ??
+        ""
+    )
+
+    .replaceAll(
+        "&",
+        "&amp;"
+    )
+
+    .replaceAll(
+        "<",
+        "&lt;"
+    )
+
+    .replaceAll(
+        ">",
+        "&gt;"
+    )
+
+    .replaceAll(
+        '"',
+        "&quot;"
+    )
+
+    .replaceAll(
+        "'",
+        "&#039;"
+    );
+
+}
+
+
+function escapeJS(
+    value
+){
+
+    return String(
+        value
+        ??
+        ""
+    )
+
+    .replaceAll(
+        "\\",
+        "\\\\"
+    )
+
+    .replaceAll(
+        "'",
+        "\\'"
+    )
+
+    .replaceAll(
+        "\n",
+        " "
+    )
+
+    .replaceAll(
+        "\r",
+        " "
+    );
+
+}
+
+
+/* ============================================================
+   ACTUALIZAR AL VOLVER
+============================================================ */
+
+window.addEventListener(
+    "focus",
+    async function(){
+
+        await loadVeterinarians();
+
+    }
+);
+
+
+/* ============================================================
+   CERRAR SESIÓN
+============================================================ */
+
+async function logout(){
+
+    const confirmed =
+        confirm(
+            "¿Deseas cerrar la sesión de administrador?"
+        );
+
+
+    if(
+        !confirmed
+    ){
+
+        return;
+
+    }
+
+
+    try{
+
+        await fetch(
+            "/api/logout",
+            {
+
+                method:
+                    "POST",
+
+                credentials:
+                    "same-origin"
+
+            }
+        );
+
+    }
+    catch(error){
+
+        console.error(
+            error
+        );
+
+    }
+
+
+    localStorage.removeItem(
+        "huella_sesion"
+    );
+
+
+    localStorage.removeItem(
+        "huella_usuario_actual"
+    );
+
+
+    localStorage.removeItem(
+        "huellaSession"
+    );
+
+
+    window.location.href =
+        "../../index.html";
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

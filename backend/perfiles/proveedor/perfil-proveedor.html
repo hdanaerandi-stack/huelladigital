@@ -1,0 +1,4301 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Huella | Perfil del proveedor
+    </title>
+
+
+    <!-- MATERIAL SYMBOLS -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+        rel="stylesheet"
+    >
+
+
+    <!-- FUENTES -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- APARIENCIA GLOBAL HUELLA -->
+    <link
+        href="../../assets/huella-ui.css?v=26"
+        rel="stylesheet"
+    >
+
+    <script src="../../assets/huella-ui.js?v=26"></script>
+
+
+    <style>
+
+        /* =====================================================
+           GENERAL
+        ===================================================== */
+
+        *{
+            box-sizing:border-box;
+            margin:0;
+            padding:0;
+        }
+
+
+        body{
+
+            font-family:
+                "Plus Jakarta Sans",
+                sans-serif;
+
+            background:#f4f8fa;
+
+            color:#172126;
+
+        }
+
+
+        button,
+        input,
+        textarea,
+        select{
+
+            font:inherit;
+
+        }
+
+
+        button{
+
+            cursor:pointer;
+
+        }
+
+
+        /* =====================================================
+           SIDEBAR
+        ===================================================== */
+
+        .sidebar{
+
+            position:fixed;
+
+            top:0;
+            left:0;
+
+            width:275px;
+
+            height:100vh;
+
+            background:#eef3f5;
+
+            border-right:
+                1px solid #dfe7e9;
+
+            padding:
+                25px 18px;
+
+            overflow-y:auto;
+
+            z-index:30;
+
+        }
+
+
+        .brand{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:12px;
+
+            margin-bottom:24px;
+
+        }
+
+
+        .logo{
+
+            width:47px;
+            height:47px;
+
+            min-width:47px;
+
+            border-radius:50%;
+
+            background:#00303c;
+
+            color:#ffd89a;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+        }
+
+
+        .logo span{
+
+            font-size:28px;
+
+        }
+
+
+        .brand h2{
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            color:#00303c;
+
+            font-size:25px;
+
+        }
+
+
+        .brand small{
+
+            display:block;
+
+            color:#946500;
+
+            font-size:9px;
+
+            font-weight:700;
+
+        }
+
+
+        .role{
+
+            display:inline-flex;
+
+            align-items:center;
+
+            gap:7px;
+
+            background:#073d49;
+
+            color:white;
+
+            padding:
+                7px 12px;
+
+            border-radius:20px;
+
+            font-size:10px;
+
+            font-weight:700;
+
+            margin-bottom:28px;
+
+        }
+
+
+        .role-dot{
+
+            width:7px;
+            height:7px;
+
+            border-radius:50%;
+
+            background:#70d6a8;
+
+        }
+
+
+        .menu-title{
+
+            color:#7b878b;
+
+            font-size:9px;
+
+            font-weight:700;
+
+            margin:
+                15px 0 8px;
+
+            letter-spacing:.7px;
+
+        }
+
+
+        .menu{
+
+            display:flex;
+
+            flex-direction:column;
+
+            gap:5px;
+
+        }
+
+
+        .menu a,
+        .settings-link{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:12px;
+
+            text-decoration:none;
+
+            color:#59666a;
+
+            padding:
+                11px 12px;
+
+            border-radius:10px;
+
+            font-size:10px;
+
+            font-weight:600;
+
+            width:100%;
+
+            border:0;
+
+            background:transparent;
+
+            text-align:left;
+
+        }
+
+
+        .menu a:hover,
+        .menu a.active,
+        .settings-link:hover{
+
+            background:white;
+
+            color:#00303c;
+
+        }
+
+
+        .menu a span,
+        .settings-link span{
+
+            font-size:21px;
+
+        }
+
+
+        /* =====================================================
+           MAIN
+        ===================================================== */
+
+        .main{
+
+            margin-left:275px;
+
+            min-height:100vh;
+
+        }
+
+
+        .topbar{
+
+            min-height:82px;
+
+            background:white;
+
+            border-bottom:
+                1px solid #e6ecee;
+
+            padding:
+                14px 28px;
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            position:sticky;
+
+            top:0;
+
+            z-index:20;
+
+        }
+
+
+        .back{
+
+            border:0;
+
+            background:#edf3f4;
+
+            color:#00303c;
+
+            padding:
+                10px 14px;
+
+            border-radius:9px;
+
+            display:flex;
+
+            align-items:center;
+
+            gap:7px;
+
+            font-weight:700;
+
+        }
+
+
+        .verified{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:7px;
+
+            background:#dff6e9;
+
+            color:#176342;
+
+            padding:
+                8px 12px;
+
+            border-radius:20px;
+
+            font-size:9px;
+
+            font-weight:700;
+
+        }
+
+
+        .content{
+
+            padding:30px;
+
+        }
+
+
+        .eyebrow{
+
+            display:inline-block;
+
+            background:#073d49;
+
+            color:white;
+
+            padding:
+                6px 11px;
+
+            border-radius:20px;
+
+            font-size:9px;
+
+            font-weight:700;
+
+        }
+
+
+        .title{
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            color:#00303c;
+
+            font-size:40px;
+
+            margin-top:10px;
+
+        }
+
+
+        .subtitle{
+
+            color:#687377;
+
+            font-size:11px;
+
+            margin-top:6px;
+
+        }
+
+
+        /* =====================================================
+           PERFIL PRINCIPAL
+        ===================================================== */
+
+        .profile-hero{
+
+            background:#00303c;
+
+            border-radius:22px;
+
+            margin-top:23px;
+
+            padding:28px;
+
+            color:white;
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            gap:20px;
+
+        }
+
+
+        .profile-info{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:20px;
+
+        }
+
+
+        .avatar{
+
+            width:105px;
+            height:105px;
+
+            min-width:105px;
+
+            border-radius:20px;
+
+            background:#ffffff12;
+
+            border:
+                2px solid #ffffff25;
+
+            overflow:hidden;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+        }
+
+
+        .avatar img{
+
+            width:100%;
+            height:100%;
+
+            object-fit:cover;
+
+        }
+
+
+        .avatar span{
+
+            font-size:52px;
+
+            color:#ffd27d;
+
+        }
+
+
+        .profile-hero small{
+
+            color:#ffd27d;
+
+            font-size:9px;
+
+            font-weight:700;
+
+        }
+
+
+        .profile-hero h2{
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            font-size:29px;
+
+            margin-top:5px;
+
+        }
+
+
+        .profile-hero p{
+
+            color:#c7dadd;
+
+            font-size:9px;
+
+            margin-top:5px;
+
+            line-height:1.6;
+
+        }
+
+
+        .edit-button{
+
+            border:0;
+
+            background:#ffd27d;
+
+            color:#00303c;
+
+            padding:
+                11px 15px;
+
+            border-radius:10px;
+
+            display:flex;
+
+            align-items:center;
+
+            gap:7px;
+
+            font-weight:700;
+
+        }
+
+
+        /* =====================================================
+           GRID
+        ===================================================== */
+
+        .grid{
+
+            display:grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap:17px;
+
+            margin-top:20px;
+
+        }
+
+
+        .card{
+
+            background:white;
+
+            border-radius:17px;
+
+            padding:20px;
+
+            box-shadow:
+                0 3px 14px
+                rgba(
+                    0,
+                    35,
+                    45,
+                    .04
+                );
+
+        }
+
+
+        .card.full{
+
+            grid-column:
+                1 / -1;
+
+        }
+
+
+        .card-title{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:10px;
+
+            margin-bottom:17px;
+
+        }
+
+
+        .card-icon{
+
+            width:39px;
+            height:39px;
+
+            border-radius:10px;
+
+            background:#edf5f6;
+
+            color:#07505e;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+        }
+
+
+        .card-title h3{
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            color:#00303c;
+
+            font-size:18px;
+
+        }
+
+
+        .card-title p{
+
+            color:#899397;
+
+            font-size:8px;
+
+            margin-top:2px;
+
+        }
+
+
+        /* =====================================================
+           INFORMACIÓN
+        ===================================================== */
+
+        .info-grid{
+
+            display:grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap:11px;
+
+        }
+
+
+        .info{
+
+            background:#f8fafb;
+
+            border-radius:10px;
+
+            padding:12px;
+
+        }
+
+
+        .info.full{
+
+            grid-column:
+                1 / -1;
+
+        }
+
+
+        .info small{
+
+            display:block;
+
+            color:#899397;
+
+            font-size:7px;
+
+            font-weight:700;
+
+        }
+
+
+        .info strong,
+        .info p{
+
+            display:block;
+
+            color:#354247;
+
+            font-size:9px;
+
+            margin-top:4px;
+
+            line-height:1.6;
+
+            word-break:break-word;
+
+        }
+
+
+        /* =====================================================
+           HORARIOS
+        ===================================================== */
+
+        .schedule{
+
+            display:grid;
+
+            gap:7px;
+
+        }
+
+
+        .day{
+
+            display:flex;
+
+            justify-content:space-between;
+
+            gap:10px;
+
+            padding:
+                10px 12px;
+
+            border-radius:9px;
+
+            background:#f8fafb;
+
+        }
+
+
+        .day strong{
+
+            color:#00303c;
+
+            font-size:9px;
+
+        }
+
+
+        .day span{
+
+            color:#687377;
+
+            font-size:8px;
+
+        }
+
+
+        /* =====================================================
+           OPCIONES
+        ===================================================== */
+
+        .option{
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:space-between;
+
+            gap:10px;
+
+            padding:
+                12px 0;
+
+            border-bottom:
+                1px solid #edf1f2;
+
+        }
+
+
+        .option:last-child{
+
+            border-bottom:0;
+
+        }
+
+
+        .option-left{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:10px;
+
+        }
+
+
+        .option-icon{
+
+            width:37px;
+            height:37px;
+
+            border-radius:9px;
+
+            background:#edf5f6;
+
+            color:#07505e;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+        }
+
+
+        .option h4{
+
+            color:#00303c;
+
+            font-size:9px;
+
+        }
+
+
+        .option p{
+
+            color:#899397;
+
+            font-size:7px;
+
+            margin-top:3px;
+
+        }
+
+
+        .badge{
+
+            background:#dff6e9;
+
+            color:#176342;
+
+            border-radius:20px;
+
+            padding:
+                5px 8px;
+
+            font-size:7px;
+
+            font-weight:700;
+
+        }
+
+
+        .security-button{
+
+            border:0;
+
+            background:#edf3f4;
+
+            color:#00303c;
+
+            padding:
+                8px 11px;
+
+            border-radius:8px;
+
+            font-size:8px;
+
+            font-weight:700;
+
+        }
+
+
+        .logout{
+
+            background:#fff0f0;
+
+            color:#963939;
+
+        }
+
+
+        /* =====================================================
+           MODAL
+        ===================================================== */
+
+        .modal{
+
+            position:fixed;
+
+            inset:0;
+
+            background:
+                rgba(
+                    0,
+                    30,
+                    40,
+                    .70
+                );
+
+            display:none;
+
+            align-items:center;
+
+            justify-content:center;
+
+            padding:20px;
+
+            z-index:100;
+
+        }
+
+
+        .modal.active{
+
+            display:flex;
+
+        }
+
+
+        .modal-box{
+
+            background:white;
+
+            width:100%;
+
+            max-width:780px;
+
+            max-height:90vh;
+
+            overflow-y:auto;
+
+            border-radius:20px;
+
+            padding:24px;
+
+        }
+
+
+        .modal-header{
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:flex-start;
+
+            margin-bottom:20px;
+
+        }
+
+
+        .modal-header h2{
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            color:#00303c;
+
+        }
+
+
+        .modal-header p{
+
+            color:#899397;
+
+            font-size:8px;
+
+            margin-top:4px;
+
+        }
+
+
+        .close{
+
+            width:36px;
+            height:36px;
+
+            border:0;
+
+            border-radius:50%;
+
+            background:#edf3f4;
+
+        }
+
+
+        .form-grid{
+
+            display:grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap:12px;
+
+        }
+
+
+        .group.full{
+
+            grid-column:
+                1 / -1;
+
+        }
+
+
+        .group label{
+
+            display:block;
+
+            color:#5f6c70;
+
+            font-size:8px;
+
+            font-weight:700;
+
+            margin-bottom:5px;
+
+        }
+
+
+        .group input,
+        .group textarea,
+        .group select{
+
+            width:100%;
+
+            border:
+                1px solid #dce5e7;
+
+            border-radius:9px;
+
+            padding:11px;
+
+            outline:none;
+
+            background:white;
+
+            color:#263237;
+
+        }
+
+
+        .group input:focus,
+        .group textarea:focus,
+        .group select:focus{
+
+            border-color:#07505e;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(
+                    7,
+                    80,
+                    94,
+                    .08
+                );
+
+        }
+
+
+        .group textarea{
+
+            min-height:90px;
+
+            resize:vertical;
+
+        }
+
+
+        .image-preview{
+
+            width:100px;
+            height:100px;
+
+            border-radius:13px;
+
+            object-fit:cover;
+
+            margin-top:8px;
+
+            display:none;
+
+            border:
+                1px solid #dce5e7;
+
+        }
+
+
+        .modal-actions{
+
+            display:flex;
+
+            justify-content:flex-end;
+
+            gap:8px;
+
+            margin-top:20px;
+
+        }
+
+
+        .modal-actions button{
+
+            border:0;
+
+            border-radius:9px;
+
+            padding:
+                10px 14px;
+
+            font-weight:700;
+
+        }
+
+
+        .cancel{
+
+            background:#edf3f4;
+
+            color:#00303c;
+
+        }
+
+
+        .save{
+
+            background:#00303c;
+
+            color:white;
+
+        }
+
+
+        .save:disabled{
+
+            opacity:.6;
+
+            cursor:not-allowed;
+
+        }
+
+
+        /* =====================================================
+           TOAST
+        ===================================================== */
+
+        .toast{
+
+            position:fixed;
+
+            right:25px;
+            bottom:25px;
+
+            background:#00303c;
+
+            color:white;
+
+            padding:
+                13px 16px;
+
+            border-radius:10px;
+
+            font-size:9px;
+
+            font-weight:700;
+
+            opacity:0;
+
+            pointer-events:none;
+
+            transform:
+                translateY(
+                    70px
+                );
+
+            transition:.3s;
+
+            z-index:200;
+
+        }
+
+
+        .toast.show{
+
+            opacity:1;
+
+            transform:
+                translateY(
+                    0
+                );
+
+        }
+
+
+        /* =====================================================
+           CARGANDO
+        ===================================================== */
+
+        .loading-profile{
+
+            opacity:.6;
+
+            pointer-events:none;
+
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media(max-width:900px){
+
+            .grid{
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .card.full{
+
+                grid-column:auto;
+
+            }
+
+        }
+
+
+        @media(max-width:700px){
+
+            .sidebar{
+
+                width:75px;
+
+                padding:
+                    20px 10px;
+
+            }
+
+
+            .brand{
+
+                justify-content:center;
+
+            }
+
+
+            .brand-text,
+            .role,
+            .menu-title,
+            .menu a .menu-text,
+            .settings-link .menu-text{
+
+                display:none;
+
+            }
+
+
+            .menu a,
+            .settings-link{
+
+                justify-content:center;
+
+            }
+
+
+            .main{
+
+                margin-left:75px;
+
+            }
+
+
+            .content{
+
+                padding:
+                    20px 15px;
+
+            }
+
+
+            .title{
+
+                font-size:30px;
+
+            }
+
+
+            .profile-hero{
+
+                align-items:flex-start;
+
+                flex-direction:column;
+
+            }
+
+
+            .profile-info{
+
+                align-items:flex-start;
+
+                flex-direction:column;
+
+            }
+
+
+            .info-grid,
+            .form-grid{
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .info.full,
+            .group.full{
+
+                grid-column:auto;
+
+            }
+
+
+            .topbar{
+
+                padding:
+                    12px 15px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside class="sidebar">
+
+
+    <div class="brand">
+
+
+        <div class="logo">
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+        </div>
+
+
+        <div class="brand-text">
+
+            <h2>
+                Huella
+            </h2>
+
+            <small>
+                Digital
+            </small>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="role">
+
+        <span class="role-dot"></span>
+
+        Proveedor / Comercio
+
+    </div>
+
+
+    <div class="menu-title">
+
+        GESTIÓN COMERCIAL
+
+    </div>
+
+
+    <nav class="menu">
+
+
+        <a href="../proveedor.html">
+
+            <span class="material-symbols-outlined">
+                dashboard
+            </span>
+
+            <span class="menu-text">
+                Inicio
+            </span>
+
+        </a>
+
+
+        <a href="comercio.html">
+
+            <span class="material-symbols-outlined">
+                shopping_bag
+            </span>
+
+            <span class="menu-text">
+                Comercio
+            </span>
+
+        </a>
+
+
+        <a href="productos.html">
+
+            <span class="material-symbols-outlined">
+                inventory_2
+            </span>
+
+            <span class="menu-text">
+                Productos
+            </span>
+
+        </a>
+
+
+        <a href="inventario.html">
+
+            <span class="material-symbols-outlined">
+                warehouse
+            </span>
+
+            <span class="menu-text">
+                Inventario
+            </span>
+
+        </a>
+
+
+        <a href="pedidos.html">
+
+            <span class="material-symbols-outlined">
+                local_shipping
+            </span>
+
+            <span class="menu-text">
+                Pedidos
+            </span>
+
+        </a>
+
+
+        <a href="ventas.html">
+
+            <span class="material-symbols-outlined">
+                monitoring
+            </span>
+
+            <span class="menu-text">
+                Ventas
+            </span>
+
+        </a>
+
+
+        <a
+            href="perfil-proveedor.html"
+            class="active"
+        >
+
+            <span class="material-symbols-outlined">
+                storefront
+            </span>
+
+            <span class="menu-text">
+                Perfil del proveedor
+            </span>
+
+        </a>
+
+
+        <button
+            type="button"
+            class="settings-link"
+            onclick="window.location.href='ajustes.html'"
+        >
+
+            <span class="material-symbols-outlined">
+                settings
+            </span>
+
+            <span class="menu-text">
+                Ajustes
+            </span>
+
+        </button>
+
+
+    </nav>
+
+
+</aside>
+
+
+<!-- =========================================================
+     CONTENIDO
+========================================================= -->
+
+<main
+    class="main"
+    id="mainContent"
+>
+
+
+    <header class="topbar">
+
+
+        <button
+            class="back"
+            onclick="goBack()"
+        >
+
+            <span class="material-symbols-outlined">
+                arrow_back
+            </span>
+
+            Regresar
+
+        </button>
+
+
+        <div class="verified">
+
+            <span class="material-symbols-outlined">
+                verified
+            </span>
+
+            Comercio registrado
+
+        </div>
+
+
+    </header>
+
+
+    <div class="content">
+
+
+        <div class="eyebrow">
+
+            COMERCIO · PERFIL
+
+        </div>
+
+
+        <h1 class="title">
+
+            Perfil del proveedor
+
+        </h1>
+
+
+        <p class="subtitle">
+
+            Administra la información comercial y de contacto
+            de tu negocio.
+
+        </p>
+
+
+        <!-- =================================================
+             PERFIL PRINCIPAL
+        ================================================== -->
+
+        <section class="profile-hero">
+
+
+            <div class="profile-info">
+
+
+                <div
+                    class="avatar"
+                    id="avatarBox"
+                >
+
+
+                    <span
+                        class="material-symbols-outlined"
+                        id="defaultAvatar"
+                    >
+                        storefront
+                    </span>
+
+
+                    <img
+                        id="businessLogo"
+                        alt="Logo del negocio"
+                        style="display:none"
+                    >
+
+
+                </div>
+
+
+                <div>
+
+
+                    <small>
+                        PROVEEDOR HUELLA
+                    </small>
+
+
+                    <h2 id="displayBusinessName">
+
+                        Cargando...
+
+                    </h2>
+
+
+                    <p id="displayCategory">
+
+                        Cargando información...
+
+                    </p>
+
+
+                    <p id="displayLocation">
+
+                        Información de ubicación no registrada
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+            <button
+                class="edit-button"
+                onclick="openEditModal()"
+            >
+
+                <span class="material-symbols-outlined">
+                    edit
+                </span>
+
+                Editar perfil
+
+            </button>
+
+
+        </section>
+
+
+        <!-- =================================================
+             GRID DE INFORMACIÓN
+        ================================================== -->
+
+        <section class="grid">
+
+
+            <!-- INFORMACIÓN COMERCIAL -->
+
+            <article class="card">
+
+
+                <div class="card-title">
+
+
+                    <div class="card-icon">
+
+                        <span class="material-symbols-outlined">
+                            store
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Información comercial
+                        </h3>
+
+                        <p>
+                            Datos generales del negocio
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="info-grid">
+
+
+                    <div class="info">
+
+                        <small>
+                            NOMBRE COMERCIAL
+                        </small>
+
+                        <strong id="infoName">
+                            Cargando...
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info">
+
+                        <small>
+                            TIPO DE NEGOCIO
+                        </small>
+
+                        <strong id="infoCategory">
+                            Cargando...
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info">
+
+                        <small>
+                            TELÉFONO
+                        </small>
+
+                        <strong id="infoPhone">
+                            Cargando...
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info">
+
+                        <small>
+                            CORREO
+                        </small>
+
+                        <strong id="infoEmail">
+                            Cargando...
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info full">
+
+                        <small>
+                            DIRECCIÓN / ZONA DE SERVICIO
+                        </small>
+
+                        <p id="infoAddress">
+                            Cargando...
+                        </p>
+
+                    </div>
+
+
+                    <div class="info full">
+
+                        <small>
+                            DESCRIPCIÓN
+                        </small>
+
+                        <p id="infoDescription">
+                            Cargando...
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+            </article>
+
+
+            <!-- HORARIOS -->
+
+            <article class="card">
+
+
+                <div class="card-title">
+
+
+                    <div class="card-icon">
+
+                        <span class="material-symbols-outlined">
+                            schedule
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Horario comercial
+                        </h3>
+
+                        <p>
+                            Disponibilidad del establecimiento
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="schedule">
+
+
+                    <div class="day">
+
+                        <strong>
+                            Lunes
+                        </strong>
+
+                        <span id="mondayDisplay">
+                            Cargando...
+                        </span>
+
+                    </div>
+
+
+                    <div class="day">
+
+                        <strong>
+                            Martes
+                        </strong>
+
+                        <span id="tuesdayDisplay">
+                            Cargando...
+                        </span>
+
+                    </div>
+
+
+                    <div class="day">
+
+                        <strong>
+                            Miércoles
+                        </strong>
+
+                        <span id="wednesdayDisplay">
+                            Cargando...
+                        </span>
+
+                    </div>
+
+
+                    <div class="day">
+
+                        <strong>
+                            Jueves
+                        </strong>
+
+                        <span id="thursdayDisplay">
+                            Cargando...
+                        </span>
+
+                    </div>
+
+
+                    <div class="day">
+
+                        <strong>
+                            Viernes
+                        </strong>
+
+                        <span id="fridayDisplay">
+                            Cargando...
+                        </span>
+
+                    </div>
+
+
+                    <div class="day">
+
+                        <strong>
+                            Sábado
+                        </strong>
+
+                        <span id="saturdayDisplay">
+                            Cargando...
+                        </span>
+
+                    </div>
+
+
+                    <div class="day">
+
+                        <strong>
+                            Domingo
+                        </strong>
+
+                        <span id="sundayDisplay">
+                            Cargando...
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+            </article>
+
+
+            <!-- SERVICIOS -->
+
+            <article class="card">
+
+
+                <div class="card-title">
+
+
+                    <div class="card-icon">
+
+                        <span class="material-symbols-outlined">
+                            local_shipping
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Servicios comerciales
+                        </h3>
+
+                        <p>
+                            Opciones disponibles para los clientes
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="option">
+
+
+                    <div class="option-left">
+
+
+                        <div class="option-icon">
+
+                            <span class="material-symbols-outlined">
+                                local_shipping
+                            </span>
+
+                        </div>
+
+
+                        <div>
+
+                            <h4>
+                                Entrega a domicilio
+                            </h4>
+
+                            <p>
+                                Envío de pedidos
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <span
+                        class="badge"
+                        id="deliveryBadge"
+                    >
+                        Disponible
+                    </span>
+
+
+                </div>
+
+
+                <div class="option">
+
+
+                    <div class="option-left">
+
+
+                        <div class="option-icon">
+
+                            <span class="material-symbols-outlined">
+                                shopping_bag
+                            </span>
+
+                        </div>
+
+
+                        <div>
+
+                            <h4>
+                                Recoger en tienda
+                            </h4>
+
+                            <p>
+                                Recolección de pedidos
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <span
+                        class="badge"
+                        id="pickupBadge"
+                    >
+                        Disponible
+                    </span>
+
+
+                </div>
+
+
+                <div class="option">
+
+
+                    <div class="option-left">
+
+
+                        <div class="option-icon">
+
+                            <span class="material-symbols-outlined">
+                                credit_card
+                            </span>
+
+                        </div>
+
+
+                        <div>
+
+                            <h4>
+                                Pago electrónico
+                            </h4>
+
+                            <p>
+                                Pago seguro mediante Huella
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <span
+                        class="badge"
+                        id="paymentBadge"
+                    >
+                        Disponible
+                    </span>
+
+
+                </div>
+
+
+            </article>
+
+
+            <!-- CUENTA -->
+
+            <article class="card">
+
+
+                <div class="card-title">
+
+
+                    <div class="card-icon">
+
+                        <span class="material-symbols-outlined">
+                            shield
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Cuenta y seguridad
+                        </h3>
+
+                        <p>
+                            Opciones de la cuenta comercial
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="option">
+
+
+                    <div class="option-left">
+
+
+                        <div class="option-icon">
+
+                            <span class="material-symbols-outlined">
+                                verified_user
+                            </span>
+
+                        </div>
+
+
+                        <div>
+
+                            <h4>
+                                Estado de la cuenta
+                            </h4>
+
+                            <p>
+                                Proveedor registrado en Huella
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <span class="badge">
+
+                        Activa
+
+                    </span>
+
+
+                </div>
+
+
+                <div class="option">
+
+
+                    <div class="option-left">
+
+
+                        <div class="option-icon">
+
+                            <span class="material-symbols-outlined">
+                                notifications
+                            </span>
+
+                        </div>
+
+
+                        <div>
+
+                            <h4>
+                                Notificaciones
+                            </h4>
+
+                            <p>
+                                Avisos de nuevos pedidos
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <button
+                        class="security-button"
+                        id="notificationButton"
+                        onclick="toggleNotifications()"
+                    >
+
+                        Activadas
+
+                    </button>
+
+
+                </div>
+
+
+                <div class="option">
+
+
+                    <div class="option-left">
+
+
+                        <div class="option-icon">
+
+                            <span class="material-symbols-outlined">
+                                logout
+                            </span>
+
+                        </div>
+
+
+                        <div>
+
+                            <h4>
+                                Cerrar sesión
+                            </h4>
+
+                            <p>
+                                Salir del portal comercial
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <button
+                        class="security-button logout"
+                        onclick="logout()"
+                    >
+
+                        Salir
+
+                    </button>
+
+
+                </div>
+
+
+            </article>
+
+
+        </section>
+
+
+    </div>
+
+
+</main>
+
+
+<!-- =========================================================
+     MODAL EDITAR PERFIL
+========================================================= -->
+
+<div
+    class="modal"
+    id="editModal"
+>
+
+
+    <div class="modal-box">
+
+
+        <div class="modal-header">
+
+
+            <div>
+
+                <h2>
+                    Editar perfil comercial
+                </h2>
+
+                <p>
+                    Los cambios se guardarán directamente
+                    en la base de datos de Huella.
+                </p>
+
+            </div>
+
+
+            <button
+                class="close"
+                onclick="closeEditModal()"
+            >
+
+                <span class="material-symbols-outlined">
+                    close
+                </span>
+
+            </button>
+
+
+        </div>
+
+
+        <div class="form-grid">
+
+
+            <div class="group full">
+
+                <label>
+                    NOMBRE COMERCIAL *
+                </label>
+
+                <input
+                    id="businessName"
+                    type="text"
+                    placeholder="Nombre del negocio"
+                    maxlength="150"
+                >
+
+            </div>
+
+
+            <div class="group">
+
+                <label>
+                    TIPO DE NEGOCIO
+                </label>
+
+                <select id="businessCategory">
+
+                    <option value="Tienda de mascotas">
+                        Tienda de mascotas
+                    </option>
+
+                    <option value="Accesorios">
+                        Accesorios
+                    </option>
+
+                    <option value="Alimentos">
+                        Alimentos
+                    </option>
+
+                    <option value="Farmacia veterinaria">
+                        Farmacia veterinaria
+                    </option>
+
+                    <option value="Estética para mascotas">
+                        Estética para mascotas
+                    </option>
+
+                    <option value="Servicios para mascotas">
+                        Servicios para mascotas
+                    </option>
+
+                    <option value="Veterinaria">
+                        Veterinaria
+                    </option>
+
+                    <option value="Otro">
+                        Otro
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="group">
+
+                <label>
+                    TELÉFONO
+                </label>
+
+                <input
+                    id="businessPhone"
+                    type="tel"
+                    placeholder="Teléfono del negocio"
+                    maxlength="20"
+                >
+
+            </div>
+
+
+            <div class="group">
+
+                <label>
+                    CORREO
+                </label>
+
+                <input
+                    id="businessEmail"
+                    type="email"
+                    placeholder="correo@negocio.com"
+                    maxlength="150"
+                >
+
+            </div>
+
+
+            <div class="group">
+
+                <label>
+                    ZONA / UBICACIÓN
+                </label>
+
+                <input
+                    id="businessLocation"
+                    type="text"
+                    placeholder="Ej. Estado de México"
+                    maxlength="180"
+                >
+
+            </div>
+
+
+            <div class="group full">
+
+                <label>
+                    DIRECCIÓN O ZONA DE SERVICIO
+                </label>
+
+                <input
+                    id="businessAddress"
+                    type="text"
+                    placeholder="Dirección comercial o zona de cobertura"
+                    maxlength="255"
+                >
+
+            </div>
+
+
+            <div class="group full">
+
+                <label>
+                    DESCRIPCIÓN
+                </label>
+
+                <textarea
+                    id="businessDescription"
+                    placeholder="Describe tu negocio..."
+                ></textarea>
+
+            </div>
+
+
+            <div class="group full">
+
+                <label>
+                    LOGO DEL NEGOCIO
+                </label>
+
+                <input
+                    id="logoInput"
+                    type="file"
+                    accept="image/*"
+                    onchange="previewLogo()"
+                >
+
+                <img
+                    id="logoPreview"
+                    class="image-preview"
+                    alt="Vista previa del logo"
+                >
+
+            </div>
+
+
+            <div class="group">
+
+                <label>
+                    HORARIO LUNES A VIERNES
+                </label>
+
+                <input
+                    id="weekdaySchedule"
+                    type="text"
+                    placeholder="09:00 - 18:00"
+                >
+
+            </div>
+
+
+            <div class="group">
+
+                <label>
+                    HORARIO SÁBADO
+                </label>
+
+                <input
+                    id="saturdaySchedule"
+                    type="text"
+                    placeholder="10:00 - 15:00"
+                >
+
+            </div>
+
+
+            <div class="group">
+
+                <label>
+                    HORARIO DOMINGO
+                </label>
+
+                <input
+                    id="sundaySchedule"
+                    type="text"
+                    placeholder="Cerrado"
+                >
+
+            </div>
+
+
+            <div class="group">
+
+                <label>
+                    ENTREGA A DOMICILIO
+                </label>
+
+                <select id="deliveryOption">
+
+                    <option value="true">
+                        Disponible
+                    </option>
+
+                    <option value="false">
+                        No disponible
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="group">
+
+                <label>
+                    RECOGER EN TIENDA
+                </label>
+
+                <select id="pickupOption">
+
+                    <option value="true">
+                        Disponible
+                    </option>
+
+                    <option value="false">
+                        No disponible
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="group">
+
+                <label>
+                    PAGO ELECTRÓNICO
+                </label>
+
+                <select id="paymentOption">
+
+                    <option value="true">
+                        Disponible
+                    </option>
+
+                    <option value="false">
+                        No disponible
+                    </option>
+
+                </select>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="modal-actions">
+
+
+            <button
+                class="cancel"
+                onclick="closeEditModal()"
+            >
+
+                Cancelar
+
+            </button>
+
+
+            <button
+                class="save"
+                id="saveProfileButton"
+                onclick="saveProfile()"
+            >
+
+                Guardar cambios
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================================================
+     TOAST
+========================================================= -->
+
+<div
+    class="toast"
+    id="toast"
+>
+
+    Perfil actualizado
+
+</div>
+
+
+<script>
+
+/* ============================================================
+   HUELLA
+   PERFIL REAL DEL PROVEEDOR
+============================================================ */
+
+
+/* ============================================================
+   VARIABLES
+============================================================ */
+
+let selectedLogo = "";
+
+let toastTimer = null;
+
+
+let profile = {
+
+    nombre:
+        "Mi comercio Huella",
+
+    categoria:
+        "Tienda de mascotas",
+
+    telefono:
+        "",
+
+    correo:
+        "",
+
+    ubicacion:
+        "",
+
+    direccion:
+        "",
+
+    descripcion:
+        "",
+
+    logo:
+        "",
+
+    horarioSemana:
+        "09:00 - 18:00",
+
+    horarioSabado:
+        "10:00 - 15:00",
+
+    horarioDomingo:
+        "Cerrado",
+
+    entrega:
+        true,
+
+    recoger:
+        true,
+
+    pagoElectronico:
+        true,
+
+    notificaciones:
+        true
+
+};
+
+
+/* ============================================================
+   INICIAR
+============================================================ */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    async function(){
+
+        await loadProfile();
+
+    }
+);
+
+
+/* ============================================================
+   CARGAR PERFIL DESDE SQLITE
+============================================================ */
+
+async function loadProfile(){
+
+    const main =
+        document.getElementById(
+            "mainContent"
+        );
+
+
+    try{
+
+        main.classList.add(
+            "loading-profile"
+        );
+
+
+        const response =
+            await fetch(
+                "/api/proveedor/perfil",
+                {
+
+                    method:
+                        "GET",
+
+                    credentials:
+                        "same-origin"
+
+                }
+            );
+
+
+        let data = {};
+
+
+        try{
+
+            data =
+                await response.json();
+
+        }
+        catch(error){
+
+            throw new Error(
+                "El servidor no devolvió una respuesta válida."
+            );
+
+        }
+
+
+        console.log(
+            "PERFIL PROVEEDOR REAL:",
+            data
+        );
+
+
+        if(
+            !response.ok
+            ||
+            data.ok === false
+        ){
+
+            throw new Error(
+                data.mensaje
+                ||
+                "No fue posible cargar el perfil."
+            );
+
+        }
+
+
+        const realProfile =
+            data.perfil
+            ||
+            {};
+
+
+        profile = {
+
+            ...profile,
+
+            ...realProfile
+
+        };
+
+
+        selectedLogo =
+            profile.logo
+            ||
+            "";
+
+
+        renderProfile();
+
+    }
+    catch(error){
+
+        console.error(
+            "ERROR CARGANDO PERFIL PROVEEDOR:",
+            error
+        );
+
+
+        alert(
+            error.message
+            ||
+            "No fue posible cargar el perfil del proveedor."
+        );
+
+    }
+    finally{
+
+        main.classList.remove(
+            "loading-profile"
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   MOSTRAR PERFIL
+============================================================ */
+
+function renderProfile(){
+
+    /* --------------------------------------------------------
+       NOMBRE
+    -------------------------------------------------------- */
+
+    setText(
+        "displayBusinessName",
+        profile.nombre
+        ||
+        "Mi comercio Huella"
+    );
+
+
+    setText(
+        "infoName",
+        profile.nombre
+        ||
+        "Mi comercio Huella"
+    );
+
+
+    /* --------------------------------------------------------
+       CATEGORÍA
+    -------------------------------------------------------- */
+
+    setText(
+        "displayCategory",
+        profile.categoria
+        ||
+        "Tienda de mascotas"
+    );
+
+
+    setText(
+        "infoCategory",
+        profile.categoria
+        ||
+        "Tienda de mascotas"
+    );
+
+
+    /* --------------------------------------------------------
+       UBICACIÓN
+    -------------------------------------------------------- */
+
+    setText(
+        "displayLocation",
+        profile.ubicacion
+        ||
+        "Información de ubicación no registrada"
+    );
+
+
+    /* --------------------------------------------------------
+       TELÉFONO
+    -------------------------------------------------------- */
+
+    setText(
+        "infoPhone",
+        profile.telefono
+        ||
+        "No registrado"
+    );
+
+
+    /* --------------------------------------------------------
+       CORREO
+    -------------------------------------------------------- */
+
+    setText(
+        "infoEmail",
+        profile.correo
+        ||
+        "No registrado"
+    );
+
+
+    /* --------------------------------------------------------
+       DIRECCIÓN
+    -------------------------------------------------------- */
+
+    setText(
+        "infoAddress",
+        profile.direccion
+        ||
+        "No registrada"
+    );
+
+
+    /* --------------------------------------------------------
+       DESCRIPCIÓN
+    -------------------------------------------------------- */
+
+    setText(
+        "infoDescription",
+        profile.descripcion
+        ||
+        "Sin descripción."
+    );
+
+
+    /* --------------------------------------------------------
+       HORARIOS
+    -------------------------------------------------------- */
+
+    const weekday =
+        profile.horarioSemana
+        ||
+        "No definido";
+
+
+    setText(
+        "mondayDisplay",
+        weekday
+    );
+
+
+    setText(
+        "tuesdayDisplay",
+        weekday
+    );
+
+
+    setText(
+        "wednesdayDisplay",
+        weekday
+    );
+
+
+    setText(
+        "thursdayDisplay",
+        weekday
+    );
+
+
+    setText(
+        "fridayDisplay",
+        weekday
+    );
+
+
+    setText(
+        "saturdayDisplay",
+        profile.horarioSabado
+        ||
+        "No definido"
+    );
+
+
+    setText(
+        "sundayDisplay",
+        profile.horarioDomingo
+        ||
+        "No definido"
+    );
+
+
+    /* --------------------------------------------------------
+       SERVICIOS
+    -------------------------------------------------------- */
+
+    updateServiceBadge(
+        "deliveryBadge",
+        Boolean(
+            profile.entrega
+        )
+    );
+
+
+    updateServiceBadge(
+        "pickupBadge",
+        Boolean(
+            profile.recoger
+        )
+    );
+
+
+    updateServiceBadge(
+        "paymentBadge",
+        Boolean(
+            profile.pagoElectronico
+        )
+    );
+
+
+    /* --------------------------------------------------------
+       NOTIFICACIONES
+    -------------------------------------------------------- */
+
+    const notificationButton =
+        document.getElementById(
+            "notificationButton"
+        );
+
+
+    if(notificationButton){
+
+        notificationButton.textContent =
+            Boolean(
+                profile.notificaciones
+            )
+            ?
+            "Activadas"
+            :
+            "Desactivadas";
+
+    }
+
+
+    renderLogo();
+
+}
+
+
+/* ============================================================
+   CAMBIAR TEXTO
+============================================================ */
+
+function setText(
+    id,
+    value
+){
+
+    const element =
+        document.getElementById(
+            id
+        );
+
+
+    if(element){
+
+        element.textContent =
+            value;
+
+    }
+
+}
+
+
+/* ============================================================
+   MOSTRAR LOGO
+============================================================ */
+
+function renderLogo(){
+
+    const image =
+        document.getElementById(
+            "businessLogo"
+        );
+
+
+    const icon =
+        document.getElementById(
+            "defaultAvatar"
+        );
+
+
+    if(
+        profile.logo
+    ){
+
+        image.src =
+            profile.logo;
+
+
+        image.style.display =
+            "block";
+
+
+        icon.style.display =
+            "none";
+
+    }
+    else{
+
+        image.removeAttribute(
+            "src"
+        );
+
+
+        image.style.display =
+            "none";
+
+
+        icon.style.display =
+            "block";
+
+    }
+
+}
+
+
+/* ============================================================
+   BADGES
+============================================================ */
+
+function updateServiceBadge(
+    id,
+    enabled
+){
+
+    const badge =
+        document.getElementById(
+            id
+        );
+
+
+    if(!badge){
+
+        return;
+
+    }
+
+
+    if(enabled){
+
+        badge.textContent =
+            "Disponible";
+
+
+        badge.style.background =
+            "#dff6e9";
+
+
+        badge.style.color =
+            "#176342";
+
+    }
+    else{
+
+        badge.textContent =
+            "No disponible";
+
+
+        badge.style.background =
+            "#f3e4e4";
+
+
+        badge.style.color =
+            "#8b3737";
+
+    }
+
+}
+
+
+/* ============================================================
+   ABRIR MODAL DE EDICIÓN
+============================================================ */
+
+function openEditModal(){
+
+    document.getElementById(
+        "businessName"
+    ).value =
+        profile.nombre
+        ||
+        "";
+
+
+    setSelectValue(
+        "businessCategory",
+        profile.categoria
+        ||
+        "Tienda de mascotas"
+    );
+
+
+    document.getElementById(
+        "businessPhone"
+    ).value =
+        profile.telefono
+        ||
+        "";
+
+
+    document.getElementById(
+        "businessEmail"
+    ).value =
+        profile.correo
+        ||
+        "";
+
+
+    document.getElementById(
+        "businessLocation"
+    ).value =
+        profile.ubicacion
+        ||
+        "";
+
+
+    document.getElementById(
+        "businessAddress"
+    ).value =
+        profile.direccion
+        ||
+        "";
+
+
+    document.getElementById(
+        "businessDescription"
+    ).value =
+        profile.descripcion
+        ||
+        "";
+
+
+    document.getElementById(
+        "weekdaySchedule"
+    ).value =
+        profile.horarioSemana
+        ||
+        "";
+
+
+    document.getElementById(
+        "saturdaySchedule"
+    ).value =
+        profile.horarioSabado
+        ||
+        "";
+
+
+    document.getElementById(
+        "sundaySchedule"
+    ).value =
+        profile.horarioDomingo
+        ||
+        "";
+
+
+    document.getElementById(
+        "deliveryOption"
+    ).value =
+        String(
+            Boolean(
+                profile.entrega
+            )
+        );
+
+
+    document.getElementById(
+        "pickupOption"
+    ).value =
+        String(
+            Boolean(
+                profile.recoger
+            )
+        );
+
+
+    document.getElementById(
+        "paymentOption"
+    ).value =
+        String(
+            Boolean(
+                profile.pagoElectronico
+            )
+        );
+
+
+    selectedLogo =
+        profile.logo
+        ||
+        "";
+
+
+    const preview =
+        document.getElementById(
+            "logoPreview"
+        );
+
+
+    if(selectedLogo){
+
+        preview.src =
+            selectedLogo;
+
+
+        preview.style.display =
+            "block";
+
+    }
+    else{
+
+        preview.removeAttribute(
+            "src"
+        );
+
+
+        preview.style.display =
+            "none";
+
+    }
+
+
+    document.getElementById(
+        "logoInput"
+    ).value =
+        "";
+
+
+    document.getElementById(
+        "editModal"
+    )
+    .classList.add(
+        "active"
+    );
+
+}
+
+
+/* ============================================================
+   ASEGURAR OPCIÓN DEL SELECT
+============================================================ */
+
+function setSelectValue(
+    id,
+    value
+){
+
+    const select =
+        document.getElementById(
+            id
+        );
+
+
+    if(!select){
+
+        return;
+
+    }
+
+
+    const exists =
+        Array.from(
+            select.options
+        )
+        .some(
+            function(option){
+
+                return (
+                    option.value
+                    ===
+                    value
+                );
+
+            }
+        );
+
+
+    if(
+        !exists
+        &&
+        value
+    ){
+
+        const option =
+            document.createElement(
+                "option"
+            );
+
+
+        option.value =
+            value;
+
+
+        option.textContent =
+            value;
+
+
+        select.appendChild(
+            option
+        );
+
+    }
+
+
+    select.value =
+        value;
+
+}
+
+
+/* ============================================================
+   CERRAR MODAL
+============================================================ */
+
+function closeEditModal(){
+
+    document.getElementById(
+        "editModal"
+    )
+    .classList.remove(
+        "active"
+    );
+
+}
+
+
+/* ============================================================
+   PREVISUALIZAR LOGO
+============================================================ */
+
+function previewLogo(){
+
+    const input =
+        document.getElementById(
+            "logoInput"
+        );
+
+
+    const file =
+        input.files[
+            0
+        ];
+
+
+    if(!file){
+
+        return;
+
+    }
+
+
+    if(
+        !file.type.startsWith(
+            "image/"
+        )
+    ){
+
+        alert(
+            "Selecciona una imagen válida."
+        );
+
+
+        input.value =
+            "";
+
+
+        return;
+
+    }
+
+
+    /* Máximo 2 MB */
+
+    const maxSize =
+        2
+        *
+        1024
+        *
+        1024;
+
+
+    if(
+        file.size
+        >
+        maxSize
+    ){
+
+        alert(
+            "El logo debe pesar menos de 2 MB."
+        );
+
+
+        input.value =
+            "";
+
+
+        return;
+
+    }
+
+
+    const reader =
+        new FileReader();
+
+
+    reader.onload =
+        function(event){
+
+            selectedLogo =
+                event.target.result;
+
+
+            const preview =
+                document.getElementById(
+                    "logoPreview"
+                );
+
+
+            preview.src =
+                selectedLogo;
+
+
+            preview.style.display =
+                "block";
+
+        };
+
+
+    reader.onerror =
+        function(){
+
+            alert(
+                "No fue posible cargar la imagen."
+            );
+
+        };
+
+
+    reader.readAsDataURL(
+        file
+    );
+
+}
+
+
+/* ============================================================
+   GUARDAR PERFIL EN SQLITE
+============================================================ */
+
+async function saveProfile(){
+
+    const saveButton =
+        document.getElementById(
+            "saveProfileButton"
+        );
+
+
+    const name =
+        document.getElementById(
+            "businessName"
+        )
+        .value
+        .trim();
+
+
+    const category =
+        document.getElementById(
+            "businessCategory"
+        )
+        .value
+        .trim();
+
+
+    const phone =
+        document.getElementById(
+            "businessPhone"
+        )
+        .value
+        .trim();
+
+
+    const email =
+        document.getElementById(
+            "businessEmail"
+        )
+        .value
+        .trim();
+
+
+    const location =
+        document.getElementById(
+            "businessLocation"
+        )
+        .value
+        .trim();
+
+
+    const address =
+        document.getElementById(
+            "businessAddress"
+        )
+        .value
+        .trim();
+
+
+    const description =
+        document.getElementById(
+            "businessDescription"
+        )
+        .value
+        .trim();
+
+
+    const weekday =
+        document.getElementById(
+            "weekdaySchedule"
+        )
+        .value
+        .trim();
+
+
+    const saturday =
+        document.getElementById(
+            "saturdaySchedule"
+        )
+        .value
+        .trim();
+
+
+    const sunday =
+        document.getElementById(
+            "sundaySchedule"
+        )
+        .value
+        .trim();
+
+
+    /* --------------------------------------------------------
+       VALIDAR NOMBRE
+    -------------------------------------------------------- */
+
+    if(!name){
+
+        alert(
+            "Ingresa el nombre del negocio."
+        );
+
+
+        document.getElementById(
+            "businessName"
+        )
+        .focus();
+
+
+        return;
+
+    }
+
+
+    /* --------------------------------------------------------
+       VALIDAR CORREO
+    -------------------------------------------------------- */
+
+    if(
+        email
+        &&
+        !isValidEmail(
+            email
+        )
+    ){
+
+        alert(
+            "Ingresa un correo electrónico válido."
+        );
+
+
+        document.getElementById(
+            "businessEmail"
+        )
+        .focus();
+
+
+        return;
+
+    }
+
+
+    /* --------------------------------------------------------
+       VALIDAR TELÉFONO
+    -------------------------------------------------------- */
+
+    if(
+        phone
+        &&
+        !isValidPhone(
+            phone
+        )
+    ){
+
+        alert(
+            "Ingresa un teléfono válido."
+        );
+
+
+        document.getElementById(
+            "businessPhone"
+        )
+        .focus();
+
+
+        return;
+
+    }
+
+
+    /* --------------------------------------------------------
+       CREAR OBJETO
+    -------------------------------------------------------- */
+
+    const payload = {
+
+        nombre:
+            name,
+
+        categoria:
+            category,
+
+        telefono:
+            phone,
+
+        correo:
+            email,
+
+        ubicacion:
+            location,
+
+        direccion:
+            address,
+
+        descripcion:
+            description,
+
+        logo:
+            selectedLogo,
+
+        horarioSemana:
+            weekday
+            ||
+            "No definido",
+
+        horarioSabado:
+            saturday
+            ||
+            "No definido",
+
+        horarioDomingo:
+            sunday
+            ||
+            "No definido",
+
+        entrega:
+            (
+                document.getElementById(
+                    "deliveryOption"
+                ).value
+                ===
+                "true"
+            ),
+
+        recoger:
+            (
+                document.getElementById(
+                    "pickupOption"
+                ).value
+                ===
+                "true"
+            ),
+
+        pagoElectronico:
+            (
+                document.getElementById(
+                    "paymentOption"
+                ).value
+                ===
+                "true"
+            ),
+
+        notificaciones:
+            Boolean(
+                profile.notificaciones
+            )
+
+    };
+
+
+    try{
+
+        saveButton.disabled =
+            true;
+
+
+        saveButton.textContent =
+            "Guardando...";
+
+
+        const response =
+            await fetch(
+                "/api/proveedor/perfil",
+                {
+
+                    method:
+                        "PUT",
+
+                    credentials:
+                        "same-origin",
+
+                    headers:{
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify(
+                            payload
+                        )
+
+                }
+            );
+
+
+        let data = {};
+
+
+        try{
+
+            data =
+                await response.json();
+
+        }
+        catch(error){
+
+            throw new Error(
+                "El servidor no devolvió una respuesta válida."
+            );
+
+        }
+
+
+        console.log(
+            "PERFIL ACTUALIZADO:",
+            data
+        );
+
+
+        if(
+            !response.ok
+            ||
+            data.ok === false
+        ){
+
+            throw new Error(
+                data.mensaje
+                ||
+                "No fue posible guardar el perfil."
+            );
+
+        }
+
+
+        profile = {
+
+            ...profile,
+
+            ...data.perfil
+
+        };
+
+
+        selectedLogo =
+            profile.logo
+            ||
+            "";
+
+
+        renderProfile();
+
+
+        closeEditModal();
+
+
+        showToast(
+            "Perfil comercial actualizado"
+        );
+
+    }
+    catch(error){
+
+        console.error(
+            "ERROR GUARDANDO PERFIL:",
+            error
+        );
+
+
+        alert(
+            error.message
+            ||
+            "No fue posible guardar el perfil."
+        );
+
+    }
+    finally{
+
+        saveButton.disabled =
+            false;
+
+
+        saveButton.textContent =
+            "Guardar cambios";
+
+    }
+
+}
+
+
+/* ============================================================
+   ACTIVAR / DESACTIVAR NOTIFICACIONES
+============================================================ */
+
+async function toggleNotifications(){
+
+    const button =
+        document.getElementById(
+            "notificationButton"
+        );
+
+
+    const newValue =
+        !Boolean(
+            profile.notificaciones
+        );
+
+
+    try{
+
+        button.disabled =
+            true;
+
+
+        const response =
+            await fetch(
+                "/api/proveedor/perfil",
+                {
+
+                    method:
+                        "PUT",
+
+                    credentials:
+                        "same-origin",
+
+                    headers:{
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            nombre:
+                                profile.nombre,
+
+                            notificaciones:
+                                newValue
+
+                        })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(
+            !response.ok
+            ||
+            data.ok === false
+        ){
+
+            throw new Error(
+                data.mensaje
+                ||
+                "No fue posible actualizar las notificaciones."
+            );
+
+        }
+
+
+        profile = {
+
+            ...profile,
+
+            ...data.perfil
+
+        };
+
+
+        renderProfile();
+
+
+        showToast(
+            profile.notificaciones
+            ?
+            "Notificaciones activadas"
+            :
+            "Notificaciones desactivadas"
+        );
+
+    }
+    catch(error){
+
+        console.error(
+            "ERROR ACTUALIZANDO NOTIFICACIONES:",
+            error
+        );
+
+
+        alert(
+            error.message
+            ||
+            "No fue posible actualizar las notificaciones."
+        );
+
+    }
+    finally{
+
+        button.disabled =
+            false;
+
+    }
+
+}
+
+
+/* ============================================================
+   VALIDAR CORREO
+============================================================ */
+
+function isValidEmail(
+    email
+){
+
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+        .test(
+            email
+        );
+
+}
+
+
+/* ============================================================
+   VALIDAR TELÉFONO
+============================================================ */
+
+function isValidPhone(
+    phone
+){
+
+    return /^[0-9+\-\s()]{7,20}$/
+        .test(
+            phone
+        );
+
+}
+
+
+/* ============================================================
+   MENSAJE INFERIOR
+============================================================ */
+
+function showToast(
+    message
+){
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    toast.textContent =
+        message;
+
+
+    toast.classList.add(
+        "show"
+    );
+
+
+    clearTimeout(
+        toastTimer
+    );
+
+
+    toastTimer =
+        setTimeout(
+            function(){
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+            2300
+        );
+
+}
+
+
+/* ============================================================
+   REGRESAR
+============================================================ */
+
+function goBack(){
+
+    window.location.href =
+        "../proveedor.html";
+
+}
+
+
+/* ============================================================
+   CERRAR SESIÓN
+============================================================ */
+
+function logout(){
+
+    const confirmed =
+        confirm(
+            "¿Deseas cerrar sesión?"
+        );
+
+
+    if(!confirmed){
+
+        return;
+
+    }
+
+
+    localStorage.removeItem(
+        "huella_sesion"
+    );
+
+
+    localStorage.removeItem(
+        "huella_usuario_actual"
+    );
+
+
+    localStorage.removeItem(
+        "huellaSession"
+    );
+
+
+    window.location.href =
+        "../../index.html";
+
+}
+
+
+/* ============================================================
+   CERRAR MODAL AL TOCAR FUERA
+============================================================ */
+
+document
+    .getElementById(
+        "editModal"
+    )
+    .addEventListener(
+        "click",
+        function(event){
+
+            if(
+                event.target
+                ===
+                this
+            ){
+
+                closeEditModal();
+
+            }
+
+        }
+    );
+
+
+/* ============================================================
+   CERRAR MODAL CON ESC
+============================================================ */
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        if(
+            event.key
+            ===
+            "Escape"
+        ){
+
+            closeEditModal();
+
+        }
+
+    }
+);
+
+
+/* ============================================================
+   RECARGAR AL REGRESAR A LA PESTAÑA
+============================================================ */
+
+window.addEventListener(
+    "focus",
+    async function(){
+
+        await loadProfile();
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

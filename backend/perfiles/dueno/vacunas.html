@@ -1,0 +1,4634 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Huella | Vacunas
+    </title>
+
+
+    <!-- MATERIAL ICONS -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+        rel="stylesheet"
+    >
+
+
+    <!-- FUENTES -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        /* =====================================================
+           GENERAL
+        ===================================================== */
+
+        *{
+            box-sizing:border-box;
+            margin:0;
+            padding:0;
+        }
+
+
+        html{
+            scroll-behavior:smooth;
+        }
+
+
+        body{
+
+            font-family:
+                "Plus Jakarta Sans",
+                sans-serif;
+
+            background:
+                #f4f8fa;
+
+            color:
+                #172126;
+
+            font-size:
+                15px;
+
+        }
+
+
+        button,
+        input,
+        select,
+        textarea{
+
+            font:
+                inherit;
+
+        }
+
+
+        button{
+
+            cursor:
+                pointer;
+
+        }
+
+
+        /* =====================================================
+           SIDEBAR
+        ===================================================== */
+
+        .sidebar{
+
+            width:
+                270px;
+
+            height:
+                100vh;
+
+            position:
+                fixed;
+
+            left:
+                0;
+
+            top:
+                0;
+
+            z-index:
+                50;
+
+            padding:
+                25px 18px;
+
+            overflow-y:
+                auto;
+
+            background:
+                #eef3f5;
+
+            border-right:
+                1px solid #dfe7e9;
+
+        }
+
+
+        .brand{
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                12px;
+
+            margin-bottom:
+                25px;
+
+        }
+
+
+        .brand-logo{
+
+            width:
+                48px;
+
+            height:
+                48px;
+
+            flex:
+                0 0 48px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border-radius:
+                50%;
+
+            background:
+                #00303c;
+
+            color:
+                #ffd89a;
+
+        }
+
+
+        .brand-logo span{
+
+            font-size:
+                29px;
+
+        }
+
+
+        .brand h2{
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            color:
+                #00303c;
+
+            font-size:
+                26px;
+
+        }
+
+
+        .brand small{
+
+            display:
+                block;
+
+            margin-top:
+                3px;
+
+            color:
+                #946500;
+
+            font-size:
+                10px;
+
+            font-weight:
+                800;
+
+            letter-spacing:
+                1px;
+
+        }
+
+
+        .role{
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            gap:
+                8px;
+
+            margin-bottom:
+                28px;
+
+            padding:
+                8px 13px;
+
+            border-radius:
+                999px;
+
+            background:
+                #073d49;
+
+            color:
+                white;
+
+            font-size:
+                12px;
+
+            font-weight:
+                800;
+
+        }
+
+
+        .dot{
+
+            width:
+                7px;
+
+            height:
+                7px;
+
+            border-radius:
+                50%;
+
+            background:
+                #ffd27d;
+
+        }
+
+
+        .menu-title{
+
+            margin-bottom:
+                10px;
+
+            color:
+                #687377;
+
+            font-size:
+                11px;
+
+            font-weight:
+                800;
+
+            letter-spacing:
+                1px;
+
+        }
+
+
+        .menu{
+
+            display:
+                flex;
+
+            flex-direction:
+                column;
+
+            gap:
+                6px;
+
+        }
+
+
+        .menu a,
+        .huella-settings-trigger{
+
+            width:
+                100%;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                12px;
+
+            padding:
+                12px;
+
+            border:
+                0;
+
+            border-radius:
+                10px;
+
+            background:
+                transparent;
+
+            color:
+                #59666a;
+
+            text-decoration:
+                none;
+
+            text-align:
+                left;
+
+            font-size:
+                14px;
+
+            font-weight:
+                600;
+
+            transition:
+                .2s;
+
+        }
+
+
+        .menu a:hover,
+        .menu a.active,
+        .huella-settings-trigger:hover{
+
+            background:
+                white;
+
+            color:
+                #00303c;
+
+            box-shadow:
+                0 4px 15px
+                rgba(
+                    0,
+                    40,
+                    50,
+                    .05
+                );
+
+        }
+
+
+        .menu a span,
+        .huella-settings-trigger .material-symbols-outlined{
+
+            font-size:
+                22px;
+
+        }
+
+
+        /* =====================================================
+           MAIN
+        ===================================================== */
+
+        .main{
+
+            margin-left:
+                270px;
+
+            min-height:
+                100vh;
+
+        }
+
+
+        /* =====================================================
+           TOPBAR
+        ===================================================== */
+
+        .topbar{
+
+            min-height:
+                82px;
+
+            position:
+                sticky;
+
+            top:
+                0;
+
+            z-index:
+                30;
+
+            padding:
+                15px 28px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            gap:
+                20px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    .97
+                );
+
+            border-bottom:
+                1px solid #e6ecee;
+
+            backdrop-filter:
+                blur(14px);
+
+        }
+
+
+        .back{
+
+            border:
+                0;
+
+            padding:
+                11px 15px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                8px;
+
+            border-radius:
+                10px;
+
+            background:
+                #edf3f4;
+
+            color:
+                #00303c;
+
+            font-weight:
+                800;
+
+        }
+
+
+        .pet-top{
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                11px;
+
+        }
+
+
+        .pet-top strong{
+
+            display:
+                block;
+
+            color:
+                #00303c;
+
+            font-size:
+                14px;
+
+        }
+
+
+        .pet-top small{
+
+            display:
+                block;
+
+            margin-top:
+                2px;
+
+            color:
+                #7b878b;
+
+            font-size:
+                11px;
+
+        }
+
+
+        .pet-avatar{
+
+            width:
+                44px;
+
+            height:
+                44px;
+
+            overflow:
+                hidden;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border-radius:
+                50%;
+
+            background:
+                #00303c;
+
+            color:
+                white;
+
+        }
+
+
+        .pet-avatar img{
+
+            width:
+                100%;
+
+            height:
+                100%;
+
+            object-fit:
+                cover;
+
+        }
+
+
+        /* =====================================================
+           CONTENT
+        ===================================================== */
+
+        .content{
+
+            max-width:
+                1400px;
+
+            margin:
+                0 auto;
+
+            padding:
+                32px;
+
+        }
+
+
+        .eyebrow{
+
+            display:
+                inline-block;
+
+            margin-bottom:
+                10px;
+
+            padding:
+                7px 13px;
+
+            border-radius:
+                999px;
+
+            background:
+                #073d49;
+
+            color:
+                white;
+
+            font-size:
+                11px;
+
+            font-weight:
+                800;
+
+        }
+
+
+        .title{
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            color:
+                #00303c;
+
+            font-size:
+                clamp(
+                    38px,
+                    5vw,
+                    52px
+                );
+
+            line-height:
+                1.05;
+
+        }
+
+
+        .subtitle{
+
+            margin-top:
+                10px;
+
+            color:
+                #687377;
+
+            font-size:
+                15px;
+
+            line-height:
+                1.7;
+
+        }
+
+
+        .subtitle strong{
+
+            color:
+                #00303c;
+
+        }
+
+
+        /* =====================================================
+           BANNER MASCOTA
+        ===================================================== */
+
+        .pet-banner{
+
+            margin-top:
+                25px;
+
+            padding:
+                25px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                19px;
+
+            border-radius:
+                22px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #00303c,
+                    #075263
+                );
+
+            color:
+                white;
+
+            box-shadow:
+                0 12px 30px
+                rgba(
+                    0,
+                    48,
+                    60,
+                    .15
+                );
+
+        }
+
+
+        .pet-banner-icon{
+
+            width:
+                80px;
+
+            height:
+                80px;
+
+            flex:
+                0 0 80px;
+
+            overflow:
+                hidden;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border-radius:
+                50%;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    .10
+                );
+
+            border:
+                2px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    .18
+                );
+
+        }
+
+
+        .pet-banner-icon span{
+
+            color:
+                #ffd89a;
+
+            font-size:
+                41px;
+
+        }
+
+
+        .pet-banner-icon img{
+
+            width:
+                100%;
+
+            height:
+                100%;
+
+            object-fit:
+                cover;
+
+        }
+
+
+        .pet-banner h2{
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            color:
+                white;
+
+            font-size:
+                31px;
+
+        }
+
+
+        .pet-banner p{
+
+            margin-top:
+                5px;
+
+            color:
+                #d6e2e4;
+
+            font-size:
+                13px;
+
+        }
+
+
+        .badge{
+
+            margin-left:
+                auto;
+
+            padding:
+                9px 14px;
+
+            border-radius:
+                999px;
+
+            background:
+                #d8f7e7;
+
+            color:
+                #176342;
+
+            font-size:
+                12px;
+
+            font-weight:
+                800;
+
+            white-space:
+                nowrap;
+
+        }
+
+
+        /* =====================================================
+           ESTADÍSTICAS
+        ===================================================== */
+
+        .stats{
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(
+                    4,
+                    minmax(
+                        0,
+                        1fr
+                    )
+                );
+
+            gap:
+                14px;
+
+            margin-top:
+                19px;
+
+        }
+
+
+        .stat{
+
+            min-height:
+                100px;
+
+            padding:
+                18px;
+
+            border:
+                1px solid #e4ebed;
+
+            border-radius:
+                16px;
+
+            background:
+                white;
+
+            box-shadow:
+                0 4px 15px
+                rgba(
+                    0,
+                    35,
+                    45,
+                    .04
+                );
+
+        }
+
+
+        .stat small{
+
+            display:
+                block;
+
+            color:
+                #687377;
+
+            font-size:
+                11px;
+
+            font-weight:
+                800;
+
+        }
+
+
+        .stat strong{
+
+            display:
+                block;
+
+            margin-top:
+                7px;
+
+            color:
+                #00303c;
+
+            font-size:
+                17px;
+
+        }
+
+
+        /* =====================================================
+           PRÓXIMA VACUNA
+        ===================================================== */
+
+        .next-vaccine{
+
+            margin-top:
+                20px;
+
+            padding:
+                19px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                15px;
+
+            border:
+                1px solid #f3e3ac;
+
+            border-radius:
+                16px;
+
+            background:
+                #fff7df;
+
+        }
+
+
+        .next-vaccine-icon{
+
+            width:
+                48px;
+
+            height:
+                48px;
+
+            flex:
+                0 0 48px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border-radius:
+                50%;
+
+            background:
+                white;
+
+            color:
+                #8c640d;
+
+        }
+
+
+        .next-vaccine h3{
+
+            color:
+                #62470d;
+
+            font-size:
+                15px;
+
+        }
+
+
+        .next-vaccine p{
+
+            margin-top:
+                4px;
+
+            color:
+                #80682f;
+
+            font-size:
+                13px;
+
+        }
+
+
+        /* =====================================================
+           PANEL
+        ===================================================== */
+
+        .panel{
+
+            margin-top:
+                21px;
+
+            padding:
+                23px;
+
+            border:
+                1px solid #e4ebed;
+
+            border-radius:
+                20px;
+
+            background:
+                white;
+
+            box-shadow:
+                0 4px 18px
+                rgba(
+                    0,
+                    35,
+                    45,
+                    .04
+                );
+
+        }
+
+
+        .panel-header{
+
+            display:
+                flex;
+
+            justify-content:
+                space-between;
+
+            align-items:
+                center;
+
+            gap:
+                15px;
+
+            margin-bottom:
+                20px;
+
+        }
+
+
+        .panel-title{
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                9px;
+
+            color:
+                #00303c;
+
+            font-size:
+                18px;
+
+            font-weight:
+                800;
+
+        }
+
+
+        .panel-title span{
+
+            color:
+                #0a5967;
+
+        }
+
+
+        .primary{
+
+            border:
+                0;
+
+            padding:
+                10px 15px;
+
+            border-radius:
+                10px;
+
+            background:
+                #00303c;
+
+            color:
+                white;
+
+            font-weight:
+                800;
+
+        }
+
+
+        .primary:hover{
+
+            background:
+                #074958;
+
+        }
+
+
+        .secondary{
+
+            border:
+                1px solid #dce5e7;
+
+            padding:
+                10px 15px;
+
+            border-radius:
+                10px;
+
+            background:
+                white;
+
+            color:
+                #00303c;
+
+            font-weight:
+                800;
+
+        }
+
+
+        /* =====================================================
+           VACUNAS
+        ===================================================== */
+
+        .vaccine-grid{
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(
+                    3,
+                    minmax(
+                        0,
+                        1fr
+                    )
+                );
+
+            gap:
+                15px;
+
+        }
+
+
+        .vaccine-card{
+
+            position:
+                relative;
+
+            padding:
+                19px;
+
+            border:
+                1px solid #e3eaec;
+
+            border-radius:
+                16px;
+
+            background:
+                #fbfcfd;
+
+        }
+
+
+        .vaccine-top{
+
+            display:
+                flex;
+
+            justify-content:
+                space-between;
+
+            align-items:
+                flex-start;
+
+            gap:
+                10px;
+
+        }
+
+
+        .vaccine-icon{
+
+            width:
+                44px;
+
+            height:
+                44px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border-radius:
+                12px;
+
+            background:
+                #e7f4f7;
+
+            color:
+                #07505e;
+
+        }
+
+
+        .vaccine-card h3{
+
+            margin-top:
+                14px;
+
+            color:
+                #00303c;
+
+            font-size:
+                16px;
+
+        }
+
+
+        .vaccine-info{
+
+            margin-top:
+                13px;
+
+        }
+
+
+        .vaccine-info div{
+
+            display:
+                flex;
+
+            justify-content:
+                space-between;
+
+            gap:
+                10px;
+
+            padding:
+                9px 0;
+
+            border-bottom:
+                1px solid #edf1f2;
+
+            font-size:
+                12px;
+
+        }
+
+
+        .vaccine-info div:last-child{
+
+            border-bottom:
+                0;
+
+        }
+
+
+        .vaccine-info span{
+
+            color:
+                #7a8589;
+
+        }
+
+
+        .vaccine-info strong{
+
+            color:
+                #354247;
+
+            text-align:
+                right;
+
+        }
+
+
+        .vaccine-notes{
+
+            margin-top:
+                12px;
+
+            padding:
+                10px;
+
+            border-radius:
+                10px;
+
+            background:
+                #eef5f7;
+
+            color:
+                #53666c;
+
+            font-size:
+                12px;
+
+            line-height:
+                1.5;
+
+        }
+
+
+        .status{
+
+            padding:
+                6px 9px;
+
+            border-radius:
+                999px;
+
+            font-size:
+                10px;
+
+            font-weight:
+                800;
+
+            white-space:
+                nowrap;
+
+        }
+
+
+        .status-ok{
+
+            background:
+                #d8f7e7;
+
+            color:
+                #176342;
+
+        }
+
+
+        .status-next{
+
+            background:
+                #fff2d0;
+
+            color:
+                #7d590b;
+
+        }
+
+
+        .status-late{
+
+            background:
+                #ffe4e4;
+
+            color:
+                #a12828;
+
+        }
+
+
+        .card-actions{
+
+            margin-top:
+                15px;
+
+            display:
+                flex;
+
+            justify-content:
+                flex-end;
+
+        }
+
+
+        .delete-button{
+
+            border:
+                1px solid #eacaca;
+
+            padding:
+                8px 11px;
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            gap:
+                5px;
+
+            border-radius:
+                9px;
+
+            background:
+                #fff1f1;
+
+            color:
+                #a12e2e;
+
+            font-size:
+                11px;
+
+            font-weight:
+                800;
+
+        }
+
+
+        .delete-button span{
+
+            font-size:
+                17px;
+
+        }
+
+
+        .empty{
+
+            grid-column:
+                1 / -1;
+
+            padding:
+                26px;
+
+            border:
+                1px dashed #dce5e7;
+
+            border-radius:
+                13px;
+
+            background:
+                #f8fafb;
+
+            color:
+                #7a8589;
+
+            text-align:
+                center;
+
+            font-size:
+                13px;
+
+            line-height:
+                1.6;
+
+        }
+
+
+        /* =====================================================
+           MODAL
+        ===================================================== */
+
+        .modal{
+
+            position:
+                fixed;
+
+            inset:
+                0;
+
+            z-index:
+                200;
+
+            display:
+                none;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            padding:
+                20px;
+
+            background:
+                rgba(
+                    0,
+                    30,
+                    40,
+                    .65
+                );
+
+            backdrop-filter:
+                blur(5px);
+
+        }
+
+
+        .modal.active{
+
+            display:
+                flex;
+
+        }
+
+
+        .modal-box{
+
+            width:
+                100%;
+
+            max-width:
+                620px;
+
+            max-height:
+                90vh;
+
+            overflow-y:
+                auto;
+
+            padding:
+                26px;
+
+            border-radius:
+                21px;
+
+            background:
+                white;
+
+            box-shadow:
+                0 25px 70px
+                rgba(
+                    0,
+                    20,
+                    30,
+                    .30
+                );
+
+        }
+
+
+        .modal-box h2{
+
+            margin-bottom:
+                20px;
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            color:
+                #00303c;
+
+            font-size:
+                28px;
+
+        }
+
+
+        .form-grid{
+
+            display:
+                grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap:
+                13px;
+
+        }
+
+
+        .form-group{
+
+            margin-bottom:
+                14px;
+
+        }
+
+
+        .form-group.full{
+
+            grid-column:
+                1 / -1;
+
+        }
+
+
+        .form-section-title{margin-top:8px;margin-bottom:2px;padding-bottom:8px;border-bottom:1px solid #e8eef0;}
+        .form-section-title h3{color:#07505e;font-size:14px;font-weight:800;}
+        .form-group small{display:block;margin-top:7px;color:#78858a;font-size:11px;line-height:1.5;}
+
+        .form-group label{
+
+            display:
+                block;
+
+            margin-bottom:
+                7px;
+
+            color:
+                #354247;
+
+            font-size:
+                12px;
+
+            font-weight:
+                800;
+
+        }
+
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea{
+
+            width:
+                100%;
+
+            padding:
+                12px;
+
+            border:
+                1px solid #dce5e7;
+
+            border-radius:
+                10px;
+
+            outline:
+                none;
+
+            background:
+                white;
+
+        }
+
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus{
+
+            border-color:
+                #0a5967;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(
+                    10,
+                    89,
+                    103,
+                    .10
+                );
+
+        }
+
+
+        .form-group textarea{
+
+            min-height:
+                90px;
+
+            resize:
+                vertical;
+
+        }
+
+
+        .modal-actions{
+
+            display:
+                flex;
+
+            justify-content:
+                flex-end;
+
+            gap:
+                9px;
+
+            margin-top:
+                19px;
+
+        }
+
+
+        /* =====================================================
+           TOAST
+        ===================================================== */
+
+        .toast{
+
+            position:
+                fixed;
+
+            right:
+                24px;
+
+            bottom:
+                24px;
+
+            z-index:
+                300;
+
+            max-width:
+                360px;
+
+            padding:
+                14px 18px;
+
+            border-radius:
+                12px;
+
+            background:
+                #00303c;
+
+            color:
+                white;
+
+            font-size:
+                13px;
+
+            font-weight:
+                700;
+
+            box-shadow:
+                0 14px 35px
+                rgba(
+                    0,
+                    30,
+                    40,
+                    .25
+                );
+
+            opacity:
+                0;
+
+            transform:
+                translateY(
+                    20px
+                );
+
+            pointer-events:
+                none;
+
+            transition:
+                .25s;
+
+        }
+
+
+        .toast.show{
+
+            opacity:
+                1;
+
+            transform:
+                translateY(
+                    0
+                );
+
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media(max-width:1050px){
+
+            .stats{
+
+                grid-template-columns:
+                    repeat(
+                        2,
+                        1fr
+                    );
+
+            }
+
+
+            .vaccine-grid{
+
+                grid-template-columns:
+                    repeat(
+                        2,
+                        1fr
+                    );
+
+            }
+
+        }
+
+
+        @media(max-width:700px){
+
+            .sidebar{
+
+                width:
+                    75px;
+
+                padding:
+                    20px 10px;
+
+            }
+
+
+            .brand-text,
+            .role,
+            .menu-title,
+            .menu a div,
+            .huella-settings-trigger span:not(.material-symbols-outlined){
+
+                display:
+                    none;
+
+            }
+
+
+            .brand{
+
+                justify-content:
+                    center;
+
+            }
+
+
+            .menu a,
+            .huella-settings-trigger{
+
+                justify-content:
+                    center;
+
+            }
+
+
+            .main{
+
+                margin-left:
+                    75px;
+
+            }
+
+
+            .content{
+
+                padding:
+                    20px 15px;
+
+            }
+
+
+            .title{
+
+                font-size:
+                    34px;
+
+            }
+
+
+            .stats,
+            .vaccine-grid,
+            .form-grid{
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .form-group.full{
+
+                grid-column:
+                    auto;
+
+            }
+
+
+            .pet-banner{
+
+                flex-direction:
+                    column;
+
+                align-items:
+                    flex-start;
+
+            }
+
+
+            .badge{
+
+                margin-left:
+                    0;
+
+            }
+
+
+            .modal-actions{
+
+                flex-direction:
+                    column-reverse;
+
+            }
+
+
+            .modal-actions button{
+
+                width:
+                    100%;
+
+            }
+
+        }
+
+    </style>
+
+
+    <!-- =====================================================
+         TEMAS HUELLA
+    ====================================================== -->
+
+    <link
+        href="../../assets/huella-ui.css?v=30"
+        rel="stylesheet"
+    >
+
+    <script
+        src="../../assets/huella-ui.js?v=30"
+    ></script>
+
+    <script src="../../assets/huella-membership.js?v=1"></script>
+    <script src="../../assets/huella-db.js"></script>
+
+    <link
+        href="../../assets/dueno-modulos-tema.css?v=30"
+        rel="stylesheet"
+    >
+
+    <link
+        href="../../assets/dueno-theme-force.css?v=30"
+        rel="stylesheet"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside class="sidebar">
+
+
+    <div class="brand">
+
+        <div class="brand-logo">
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+        </div>
+
+
+        <div class="brand-text">
+
+            <h2>
+                Huella
+            </h2>
+
+            <small>
+              Digital
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <div class="role">
+
+        <span class="dot"></span>
+
+        Dueño / Tutor
+
+    </div>
+
+
+    <div class="menu-title">
+
+        PERFIL DE MASCOTA
+
+    </div>
+
+
+    <nav class="menu">
+
+
+        <a href="../dueno.html">
+
+            <span class="material-symbols-outlined">
+                home
+            </span>
+
+            <div>
+                Inicio
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goProfile(); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+            <div>
+                Perfil
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('expediente.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                clinical_notes
+            </span>
+
+            <div>
+                Expediente
+            </div>
+
+        </a>
+
+        <a
+    href="#"
+    onclick="goPage('consultas.html'); return false;"
+>
+
+    <span class="material-symbols-outlined">
+        medical_information
+    </span>
+
+    <div>
+        Consultas
+    </div>
+
+</a>
+
+
+<a
+    href="#"
+    onclick="goPage('tratamientos.html'); return false;"
+>
+
+    <span class="material-symbols-outlined">
+        medication
+    </span>
+
+    <div>
+        Tratamientos
+    </div>
+
+</a>
+
+
+        <a
+            class="active"
+            href="#"
+        >
+
+            <span class="material-symbols-outlined">
+                vaccines
+            </span>
+
+            <div>
+                Vacunas
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('citas.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                calendar_month
+            </span>
+
+            <div>
+                Citas
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('telemedicina.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                video_call
+            </span>
+
+            <div>
+                Telemedicina
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('estudios.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                radiology
+            </span>
+
+            <div>
+                Estudios / Placas
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('gps.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                location_on
+            </span>
+
+            <div>
+                GPS
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('recetas.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                prescriptions
+            </span>
+
+            <div>
+                Recetas
+            </div>
+
+        </a>
+
+
+        <a
+            href="#"
+            onclick="goPage('membresias.html'); return false;"
+        >
+
+            <span class="material-symbols-outlined">
+                workspace_premium
+            </span>
+
+            <div>
+                Membresías
+            </div>
+
+        </a>
+
+
+        <button
+            class="huella-settings-trigger"
+            type="button"
+            onclick="goPage('ajustes.html')"
+        >
+
+            <span class="material-symbols-outlined">
+                settings
+            </span>
+
+            <span>
+                Ajustes
+            </span>
+
+        </button>
+
+
+    </nav>
+
+
+</aside>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="main">
+
+
+    <header class="topbar">
+
+
+        <button
+            class="back"
+            type="button"
+            onclick="goProfile()"
+        >
+
+            <span class="material-symbols-outlined">
+                arrow_back
+            </span>
+
+            Perfil de mascota
+
+        </button>
+
+
+        <div class="pet-top">
+
+
+            <div>
+
+                <strong id="topPetName">
+                    Mascota
+                </strong>
+
+                <small>
+                    Control de vacunación
+                </small>
+
+            </div>
+
+
+            <div
+                class="pet-avatar"
+                id="topPetAvatar"
+            >
+
+                <span class="material-symbols-outlined">
+                    pets
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+    </header>
+
+
+    <div class="content">
+
+
+        <div class="eyebrow">
+            SALUD · VACUNACIÓN
+        </div>
+
+
+        <h1 class="title">
+            Esquema de Vacunación
+        </h1>
+
+
+        <p class="subtitle">
+
+            Control de vacunas aplicadas y próximas dosis de
+
+            <strong id="subtitlePetName">
+                la mascota
+            </strong>.
+
+        </p>
+
+
+        <!-- =================================================
+             MASCOTA
+        ================================================== -->
+
+        <section class="pet-banner">
+
+
+            <div
+                class="pet-banner-icon"
+                id="petPhoto"
+            >
+
+                <span class="material-symbols-outlined">
+                    pets
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <h2 id="petName">
+                    Mascota
+                </h2>
+
+                <p id="petDescription">
+                    Expediente individual · Control preventivo
+                </p>
+
+            </div>
+
+
+            <div class="badge">
+                ● Esquema activo
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             ESTADÍSTICAS
+        ================================================== -->
+
+        <section class="stats">
+
+
+            <article class="stat">
+
+                <small>
+                    VACUNAS REGISTRADAS
+                </small>
+
+                <strong id="totalVaccines">
+                    0
+                </strong>
+
+            </article>
+
+
+            <article class="stat">
+
+                <small>
+                    APLICADAS
+                </small>
+
+                <strong id="appliedVaccines">
+                    0
+                </strong>
+
+            </article>
+
+
+            <article class="stat">
+
+                <small>
+                    PRÓXIMAS
+                </small>
+
+                <strong id="nextVaccines">
+                    0
+                </strong>
+
+            </article>
+
+
+            <article class="stat">
+
+                <small>
+                    ÚLTIMA APLICACIÓN
+                </small>
+
+                <strong id="lastVaccine">
+                    Sin registros
+                </strong>
+
+            </article>
+
+
+        </section>
+
+
+        <!-- =================================================
+             PRÓXIMA VACUNA
+        ================================================== -->
+
+        <section
+            class="next-vaccine"
+            id="nextVaccineBox"
+            style="display:none;"
+        >
+
+
+            <div class="next-vaccine-icon">
+
+                <span class="material-symbols-outlined">
+                    notifications_active
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Próxima vacuna
+                </h3>
+
+                <p id="nextVaccineText"></p>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             HISTORIAL
+        ================================================== -->
+
+        <section class="panel">
+
+
+            <div class="panel-header">
+
+
+                <div class="panel-title">
+
+                    <span class="material-symbols-outlined">
+                        vaccines
+                    </span>
+
+                    Historial de vacunación
+
+                </div>
+
+
+                <button
+                    class="primary"
+                    type="button"
+                    onclick="openVaccineModal()"
+                >
+
+                    + Registrar vacuna
+
+                </button>
+
+
+            </div>
+
+
+            <div
+                class="vaccine-grid"
+                id="vaccineContainer"
+            >
+
+                <div class="empty">
+
+                    No existen vacunas registradas
+                    para esta mascota.
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+    </div>
+
+
+</main>
+
+
+<!-- =========================================================
+     MODAL VACUNA
+========================================================= -->
+
+<div
+    class="modal"
+    id="vaccineModal"
+>
+
+
+    <div class="modal-box">
+
+
+        <h2>
+            Registrar vacuna
+        </h2>
+
+
+        <div class="form-grid">
+            <div class="form-group full form-section-title"><h3>Información de la vacuna</h3></div>
+            <div class="form-group"><label for="vaccineName">Nombre de la vacuna *</label><input id="vaccineName" type="text" maxlength="120" placeholder="Ej. Rabia" required></div>
+            <div class="form-group"><label for="vaccineType">Tipo *</label><select id="vaccineType"><option>Obligatoria</option><option>Recomendada</option><option>Preventiva</option><option>Refuerzo</option><option>Opcional</option><option>Otra</option></select></div>
+            <div class="form-group"><label for="vaccineSpecies">Especie</label><select id="vaccineSpecies"><option value="">No especificada</option><option>Perro</option><option>Gato</option><option>Ave</option><option>Gallina / Gallo</option><option>Cerdo</option><option>Otra</option></select></div>
+            <div class="form-group"><label for="applicationDate">Fecha de aplicación *</label><input id="applicationDate" type="date" required></div>
+            <div class="form-group"><label for="nextDate">Próxima dosis / refuerzo</label><input id="nextDate" type="date"></div>
+            <div class="form-group"><label for="doseNumber">Número de dosis</label><select id="doseNumber"><option value="">No especificado</option><option>Primera dosis</option><option>Segunda dosis</option><option>Tercera dosis</option><option>Refuerzo</option><option>Dosis única</option></select></div>
+            <div class="form-group"><label for="doseAmount">Cantidad / dosis aplicada</label><input id="doseAmount" maxlength="60" placeholder="Ej. 1 ml o 1 dosis"></div>
+            <div class="form-group"><label for="administrationRoute">Vía de administración</label><select id="administrationRoute"><option value="">No especificada</option><option>Oral</option><option>Subcutánea</option><option>Intramuscular</option><option>Intranasal</option><option>Ocular</option><option>Otra</option></select></div>
+            <div class="form-group"><label for="applicationSite">Lugar de aplicación</label><input id="applicationSite" maxlength="100" placeholder="Zona indicada por el veterinario"></div>
+
+            <div class="form-group full form-section-title"><h3>Fabricante y producto</h3></div>
+            <div class="form-group"><label for="laboratory">Laboratorio / fabricante</label><input id="laboratory" maxlength="120" placeholder="Ej. Zoetis"></div>
+            <div class="form-group"><label for="batch">Número de lote</label><input id="batch" maxlength="80" placeholder="Ej. EL-2026-001"></div>
+            <div class="form-group"><label for="expirationDate">Fecha de caducidad</label><input id="expirationDate" type="date"></div>
+            <div class="form-group"><label for="healthRegistry">Registro sanitario</label><input id="healthRegistry" maxlength="100" placeholder="Número de registro, si aplica"></div>
+            <div class="form-group full"><label for="presentation">Presentación de la vacuna</label><input id="presentation" maxlength="120" placeholder="Ej. Frasco de 1 ml"></div>
+
+            <div class="form-group full form-section-title"><h3>Veterinario y clínica</h3></div>
+            <div class="form-group"><label for="veterinarian">Nombre del veterinario</label><input id="veterinarian" maxlength="150" placeholder="Nombre completo"></div>
+            <div class="form-group"><label for="professionalLicense">Cédula profesional</label><input id="professionalLicense" maxlength="50" placeholder="Número de cédula"></div>
+            <div class="form-group"><label for="clinic">Nombre de la clínica</label><input id="clinic" maxlength="150" placeholder="Nombre de la clínica"></div>
+            <div class="form-group"><label for="clinicPhone">Teléfono de la clínica</label><input id="clinicPhone" type="tel" maxlength="30" placeholder="Teléfono de contacto"></div>
+
+            <div class="form-group full form-section-title"><h3>Seguimiento y comprobante</h3></div>
+            <div class="form-group"><label for="vaccineStatus">Estado de vacunación</label><select id="vaccineStatus"><option value="Aplicada">Aplicada</option><option value="Pendiente">Pendiente</option></select></div>
+            <div class="form-group full"><label for="vaccineDocument">Comprobante de vacunación (imagen o PDF)</label><input id="vaccineDocument" type="file" accept="image/*,.pdf"><small>Máximo 4 MB. Adjunta una fotografía del carnet o el comprobante veterinario.</small></div>
+            <div class="form-group full"><label for="notes">Observaciones</label><textarea id="notes" maxlength="2000" placeholder="Reacciones, recomendaciones u observaciones indicadas por el veterinario..."></textarea></div>
+        </div>
+
+        <div class="modal-actions">
+
+
+            <button
+                class="secondary"
+                type="button"
+                onclick="closeModal()"
+            >
+                Cancelar
+            </button>
+
+
+            <button
+                class="primary"
+                type="button"
+                onclick="saveVaccine()"
+            >
+                Guardar vacuna
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================================================
+     TOAST
+========================================================= -->
+
+<div
+    class="toast"
+    id="toast"
+></div>
+
+
+<!-- =========================================================
+     HUELLA DATABASE
+========================================================= -->
+
+<script
+    src="../../assets/huella-db.js"
+></script>
+
+
+<script>
+
+/* ============================================================
+   VACUNAS HUELLA · DATOS REALES
+============================================================ */
+
+
+/* ============================================================
+   MASCOTA SELECCIONADA
+============================================================ */
+
+const params =
+    new URLSearchParams(
+        window.location.search
+    );
+
+
+let selectedPet =
+    "Mascota";
+
+
+let selectedPetId =
+    null;
+
+
+let selectedPetData =
+    null;
+
+
+/* ============================================================
+   VACUNAS
+============================================================ */
+
+let vaccines =
+    [];
+
+
+/* ============================================================
+   INICIO
+============================================================ */
+document.addEventListener(
+    "DOMContentLoaded",
+    async function(){
+
+        /* ====================================================
+           VALIDAR VACUNAS CONTRA FLASK / SQLITE
+        ==================================================== */
+
+        if(window.HuellaMembership){
+
+            const permitido =
+                await HuellaMembership
+                    .requireFeatureServer(
+                        "vacunas"
+                    );
+
+            if(!permitido){
+
+                return;
+
+            }
+
+        }
+
+
+        /* ====================================================
+           DATOS DE LA MASCOTA
+        ==================================================== */
+
+        document.getElementById(
+            "petName"
+        ).textContent =
+            selectedPet;
+
+
+        document.getElementById(
+            "topPetName"
+        ).textContent =
+            selectedPet;
+
+
+        document.getElementById(
+            "subtitlePetName"
+        ).textContent =
+            selectedPet;
+
+
+        /* ====================================================
+           CARGAR VACUNAS
+        ==================================================== */
+
+        await loadVaccines();
+
+        renderVaccines();
+
+
+        document.getElementById(
+            "applicationDate"
+        ).value =
+            getToday();
+
+    }
+);
+
+/* ============================================================
+   CARGAR MASCOTA REAL
+============================================================ */
+
+async function loadPetInformation(){
+
+    if(
+        !window.HuellaDB
+    ){
+
+        throw new Error(
+            "HuellaDB no está disponible."
+        );
+
+    }
+
+
+    const ctx =
+        await HuellaDB.resolvePetContext(
+            true
+        );
+
+
+    selectedPetId =
+        Number(
+            ctx.id
+        );
+
+
+    selectedPet =
+        ctx.name;
+
+
+    selectedPetData =
+        ctx.pet;
+
+
+    localStorage.setItem(
+
+        "huella_mascota_activa_id",
+
+        String(
+            selectedPetId
+        )
+
+    );
+
+
+    localStorage.setItem(
+
+        "huella_mascota_activa",
+
+        selectedPet
+
+    );
+
+
+    HuellaDB.applyPetName(
+        selectedPet
+    );
+
+
+    const pet =
+        selectedPetData;
+
+
+    const species =
+
+        pet.especie ||
+        pet.species ||
+        pet.tipo ||
+        pet.type ||
+        "Sin especie registrada";
+
+
+    const breed =
+
+        pet.raza ||
+        pet.breed ||
+        "Sin raza registrada";
+
+
+    const age =
+
+        pet.edad ??
+        pet.age ??
+        "";
+
+
+    const description = [
+
+        species,
+
+        breed,
+
+        age !== ""
+            ?
+            age + " años"
+            :
+            ""
+
+    ]
+    .filter(Boolean)
+    .join(" · ");
+
+
+    setText(
+        "petName",
+        selectedPet
+    );
+
+
+    setText(
+        "topPetName",
+        selectedPet
+    );
+
+
+    setText(
+        "subtitlePetName",
+        selectedPet
+    );
+
+
+    setText(
+        "petDescription",
+
+        description ||
+        "Expediente individual · Control preventivo"
+
+    );
+
+
+    renderPetPhoto(
+        pet
+    );
+
+
+    /*
+        Asegurar que la URL siempre tenga
+        mascota_id real.
+    */
+
+    const url =
+        new URL(
+            window.location.href
+        );
+
+
+    url.searchParams.set(
+
+        "mascota_id",
+
+        String(
+            selectedPetId
+        )
+
+    );
+
+
+    url.searchParams.set(
+
+        "mascota",
+
+        selectedPet
+
+    );
+
+
+    window.history.replaceState(
+
+        {},
+
+        "",
+
+        url.pathname +
+        url.search
+
+    );
+
+
+    console.log(
+        "Mascota cargada en Vacunas:",
+        {
+            mascotaId:
+                selectedPetId,
+
+            mascota:
+                selectedPet
+        }
+    );
+
+}
+
+
+/* ============================================================
+   FOTO DE LA MASCOTA
+============================================================ */
+
+function renderPetPhoto(
+    pet
+){
+
+    const photo =
+        getPetPhoto(
+            pet
+        );
+
+
+    const mainPhoto =
+        document.getElementById(
+            "petPhoto"
+        );
+
+
+    const topAvatar =
+        document.getElementById(
+            "topPetAvatar"
+        );
+
+
+    if(photo){
+
+        if(mainPhoto){
+
+            mainPhoto.innerHTML = `
+
+                <img
+                    src="${photo}"
+                    alt="Foto de ${escapeHTML(selectedPet)}"
+                >
+
+            `;
+
+        }
+
+
+        if(topAvatar){
+
+            topAvatar.innerHTML = `
+
+                <img
+                    src="${photo}"
+                    alt="Foto de ${escapeHTML(selectedPet)}"
+                >
+
+            `;
+
+        }
+
+    }
+    else{
+
+        if(mainPhoto){
+
+            mainPhoto.innerHTML = `
+
+                <span class="material-symbols-outlined">
+                    pets
+                </span>
+
+            `;
+
+        }
+
+
+        if(topAvatar){
+
+            topAvatar.innerHTML = `
+
+                <span class="material-symbols-outlined">
+                    pets
+                </span>
+
+            `;
+
+        }
+
+    }
+
+}
+
+
+function getPetPhoto(
+    pet
+){
+
+    if(!pet){
+
+        return "";
+
+    }
+
+
+    if(
+        pet.foto ||
+        pet.photo
+    ){
+
+        return (
+            pet.foto ||
+            pet.photo
+        );
+
+    }
+
+
+    try{
+
+        const photos =
+            JSON.parse(
+
+                localStorage.getItem(
+                    "huella_mascota_fotos"
+                )
+
+                ||
+
+                "{}"
+
+            );
+
+
+        const id =
+            String(
+                pet.id ||
+                ""
+            );
+
+
+        if(
+            id &&
+            photos[
+                "id:" + id
+            ]
+        ){
+
+            return photos[
+                "id:" + id
+            ];
+
+        }
+
+
+        const name =
+
+            pet.nombre ||
+            pet.name ||
+            "";
+
+
+        if(
+            name &&
+            photos[name]
+        ){
+
+            return photos[name];
+
+        }
+
+
+        const normalized =
+            normalizeText(
+                name
+            );
+
+
+        const key =
+            Object.keys(
+                photos
+            )
+            .find(
+                function(item){
+
+                    return (
+
+                        !item.startsWith(
+                            "id:"
+                        )
+
+                        &&
+
+                        normalizeText(
+                            item
+                        ) ===
+                        normalized
+
+                    );
+
+                }
+            );
+
+
+        if(key){
+
+            return photos[key];
+
+        }
+
+    }
+    catch(error){}
+
+
+    return "";
+
+}
+
+
+/* ============================================================
+   CARGAR VACUNAS REALES
+============================================================ */
+
+async function loadVaccines(){
+
+    try{
+
+        if(
+            !selectedPetId
+        ){
+
+            await loadPetInformation();
+
+        }
+
+
+        const loaded =
+            await HuellaDB.loadPetModule(
+
+                "vacunas",
+
+                []
+
+            );
+
+
+        vaccines =
+            Array.isArray(
+                loaded
+            )
+
+            ?
+
+            loaded
+
+            :
+
+            [];
+
+
+        /*
+            Aseguramos que toda vacuna
+            pertenece a la mascota actual.
+        */
+
+        vaccines =
+            vaccines.map(
+                function(vaccine){
+
+                    return {
+
+                        ...vaccine,
+
+                        mascota_id:
+                            selectedPetId,
+
+                        mascota:
+                            selectedPet
+
+                    };
+
+                }
+            );
+
+
+        renderVaccines();
+
+
+        console.log(
+            "Vacunas cargadas:",
+            {
+                mascotaId:
+                    selectedPetId,
+
+                mascota:
+                    selectedPet,
+
+                vacunas:
+                    vaccines.length
+            }
+        );
+
+    }
+    catch(error){
+
+        console.error(
+            "No fue posible cargar vacunas:",
+            error
+        );
+
+
+        vaccines =
+            [];
+
+
+        renderVaccines();
+
+
+        throw error;
+
+    }
+
+}
+
+
+/* ============================================================
+   GUARDAR VACUNAS EN BACKEND
+============================================================ */
+
+async function saveVaccines(){
+
+    try{
+
+        if(
+            !selectedPetId
+        ){
+
+            await loadPetInformation();
+
+        }
+
+
+        await HuellaDB.savePetModule(
+
+            "vacunas",
+
+            vaccines
+
+        );
+
+
+        console.log(
+            "Vacunas guardadas correctamente:",
+            {
+                mascotaId:
+                    selectedPetId,
+
+                mascota:
+                    selectedPet,
+
+                vacunas:
+                    vaccines.length
+            }
+        );
+
+
+        return true;
+
+    }
+    catch(error){
+
+        console.error(
+            "No fue posible guardar vacunas:",
+            error
+        );
+
+
+        showToast(
+            "No fue posible guardar las vacunas."
+        );
+
+
+        return false;
+
+    }
+
+}
+
+
+/* ============================================================
+   ABRIR MODAL
+============================================================ */
+
+function openVaccineModal(){
+
+    clearForm();
+
+
+    document.getElementById(
+        "applicationDate"
+    ).value =
+        getToday();
+
+
+    document.getElementById(
+        "vaccineModal"
+    ).classList.add(
+        "active"
+    );
+
+}
+
+
+/* ============================================================
+   CERRAR MODAL
+============================================================ */
+
+function closeModal(){
+
+    document.getElementById(
+        "vaccineModal"
+    ).classList.remove(
+        "active"
+    );
+
+}
+
+
+/* ============================================================
+   GUARDAR VACUNA
+============================================================ */
+
+async function saveVaccine(){
+    const value = id => {
+        const el = document.getElementById(id);
+        return el ? el.value.trim() : "";
+    };
+
+    const name = value("vaccineName");
+    const applicationDate = value("applicationDate");
+    const nextDate = value("nextDate");
+    const expirationDate = value("expirationDate");
+    const fileInput = document.getElementById("vaccineDocument");
+    const file = fileInput && fileInput.files ? fileInput.files[0] : null;
+
+    if(!name){ alert("Escribe el nombre de la vacuna."); document.getElementById("vaccineName").focus(); return; }
+    if(!applicationDate){ alert("Selecciona la fecha de aplicación."); return; }
+    if(value("vaccineStatus") === "Aplicada" && applicationDate > getToday()){ alert("La fecha de aplicación no puede ser futura. Si aún no se aplica, selecciona el estado Pendiente."); return; }
+    if(nextDate && nextDate < applicationDate){ alert("La próxima dosis no puede ser anterior a la fecha de aplicación."); return; }
+    if(expirationDate && expirationDate < applicationDate){ alert("La fecha de caducidad no puede ser anterior a la fecha de aplicación."); return; }
+    if(file && file.size > 4 * 1024 * 1024){ alert("El comprobante supera los 4 MB. Selecciona un archivo más pequeño."); return; }
+
+    let documentData = "", documentName = "", documentType = "";
+    if(file){
+        try{
+            documentData = await readFileAsDataURL(file);
+            documentName = file.name;
+            documentType = file.type || "application/octet-stream";
+        }catch(error){ console.error(error); alert("No fue posible leer el archivo adjunto."); return; }
+    }
+
+    const vaccine = {
+        id:createRecordId(), mascota_id:Number(selectedPetId), mascota:selectedPet,
+        nombre:name, tipo:value("vaccineType"), especie:value("vaccineSpecies"),
+        fechaAplicacion:applicationDate, proximaDosis:nextDate,
+        numeroDosis:value("doseNumber"), cantidadAplicada:value("doseAmount"),
+        viaAdministracion:value("administrationRoute"), lugarAplicacion:value("applicationSite"),
+        laboratorio:value("laboratory"), lote:value("batch"), fechaCaducidad:expirationDate,
+        registroSanitario:value("healthRegistry"), presentacion:value("presentation"),
+        veterinario:value("veterinarian"), cedulaProfesional:value("professionalLicense"),
+        clinica:value("clinic"), telefonoClinica:value("clinicPhone"),
+        estado:value("vaccineStatus") || "Aplicada",
+        comprobante:documentData, comprobanteNombre:documentName, comprobanteTipo:documentType,
+        observaciones:value("notes"), fechaRegistro:new Date().toISOString()
+    };
+
+    vaccines.push(vaccine);
+    const saved = await saveVaccines();
+    if(!saved){
+        vaccines = vaccines.filter(item => String(item.id) !== String(vaccine.id));
+        renderVaccines();
+        return;
+    }
+    renderVaccines();
+    closeModal();
+    clearForm();
+    showToast("Vacuna registrada correctamente.");
+}
+
+function readFileAsDataURL(file){
+    return new Promise((resolve,reject)=>{
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => reject(reader.error || new Error("Error al leer el archivo."));
+        reader.readAsDataURL(file);
+    });
+}
+
+async function deleteVaccine(
+    id
+){
+
+    const confirmed =
+        confirm(
+            "¿Deseas eliminar esta vacuna?"
+        );
+
+
+    if(!confirmed){
+
+        return;
+
+    }
+
+
+    const previous =
+        [
+            ...vaccines
+        ];
+
+
+    vaccines =
+        vaccines.filter(
+            item =>
+                String(item.id) !==
+                String(id)
+        );
+
+
+    const saved =
+        await saveVaccines();
+
+
+    if(!saved){
+
+        vaccines =
+            previous;
+
+
+        renderVaccines();
+
+
+        return;
+
+    }
+
+
+    renderVaccines();
+
+
+    showToast(
+        "Vacuna eliminada."
+    );
+
+}
+
+
+/* ============================================================
+   MOSTRAR VACUNAS
+============================================================ */
+
+function renderVaccines(){
+
+    const container =
+        document.getElementById(
+            "vaccineContainer"
+        );
+
+
+    if(
+        vaccines.length ===
+        0
+    ){
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                No existen vacunas registradas para
+
+                <strong>
+                    ${escapeHTML(selectedPet)}
+                </strong>.
+
+            </div>
+
+        `;
+
+
+        updateStats();
+
+
+        return;
+
+    }
+
+
+    const ordered =
+        [
+            ...vaccines
+        ]
+        .sort(
+            function(a,b){
+
+                return new Date(
+
+                    b.fechaAplicacion ||
+                    "1900-01-01"
+
+                )
+
+                -
+
+                new Date(
+
+                    a.fechaAplicacion ||
+                    "1900-01-01"
+
+                );
+
+            }
+        );
+
+
+    container.innerHTML =
+        ordered
+
+        .map(
+            function(vaccine){
+
+                const status =
+                    getVaccineStatus(
+                        vaccine
+                    );
+
+
+                const id =
+                    JSON.stringify(
+                        String(
+                            vaccine.id ||
+                            ""
+                        )
+                    );
+
+
+                return `
+
+                    <article class="vaccine-card">
+
+
+                        <div class="vaccine-top">
+
+
+                            <div class="vaccine-icon">
+
+                                <span class="material-symbols-outlined">
+                                    vaccines
+                                </span>
+
+                            </div>
+
+
+                            <span
+                                class="status ${status.className}"
+                            >
+
+                                ${escapeHTML(
+                                    status.text
+                                )}
+
+                            </span>
+
+
+                        </div>
+
+
+                        <h3>
+
+                            ${escapeHTML(
+                                vaccine.nombre ||
+                                "Vacuna"
+                            )}
+
+                        </h3>
+
+
+                        <div class="vaccine-info">
+
+
+                            <div>
+
+                                <span>
+                                    Tipo
+                                </span>
+
+                                <strong>
+
+                                    ${escapeHTML(
+                                        vaccine.tipo ||
+                                        "No registrado"
+                                    )}
+
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Aplicación
+                                </span>
+
+                                <strong>
+
+                                    ${formatDate(
+                                        vaccine.fechaAplicacion
+                                    )}
+
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Próxima dosis
+                                </span>
+
+                                <strong>
+
+                                    ${
+                                        vaccine.proximaDosis
+
+                                        ?
+
+                                        formatDate(
+                                            vaccine.proximaDosis
+                                        )
+
+                                        :
+
+                                        "No indicada"
+                                    }
+
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Laboratorio
+                                </span>
+
+                                <strong>
+
+                                    ${escapeHTML(
+
+                                        vaccine.laboratorio ||
+
+                                        "No registrado"
+
+                                    )}
+
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Lote
+                                </span>
+
+                                <strong>
+
+                                    ${escapeHTML(
+
+                                        vaccine.lote ||
+
+                                        "No registrado"
+
+                                    )}
+
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Veterinario
+                                </span>
+
+                                <strong>
+
+                                    ${escapeHTML(
+
+                                        vaccine.veterinario ||
+
+                                        "No registrado"
+
+                                    )}
+
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Clínica
+                                </span>
+
+                                <strong>
+
+                                    ${escapeHTML(
+
+                                        vaccine.clinica ||
+
+                                        "No registrada"
+
+                                    )}
+
+                                </strong>
+
+                            </div>
+
+
+                            ${vaccine.especie ? `<div><span>Especie</span><strong>${escapeHTML(vaccine.especie)}</strong></div>` : ""}
+                            ${vaccine.numeroDosis ? `<div><span>Número de dosis</span><strong>${escapeHTML(vaccine.numeroDosis)}</strong></div>` : ""}
+                            ${vaccine.cantidadAplicada ? `<div><span>Dosis aplicada</span><strong>${escapeHTML(vaccine.cantidadAplicada)}</strong></div>` : ""}
+                            ${vaccine.viaAdministracion ? `<div><span>Vía de administración</span><strong>${escapeHTML(vaccine.viaAdministracion)}</strong></div>` : ""}
+                            ${vaccine.lugarAplicacion ? `<div><span>Lugar de aplicación</span><strong>${escapeHTML(vaccine.lugarAplicacion)}</strong></div>` : ""}
+                            ${vaccine.fechaCaducidad ? `<div><span>Caducidad</span><strong>${formatDate(vaccine.fechaCaducidad)}</strong></div>` : ""}
+                            ${vaccine.registroSanitario ? `<div><span>Registro sanitario</span><strong>${escapeHTML(vaccine.registroSanitario)}</strong></div>` : ""}
+                            ${vaccine.presentacion ? `<div><span>Presentación</span><strong>${escapeHTML(vaccine.presentacion)}</strong></div>` : ""}
+                            ${vaccine.cedulaProfesional ? `<div><span>Cédula profesional</span><strong>${escapeHTML(vaccine.cedulaProfesional)}</strong></div>` : ""}
+                            ${vaccine.telefonoClinica ? `<div><span>Teléfono de clínica</span><strong>${escapeHTML(vaccine.telefonoClinica)}</strong></div>` : ""}
+                            <div><span>Estado</span><strong>${escapeHTML(vaccine.estado || status.text)}</strong></div>
+
+                        </div>
+
+
+                        ${
+                            vaccine.comprobante
+                            ? `<div class="vaccine-notes"><strong>Comprobante:</strong> <a href="${vaccine.comprobante}" target="_blank" rel="noopener">${escapeHTML(vaccine.comprobanteNombre || "Ver comprobante")}</a></div>`
+                            : ""
+                        }
+
+                        ${
+                            vaccine.observaciones
+
+                            ?
+
+                            `
+
+                            <div class="vaccine-notes">
+
+                                <strong>
+                                    Observaciones
+                                </strong>
+
+                                <br>
+
+                                ${escapeHTML(
+                                    vaccine.observaciones
+                                )}
+
+                            </div>
+
+                            `
+
+                            :
+
+                            ""
+                        }
+
+
+                        <div class="card-actions">
+
+
+                            <button
+                                class="delete-button"
+                                type="button"
+                                onclick='deleteVaccine(${id})'
+                            >
+
+                                <span class="material-symbols-outlined">
+                                    delete
+                                </span>
+
+                                Eliminar
+
+                            </button>
+
+
+                        </div>
+
+
+                    </article>
+
+                `;
+
+            }
+        )
+
+        .join("");
+
+
+    updateStats();
+
+}
+
+
+/* ============================================================
+   ESTADO DE VACUNA
+============================================================ */
+
+function getVaccineStatus(
+    vaccine
+){
+
+    if(
+        !vaccine.proximaDosis
+    ){
+
+        return {
+
+            text:
+                "Aplicada",
+
+            className:
+                "status-ok"
+
+        };
+
+    }
+
+
+    const today =
+        new Date(
+            getToday() +
+            "T00:00:00"
+        );
+
+
+    const next =
+        new Date(
+
+            vaccine.proximaDosis +
+
+            "T00:00:00"
+
+        );
+
+
+    if(
+        next <
+        today
+    ){
+
+        return {
+
+            text:
+                "Revisión pendiente",
+
+            className:
+                "status-late"
+
+        };
+
+    }
+
+
+    return {
+
+        text:
+            "Próxima dosis",
+
+        className:
+            "status-next"
+
+    };
+
+}
+
+
+/* ============================================================
+   ESTADÍSTICAS
+============================================================ */
+
+function updateStats(){
+
+    setText(
+        "totalVaccines",
+        vaccines.length
+    );
+
+
+    let applied =
+        0;
+
+
+    let upcoming =
+        0;
+
+
+    const today =
+        new Date(
+
+            getToday() +
+
+            "T00:00:00"
+
+        );
+
+
+    vaccines.forEach(
+        function(vaccine){
+
+            if(
+                vaccine.fechaAplicacion
+            ){
+
+                applied++;
+
+            }
+
+
+            if(
+                vaccine.proximaDosis
+            ){
+
+                const date =
+                    new Date(
+
+                        vaccine.proximaDosis +
+
+                        "T00:00:00"
+
+                    );
+
+
+                if(
+                    date >=
+                    today
+                ){
+
+                    upcoming++;
+
+                }
+
+            }
+
+        }
+    );
+
+
+    setText(
+        "appliedVaccines",
+        applied
+    );
+
+
+    setText(
+        "nextVaccines",
+        upcoming
+    );
+
+
+    updateLastVaccine();
+
+    updateNextVaccine();
+
+}
+
+
+/* ============================================================
+   ÚLTIMA VACUNA
+============================================================ */
+
+function updateLastVaccine(){
+
+    const element =
+        document.getElementById(
+            "lastVaccine"
+        );
+
+
+    if(
+        vaccines.length ===
+        0
+    ){
+
+        element.textContent =
+            "Sin registros";
+
+
+        return;
+
+    }
+
+
+    const valid =
+        vaccines
+
+        .filter(
+            vaccine =>
+                vaccine.fechaAplicacion
+        );
+
+
+    if(
+        valid.length ===
+        0
+    ){
+
+        element.textContent =
+            "Sin registros";
+
+
+        return;
+
+    }
+
+
+    valid.sort(
+        function(a,b){
+
+            return new Date(
+                b.fechaAplicacion
+            )
+
+            -
+
+            new Date(
+                a.fechaAplicacion
+            );
+
+        }
+    );
+
+
+    element.textContent =
+        formatDate(
+            valid[0]
+                .fechaAplicacion
+        );
+
+}
+
+
+/* ============================================================
+   PRÓXIMA VACUNA
+============================================================ */
+
+function updateNextVaccine(){
+
+    const box =
+        document.getElementById(
+            "nextVaccineBox"
+        );
+
+
+    const text =
+        document.getElementById(
+            "nextVaccineText"
+        );
+
+
+    const today =
+        new Date(
+
+            getToday() +
+
+            "T00:00:00"
+
+        );
+
+
+    const future =
+        vaccines
+
+        .filter(
+            function(vaccine){
+
+                if(
+                    !vaccine.proximaDosis
+                ){
+
+                    return false;
+
+                }
+
+
+                return (
+
+                    new Date(
+
+                        vaccine.proximaDosis +
+
+                        "T00:00:00"
+
+                    )
+
+                    >=
+
+                    today
+
+                );
+
+            }
+        );
+
+
+    if(
+        future.length ===
+        0
+    ){
+
+        box.style.display =
+            "none";
+
+
+        return;
+
+    }
+
+
+    future.sort(
+        function(a,b){
+
+            return new Date(
+                a.proximaDosis
+            )
+
+            -
+
+            new Date(
+                b.proximaDosis
+            );
+
+        }
+    );
+
+
+    const next =
+        future[0];
+
+
+    text.textContent =
+
+        next.nombre +
+
+        " · " +
+
+        formatDate(
+            next.proximaDosis
+        );
+
+
+    box.style.display =
+        "flex";
+
+}
+
+
+/* ============================================================
+   LIMPIAR FORMULARIO
+============================================================ */
+
+function clearForm(){
+    const ids = [
+        "vaccineName","vaccineSpecies","applicationDate","nextDate","doseNumber",
+        "doseAmount","administrationRoute","applicationSite","laboratory","batch",
+        "expirationDate","healthRegistry","presentation","veterinarian",
+        "professionalLicense","clinic","clinicPhone","notes"
+    ];
+    ids.forEach(id => setValue(id,""));
+    setValue("vaccineType","Obligatoria");
+    setValue("vaccineStatus","Aplicada");
+    const fileInput = document.getElementById("vaccineDocument");
+    if(fileInput) fileInput.value = "";
+}
+
+
+function goProfile(){
+
+    if(
+        !selectedPetId
+    ){
+
+        alert(
+            "No se encontró el ID de la mascota."
+        );
+
+
+        return;
+
+    }
+
+
+    window.location.href =
+
+        "perfil-mascota.html" +
+
+        "?mascota_id=" +
+
+        encodeURIComponent(
+            selectedPetId
+        ) +
+
+        "&mascota=" +
+
+        encodeURIComponent(
+            selectedPet
+        );
+
+}
+
+
+function goPage(
+    page
+){
+
+    if(
+        !selectedPetId
+    ){
+
+        alert(
+            "No se encontró el ID de la mascota."
+        );
+
+
+        return;
+
+    }
+
+
+    window.location.href =
+
+        page +
+
+        "?mascota_id=" +
+
+        encodeURIComponent(
+            selectedPetId
+        ) +
+
+        "&mascota=" +
+
+        encodeURIComponent(
+            selectedPet
+        );
+
+}
+
+
+/* ============================================================
+   FECHA
+============================================================ */
+
+function getToday(){
+
+    const date =
+        new Date();
+
+
+    const year =
+        date.getFullYear();
+
+
+    const month =
+        String(
+            date.getMonth() +
+            1
+        )
+        .padStart(
+            2,
+            "0"
+        );
+
+
+    const day =
+        String(
+            date.getDate()
+        )
+        .padStart(
+            2,
+            "0"
+        );
+
+
+    return (
+
+        year +
+
+        "-" +
+
+        month +
+
+        "-" +
+
+        day
+
+    );
+
+}
+
+
+function formatDate(
+    value
+){
+
+    if(
+        !value
+    ){
+
+        return "Sin fecha";
+
+    }
+
+
+    const clean =
+        String(
+            value
+        )
+        .substring(
+            0,
+            10
+        );
+
+
+    const parts =
+        clean.split(
+            "-"
+        );
+
+
+    if(
+        parts.length !==
+        3
+    ){
+
+        return value;
+
+    }
+
+
+    return (
+
+        parts[2] +
+
+        "/" +
+
+        parts[1] +
+
+        "/" +
+
+        parts[0]
+
+    );
+
+}
+
+
+/* ============================================================
+   ID ÚNICO
+============================================================ */
+
+function createRecordId(){
+
+    return (
+
+        Date.now()
+        .toString()
+
+        +
+
+        "-"
+
+        +
+
+        Math.random()
+        .toString(36)
+        .slice(
+            2,
+            8
+        )
+
+    );
+
+}
+
+
+/* ============================================================
+   UTILIDADES
+============================================================ */
+
+function setText(
+    id,
+    value
+){
+
+    const element =
+        document.getElementById(
+            id
+        );
+
+
+    if(element){
+
+        element.textContent =
+            value;
+
+    }
+
+}
+
+
+function setValue(
+    id,
+    value
+){
+
+    const element =
+        document.getElementById(
+            id
+        );
+
+
+    if(element){
+
+        element.value =
+            value;
+
+    }
+
+}
+
+
+function normalizeText(
+    value
+){
+
+    return String(
+        value ||
+        ""
+    )
+    .trim()
+    .toLowerCase();
+
+}
+
+
+function escapeHTML(
+    value
+){
+
+    return String(
+        value ??
+        ""
+    )
+
+    .replaceAll(
+        "&",
+        "&amp;"
+    )
+
+    .replaceAll(
+        "<",
+        "&lt;"
+    )
+
+    .replaceAll(
+        ">",
+        "&gt;"
+    )
+
+    .replaceAll(
+        '"',
+        "&quot;"
+    )
+
+    .replaceAll(
+        "'",
+        "&#039;"
+    );
+
+}
+
+
+/* ============================================================
+   TOAST
+============================================================ */
+
+let toastTimer =
+    null;
+
+
+function showToast(
+    message
+){
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    if(
+        !toast
+    ){
+
+        return;
+
+    }
+
+
+    toast.textContent =
+        message;
+
+
+    toast.classList.add(
+        "show"
+    );
+
+
+    if(
+        toastTimer
+    ){
+
+        clearTimeout(
+            toastTimer
+        );
+
+    }
+
+
+    toastTimer =
+        setTimeout(
+            function(){
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+
+            2600
+        );
+
+}
+
+
+/* ============================================================
+   CERRAR MODAL AL TOCAR AFUERA
+============================================================ */
+
+document
+    .getElementById(
+        "vaccineModal"
+    )
+    .addEventListener(
+
+        "click",
+
+        function(event){
+
+            if(
+                event.target ===
+                this
+            ){
+
+                closeModal();
+
+            }
+
+        }
+
+    );
+
+
+/* ============================================================
+   CERRAR CON ESC
+============================================================ */
+
+document.addEventListener(
+
+    "keydown",
+
+    function(event){
+
+        if(
+            event.key ===
+            "Escape"
+        ){
+
+            closeModal();
+
+        }
+
+    }
+
+);
+
+</script>
+
+
+</body>
+
+</html>

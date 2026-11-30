@@ -34,6 +34,10 @@ __pycache__/
 # Archivos privados de perfiles
 perfiles/
 
+# Archivos de los paneles de la aplicación Huella Digital
+!backend/perfiles/
+!backend/perfiles/**
+
 # Respaldos adicionales del backend
 backend/*.antes_*
 

@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Huella | Perfil Profesional</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:"Plus Jakarta Sans",sans-serif;
+    background:#f4f8fa;
+    color:#172126;
+}
+
+button,input,select,textarea{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:275px;
+    height:100vh;
+    background:#eef3f5;
+    border-right:1px solid #dfe7e9;
+    padding:25px 18px;
+    overflow-y:auto;
+    z-index:30;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:24px;
+}
+
+.logo{
+    width:47px;
+    height:47px;
+    border-radius:50%;
+    background:#00303c;
+    color:#ffd89a;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.logo span{
+    font-size:28px;
+}
+
+.brand h2{
+    font-family:"Playfair Display",serif;
+    color:#00303c;
+    font-size:25px;
+}
+
+.brand small{
+    display:block;
+    color:#946500;
+    font-size:9px;
+    font-weight:700;
+}
+
+.role{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    background:#073d49;
+    color:white;
+    padding:7px 12px;
+    border-radius:20px;
+    font-size:10px;
+    font-weight:700;
+    margin-bottom:28px;
+}
+
+.role-dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#70d6a8;
+}
+
+.menu-title{
+    color:#7b878b;
+    font-size:9px;
+    font-weight:700;
+    margin:15px 0 8px;
+}
+
+.menu{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+}
+
+.menu a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+    color:#59666a;
+    padding:11px 12px;
+    border-radius:10px;
+    font-size:10px;
+    font-weight:600;
+}
+
+.menu a:hover,
+.menu a.active{
+    background:white;
+    color:#00303c;
+}
+
+.menu a span{
+    font-size:21px;
+}
+
+/* MAIN */
+
+.main{
+    margin-left:275px;
+    min-height:100vh;
+}
+
+.topbar{
+    min-height:82px;
+    background:white;
+    border-bottom:1px solid #e6ecee;
+    padding:14px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;
+    top:0;
+    z-index:20;
+}
+
+.back{
+    border:0;
+    background:#edf3f4;
+    color:#00303c;
+    padding:10px 14px;
+    border-radius:9px;
+    display:flex;
+    align-items:center;
+    gap:7px;
+    font-weight:700;
+}
+
+.online{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    background:#dff6e9;
+    color:#176342;
+    padding:8px 12px;
+    border-radius:20px;
+    font-size:9px;
+    font-weight:700;
+}
+
+.dot{
+    width:8px;
+    height:8px;
+    background:#29a56c;
+    border-radius:50%;
+}
+
+.content{
+    padding:30px;
+}
+
+.eyebrow{
+    display:inline-block;
+    background:#073d49;
+    color:white;
+    padding:6px 11px;
+    border-radius:20px;
+    font-size:9px;
+    font-weight:700;
+}
+
+.title{
+    font-family:"Playfair Display",serif;
+    color:#00303c;
+    font-size:40px;
+    margin-top:10px;
+}
+
+.subtitle{
+    color:#687377;
+    font-size:11px;
+    line-height:1.6;
+    margin-top:6px;
+}
+
+/* PERFIL HERO */
+
+.profile-hero{
+    margin-top:23px;
+    background:#00303c;
+    border-radius:22px;
+    padding:28px;
+    color:white;
+    display:flex;
+    align-items:center;
+    gap:22px;
+}
+
+.avatar{
+    width:105px;
+    height:105px;
+    min-width:105px;
+    border-radius:50%;
+    background:#e9f1f2;
+    border:4px solid rgba(255,255,255,.2);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+
+.avatar span{
+    font-size:55px;
+    color:#07505e;
+}
+
+.avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.profile-data{
+    flex:1;
+}
+
+.profile-data small{
+    color:#ffd27d;
+    font-size:9px;
+    font-weight:700;
+}
+
+.profile-data h2{
+    font-family:"Playfair Display",serif;
+    font-size:30px;
+    margin-top:5px;
+}
+
+.profile-data p{
+    color:#c7dadd;
+    font-size:10px;
+    margin-top:5px;
+}
+
+.verified{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    background:#ffffff15;
+    padding:7px 10px;
+    border-radius:20px;
+    margin-top:12px;
+    font-size:8px;
+    color:#d9f4e7;
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+    margin-top:18px;
+}
+
+.stat{
+    background:white;
+    border-radius:15px;
+    padding:17px;
+    box-shadow:0 3px 14px rgba(0,35,45,.04);
+}
+
+.stat span{
+    color:#07505e;
+}
+
+.stat small{
+    display:block;
+    color:#7d898d;
+    font-size:8px;
+    font-weight:700;
+    margin-top:7px;
+}
+
+.stat strong{
+    display:block;
+    color:#00303c;
+    font-size:20px;
+    margin-top:4px;
+}
+
+/* GRID */
+
+.grid{
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    gap:17px;
+    margin-top:20px;
+}
+
+.card{
+    background:white;
+    border-radius:17px;
+    padding:21px;
+    box-shadow:0 3px 14px rgba(0,35,45,.04);
+}
+
+.card-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:17px;
+}
+
+.card-title h3{
+    font-family:"Playfair Display",serif;
+    color:#00303c;
+    font-size:20px;
+}
+
+.edit-button{
+    border:0;
+    background:#edf3f4;
+    color:#00303c;
+    border-radius:8px;
+    padding:8px 11px;
+    font-size:8px;
+    font-weight:700;
+}
+
+/* INFO */
+
+.info-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.info{
+    background:#f8fafb;
+    border-radius:10px;
+    padding:12px;
+}
+
+.info small{
+    display:block;
+    color:#899397;
+    font-size:7px;
+    font-weight:700;
+}
+
+.info p{
+    color:#354247;
+    font-size:10px;
+    margin-top:4px;
+    line-height:1.5;
+}
+
+.full{
+    grid-column:1/-1;
+}
+
+/* HORARIOS */
+
+.schedule{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.schedule-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:11px;
+    background:#f8fafb;
+    border-radius:9px;
+}
+
+.schedule-row strong{
+    color:#00303c;
+    font-size:9px;
+}
+
+.schedule-row span{
+    color:#687377;
+    font-size:8px;
+}
+
+/* CONFIG */
+
+.option{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:13px 0;
+    border-bottom:1px solid #edf1f2;
+}
+
+.option:last-child{
+    border-bottom:0;
+}
+
+.option h4{
+    color:#00303c;
+    font-size:9px;
+}
+
+.option p{
+    color:#899397;
+    font-size:7px;
+    margin-top:3px;
+}
+
+.switch{
+    width:44px;
+    height:24px;
+    border-radius:20px;
+    background:#cad4d7;
+    position:relative;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.switch::after{
+    content:"";
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:white;
+    position:absolute;
+    top:3px;
+    left:3px;
+    transition:.2s;
+}
+
+.switch.on{
+    background:#08755c;
+}
+
+.switch.on::after{
+    left:23px;
+}
+
+/* MODAL */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,30,40,.68);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:100;
+}
+
+.modal.active{
+    display:flex;
+}
+
+.modal-box{
+    width:100%;
+    max-width:700px;
+    max-height:90vh;
+    overflow-y:auto;
+    background:white;
+    border-radius:20px;
+    padding:24px;
+}
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom:18px;
+}
+
+.modal-header h2{
+    font-family:"Playfair Display",serif;
+    color:#00303c;
+}
+
+.modal-header p{
+    color:#7d898d;
+    font-size:8px;
+    margin-top:4px;
+}
+
+.close{
+    width:36px;
+    height:36px;
+    border:0;
+    border-radius:50%;
+    background:#edf3f4;
+    color:#00303c;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.group.full{
+    grid-column:1/-1;
+}
+
+.group label{
+    display:block;
+    color:#5f6c70;
+    font-size:8px;
+    font-weight:700;
+    margin-bottom:5px;
+}
+
+.group input,
+.group select,
+.group textarea{
+    width:100%;
+    border:1px solid #dce5e7;
+    border-radius:9px;
+    padding:11px;
+    outline:none;
+}
+
+.group textarea{
+    min-height:90px;
+    resize:vertical;
+}
+
+.modal-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:8px;
+    margin-top:18px;
+}
+
+.modal-actions button{
+    border:0;
+    padding:10px 14px;
+    border-radius:9px;
+    font-weight:700;
+}
+
+.cancel{
+    background:#edf3f4;
+    color:#00303c;
+}
+
+.save{
+    background:#00303c;
+    color:white;
+}
+
+/* TOAST */
+
+.toast{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    background:#00303c;
+    color:white;
+    padding:13px 16px;
+    border-radius:10px;
+    font-size:9px;
+    font-weight:700;
+    opacity:0;
+    transform:translateY(80px);
+    transition:.3s;
+    z-index:200;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:700px){
+
+    .sidebar{
+        width:75px;
+        padding:20px 10px;
+    }
+
+    .brand{
+        justify-content:center;
+    }
+
+    .brand-text,
+    .role,
+    .menu-title,
+    .menu a div{
+        display:none;
+    }
+
+    .menu a{
+        justify-content:center;
+    }
+
+    .main{
+        margin-left:75px;
+    }
+
+    .content{
+        padding:20px 15px;
+    }
+
+    .title{
+        font-size:30px;
+    }
+
+    .profile-hero{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .stats,
+    .info-grid,
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .full,
+    .group.full{
+        grid-column:auto;
+    }
+}
+</style>
+<!-- Apariencia global Huella: Normal / Futurista -->
+<link href="../../assets/huella-ui.css?v=26" rel="stylesheet"/>
+<script src="../../assets/huella-ui.js?v=26"></script>
+</head>
+<body>
+<aside class="sidebar">
+<div class="brand">
+<div class="logo">
+<span class="material-symbols-outlined">pets</span>
+</div>
+<div class="brand-text">
+<h2>Huella</h2>
+<small>Digital</small>
+</div>
+</div>
+<div class="role">
+<span class="role-dot"></span>
+        Veterinario
+    </div>
+<div class="menu-title">
+        PORTAL CLÍNICO
+    </div>
+<nav class="menu">
+<a href="../veterinario.html">
+<span class="material-symbols-outlined">dashboard</span>
+<div>Inicio</div>
+</a>
+<a href="../veterinario.html">
+<span class="material-symbols-outlined">pets</span>
+<div>Pacientes</div>
+</a>
+<a href="agenda.html">
+<span class="material-symbols-outlined">calendar_month</span>
+<div>Agenda</div>
+</a>
+<a href="telemedicina.html">
+<span class="material-symbols-outlined">video_call</span>
+<div>Telemedicina</div>
+</a>
+<a href="perfil-paciente.html?mascota=Luna">
+<span class="material-symbols-outlined">clinical_notes</span>
+<div>Expedientes</div>
+</a>
+<a href="estudios.html?mascota=Luna">
+<span class="material-symbols-outlined">radiology</span>
+<div>Estudios</div>
+</a>
+<a href="vacunas.html?mascota=Luna">
+<span class="material-symbols-outlined">vaccines</span>
+<div>Vacunas</div>
+</a>
+<a href="tratamientos.html?mascota=Luna">
+<span class="material-symbols-outlined">medication</span>
+<div>Tratamientos</div>
+</a>
+<a class="active" href="#">
+<span class="material-symbols-outlined">badge</span>
+<div>Perfil profesional</div>
+</a>
+<a href="recetas.html"><span class="material-symbols-outlined">prescriptions</span>            Recetas
+        </a>
+<a href="verificar-cedula.html"><span class="material-symbols-outlined">verified_user</span>            Validar cédula
+        </a>
+<button class="huella-settings-trigger" onclick="window.location.href='ajustes.html'" type="button"><span class="material-symbols-outlined">settings</span><span>Ajustes</span></button></nav>
+</aside>
+<main class="main">
+<header class="topbar">
+<button class="back" onclick="goBack()">
+<span class="material-symbols-outlined">arrow_back</span>
+        Regresar
+    </button>
+<div class="online">
+<span class="dot"></span>
+        Perfil profesional activo
+    </div>
+</header>
+<div class="content">
+<div class="eyebrow">
+        CUENTA · VETERINARIO
+    </div>
+<h1 class="title">
+        Perfil profesional
+    </h1>
+<p class="subtitle">
+        Administra tu información profesional, especialidad,
+        datos de contacto, clínica y disponibilidad dentro de Huella.
+    </p>
+<section class="profile-hero">
+<div class="avatar" id="avatarContainer">
+<span class="material-symbols-outlined">
+                person
+            </span>
+</div>
+<div class="profile-data">
+<small>PROFESIONAL VETERINARIO</small>
+<h2 id="profileName">
+                Dra. Andrea Martínez
+            </h2>
+<p id="profileSpecialty">
+                Medicina Veterinaria · Pequeñas especies
+            </p>
+<p id="profileClinic">
+                Hospital Veterinario Huella
+            </p>
+<div class="verified">
+<span class="material-symbols-outlined" style="font-size:16px;">
+                    verified
+                </span>
+                Perfil profesional
+            </div>
+</div>
+</section>
+<section class="stats">
+<article class="stat">
+<span class="material-symbols-outlined">
+                pets
+            </span>
+<small>PACIENTES</small>
+<strong id="patientCount">
+                4
+            </strong>
+</article>
+<article class="stat">
+<span class="material-symbols-outlined">
+                calendar_month
+            </span>
+<small>CITAS REGISTRADAS</small>
+<strong id="appointmentCount">
+                0
+            </strong>
+</article>
+<article class="stat">
+<span class="material-symbols-outlined">
+                video_call
+            </span>
+<small>TELECONSULTAS</small>
+<strong id="telemedicineCount">
+                0
+            </strong>
+</article>
+<article class="stat">
+<span class="material-symbols-outlined">
+                medical_services
+            </span>
+<small>EXPERIENCIA</small>
+<strong id="experienceStat">
+                5 años
+            </strong>
+</article>
+</section>
+<section class="grid">
+<div>
+<article class="card">
+<div class="card-title">
+<h3>
+                        Información profesional
+                    </h3>
+<button class="edit-button" onclick="openEditModal()">
+                        Editar perfil
+                    </button>
+</div>
+<div class="info-grid">
+<div class="info">
+<small>NOMBRE COMPLETO</small>
+<p id="infoName">Dra. Andrea Martínez</p>
+</div>
+<div class="info">
+<small>CÉDULA PROFESIONAL</small>
+<p id="infoLicense">12345678</p>
+</div>
+<div class="info">
+<small>ESPECIALIDAD</small>
+<p id="infoSpecialty">Pequeñas especies</p>
+</div>
+<div class="info">
+<small>AÑOS DE EXPERIENCIA</small>
+<p id="infoExperience">5 años</p>
+</div>
+<div class="info">
+<small>CORREO PROFESIONAL</small>
+<p id="infoEmail">veterinario@huella.mx</p>
+</div>
+<div class="info">
+<small>TELÉFONO</small>
+<p id="infoPhone">55 0000 0000</p>
+</div>
+<div class="info">
+<small>CLÍNICA / HOSPITAL</small>
+<p id="infoClinic">Hospital Veterinario Huella</p>
+</div>
+<div class="info">
+<small>CIUDAD</small>
+<p id="infoCity">Estado de México</p>
+</div>
+<div class="info full">
+<small>DESCRIPCIÓN PROFESIONAL</small>
+<p id="infoDescription">
+                            Atención veterinaria preventiva,
+                            seguimiento clínico y consulta general
+                            para animales de compañía.
+                        </p>
+</div>
+</div>
+</article>
+<article class="card" style="margin-top:17px;">
+<div class="card-title">
+<h3>
+                        Horario de atención
+                    </h3>
+</div>
+<div class="schedule">
+<div class="schedule-row">
+<strong>Lunes</strong>
+<span>09:00 - 18:00</span>
+</div>
+<div class="schedule-row">
+<strong>Martes</strong>
+<span>09:00 - 18:00</span>
+</div>
+<div class="schedule-row">
+<strong>Miércoles</strong>
+<span>09:00 - 18:00</span>
+</div>
+<div class="schedule-row">
+<strong>Jueves</strong>
+<span>09:00 - 18:00</span>
+</div>
+<div class="schedule-row">
+<strong>Viernes</strong>
+<span>09:00 - 18:00</span>
+</div>
+<div class="schedule-row">
+<strong>Sábado</strong>
+<span>09:00 - 14:00</span>
+</div>
+<div class="schedule-row">
+<strong>Domingo</strong>
+<span>No disponible</span>
+</div>
+</div>
+</article>
+</div>
+<div>
+<article class="card">
+<div class="card-title">
+<h3>Disponibilidad</h3>
+</div>
+<div class="option">
+<div>
+<h4>Consultas presenciales</h4>
+<p>Permitir citas en clínica.</p>
+</div>
+<div class="switch on" data-setting="presencial" onclick="toggleSetting(this)"></div>
+</div>
+<div class="option">
+<div>
+<h4>Telemedicina</h4>
+<p>Recibir solicitudes remotas.</p>
+</div>
+<div class="switch on" data-setting="telemedicina" onclick="toggleSetting(this)"></div>
+</div>
+<div class="option">
+<div>
+<h4>Nuevos pacientes</h4>
+<p>Aceptar nuevos pacientes.</p>
+</div>
+<div class="switch on" data-setting="nuevosPacientes" onclick="toggleSetting(this)"></div>
+</div>
+<div class="option">
+<div>
+<h4>Notificaciones</h4>
+<p>Alertas de citas y solicitudes.</p>
+</div>
+<div class="switch on" data-setting="notificaciones" onclick="toggleSetting(this)"></div>
+</div>
+</article>
+<article class="card" style="margin-top:17px;">
+<div class="card-title">
+<h3>Accesos rápidos</h3>
+</div>
+<div style="display:grid;gap:8px;">
+<button class="edit-button" onclick="window.location.href='agenda.html'" style="padding:12px;">
+                        Ver agenda
+                    </button>
+<button class="edit-button" onclick="window.location.href='telemedicina.html'" style="padding:12px;">
+                        Telemedicina
+                    </button>
+<button class="edit-button" onclick="window.location.href='perfil-paciente.html?mascota=Luna'" style="padding:12px;">
+                        Expedientes clínicos
+                    </button>
+<button class="edit-button" onclick="window.location.href='tratamientos.html?mascota=Luna'" style="padding:12px;">
+                        Tratamientos
+                    </button>
+</div>
+</article>
+</div>
+</section>
+</div>
+</main>
+<!-- MODAL EDITAR PERFIL -->
+<div class="modal" id="editModal">
+<div class="modal-box">
+<div class="modal-header">
+<div>
+<h2>Editar perfil profesional</h2>
+<p>
+                Actualiza la información mostrada en tu cuenta.
+            </p>
+</div>
+<button class="close" onclick="closeEditModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="form-grid">
+<div class="group full">
+<label>FOTOGRAFÍA</label>
+<input accept="image/*" id="photoInput" type="file"/>
+</div>
+<div class="group full">
+<label>NOMBRE COMPLETO *</label>
+<input id="editName" type="text"/>
+</div>
+<div class="group">
+<label>CÉDULA PROFESIONAL</label>
+<input id="editLicense" type="text" inputmode="numeric" maxlength="12" placeholder="Ej. 12345678"/><small style="display:block;margin-top:6px;color:#78858a">Puedes agregarla o actualizarla manualmente aquí. Solo números, de 6 a 12 dígitos.</small>
+</div>
+<div class="group">
+<label>ESPECIALIDAD</label>
+<input id="editSpecialty" type="text"/>
+</div>
+<div class="group">
+<label>AÑOS DE EXPERIENCIA</label>
+<input id="editExperience" max="70" min="0" type="number"/>
+</div>
+<div class="group">
+<label>CORREO PROFESIONAL</label>
+<input id="editEmail" type="email"/>
+</div>
+<div class="group">
+<label>TELÉFONO</label>
+<input id="editPhone" type="tel"/>
+</div>
+<div class="group">
+<label>CLÍNICA / HOSPITAL</label>
+<input id="editClinic" type="text"/>
+</div>
+<div class="group">
+<label>CIUDAD / ESTADO</label>
+<input id="editCity" type="text"/>
+</div>
+<div class="group full">
+<label>DESCRIPCIÓN PROFESIONAL</label>
+<textarea id="editDescription"></textarea>
+</div>
+</div>
+<div class="modal-actions">
+<button class="cancel" onclick="closeEditModal()">
+            Cancelar
+        </button>
+<button class="save" onclick="saveProfile()">
+            Guardar cambios
+        </button>
+</div>
+</div>
+</div>
+<div class="toast" id="toast">
+    Perfil actualizado
+</div>
+<script>
+
+/* =========================================
+   STORAGE
+========================================= */
+
+const PROFILE_KEY =
+    "huella_veterinario_perfil";
+
+const SETTINGS_KEY =
+    "huella_veterinario_configuracion";
+
+let profile = {
+
+    nombre:
+        "Dra. Andrea Martínez",
+
+    cedula:
+        "12345678",
+
+    especialidad:
+        "Pequeñas especies",
+
+    experiencia:
+        5,
+
+    correo:
+        "veterinario@huella.mx",
+
+    telefono:
+        "55 0000 0000",
+
+    clinica:
+        "Hospital Veterinario Huella",
+
+    ciudad:
+        "Estado de México",
+
+    descripcion:
+        "Atención veterinaria preventiva, seguimiento clínico y consulta general para animales de compañía.",
+
+    foto:
+        ""
+
+};
+
+let settings = {
+
+    presencial:true,
+
+    telemedicina:true,
+
+    nuevosPacientes:true,
+
+    notificaciones:true
+
+};
+
+let toastTimer;
+
+
+/* =========================================
+   INICIO
+========================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function(){
+
+        loadProfile();
+
+        loadSettings();
+
+        renderProfile();
+
+        renderSettings();
+
+        updateStatistics();
+
+    }
+);
+
+
+/* =========================================
+   CARGAR PERFIL
+========================================= */
+
+function loadProfile(){
+
+    const saved =
+        localStorage.getItem(
+            PROFILE_KEY
+        );
+
+    if(!saved){
+        return;
+    }
+
+    try{
+
+        const parsed =
+            JSON.parse(saved);
+
+        if(
+            parsed &&
+            typeof parsed === "object"
+        ){
+
+            profile = {
+                ...profile,
+                ...parsed
+            };
+
+        }
+
+    }
+    catch(error){
+
+        console.error(
+            "No se pudo cargar el perfil.",
+            error
+        );
+
+    }
+
+}
+
+
+/* =========================================
+   GUARDAR PERFIL
+========================================= */
+
+function persistProfile(){
+
+    localStorage.setItem(
+        PROFILE_KEY,
+        JSON.stringify(profile)
+    );
+
+}
+
+
+/* =========================================
+   MOSTRAR PERFIL
+========================================= */
+
+function renderProfile(){
+
+    document.getElementById(
+        "profileName"
+    ).textContent =
+        profile.nombre;
+
+    document.getElementById(
+        "profileSpecialty"
+    ).textContent =
+        "Medicina Veterinaria · " +
+        profile.especialidad;
+
+    document.getElementById(
+        "profileClinic"
+    ).textContent =
+        profile.clinica;
+
+    document.getElementById(
+        "infoName"
+    ).textContent =
+        profile.nombre;
+
+    document.getElementById(
+        "infoLicense"
+    ).textContent =
+        profile.cedula ||
+        "No registrada";
+
+    document.getElementById(
+        "infoSpecialty"
+    ).textContent =
+        profile.especialidad ||
+        "No registrada";
+
+    document.getElementById(
+        "infoExperience"
+    ).textContent =
+        profile.experiencia +
+        (
+            Number(profile.experiencia) === 1
+            ? " año"
+            : " años"
+        );
+
+    document.getElementById(
+        "experienceStat"
+    ).textContent =
+        profile.experiencia +
+        (
+            Number(profile.experiencia) === 1
+            ? " año"
+            : " años"
+        );
+
+    document.getElementById(
+        "infoEmail"
+    ).textContent =
+        profile.correo ||
+        "No registrado";
+
+    document.getElementById(
+        "infoPhone"
+    ).textContent =
+        profile.telefono ||
+        "No registrado";
+
+    document.getElementById(
+        "infoClinic"
+    ).textContent =
+        profile.clinica ||
+        "No registrada";
+
+    document.getElementById(
+        "infoCity"
+    ).textContent =
+        profile.ciudad ||
+        "No registrada";
+
+    document.getElementById(
+        "infoDescription"
+    ).textContent =
+        profile.descripcion ||
+        "Sin descripción.";
+
+    renderPhoto();
+
+}
+
+
+/* =========================================
+   FOTO
+========================================= */
+
+function renderPhoto(){
+
+    const container =
+        document.getElementById(
+            "avatarContainer"
+        );
+
+    if(profile.foto){
+
+        container.innerHTML = `
+
+            <img
+                src="${profile.foto}"
+                alt="Fotografía profesional"
+            >
+
+        `;
+
+    }
+    else{
+
+        container.innerHTML = `
+
+            <span class="material-symbols-outlined">
+                person
+            </span>
+
+        `;
+
+    }
+
+}
+
+
+/* =========================================
+   ABRIR EDICIÓN
+========================================= */
+
+function openEditModal(){
+
+    document.getElementById(
+        "editName"
+    ).value =
+        profile.nombre;
+
+    document.getElementById(
+        "editLicense"
+    ).value =
+        profile.cedula;
+
+    document.getElementById(
+        "editSpecialty"
+    ).value =
+        profile.especialidad;
+
+    document.getElementById(
+        "editExperience"
+    ).value =
+        profile.experiencia;
+
+    document.getElementById(
+        "editEmail"
+    ).value =
+        profile.correo;
+
+    document.getElementById(
+        "editPhone"
+    ).value =
+        profile.telefono;
+
+    document.getElementById(
+        "editClinic"
+    ).value =
+        profile.clinica;
+
+    document.getElementById(
+        "editCity"
+    ).value =
+        profile.ciudad;
+
+    document.getElementById(
+        "editDescription"
+    ).value =
+        profile.descripcion;
+
+    document.getElementById(
+        "photoInput"
+    ).value = "";
+
+    document.getElementById(
+        "editModal"
+    ).classList.add(
+        "active"
+    );
+
+}
+
+
+/* =========================================
+   CERRAR MODAL
+========================================= */
+
+function closeEditModal(){
+
+    document.getElementById(
+        "editModal"
+    ).classList.remove(
+        "active"
+    );
+
+}
+
+
+
+const licenseEditor = document.getElementById("editLicense");
+if (licenseEditor) {
+    licenseEditor.addEventListener("input", function(){
+        this.value = this.value.replace(/\D/g, "").slice(0, 12);
+    });
+}
+
+/* =========================================
+   GUARDAR CAMBIOS
+========================================= */
+
+function saveProfile(){
+
+    const name =
+        document.getElementById(
+            "editName"
+        )
+        .value
+        .trim();
+
+    if(!name){
+
+        alert(
+            "Ingresa el nombre del profesional."
+        );
+
+        return;
+
+    }
+
+    profile.nombre =
+        name;
+
+    const licenseValue = document.getElementById("editLicense").value.trim();
+    if (licenseValue && !/^\d{6,12}$/.test(licenseValue)) {
+        alert("La cédula profesional debe contener entre 6 y 12 dígitos.");
+        return;
+    }
+    profile.cedula = licenseValue;
+
+    profile.especialidad =
+        document.getElementById(
+            "editSpecialty"
+        )
+        .value
+        .trim();
+
+    profile.experiencia =
+        Number(
+            document.getElementById(
+                "editExperience"
+            ).value
+        ) || 0;
+
+    profile.correo =
+        document.getElementById(
+            "editEmail"
+        )
+        .value
+        .trim();
+
+    profile.telefono =
+        document.getElementById(
+            "editPhone"
+        )
+        .value
+        .trim();
+
+    profile.clinica =
+        document.getElementById(
+            "editClinic"
+        )
+        .value
+        .trim();
+
+    profile.ciudad =
+        document.getElementById(
+            "editCity"
+        )
+        .value
+        .trim();
+
+    profile.descripcion =
+        document.getElementById(
+            "editDescription"
+        )
+        .value
+        .trim();
+
+    const photo =
+        document.getElementById(
+            "photoInput"
+        ).files[0];
+
+    if(photo){
+
+        const reader =
+            new FileReader();
+
+        reader.onload =
+            function(event){
+
+                profile.foto =
+                    event.target.result;
+
+                persistProfile();
+
+                renderProfile();
+
+                closeEditModal();
+
+                showToast(
+                    "Perfil actualizado correctamente"
+                );
+
+            };
+
+        reader.readAsDataURL(
+            photo
+        );
+
+        return;
+
+    }
+
+    persistProfile();
+
+    renderProfile();
+
+    closeEditModal();
+
+    showToast(
+        "Perfil actualizado correctamente"
+    );
+
+}
+
+
+/* =========================================
+   CONFIGURACIÓN
+========================================= */
+
+function loadSettings(){
+
+    const saved =
+        localStorage.getItem(
+            SETTINGS_KEY
+        );
+
+    if(!saved){
+        return;
+    }
+
+    try{
+
+        const parsed =
+            JSON.parse(saved);
+
+        if(
+            parsed &&
+            typeof parsed === "object"
+        ){
+
+            settings = {
+                ...settings,
+                ...parsed
+            };
+
+        }
+
+    }
+    catch(error){}
+
+}
+
+
+function renderSettings(){
+
+    document
+        .querySelectorAll(
+            ".switch"
+        )
+        .forEach(
+            function(element){
+
+                const key =
+                    element.dataset.setting;
+
+                element.classList.toggle(
+                    "on",
+                    Boolean(
+                        settings[key]
+                    )
+                );
+
+            }
+        );
+
+}
+
+
+function toggleSetting(element){
+
+    const key =
+        element.dataset.setting;
+
+    settings[key] =
+        !settings[key];
+
+    localStorage.setItem(
+        SETTINGS_KEY,
+        JSON.stringify(settings)
+    );
+
+    renderSettings();
+
+    showToast(
+        "Configuración actualizada"
+    );
+
+}
+
+
+/* =========================================
+   ESTADÍSTICAS
+========================================= */
+
+function updateStatistics(){
+
+    let petCount = 4;
+
+    const savedPets =
+        localStorage.getItem(
+            "huellaMascotas"
+        );
+
+    if(savedPets){
+
+        try{
+
+            const parsed =
+                JSON.parse(savedPets);
+
+            if(Array.isArray(parsed)){
+
+                const names =
+                    new Set([
+                        "Luna",
+                        "Michu",
+                        "Max",
+                        "Rocky"
+                    ]);
+
+                parsed.forEach(
+                    pet => {
+
+                        const name =
+                            pet.nombre ||
+                            pet.name;
+
+                        if(name){
+                            names.add(name);
+                        }
+
+                    }
+                );
+
+                petCount =
+                    names.size;
+
+            }
+
+        }
+        catch(error){}
+
+    }
+
+    document.getElementById(
+        "patientCount"
+    ).textContent =
+        petCount;
+
+
+    const savedAppointments =
+        localStorage.getItem(
+            "huella_veterinario_citas"
+        );
+
+    if(savedAppointments){
+
+        try{
+
+            const parsed =
+                JSON.parse(
+                    savedAppointments
+                );
+
+            document.getElementById(
+                "appointmentCount"
+            ).textContent =
+                Array.isArray(parsed)
+                ? parsed.length
+                : 0;
+
+        }
+        catch(error){}
+
+    }
+
+
+    const savedTelemedicine =
+        localStorage.getItem(
+            "huella_veterinario_telemedicina"
+        );
+
+    if(savedTelemedicine){
+
+        try{
+
+            const parsed =
+                JSON.parse(
+                    savedTelemedicine
+                );
+
+            document.getElementById(
+                "telemedicineCount"
+            ).textContent =
+                Array.isArray(parsed)
+                ? parsed.length
+                : 0;
+
+        }
+        catch(error){}
+
+    }
+
+}
+
+
+/* =========================================
+   REGRESAR
+========================================= */
+
+function goBack(){
+
+    window.location.href =
+        "../veterinario.html";
+
+}
+
+
+/* =========================================
+   TOAST
+========================================= */
+
+function showToast(message){
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+    toast.textContent =
+        message;
+
+    toast.classList.add(
+        "show"
+    );
+
+    clearTimeout(
+        toastTimer
+    );
+
+    toastTimer =
+        setTimeout(
+            function(){
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+            2500
+        );
+
+}
+
+
+/* =========================================
+   CERRAR MODAL HACIENDO CLIC AFUERA
+========================================= */
+
+document
+    .getElementById(
+        "editModal"
+    )
+    .addEventListener(
+        "click",
+        function(event){
+
+            if(
+                event.target === this
+            ){
+                closeEditModal();
+            }
+
+        }
+    );
+
+</script>
+</body>
+</html>

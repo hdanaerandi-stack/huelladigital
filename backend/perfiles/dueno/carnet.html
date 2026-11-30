@@ -1,0 +1,6449 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>
+    Huella | Carnet Digital de Salud
+</title>
+
+
+<!-- =========================================================
+     FUENTES
+========================================================= -->
+
+<link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+>
+
+<link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+>
+
+
+<!-- =========================================================
+     ICONOS
+========================================================= -->
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    rel="stylesheet"
+>
+
+
+<style>
+
+/* ============================================================
+   VARIABLES
+============================================================ */
+
+:root{
+
+    --primary:
+        #073f49;
+
+    --primary2:
+        #0a5662;
+
+    --primary-soft:
+        #e8f2f3;
+
+    --gold:
+        #b77a28;
+
+    --gold-soft:
+        #f3cb82;
+
+    --green:
+        #059669;
+
+    --green-soft:
+        #dcfce7;
+
+    --blue:
+        #0284c7;
+
+    --red:
+        #dc2626;
+
+    --orange:
+        #d97706;
+
+    --bg:
+        #f2f7f8;
+
+    --surface:
+        #ffffff;
+
+    --soft:
+        #f8fafb;
+
+    --soft2:
+        #edf3f4;
+
+    --text:
+        #143b43;
+
+    --dark:
+        #0f172a;
+
+    --muted:
+        #70848a;
+
+    --border:
+        #dce6e8;
+
+    --shadow:
+        0 12px 34px
+        rgba(
+            7,
+            63,
+            73,
+            .08
+        );
+
+}
+
+
+/* ============================================================
+   RESET
+============================================================ */
+
+*{
+
+    box-sizing:
+        border-box;
+
+    margin:
+        0;
+
+    padding:
+        0;
+
+}
+
+
+html{
+
+    scroll-behavior:
+        smooth;
+
+}
+
+
+body{
+
+    min-height:
+        100vh;
+
+    background:
+        var(--bg);
+
+    color:
+        var(--text);
+
+    font-family:
+        "Inter",
+        sans-serif;
+
+}
+
+
+button,
+select{
+
+    font-family:
+        inherit;
+
+}
+
+
+button{
+
+    cursor:
+        pointer;
+
+}
+
+
+a{
+
+    color:
+        inherit;
+
+    text-decoration:
+        none;
+
+}
+
+
+img{
+
+    display:
+        block;
+
+    max-width:
+        100%;
+
+}
+
+
+/* ============================================================
+   HEADER
+============================================================ */
+
+header{
+
+    min-height:
+        76px;
+
+    padding:
+        0 25px;
+
+    position:
+        sticky;
+
+    top:
+        0;
+
+    z-index:
+        100;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    gap:
+        20px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .97
+        );
+
+    backdrop-filter:
+        blur(
+            14px
+        );
+
+    border-bottom:
+        1px solid
+        var(--border);
+
+}
+
+
+/* ============================================================
+   MARCA
+============================================================ */
+
+.brand{
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        12px;
+
+}
+
+
+.brand-logo{
+
+    width:
+        46px;
+
+    height:
+        46px;
+
+    border-radius:
+        50%;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    background:
+        var(--primary);
+
+    color:
+        var(--gold-soft);
+
+}
+
+
+.brand-logo span{
+
+    font-size:
+        26px;
+
+}
+
+
+.brand-name{
+
+    color:
+        var(--primary);
+
+    font-family:
+        "Space Grotesk",
+        sans-serif;
+
+    font-size:
+        22px;
+
+    font-weight:
+        700;
+
+}
+
+
+.brand-sub{
+
+    margin-top:
+        3px;
+
+    color:
+        var(--muted);
+
+    font-family:
+        "JetBrains Mono",
+        monospace;
+
+    font-size:
+        7px;
+
+    text-transform:
+        uppercase;
+
+    letter-spacing:
+        1px;
+
+}
+
+
+/* ============================================================
+   HEADER DERECHA
+============================================================ */
+
+.header-actions{
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        8px;
+
+}
+
+
+.role-badge{
+
+    padding:
+        8px 11px;
+
+    border-radius:
+        999px;
+
+    background:
+        var(--primary-soft);
+
+    color:
+        var(--primary);
+
+    font-size:
+        9px;
+
+    font-weight:
+        800;
+
+}
+
+
+.header-button{
+
+    min-height:
+        39px;
+
+    padding:
+        0 12px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:
+        9px;
+
+    background:
+        #ffffff;
+
+    color:
+        var(--primary);
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    gap:
+        6px;
+
+    font-size:
+        9px;
+
+    font-weight:
+        700;
+
+}
+
+
+.header-button:hover{
+
+    background:
+        var(--soft);
+
+}
+
+
+/* ============================================================
+   PÁGINA
+============================================================ */
+
+.page{
+
+    width:
+        min(
+            1300px,
+            calc(
+                100% - 32px
+            )
+        );
+
+    margin:
+        0 auto;
+
+    padding:
+        28px 0 60px;
+
+}
+
+
+/* ============================================================
+   HERO
+============================================================ */
+
+.hero{
+
+    position:
+        relative;
+
+    overflow:
+        hidden;
+
+    padding:
+        25px;
+
+    border-radius:
+        24px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--primary2)
+        );
+
+    color:
+        #ffffff;
+
+    box-shadow:
+        0 20px 45px
+        rgba(
+            7,
+            63,
+            73,
+            .18
+        );
+
+}
+
+
+.hero::after{
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    width:
+        320px;
+
+    height:
+        320px;
+
+    right:
+        -110px;
+
+    top:
+        -170px;
+
+    border-radius:
+        50%;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .05
+        );
+
+}
+
+
+.hero-content{
+
+    position:
+        relative;
+
+    z-index:
+        2;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    gap:
+        25px;
+
+    flex-wrap:
+        wrap;
+
+}
+
+
+.hero-badge{
+
+    width:
+        fit-content;
+
+    padding:
+        6px 9px;
+
+    border-radius:
+        999px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .12
+        );
+
+    color:
+        #d9f2ed;
+
+    font-family:
+        "JetBrains Mono",
+        monospace;
+
+    font-size:
+        7px;
+
+    font-weight:
+        700;
+
+    letter-spacing:
+        .5px;
+
+}
+
+
+.hero h1{
+
+    margin-top:
+        9px;
+
+    font-family:
+        "Space Grotesk",
+        sans-serif;
+
+    font-size:
+        clamp(
+            28px,
+            4vw,
+            45px
+        );
+
+    line-height:
+        1.05;
+
+}
+
+
+.hero p{
+
+    max-width:
+        720px;
+
+    margin-top:
+        9px;
+
+    color:
+        #d4e5e7;
+
+    font-size:
+        12px;
+
+    line-height:
+        1.65;
+
+}
+
+
+.sync-badge{
+
+    min-width:
+        190px;
+
+    padding:
+        14px;
+
+    border-radius:
+        15px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .10
+        );
+
+    border:
+        1px solid
+        rgba(
+            255,
+            255,
+            255,
+            .12
+        );
+
+}
+
+
+.sync-status{
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        7px;
+
+    color:
+        #8ff0c5;
+
+    font-size:
+        10px;
+
+    font-weight:
+        800;
+
+}
+
+
+.sync-dot{
+
+    width:
+        9px;
+
+    height:
+        9px;
+
+    border-radius:
+        50%;
+
+    background:
+        #22c55e;
+
+}
+
+
+.sync-badge small{
+
+    display:
+        block;
+
+    margin-top:
+        6px;
+
+    color:
+        #c9dee1;
+
+    font-size:
+        8px;
+
+}
+
+
+/* ============================================================
+   SELECTOR
+============================================================ */
+
+.selector{
+
+    margin-top:
+        17px;
+
+    padding:
+        14px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    gap:
+        16px;
+
+    background:
+        #ffffff;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:
+        14px;
+
+    box-shadow:
+        var(--shadow);
+
+}
+
+
+.selector strong{
+
+    display:
+        block;
+
+    color:
+        var(--dark);
+
+    font-size:
+        11px;
+
+}
+
+
+.selector p{
+
+    margin-top:
+        3px;
+
+    color:
+        var(--muted);
+
+    font-size:
+        8px;
+
+}
+
+
+#petSelector{
+
+    width:
+        min(
+            410px,
+            100%
+        );
+
+    height:
+        42px;
+
+    padding:
+        0 11px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:
+        9px;
+
+    background:
+        var(--soft);
+
+    outline:
+        none;
+
+    color:
+        var(--text);
+
+    font-size:
+        10px;
+
+    font-weight:
+        600;
+
+}
+
+
+/* ============================================================
+   CARNET PRINCIPAL
+============================================================ */
+
+.carnet{
+
+    margin-top:
+        17px;
+
+    display:
+        grid;
+
+    grid-template-columns:
+        360px
+        minmax(
+            0,
+            1fr
+        );
+
+    gap:
+        17px;
+
+}
+
+
+.panel{
+
+    background:
+        #ffffff;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:
+        18px;
+
+    box-shadow:
+        var(--shadow);
+
+}
+
+
+/* ============================================================
+   IDENTIDAD
+============================================================ */
+
+.identity{
+
+    padding:
+        18px;
+
+}
+
+
+.photo{
+
+    width:
+        100%;
+
+    aspect-ratio:
+        1 / 1;
+
+    overflow:
+        hidden;
+
+    border-radius:
+        20px;
+
+    position:
+        relative;
+
+    background:
+        var(--soft2);
+
+}
+
+
+.photo img{
+
+    width:
+        100%;
+
+    height:
+        100%;
+
+    object-fit:
+        cover;
+
+    display:
+        none;
+
+}
+
+
+.photo-placeholder{
+
+    position:
+        absolute;
+
+    inset:
+        0;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    color:
+        var(--muted);
+
+}
+
+
+.photo-placeholder span{
+
+    font-size:
+        68px;
+
+}
+
+
+.photo-placeholder p{
+
+    margin-top:
+        7px;
+
+    font-size:
+        9px;
+
+}
+
+
+.identity-name{
+
+    margin-top:
+        15px;
+
+    text-align:
+        center;
+
+}
+
+
+.identity-name h2{
+
+    color:
+        var(--dark);
+
+    font-family:
+        "Space Grotesk",
+        sans-serif;
+
+    font-size:
+        30px;
+
+}
+
+
+.identity-name p{
+
+    margin-top:
+        4px;
+
+    color:
+        var(--muted);
+
+    font-size:
+        10px;
+
+}
+
+
+.huella-code{
+
+    margin-top:
+        12px;
+
+    padding:
+        10px;
+
+    border-radius:
+        9px;
+
+    background:
+        var(--soft);
+
+    border:
+        1px solid
+        var(--border);
+
+    text-align:
+        center;
+
+}
+
+
+.huella-code small{
+
+    display:
+        block;
+
+    color:
+        var(--muted);
+
+    font-family:
+        "JetBrains Mono",
+        monospace;
+
+    font-size:
+        6px;
+
+    text-transform:
+        uppercase;
+
+}
+
+
+.huella-code strong{
+
+    display:
+        block;
+
+    margin-top:
+        4px;
+
+    color:
+        var(--primary);
+
+    font-family:
+        "JetBrains Mono",
+        monospace;
+
+    font-size:
+        12px;
+
+}
+
+
+/* ============================================================
+   INFORMACIÓN
+============================================================ */
+
+.information{
+
+    padding:
+        18px;
+
+}
+
+
+.section-title{
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        7px;
+
+    color:
+        var(--dark);
+
+    font-family:
+        "Space Grotesk",
+        sans-serif;
+
+    font-size:
+        15px;
+
+    text-transform:
+        uppercase;
+
+}
+
+
+.section-title span{
+
+    color:
+        var(--primary);
+
+    font-size:
+        20px;
+
+}
+
+
+.data-grid{
+
+    margin-top:
+        12px;
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(
+            3,
+            minmax(
+                0,
+                1fr
+            )
+        );
+
+    gap:
+        10px;
+
+}
+
+
+.data-card{
+
+    min-height:
+        78px;
+
+    padding:
+        11px;
+
+    background:
+        var(--soft);
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:
+        10px;
+
+}
+
+
+.data-card small{
+
+    display:
+        block;
+
+    color:
+        var(--muted);
+
+    font-family:
+        "JetBrains Mono",
+        monospace;
+
+    font-size:
+        6px;
+
+    text-transform:
+        uppercase;
+
+    font-weight:
+        700;
+
+}
+
+
+.data-card strong{
+
+    display:
+        block;
+
+    margin-top:
+        6px;
+
+    color:
+        var(--dark);
+
+    font-family:
+        "Space Grotesk",
+        sans-serif;
+
+    font-size:
+        13px;
+
+}
+
+
+/* ============================================================
+   VETERINARIO
+============================================================ */
+
+.vet-card{
+
+    margin-top:
+        14px;
+
+    padding:
+        15px;
+
+    border-radius:
+        14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eef8f6,
+            #ffffff
+        );
+
+    border:
+        1px solid
+        #cce8df;
+
+}
+
+
+.vet-header{
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    gap:
+        10px;
+
+}
+
+
+.vet-title{
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        7px;
+
+}
+
+
+.vet-title span{
+
+    color:
+        var(--green);
+
+    font-size:
+        21px;
+
+}
+
+
+.vet-title strong{
+
+    color:
+        var(--dark);
+
+    font-size:
+        12px;
+
+}
+
+
+.linked{
+
+    padding:
+        5px 7px;
+
+    border-radius:
+        999px;
+
+    background:
+        var(--green-soft);
+
+    color:
+        #047857;
+
+    font-size:
+        7px;
+
+    font-weight:
+        800;
+
+}
+
+
+.not-linked{
+
+    background:
+        #f1f5f9;
+
+    color:
+        var(--muted);
+
+}
+
+
+.vet-name{
+
+    margin-top:
+        10px;
+
+    color:
+        var(--primary);
+
+    font-family:
+        "Space Grotesk",
+        sans-serif;
+
+    font-size:
+        18px;
+
+}
+
+
+.vet-data{
+
+    margin-top:
+        7px;
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(
+            2,
+            1fr
+        );
+
+    gap:
+        7px;
+
+}
+
+
+.vet-data div{
+
+    padding:
+        8px;
+
+    border-radius:
+        8px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .85
+        );
+
+    border:
+        1px solid
+        var(--border);
+
+}
+
+
+.vet-data small{
+
+    display:
+        block;
+
+    color:
+        var(--muted);
+
+    font-size:
+        6px;
+
+    text-transform:
+        uppercase;
+
+}
+
+
+.vet-data strong{
+
+    display:
+        block;
+
+    margin-top:
+        3px;
+
+    color:
+        var(--dark);
+
+    font-size:
+        9px;
+
+    word-break:
+        break-word;
+
+}
+
+
+/* ============================================================
+   RESUMEN
+============================================================ */
+
+.clinical{
+
+    margin-top:
+        17px;
+
+}
+
+
+.clinical-header{
+
+    margin-bottom:
+        10px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    gap:
+        12px;
+
+}
+
+
+.clinical-header h2{
+
+    color:
+        var(--dark);
+
+    font-family:
+        "Space Grotesk",
+        sans-serif;
+
+    font-size:
+        17px;
+
+}
+
+
+.clinical-header span{
+
+    color:
+        var(--green);
+
+    font-family:
+        "JetBrains Mono",
+        monospace;
+
+    font-size:
+        7px;
+
+    font-weight:
+        700;
+
+}
+
+
+.summary{
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(
+            5,
+            1fr
+        );
+
+    gap:
+        9px;
+
+}
+
+
+.summary-card{
+
+    padding:
+        12px;
+
+    background:
+        #ffffff;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:
+        11px;
+
+    box-shadow:
+        0 5px 15px
+        rgba(
+            7,
+            63,
+            73,
+            .035
+        );
+
+}
+
+
+.summary-icon{
+
+    width:
+        35px;
+
+    height:
+        35px;
+
+    border-radius:
+        9px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    background:
+        var(--primary-soft);
+
+    color:
+        var(--primary);
+
+}
+
+
+.summary-icon span{
+
+    font-size:
+        19px;
+
+}
+
+
+.summary-number{
+
+    margin-top:
+        8px;
+
+    color:
+        var(--dark);
+
+    font-family:
+        "Space Grotesk",
+        sans-serif;
+
+    font-size:
+        24px;
+
+    font-weight:
+        700;
+
+}
+
+
+.summary-label{
+
+    margin-top:
+        3px;
+
+    color:
+        var(--muted);
+
+    font-size:
+        8px;
+
+}
+
+
+/* ============================================================
+   REGISTROS CLÍNICOS
+============================================================ */
+
+.records{
+
+    margin-top:
+        14px;
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(
+            2,
+            minmax(
+                0,
+                1fr
+            )
+        );
+
+    gap:
+        11px;
+
+}
+
+
+.record-panel{
+
+    padding:
+        14px;
+
+    background:
+        #ffffff;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:
+        13px;
+
+    box-shadow:
+        var(--shadow);
+
+}
+
+
+.record-title{
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    gap:
+        10px;
+
+    margin-bottom:
+        10px;
+
+}
+
+
+.record-title div{
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        6px;
+
+}
+
+
+.record-title span{
+
+    color:
+        var(--primary);
+
+    font-size:
+        18px;
+
+}
+
+
+.record-title strong{
+
+    color:
+        var(--dark);
+
+    font-size:
+        11px;
+
+}
+
+
+.count{
+
+    color:
+        var(--muted);
+
+    font-family:
+        "JetBrains Mono",
+        monospace;
+
+    font-size:
+        7px;
+
+}
+
+
+.record-item{
+
+    padding:
+        9px;
+
+    margin-top:
+        7px;
+
+    background:
+        var(--soft);
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:
+        8px;
+
+}
+
+
+.record-item strong{
+
+    display:
+        block;
+
+    color:
+        var(--dark);
+
+    font-size:
+        10px;
+
+}
+
+
+.record-item small{
+
+    display:
+        block;
+
+    margin-top:
+        3px;
+
+    color:
+        var(--muted);
+
+    font-size:
+        7px;
+
+    line-height:
+        1.4;
+
+}
+
+
+.empty{
+
+    padding:
+        15px;
+
+    text-align:
+        center;
+
+    color:
+        var(--muted);
+
+    background:
+        var(--soft);
+
+    border:
+        1px dashed
+        var(--border);
+
+    border-radius:
+        9px;
+
+    font-size:
+        8px;
+
+}
+
+
+/* ============================================================
+   ESTADO FINAL
+============================================================ */
+
+.sync-footer{
+
+    margin-top:
+        17px;
+
+    padding:
+        13px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    gap:
+        10px;
+
+    flex-wrap:
+        wrap;
+
+    background:
+        #ffffff;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:
+        12px;
+
+}
+
+
+.sync-footer strong{
+
+    color:
+        var(--green);
+
+    font-size:
+        9px;
+
+}
+
+
+.sync-footer span{
+
+    color:
+        var(--muted);
+
+    font-family:
+        "JetBrains Mono",
+        monospace;
+
+    font-size:
+        7px;
+
+}
+
+
+.refresh{
+
+    min-height:
+        36px;
+
+    padding:
+        0 10px;
+
+    border:
+        none;
+
+    border-radius:
+        8px;
+
+    background:
+        var(--primary);
+
+    color:
+        #ffffff;
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    gap:
+        5px;
+
+    font-size:
+        8px;
+
+    font-weight:
+        700;
+
+}
+
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media(
+    max-width:
+    1000px
+){
+
+    .carnet{
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .identity{
+
+        width:
+            min(
+                500px,
+                100%
+            );
+
+        margin:
+            0 auto;
+
+    }
+
+
+    .summary{
+
+        grid-template-columns:
+            repeat(
+                3,
+                1fr
+            );
+
+    }
+
+}
+
+
+@media(
+    max-width:
+    720px
+){
+
+    header{
+
+        padding:
+            10px 13px;
+
+    }
+
+
+    .brand-sub{
+
+        display:
+            none;
+
+    }
+
+
+    .page{
+
+        width:
+            calc(
+                100% - 18px
+            );
+
+    }
+
+
+    .selector{
+
+        flex-direction:
+            column;
+
+        align-items:
+            stretch;
+
+    }
+
+
+    #petSelector{
+
+        width:
+            100%;
+
+    }
+
+
+    .data-grid{
+
+        grid-template-columns:
+            repeat(
+                2,
+                1fr
+            );
+
+    }
+
+
+    .summary{
+
+        grid-template-columns:
+            repeat(
+                2,
+                1fr
+            );
+
+    }
+
+
+    .records{
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+}
+
+
+@media(
+    max-width:
+    480px
+){
+
+    .header-button span:last-child{
+
+        display:
+            none;
+
+    }
+
+
+    .hero{
+
+        padding:
+            19px;
+
+    }
+
+
+    .data-grid,
+    .vet-data{
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header>
+
+
+<a
+    href="#"
+    class="brand"
+    onclick="goBack(); return false;"
+>
+
+    <div class="brand-logo">
+
+        <span class="material-symbols-outlined">
+            pets
+        </span>
+
+    </div>
+
+
+    <div>
+
+        <div class="brand-name">
+            Huella
+        </div>
+
+        <div class="brand-sub">
+            Carnet Digital de Salud
+        </div>
+
+    </div>
+
+</a>
+
+
+
+<div class="header-actions">
+
+
+    <div
+        class="role-badge"
+        id="roleBadge"
+    >
+        Cargando...
+    </div>
+
+
+    <button
+        type="button"
+        class="header-button"
+        onclick="goBack()"
+    >
+
+        <span class="material-symbols-outlined">
+            arrow_back
+        </span>
+
+        <span>
+            Regresar
+        </span>
+
+    </button>
+
+
+</div>
+
+
+</header>
+
+
+
+<!-- =========================================================
+     CONTENIDO
+========================================================= -->
+
+<main class="page">
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section class="hero">
+
+
+<div class="hero-content">
+
+
+    <div>
+
+
+        <div class="hero-badge">
+
+            HUELLA · CARNET CLÍNICO COMPARTIDO
+
+        </div>
+
+
+        <h1>
+            Carnet Digital de Salud
+        </h1>
+
+
+        <p>
+
+            Información sanitaria conectada entre el propietario
+            y el veterinario autorizado. Las vacunas, consultas,
+            tratamientos, estudios y citas utilizan los registros
+            reales de la mascota almacenados en Huella.
+
+        </p>
+
+
+    </div>
+
+
+
+    <div class="sync-badge">
+
+
+        <div class="sync-status">
+
+            <span class="sync-dot"></span>
+
+            SINCRONIZADO
+
+        </div>
+
+
+        <small id="lastSync">
+
+            Preparando información...
+
+        </small>
+
+
+    </div>
+
+
+</div>
+
+
+</section>
+
+
+
+<!-- =========================================================
+     SELECTOR
+========================================================= -->
+
+<section class="selector">
+
+
+<div>
+
+
+    <strong id="selectorTitle">
+
+        Selecciona una mascota
+
+    </strong>
+
+
+    <p id="selectorHelp">
+
+        Consulta su carnet clínico.
+
+    </p>
+
+
+</div>
+
+
+
+<select id="petSelector">
+
+    <option value="">
+
+        Cargando...
+
+    </option>
+
+</select>
+
+
+</section>
+
+
+
+<!-- =========================================================
+     IDENTIDAD + INFORMACIÓN
+========================================================= -->
+
+<section class="carnet">
+
+
+<!-- =========================================================
+     IDENTIDAD
+========================================================= -->
+
+<article class="panel identity">
+
+
+    <div class="photo">
+
+
+        <img
+            id="petPhoto"
+            src=""
+            alt="Mascota"
+        >
+
+
+        <div
+            class="photo-placeholder"
+            id="photoPlaceholder"
+        >
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+            <p>
+                Sin fotografía registrada
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+
+    <div class="identity-name">
+
+
+        <h2 id="petName">
+            Mascota
+        </h2>
+
+
+        <p id="petDescription">
+            Especie · Raza
+        </p>
+
+
+    </div>
+
+
+
+    <div class="huella-code">
+
+
+        <small>
+            ID Huella
+        </small>
+
+
+        <strong id="petHuellaId">
+            —
+        </strong>
+
+
+    </div>
+
+
+</article>
+
+
+
+<!-- =========================================================
+     INFORMACIÓN
+========================================================= -->
+
+<article class="panel information">
+
+
+<div class="section-title">
+
+
+    <span class="material-symbols-outlined">
+        badge
+    </span>
+
+
+    Identificación y salud
+
+
+</div>
+
+
+
+<div class="data-grid">
+
+
+    <div class="data-card">
+
+        <small>
+            Especie
+        </small>
+
+        <strong id="petSpecies">
+            —
+        </strong>
+
+    </div>
+
+
+
+    <div class="data-card">
+
+        <small>
+            Raza
+        </small>
+
+        <strong id="petBreed">
+            —
+        </strong>
+
+    </div>
+
+
+
+    <div class="data-card">
+
+        <small>
+            Sexo
+        </small>
+
+        <strong id="petSex">
+            —
+        </strong>
+
+    </div>
+
+
+
+    <div class="data-card">
+
+        <small>
+            Edad
+        </small>
+
+        <strong id="petAge">
+            —
+        </strong>
+
+    </div>
+
+
+
+    <div class="data-card">
+
+        <small>
+            Peso
+        </small>
+
+        <strong id="petWeight">
+            —
+        </strong>
+
+    </div>
+
+
+
+    <div class="data-card">
+
+        <small>
+            Microchip
+        </small>
+
+        <strong id="petMicrochip">
+            —
+        </strong>
+
+    </div>
+
+
+
+    <div class="data-card">
+
+        <small>
+            Esterilización
+        </small>
+
+        <strong id="petSterilization">
+            —
+        </strong>
+
+    </div>
+
+
+
+    <div class="data-card">
+
+        <small>
+            Propietario / Tutor
+        </small>
+
+        <strong id="ownerName">
+            —
+        </strong>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     VETERINARIO VINCULADO
+========================================================= -->
+
+<div class="vet-card">
+
+
+    <div class="vet-header">
+
+
+        <div class="vet-title">
+
+
+            <span class="material-symbols-outlined">
+                stethoscope
+            </span>
+
+
+            <strong>
+                Veterinario vinculado
+            </strong>
+
+
+        </div>
+
+
+
+        <span
+            class="linked"
+            id="vetStatus"
+        >
+            CONSULTANDO
+        </span>
+
+
+    </div>
+
+
+
+    <div
+        class="vet-name"
+        id="vetName"
+    >
+        Consultando veterinario...
+    </div>
+
+
+
+    <div class="vet-data">
+
+
+        <div>
+
+            <small>
+                Cédula profesional
+            </small>
+
+            <strong id="vetLicense">
+                —
+            </strong>
+
+        </div>
+
+
+
+        <div>
+
+            <small>
+                Correo
+            </small>
+
+            <strong id="vetEmail">
+                —
+            </strong>
+
+        </div>
+
+
+
+        <div>
+
+            <small>
+                Teléfono
+            </small>
+
+            <strong id="vetPhone">
+                —
+            </strong>
+
+        </div>
+
+
+
+        <div>
+
+            <small>
+                Estado del vínculo
+            </small>
+
+            <strong id="vetLinkStatus">
+                —
+            </strong>
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+</article>
+
+
+</section>
+
+
+
+<!-- =========================================================
+     RESUMEN DEL CARNET
+========================================================= -->
+
+<section class="clinical">
+
+
+<div class="clinical-header">
+
+
+    <h2>
+        Resumen del carnet
+    </h2>
+
+
+    <span>
+        DATOS REALES DE SQLITE
+    </span>
+
+
+</div>
+
+
+
+<div class="summary">
+
+
+<!-- VACUNAS -->
+
+<article class="summary-card">
+
+    <div class="summary-icon">
+
+        <span class="material-symbols-outlined">
+            vaccines
+        </span>
+
+    </div>
+
+
+    <div
+        class="summary-number"
+        id="vaccineCount"
+    >
+        0
+    </div>
+
+
+    <div class="summary-label">
+        Vacunas
+    </div>
+
+</article>
+
+
+
+<!-- CONSULTAS -->
+
+<article class="summary-card">
+
+    <div class="summary-icon">
+
+        <span class="material-symbols-outlined">
+            medical_information
+        </span>
+
+    </div>
+
+
+    <div
+        class="summary-number"
+        id="consultationCount"
+    >
+        0
+    </div>
+
+
+    <div class="summary-label">
+        Consultas
+    </div>
+
+</article>
+
+
+
+<!-- TRATAMIENTOS -->
+
+<article class="summary-card">
+
+    <div class="summary-icon">
+
+        <span class="material-symbols-outlined">
+            medication
+        </span>
+
+    </div>
+
+
+    <div
+        class="summary-number"
+        id="treatmentCount"
+    >
+        0
+    </div>
+
+
+    <div class="summary-label">
+        Tratamientos
+    </div>
+
+</article>
+
+
+
+<!-- ESTUDIOS -->
+
+<article class="summary-card">
+
+    <div class="summary-icon">
+
+        <span class="material-symbols-outlined">
+            science
+        </span>
+
+    </div>
+
+
+    <div
+        class="summary-number"
+        id="studyCount"
+    >
+        0
+    </div>
+
+
+    <div class="summary-label">
+        Estudios
+    </div>
+
+</article>
+
+
+
+<!-- CITAS -->
+
+<article class="summary-card">
+
+    <div class="summary-icon">
+
+        <span class="material-symbols-outlined">
+            calendar_month
+        </span>
+
+    </div>
+
+
+    <div
+        class="summary-number"
+        id="appointmentCount"
+    >
+        0
+    </div>
+
+
+    <div class="summary-label">
+        Citas
+    </div>
+
+</article>
+
+
+</div>
+
+
+</section>
+
+
+
+<!-- =========================================================
+     REGISTROS CLÍNICOS
+========================================================= -->
+
+<section class="records">
+
+
+<!-- =========================================================
+     VACUNAS
+========================================================= -->
+
+<article class="record-panel">
+
+
+    <div class="record-title">
+
+
+        <div>
+
+            <span class="material-symbols-outlined">
+                vaccines
+            </span>
+
+            <strong>
+                Vacunas
+            </strong>
+
+        </div>
+
+
+        <small
+            class="count"
+            id="vaccinesLabel"
+        >
+            0 registros
+        </small>
+
+
+    </div>
+
+
+    <div id="vaccinesList">
+
+        <div class="empty">
+            Sin vacunas registradas
+        </div>
+
+    </div>
+
+
+</article>
+
+
+
+<!-- =========================================================
+     TRATAMIENTOS
+========================================================= -->
+
+<article class="record-panel">
+
+
+    <div class="record-title">
+
+
+        <div>
+
+            <span class="material-symbols-outlined">
+                medication
+            </span>
+
+            <strong>
+                Tratamientos
+            </strong>
+
+        </div>
+
+
+        <small
+            class="count"
+            id="treatmentsLabel"
+        >
+            0 registros
+        </small>
+
+
+    </div>
+
+
+    <div id="treatmentsList">
+
+        <div class="empty">
+            Sin tratamientos registrados
+        </div>
+
+    </div>
+
+
+</article>
+
+
+
+<!-- =========================================================
+     CONSULTAS
+========================================================= -->
+
+<article class="record-panel">
+
+
+    <div class="record-title">
+
+
+        <div>
+
+            <span class="material-symbols-outlined">
+                medical_information
+            </span>
+
+            <strong>
+                Consultas
+            </strong>
+
+        </div>
+
+
+        <small
+            class="count"
+            id="consultationsLabel"
+        >
+            0 registros
+        </small>
+
+
+    </div>
+
+
+    <div id="consultationsList">
+
+        <div class="empty">
+            Sin consultas registradas
+        </div>
+
+    </div>
+
+
+</article>
+
+
+
+<!-- =========================================================
+     ESTUDIOS
+========================================================= -->
+
+<article class="record-panel">
+
+
+    <div class="record-title">
+
+
+        <div>
+
+            <span class="material-symbols-outlined">
+                science
+            </span>
+
+            <strong>
+                Estudios
+            </strong>
+
+        </div>
+
+
+        <small
+            class="count"
+            id="studiesLabel"
+        >
+            0 registros
+        </small>
+
+
+    </div>
+
+
+    <div id="studiesList">
+
+        <div class="empty">
+            Sin estudios registrados
+        </div>
+
+    </div>
+
+
+</article>
+
+
+
+<!-- =========================================================
+     CITAS
+========================================================= -->
+
+<article class="record-panel">
+
+
+    <div class="record-title">
+
+
+        <div>
+
+            <span class="material-symbols-outlined">
+                calendar_month
+            </span>
+
+            <strong>
+                Citas
+            </strong>
+
+        </div>
+
+
+        <small
+            class="count"
+            id="appointmentsLabel"
+        >
+            0 registros
+        </small>
+
+
+    </div>
+
+
+    <div id="appointmentsList">
+
+        <div class="empty">
+            Sin citas registradas
+        </div>
+
+    </div>
+
+
+</article>
+
+
+</section>
+
+
+
+<!-- =========================================================
+     SINCRONIZACIÓN
+========================================================= -->
+
+<div class="sync-footer">
+
+
+<div>
+
+
+    <strong>
+        ● Carnet conectado con propietario y veterinario
+    </strong>
+
+
+    <span id="syncDetail">
+        Cargando sincronización...
+    </span>
+
+
+</div>
+
+
+
+<button
+    type="button"
+    class="refresh"
+    onclick="refreshCarnet()"
+>
+
+    <span class="material-symbols-outlined">
+        sync
+    </span>
+
+    ACTUALIZAR
+
+</button>
+
+
+</div>
+
+
+</main>
+
+
+
+<script>
+
+/* ============================================================
+   VARIABLES
+============================================================ */
+
+let currentUser =
+    null;
+
+
+let currentRole =
+    "";
+
+
+let availablePets =
+    [];
+
+
+let currentPet =
+    null;
+
+
+let currentOwner = {
+
+    nombre:
+        "Tutor"
+
+};
+
+
+let currentVeterinarian = {
+
+    nombre:
+        "Sin veterinario vinculado",
+
+    correo:
+        "",
+
+    telefono:
+        "",
+
+    cedula:
+        ""
+
+};
+
+
+const PHOTO_KEY =
+    "huella_mascota_fotos";
+
+
+/* ============================================================
+   SHORTCUT
+============================================================ */
+
+function $(
+    id
+){
+
+    return document.getElementById(
+        id
+    );
+
+}
+
+
+/* ============================================================
+   ESCAPAR HTML
+============================================================ */
+
+function escapeHTML(
+    value
+){
+
+    return String(
+        value
+        ||
+        ""
+    )
+    .replace(
+        /&/g,
+        "&amp;"
+    )
+    .replace(
+        /</g,
+        "&lt;"
+    )
+    .replace(
+        />/g,
+        "&gt;"
+    )
+    .replace(
+        /"/g,
+        "&quot;"
+    )
+    .replace(
+        /'/g,
+        "&#039;"
+    );
+
+}
+
+
+/* ============================================================
+   DATOS MASCOTA
+============================================================ */
+
+function petName(
+    pet
+){
+
+    return (
+
+        pet?.nombre
+        ||
+        pet?.name
+        ||
+        "Mascota"
+
+    );
+
+}
+
+
+function petSpecies(
+    pet
+){
+
+    return (
+
+        pet?.especie
+        ||
+        pet?.species
+        ||
+        "Sin registrar"
+
+    );
+
+}
+
+
+function petBreed(
+    pet
+){
+
+    return (
+
+        pet?.raza
+        ||
+        pet?.breed
+        ||
+        "Sin registrar"
+
+    );
+
+}
+
+
+function petSex(
+    pet
+){
+
+    return (
+
+        pet?.sexo
+        ||
+        pet?.sex
+        ||
+        "Sin registrar"
+
+    );
+
+}
+
+
+function petAge(
+    pet
+){
+
+    const value =
+
+        pet?.edad
+        ??
+        pet?.age;
+
+
+    if(
+        value ===
+        undefined
+
+        ||
+
+        value ===
+        null
+
+        ||
+
+        value ===
+        ""
+    ){
+
+        return "Sin registrar";
+
+    }
+
+
+    const number =
+        Number(
+            value
+        );
+
+
+    if(
+        Number.isFinite(
+            number
+        )
+    ){
+
+        return (
+
+            number
+
+            +
+
+            (
+                number ===
+                1
+
+                ?
+
+                " año"
+
+                :
+
+                " años"
+            )
+
+        );
+
+    }
+
+
+    return String(
+        value
+    );
+
+}
+
+
+function petWeight(
+    pet
+){
+
+    const value =
+
+        pet?.peso
+        ??
+        pet?.weight;
+
+
+    if(
+        value ===
+        undefined
+
+        ||
+
+        value ===
+        null
+
+        ||
+
+        value ===
+        ""
+    ){
+
+        return "Sin registrar";
+
+    }
+
+
+    const text =
+        String(
+            value
+        );
+
+
+    if(
+        text
+        .toLowerCase()
+        .includes(
+            "kg"
+        )
+    ){
+
+        return text;
+
+    }
+
+
+    return (
+
+        text
+
+        +
+
+        " kg"
+
+    );
+
+}
+
+
+function petHuellaId(
+    pet
+){
+
+    return (
+
+        pet?.huella_id
+        ||
+        pet?.huellaId
+        ||
+        pet?.id_huella
+        ||
+        (
+            pet?.id
+
+            ?
+
+            "HU-"
+            +
+            String(
+                pet.id
+            )
+            .padStart(
+                8,
+                "0"
+            )
+
+            :
+
+            "Sin ID"
+        )
+
+    );
+
+}
+
+
+/* ============================================================
+   FOTOS
+============================================================ */
+
+function readPhotos(){
+
+    try{
+
+        return JSON.parse(
+
+            localStorage.getItem(
+                PHOTO_KEY
+            )
+
+            ||
+
+            "{}"
+
+        );
+
+    }
+    catch(
+        error
+    ){
+
+        return {};
+
+    }
+
+}
+
+
+function getPetPhoto(
+    pet
+){
+
+    const direct =
+
+        pet?.foto
+        ||
+        pet?.photo
+        ||
+        pet?.imagen
+        ||
+        "";
+
+
+    if(
+        direct
+    ){
+
+        return direct;
+
+    }
+
+
+    const photos =
+        readPhotos();
+
+
+    const id =
+        String(
+
+            pet?.id
+
+            ||
+
+            pet?.mascota_id
+
+            ||
+
+            ""
+
+        );
+
+
+    const name =
+        petName(
+            pet
+        );
+
+
+    if(
+        id
+
+        &&
+
+        photos[
+            "id:" + id
+        ]
+    ){
+
+        return photos[
+            "id:" + id
+        ];
+
+    }
+
+
+    if(
+        photos[
+            name
+        ]
+    ){
+
+        return photos[
+            name
+        ];
+
+    }
+
+
+    return "";
+
+}
+
+
+/* ============================================================
+   MOSTRAR FOTO
+============================================================ */
+
+function renderPhoto(
+    pet
+){
+
+    const image =
+        $("petPhoto");
+
+
+    const placeholder =
+        $("photoPlaceholder");
+
+
+    const photo =
+        getPetPhoto(
+            pet
+        );
+
+
+    if(
+        photo
+    ){
+
+        image.src =
+            photo;
+
+
+        image.style.display =
+            "block";
+
+
+        placeholder.style.display =
+            "none";
+
+    }
+    else{
+
+        image.removeAttribute(
+            "src"
+        );
+
+
+        image.style.display =
+            "none";
+
+
+        placeholder.style.display =
+            "flex";
+
+    }
+
+}
+
+
+/* ============================================================
+   SESIÓN
+============================================================ */
+
+async function loadSession(){
+
+    const response =
+        await fetch(
+
+            "/api/sesion",
+
+            {
+
+                credentials:
+                    "same-origin",
+
+                cache:
+                    "no-store"
+
+            }
+
+        );
+
+
+    if(
+        !response.ok
+    ){
+
+        window.location.href =
+            "/login";
+
+
+        return false;
+
+    }
+
+
+    const data =
+        await response.json();
+
+
+    currentUser =
+        data.usuario
+        ||
+        {};
+
+
+    currentRole =
+        String(
+
+            data.rol
+            ||
+            currentUser.rol
+            ||
+            ""
+
+        )
+        .toLowerCase();
+
+
+    if(
+        currentRole ===
+        "dueño"
+    ){
+
+        currentRole =
+            "dueno";
+
+    }
+
+
+    if(
+        currentRole !==
+        "dueno"
+
+        &&
+
+        currentRole !==
+        "veterinario"
+    ){
+
+        alert(
+            "El Carnet Digital solo está disponible para propietario y veterinario."
+        );
+
+
+        return false;
+
+    }
+
+
+    $("roleBadge").textContent =
+
+        currentRole ===
+        "veterinario"
+
+        ?
+
+        "VETERINARIO"
+
+        :
+
+        "DUEÑO / TUTOR";
+
+
+    return true;
+
+}
+
+
+/* ============================================================
+   MASCOTAS DEL DUEÑO
+============================================================ */
+
+async function loadOwnerPets(){
+
+    const response =
+        await fetch(
+
+            "/api/mascotas",
+
+            {
+
+                credentials:
+                    "same-origin",
+
+                cache:
+                    "no-store"
+
+            }
+
+        );
+
+
+    const data =
+        await response.json();
+
+
+    if(
+        !response.ok
+
+        ||
+
+        data.ok ===
+        false
+    ){
+
+        throw new Error(
+
+            data.mensaje
+
+            ||
+
+            "No fue posible cargar las mascotas."
+
+        );
+
+    }
+
+
+    availablePets =
+
+        Array.isArray(
+            data.mascotas
+        )
+
+        ?
+
+        data.mascotas
+
+        :
+
+        [];
+
+
+    currentOwner = {
+
+        nombre:
+
+            currentUser.nombre
+
+            ||
+
+            "Tutor"
+
+    };
+
+}
+
+
+/* ============================================================
+   PACIENTES DEL VETERINARIO
+============================================================ */
+
+async function loadVeterinarianPets(){
+
+    const response =
+        await fetch(
+
+            "/api/veterinario/pacientes",
+
+            {
+
+                credentials:
+                    "same-origin",
+
+                cache:
+                    "no-store"
+
+            }
+
+        );
+
+
+    const data =
+        await response.json();
+
+
+    if(
+        !response.ok
+
+        ||
+
+        data.ok ===
+        false
+    ){
+
+        throw new Error(
+
+            data.mensaje
+
+            ||
+
+            "No fue posible cargar los pacientes."
+
+        );
+
+    }
+
+
+    availablePets =
+
+        Array.isArray(
+            data.pacientes
+        )
+
+        ?
+
+        data.pacientes
+
+        :
+
+        [];
+
+
+    currentVeterinarian = {
+
+        nombre:
+
+            currentUser.nombre
+
+            ||
+
+            "Veterinario",
+
+        correo:
+
+            currentUser.correo
+
+            ||
+
+            "",
+
+        telefono:
+
+            currentUser.telefono
+
+            ||
+
+            "",
+
+        cedula:
+
+            currentUser.cedula_profesional
+
+            ||
+
+            currentUser.cedula
+
+            ||
+
+            ""
+
+    };
+
+}
+
+
+/* ============================================================
+   SELECTOR
+============================================================ */
+
+function populateSelector(){
+
+    const selector =
+        $("petSelector");
+
+
+    if(
+        availablePets.length ===
+        0
+    ){
+
+        selector.innerHTML = `
+
+            <option value="">
+
+                No hay mascotas disponibles
+
+            </option>
+
+        `;
+
+
+        return;
+
+    }
+
+
+    selector.innerHTML =
+
+        availablePets
+        .map(
+
+            function(
+                pet
+            ){
+
+                const id =
+
+                    pet.id
+
+                    ||
+
+                    pet.mascota_id;
+
+
+                return `
+
+                    <option
+                        value="${escapeHTML(
+                            id
+                        )}"
+                    >
+
+                        ${escapeHTML(
+                            petName(
+                                pet
+                            )
+                        )}
+
+                        ·
+
+                        ${escapeHTML(
+                            petSpecies(
+                                pet
+                            )
+                        )}
+
+                    </option>
+
+                `;
+
+            }
+
+        )
+        .join(
+            ""
+        );
+
+}
+
+
+/* ============================================================
+   MASCOTA INICIAL
+============================================================ */
+
+function selectInitialPet(){
+
+    const params =
+        new URLSearchParams(
+            window.location.search
+        );
+
+
+    const queryId =
+        params.get(
+            "mascota_id"
+        );
+
+
+    const storedId =
+        localStorage.getItem(
+            "huella_mascota_activa_id"
+        );
+
+
+    const wantedId =
+
+        queryId
+
+        ||
+
+        storedId;
+
+
+    let pet =
+        null;
+
+
+    if(
+        wantedId
+    ){
+
+        pet =
+            availablePets
+            .find(
+
+                function(
+                    item
+                ){
+
+                    return (
+
+                        String(
+
+                            item.id
+
+                            ||
+
+                            item.mascota_id
+
+                        )
+
+                        ===
+
+                        String(
+                            wantedId
+                        )
+
+                    );
+
+                }
+
+            );
+
+    }
+
+
+    if(
+        !pet
+
+        &&
+
+        availablePets.length
+    ){
+
+        pet =
+            availablePets[
+                0
+            ];
+
+    }
+
+
+    if(
+        pet
+    ){
+
+        $("petSelector").value =
+            String(
+
+                pet.id
+
+                ||
+
+                pet.mascota_id
+
+            );
+
+
+        loadCarnetForPet(
+            pet
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   VETERINARIO VINCULADO
+============================================================ */
+
+async function loadLinkedVeterinarian(
+    pet
+){
+
+    /*
+        SI LA SESIÓN ES DE VETERINARIO,
+        ÉL MISMO ES EL VETERINARIO ACTIVO.
+    */
+
+    if(
+        currentRole ===
+        "veterinario"
+    ){
+
+        currentVeterinarian = {
+
+            nombre:
+
+                currentUser.nombre
+
+                ||
+
+                "Veterinario",
+
+            correo:
+
+                currentUser.correo
+
+                ||
+
+                "",
+
+            telefono:
+
+                currentUser.telefono
+
+                ||
+
+                "",
+
+            cedula:
+
+                currentUser.cedula_profesional
+
+                ||
+
+                currentUser.cedula
+
+                ||
+
+                ""
+
+        };
+
+
+        renderVeterinarian(
+            true
+        );
+
+
+        return;
+
+    }
+
+
+    /*
+        SI ES DUEÑO CONSULTAMOS
+        EL VÍNCULO ACTIVO.
+    */
+
+    try{
+
+        const id =
+
+            pet.id
+
+            ||
+
+            pet.mascota_id;
+
+
+        const response =
+            await fetch(
+
+                "/api/dueno/mascotas/"
+
+                +
+
+                encodeURIComponent(
+                    id
+                )
+
+                +
+
+                "/veterinario-activo",
+
+                {
+
+                    credentials:
+                        "same-origin",
+
+                    cache:
+                        "no-store"
+
+                }
+
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(
+            response.ok
+
+            &&
+
+            data.ok !==
+            false
+
+            &&
+
+            data.vinculado
+
+            &&
+
+            data.veterinario
+        ){
+
+            currentVeterinarian =
+                data.veterinario;
+
+
+            renderVeterinarian(
+                true
+            );
+
+        }
+        else{
+
+            currentVeterinarian = {
+
+                nombre:
+                    "Sin veterinario vinculado",
+
+                correo:
+                    "",
+
+                telefono:
+                    "",
+
+                cedula:
+                    ""
+
+            };
+
+
+            renderVeterinarian(
+                false
+            );
+
+        }
+
+    }
+    catch(
+        error
+    ){
+
+        console.warn(
+
+            "Error consultando veterinario:",
+
+            error
+
+        );
+
+
+        currentVeterinarian = {
+
+            nombre:
+                "Sin veterinario vinculado",
+
+            correo:
+                "",
+
+            telefono:
+                "",
+
+            cedula:
+                ""
+
+        };
+
+
+        renderVeterinarian(
+            false
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   RENDER VETERINARIO
+============================================================ */
+
+function renderVeterinarian(
+    linked
+){
+
+    $("vetName").textContent =
+
+        currentVeterinarian.nombre
+
+        ||
+
+        "Sin veterinario vinculado";
+
+
+    $("vetLicense").textContent =
+
+        currentVeterinarian.cedula
+
+        ||
+
+        "Sin cédula registrada";
+
+
+    $("vetEmail").textContent =
+
+        currentVeterinarian.correo
+
+        ||
+
+        "Sin correo registrado";
+
+
+    $("vetPhone").textContent =
+
+        currentVeterinarian.telefono
+
+        ||
+
+        "Sin teléfono registrado";
+
+
+    $("vetLinkStatus").textContent =
+
+        linked
+
+        ?
+
+        "Vínculo activo"
+
+        :
+
+        "Sin vínculo activo";
+
+
+    $("vetStatus").textContent =
+
+        linked
+
+        ?
+
+        "VINCULADO"
+
+        :
+
+        "SIN VÍNCULO";
+
+
+    $("vetStatus")
+    .classList
+    .toggle(
+
+        "not-linked",
+
+        !linked
+
+    );
+
+}
+
+
+/* ============================================================
+   MÓDULO CLÍNICO
+============================================================ */
+
+async function getModule(
+    petId,
+    moduleName
+){
+
+    let url;
+
+
+    if(
+        currentRole ===
+        "veterinario"
+    ){
+
+        url =
+
+            "/api/veterinario/pacientes/"
+
+            +
+
+            encodeURIComponent(
+                petId
+            )
+
+            +
+
+            "/modulos/"
+
+            +
+
+            encodeURIComponent(
+                moduleName
+            );
+
+    }
+    else{
+
+        url =
+
+            "/api/mascotas/"
+
+            +
+
+            encodeURIComponent(
+                petId
+            )
+
+            +
+
+            "/modulos/"
+
+            +
+
+            encodeURIComponent(
+                moduleName
+            );
+
+    }
+
+
+    try{
+
+        const response =
+            await fetch(
+
+                url,
+
+                {
+
+                    credentials:
+                        "same-origin",
+
+                    cache:
+                        "no-store"
+
+                }
+
+            );
+
+
+        if(
+            !response.ok
+        ){
+
+            return null;
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        if(
+            data.ok ===
+            false
+
+            ||
+
+            data.existe ===
+            false
+        ){
+
+            return null;
+
+        }
+
+
+        return data.datos;
+
+    }
+    catch(
+        error
+    ){
+
+        console.warn(
+
+            "Error cargando módulo:",
+
+            moduleName,
+
+            error
+
+        );
+
+
+        return null;
+
+    }
+
+}
+
+
+/* ============================================================
+   PRIMER VALOR
+============================================================ */
+
+function firstValue(
+    object,
+    keys,
+    fallback = ""
+){
+
+    if(
+        !object
+
+        ||
+
+        typeof object !==
+        "object"
+    ){
+
+        return fallback;
+
+    }
+
+
+    for(
+        const key of
+        keys
+    ){
+
+        const value =
+            object[
+                key
+            ];
+
+
+        if(
+            value !==
+            undefined
+
+            &&
+
+            value !==
+            null
+
+            &&
+
+            String(
+                value
+            )
+            .trim()
+        ){
+
+            return String(
+                value
+            )
+            .trim();
+
+        }
+
+    }
+
+
+    return fallback;
+
+}
+
+
+/* ============================================================
+   FECHA
+============================================================ */
+
+function formatDate(
+    value
+){
+
+    if(
+        !value
+    ){
+
+        return "";
+
+    }
+
+
+    try{
+
+        const date =
+            new Date(
+                value
+            );
+
+
+        if(
+            Number.isNaN(
+                date.getTime()
+            )
+        ){
+
+            return String(
+                value
+            );
+
+        }
+
+
+        return date
+        .toLocaleDateString(
+
+            "es-MX",
+
+            {
+
+                year:
+                    "numeric",
+
+                month:
+                    "short",
+
+                day:
+                    "2-digit"
+
+            }
+
+        );
+
+    }
+    catch(
+        error
+    ){
+
+        return String(
+            value
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   RENDER MASCOTA
+============================================================ */
+
+function renderPet(
+    pet
+){
+
+    const id =
+
+        pet.id
+
+        ||
+
+        pet.mascota_id;
+
+
+    currentPet =
+        pet;
+
+
+    localStorage.setItem(
+
+        "huella_mascota_activa_id",
+
+        String(
+            id
+        )
+
+    );
+
+
+    localStorage.setItem(
+
+        "huella_mascota_activa",
+
+        petName(
+            pet
+        )
+
+    );
+
+
+    renderPhoto(
+        pet
+    );
+
+
+    $("petName").textContent =
+        petName(
+            pet
+        );
+
+
+    $("petDescription").textContent =
+
+        petSpecies(
+            pet
+        )
+
+        +
+
+        " · "
+
+        +
+
+        petBreed(
+            pet
+        );
+
+
+    $("petHuellaId").textContent =
+        petHuellaId(
+            pet
+        );
+
+
+    $("petSpecies").textContent =
+        petSpecies(
+            pet
+        );
+
+
+    $("petBreed").textContent =
+        petBreed(
+            pet
+        );
+
+
+    $("petSex").textContent =
+        petSex(
+            pet
+        );
+
+
+    $("petAge").textContent =
+        petAge(
+            pet
+        );
+
+
+    $("petWeight").textContent =
+        petWeight(
+            pet
+        );
+
+
+    $("petMicrochip").textContent =
+
+        pet.microchip
+
+        ||
+
+        "Sin información registrada";
+
+
+    $("petSterilization").textContent =
+
+        pet.esterilizacion
+
+        ||
+
+        pet.sterilization
+
+        ||
+
+        "Sin información registrada";
+
+
+    /*
+        EN EL PERFIL VETERINARIO,
+        EL PACIENTE PUEDE TRAER
+        AL PROPIETARIO.
+    */
+
+    if(
+        currentRole ===
+        "veterinario"
+    ){
+
+        currentOwner = {
+
+            nombre:
+
+                pet.propietario?.nombre
+
+                ||
+
+                pet.propietario_nombre
+
+                ||
+
+                pet.tutor
+
+                ||
+
+                "Propietario"
+
+        };
+
+    }
+
+
+    $("ownerName").textContent =
+        currentOwner.nombre;
+
+
+    /*
+        ACTUALIZAR URL
+    */
+
+    const url =
+
+        window.location.pathname
+
+        +
+
+        "?mascota_id="
+
+        +
+
+        encodeURIComponent(
+            id
+        )
+
+        +
+
+        "&mascota="
+
+        +
+
+        encodeURIComponent(
+            petName(
+                pet
+            )
+        );
+
+
+    history.replaceState(
+
+        {},
+
+        "",
+
+        url
+
+    );
+
+}
+
+
+/* ============================================================
+   VACUNAS
+============================================================ */
+
+function renderVaccines(
+    vaccines
+){
+
+    vaccines =
+
+        Array.isArray(
+            vaccines
+        )
+
+        ?
+
+        vaccines
+
+        :
+
+        [];
+
+
+    $("vaccineCount").textContent =
+        vaccines.length;
+
+
+    $("vaccinesLabel").textContent =
+
+        vaccines.length
+
+        +
+
+        (
+            vaccines.length ===
+            1
+
+            ?
+
+            " registro"
+
+            :
+
+            " registros"
+        );
+
+
+    const container =
+        $("vaccinesList");
+
+
+    if(
+        vaccines.length ===
+        0
+    ){
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                Sin vacunas registradas
+
+            </div>
+
+        `;
+
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+
+        vaccines
+        .map(
+
+            function(
+                vaccine
+            ){
+
+                const name =
+                    firstValue(
+
+                        vaccine,
+
+                        [
+                            "nombre",
+                            "vacuna",
+                            "vaccine",
+                            "name",
+                            "tipo"
+                        ],
+
+                        "Vacuna"
+
+                    );
+
+
+                const date =
+                    firstValue(
+
+                        vaccine,
+
+                        [
+                            "fecha",
+                            "fecha_aplicacion",
+                            "applicationDate"
+                        ]
+
+                    );
+
+
+                const next =
+                    firstValue(
+
+                        vaccine,
+
+                        [
+                            "proxima",
+                            "proxima_dosis",
+                            "nextDate"
+                        ]
+
+                    );
+
+
+                const vet =
+                    firstValue(
+
+                        vaccine,
+
+                        [
+                            "veterinario",
+                            "veterinarian"
+                        ]
+
+                    );
+
+
+                return `
+
+                    <div class="record-item">
+
+                        <strong>
+
+                            ${escapeHTML(
+                                name
+                            )}
+
+                        </strong>
+
+
+                        <small>
+
+                            ${
+                                date
+
+                                ?
+
+                                "Aplicación: "
+                                +
+                                escapeHTML(
+                                    formatDate(
+                                        date
+                                    )
+                                )
+
+                                :
+
+                                ""
+                            }
+
+                            ${
+                                next
+
+                                ?
+
+                                " · Próxima: "
+                                +
+                                escapeHTML(
+                                    formatDate(
+                                        next
+                                    )
+                                )
+
+                                :
+
+                                ""
+                            }
+
+                            ${
+                                vet
+
+                                ?
+
+                                " · Veterinario: "
+                                +
+                                escapeHTML(
+                                    vet
+                                )
+
+                                :
+
+                                ""
+                            }
+
+                        </small>
+
+                    </div>
+
+                `;
+
+            }
+
+        )
+        .join(
+            ""
+        );
+
+}
+
+
+/* ============================================================
+   TRATAMIENTOS
+============================================================ */
+
+function renderTreatments(
+    treatments
+){
+
+    treatments =
+
+        Array.isArray(
+            treatments
+        )
+
+        ?
+
+        treatments
+
+        :
+
+        [];
+
+
+    $("treatmentCount").textContent =
+        treatments.length;
+
+
+    $("treatmentsLabel").textContent =
+
+        treatments.length
+
+        +
+
+        (
+            treatments.length ===
+            1
+
+            ?
+
+            " registro"
+
+            :
+
+            " registros"
+        );
+
+
+    const container =
+        $("treatmentsList");
+
+
+    if(
+        treatments.length ===
+        0
+    ){
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                Sin tratamientos registrados
+
+            </div>
+
+        `;
+
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+
+        treatments
+        .map(
+
+            function(
+                treatment
+            ){
+
+                const name =
+                    firstValue(
+
+                        treatment,
+
+                        [
+                            "nombre",
+                            "tratamiento",
+                            "medicamento",
+                            "name"
+                        ],
+
+                        "Tratamiento"
+
+                    );
+
+
+                const date =
+                    firstValue(
+
+                        treatment,
+
+                        [
+                            "fecha",
+                            "date"
+                        ]
+
+                    );
+
+
+                const status =
+                    firstValue(
+
+                        treatment,
+
+                        [
+                            "estado",
+                            "status"
+                        ],
+
+                        "Registrado"
+
+                    );
+
+
+                const vet =
+                    firstValue(
+
+                        treatment,
+
+                        [
+                            "veterinario",
+                            "veterinarian"
+                        ]
+
+                    );
+
+
+                return `
+
+                    <div class="record-item">
+
+                        <strong>
+
+                            ${escapeHTML(
+                                name
+                            )}
+
+                        </strong>
+
+
+                        <small>
+
+                            ${escapeHTML(
+                                status
+                            )}
+
+                            ${
+                                date
+
+                                ?
+
+                                " · "
+                                +
+                                escapeHTML(
+                                    formatDate(
+                                        date
+                                    )
+                                )
+
+                                :
+
+                                ""
+                            }
+
+                            ${
+                                vet
+
+                                ?
+
+                                " · Veterinario: "
+                                +
+                                escapeHTML(
+                                    vet
+                                )
+
+                                :
+
+                                ""
+                            }
+
+                        </small>
+
+                    </div>
+
+                `;
+
+            }
+
+        )
+        .join(
+            ""
+        );
+
+}
+
+
+/* ============================================================
+   CONSULTAS
+============================================================ */
+
+function renderConsultations(
+    consultations
+){
+
+    consultations =
+
+        Array.isArray(
+            consultations
+        )
+
+        ?
+
+        consultations
+
+        :
+
+        [];
+
+
+    $("consultationCount").textContent =
+        consultations.length;
+
+
+    $("consultationsLabel").textContent =
+
+        consultations.length
+
+        +
+
+        (
+            consultations.length ===
+            1
+
+            ?
+
+            " registro"
+
+            :
+
+            " registros"
+        );
+
+
+    const container =
+        $("consultationsList");
+
+
+    if(
+        consultations.length ===
+        0
+    ){
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                Sin consultas registradas
+
+            </div>
+
+        `;
+
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+
+        consultations
+        .map(
+
+            function(
+                consultation
+            ){
+
+                const name =
+                    firstValue(
+
+                        consultation,
+
+                        [
+                            "motivo",
+                            "nombre",
+                            "tipo",
+                            "titulo",
+                            "diagnostico"
+                        ],
+
+                        "Consulta veterinaria"
+
+                    );
+
+
+                const date =
+                    firstValue(
+
+                        consultation,
+
+                        [
+                            "fecha",
+                            "date"
+                        ]
+
+                    );
+
+
+                const vet =
+                    firstValue(
+
+                        consultation,
+
+                        [
+                            "veterinario",
+                            "veterinarian"
+                        ]
+
+                    );
+
+
+                return `
+
+                    <div class="record-item">
+
+                        <strong>
+
+                            ${escapeHTML(
+                                name
+                            )}
+
+                        </strong>
+
+
+                        <small>
+
+                            ${
+                                date
+
+                                ?
+
+                                escapeHTML(
+                                    formatDate(
+                                        date
+                                    )
+                                )
+
+                                :
+
+                                "Fecha no registrada"
+                            }
+
+                            ${
+                                vet
+
+                                ?
+
+                                " · Veterinario: "
+                                +
+                                escapeHTML(
+                                    vet
+                                )
+
+                                :
+
+                                ""
+                            }
+
+                        </small>
+
+                    </div>
+
+                `;
+
+            }
+
+        )
+        .join(
+            ""
+        );
+
+}
+
+
+/* ============================================================
+   ESTUDIOS
+============================================================ */
+
+function renderStudies(
+    studies
+){
+
+    studies =
+
+        Array.isArray(
+            studies
+        )
+
+        ?
+
+        studies
+
+        :
+
+        [];
+
+
+    $("studyCount").textContent =
+        studies.length;
+
+
+    $("studiesLabel").textContent =
+
+        studies.length
+
+        +
+
+        (
+            studies.length ===
+            1
+
+            ?
+
+            " registro"
+
+            :
+
+            " registros"
+        );
+
+
+    const container =
+        $("studiesList");
+
+
+    if(
+        studies.length ===
+        0
+    ){
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                Sin estudios registrados
+
+            </div>
+
+        `;
+
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+
+        studies
+        .map(
+
+            function(
+                study
+            ){
+
+                const name =
+                    firstValue(
+
+                        study,
+
+                        [
+                            "nombre",
+                            "estudio",
+                            "tipo",
+                            "name"
+                        ],
+
+                        "Estudio"
+
+                    );
+
+
+                const date =
+                    firstValue(
+
+                        study,
+
+                        [
+                            "fecha",
+                            "date"
+                        ]
+
+                    );
+
+
+                const status =
+                    firstValue(
+
+                        study,
+
+                        [
+                            "estado",
+                            "status"
+                        ]
+
+                    );
+
+
+                return `
+
+                    <div class="record-item">
+
+                        <strong>
+
+                            ${escapeHTML(
+                                name
+                            )}
+
+                        </strong>
+
+
+                        <small>
+
+                            ${
+                                date
+
+                                ?
+
+                                escapeHTML(
+                                    formatDate(
+                                        date
+                                    )
+                                )
+
+                                :
+
+                                ""
+                            }
+
+                            ${
+                                status
+
+                                ?
+
+                                " · "
+                                +
+                                escapeHTML(
+                                    status
+                                )
+
+                                :
+
+                                ""
+                            }
+
+                        </small>
+
+                    </div>
+
+                `;
+
+            }
+
+        )
+        .join(
+            ""
+        );
+
+}
+
+
+/* ============================================================
+   CITAS
+============================================================ */
+
+function renderAppointments(
+    appointments
+){
+
+    appointments =
+
+        Array.isArray(
+            appointments
+        )
+
+        ?
+
+        appointments
+
+        :
+
+        [];
+
+
+    $("appointmentCount").textContent =
+        appointments.length;
+
+
+    $("appointmentsLabel").textContent =
+
+        appointments.length
+
+        +
+
+        (
+            appointments.length ===
+            1
+
+            ?
+
+            " registro"
+
+            :
+
+            " registros"
+        );
+
+
+    const container =
+        $("appointmentsList");
+
+
+    if(
+        appointments.length ===
+        0
+    ){
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                Sin citas registradas
+
+            </div>
+
+        `;
+
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+
+        appointments
+        .map(
+
+            function(
+                appointment
+            ){
+
+                const name =
+                    firstValue(
+
+                        appointment,
+
+                        [
+                            "motivo",
+                            "tipo",
+                            "nombre"
+                        ],
+
+                        "Cita veterinaria"
+
+                    );
+
+
+                const date =
+                    firstValue(
+
+                        appointment,
+
+                        [
+                            "fecha",
+                            "date"
+                        ]
+
+                    );
+
+
+                const time =
+                    firstValue(
+
+                        appointment,
+
+                        [
+                            "hora",
+                            "time"
+                        ]
+
+                    );
+
+
+                const status =
+                    firstValue(
+
+                        appointment,
+
+                        [
+                            "estado",
+                            "status"
+                        ]
+
+                    );
+
+
+                return `
+
+                    <div class="record-item">
+
+                        <strong>
+
+                            ${escapeHTML(
+                                name
+                            )}
+
+                        </strong>
+
+
+                        <small>
+
+                            ${
+                                date
+
+                                ?
+
+                                escapeHTML(
+                                    formatDate(
+                                        date
+                                    )
+                                )
+
+                                :
+
+                                ""
+                            }
+
+                            ${
+                                time
+
+                                ?
+
+                                " · "
+                                +
+                                escapeHTML(
+                                    time
+                                )
+
+                                :
+
+                                ""
+                            }
+
+                            ${
+                                status
+
+                                ?
+
+                                " · "
+                                +
+                                escapeHTML(
+                                    status
+                                )
+
+                                :
+
+                                ""
+                            }
+
+                        </small>
+
+                    </div>
+
+                `;
+
+            }
+
+        )
+        .join(
+            ""
+        );
+
+}
+
+
+/* ============================================================
+   CARGAR CARNET COMPLETO
+============================================================ */
+
+async function loadCarnetForPet(
+    pet
+){
+
+    currentPet =
+        pet;
+
+
+    renderPet(
+        pet
+    );
+
+
+    await loadLinkedVeterinarian(
+        pet
+    );
+
+
+    const id =
+
+        pet.id
+
+        ||
+
+        pet.mascota_id;
+
+
+    const [
+
+        vaccineData,
+
+        treatmentData,
+
+        studyData,
+
+        appointmentData,
+
+        recordData
+
+    ] =
+
+        await Promise.all([
+
+            getModule(
+                id,
+                "vacunas"
+            ),
+
+            getModule(
+                id,
+                "tratamientos"
+            ),
+
+            getModule(
+                id,
+                "estudios"
+            ),
+
+            getModule(
+                id,
+                "citas"
+            ),
+
+            getModule(
+                id,
+                "expediente"
+            )
+
+        ]);
+
+
+    const vaccines =
+
+        Array.isArray(
+            vaccineData
+        )
+
+        ?
+
+        vaccineData
+
+        :
+
+        [];
+
+
+    let treatments =
+
+        Array.isArray(
+            treatmentData
+        )
+
+        ?
+
+        treatmentData
+
+        :
+
+        [];
+
+
+    const studies =
+
+        Array.isArray(
+            studyData
+        )
+
+        ?
+
+        studyData
+
+        :
+
+        [];
+
+
+    const appointments =
+
+        Array.isArray(
+            appointmentData
+        )
+
+        ?
+
+        appointmentData
+
+        :
+
+        [];
+
+
+    const consultations =
+
+        recordData
+
+        &&
+
+        Array.isArray(
+            recordData.consultas
+        )
+
+        ?
+
+        recordData.consultas
+
+        :
+
+        [];
+
+
+    /*
+        RESPALDO:
+        SI TRATAMIENTOS NO ESTÁ EN SU
+        MÓDULO, REVISAMOS EXPEDIENTE.
+    */
+
+    if(
+        treatments.length ===
+        0
+
+        &&
+
+        recordData
+
+        &&
+
+        Array.isArray(
+            recordData.tratamientos
+        )
+    ){
+
+        treatments =
+            recordData.tratamientos;
+
+    }
+
+
+    /*
+        MOSTRAR TODO.
+    */
+
+    renderVaccines(
+        vaccines
+    );
+
+
+    renderTreatments(
+        treatments
+    );
+
+
+    renderConsultations(
+        consultations
+    );
+
+
+    renderStudies(
+        studies
+    );
+
+
+    renderAppointments(
+        appointments
+    );
+
+
+    /*
+        ACTUALIZACIÓN.
+    */
+
+    const now =
+        new Date();
+
+
+    $("lastSync").textContent =
+
+        "Actualizado "
+
+        +
+
+        now.toLocaleTimeString(
+
+            "es-MX",
+
+            {
+
+                hour:
+                    "2-digit",
+
+                minute:
+                    "2-digit"
+
+            }
+
+        );
+
+
+    $("syncDetail").textContent =
+
+        " · "
+
+        +
+
+        petName(
+            pet
+        )
+
+        +
+
+        " · "
+
+        +
+
+        (
+            currentRole ===
+            "veterinario"
+
+            ?
+
+            "Vista veterinaria autorizada"
+
+            :
+
+            "Vista del propietario"
+        );
+
+}
+
+
+/* ============================================================
+   CAMBIAR DE MASCOTA
+============================================================ */
+
+$("petSelector")
+.addEventListener(
+
+    "change",
+
+    function(){
+
+        const value =
+            this.value;
+
+
+        const pet =
+            availablePets
+            .find(
+
+                function(
+                    item
+                ){
+
+                    return (
+
+                        String(
+
+                            item.id
+
+                            ||
+
+                            item.mascota_id
+
+                        )
+
+                        ===
+
+                        String(
+                            value
+                        )
+
+                    );
+
+                }
+
+            );
+
+
+        if(
+            pet
+        ){
+
+            loadCarnetForPet(
+                pet
+            );
+
+        }
+
+    }
+
+);
+
+
+/* ============================================================
+   ACTUALIZAR
+============================================================ */
+
+async function refreshCarnet(){
+
+    if(
+        !currentPet
+    ){
+
+        return;
+
+    }
+
+
+    $("lastSync").textContent =
+        "Actualizando...";
+
+
+    await loadCarnetForPet(
+        currentPet
+    );
+
+}
+
+
+/* ============================================================
+   REGRESAR
+============================================================ */
+
+function goBack(){
+
+    if(
+        currentRole ===
+        "veterinario"
+    ){
+
+        window.location.href =
+            "/perfiles/veterinario.html";
+
+
+        return;
+
+    }
+
+
+    if(
+        currentPet
+    ){
+
+        const id =
+
+            currentPet.id
+
+            ||
+
+            currentPet.mascota_id;
+
+
+        window.location.href =
+
+            "/perfiles/dueno/perfil-mascota.html"
+
+            +
+
+            "?mascota_id="
+
+            +
+
+            encodeURIComponent(
+                id
+            )
+
+            +
+
+            "&mascota="
+
+            +
+
+            encodeURIComponent(
+                petName(
+                    currentPet
+                )
+            );
+
+
+        return;
+
+    }
+
+
+    window.location.href =
+        "/perfiles/dueno.html";
+
+}
+
+
+/* ============================================================
+   INICIO
+============================================================ */
+
+document.addEventListener(
+
+    "DOMContentLoaded",
+
+    async function(){
+
+        try{
+
+            /*
+                1. CARGAR SESIÓN.
+            */
+
+            const sessionOk =
+                await loadSession();
+
+
+            if(
+                !sessionOk
+            ){
+
+                return;
+
+            }
+
+
+            /*
+                2. SEGÚN EL ROL:
+                   DUEÑO -> SUS MASCOTAS
+                   VETERINARIO -> PACIENTES VINCULADOS
+            */
+
+            if(
+                currentRole ===
+                "veterinario"
+            ){
+
+                $("selectorTitle").textContent =
+                    "Selecciona un paciente vinculado";
+
+
+                $("selectorHelp").textContent =
+                    "Solo aparecen mascotas con vínculo veterinario activo.";
+
+
+                await loadVeterinarianPets();
+
+            }
+            else{
+
+                await loadOwnerPets();
+
+            }
+
+
+            /*
+                3. LLENAR SELECTOR.
+            */
+
+            populateSelector();
+
+
+            /*
+                4. ABRIR LA MASCOTA
+                   QUE VENÍA EN LA URL.
+            */
+
+            selectInitialPet();
+
+        }
+        catch(
+            error
+        ){
+
+            console.error(
+                error
+            );
+
+
+            alert(
+
+                error.message
+
+                ||
+
+                "No fue posible cargar el Carnet Digital."
+
+            );
+
+        }
+
+    }
+
+);
+
+</script>
+
+
+</body>
+
+</html>

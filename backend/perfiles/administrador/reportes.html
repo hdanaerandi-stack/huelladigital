@@ -1,0 +1,4313 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>
+    Huella | Reportes
+</title>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    rel="stylesheet"
+>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+>
+
+<script
+    src="https://cdn.jsdelivr.net/npm/chart.js"
+></script>
+
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+
+body{
+    font-family:"Plus Jakarta Sans",sans-serif;
+    background:#f4f8fa;
+    color:#172126;
+}
+
+
+button{
+    font:inherit;
+    cursor:pointer;
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:270px;
+    height:100vh;
+
+    background:#eef3f5;
+
+    border-right:
+        1px solid #dfe7e9;
+
+    padding:
+        25px 18px;
+
+    overflow-y:auto;
+
+    z-index:30;
+
+}
+
+
+.brand{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:25px;
+
+}
+
+
+.brand-logo{
+
+    width:46px;
+    height:46px;
+
+    min-width:46px;
+
+    border-radius:50%;
+
+    background:#00303c;
+
+    color:#ffd89a;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+.brand-logo span{
+
+    font-size:28px;
+
+}
+
+
+.brand h2{
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    color:#00303c;
+
+    font-size:25px;
+
+}
+
+
+.brand small{
+
+    color:#946500;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+}
+
+
+.role{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    background:#073d49;
+
+    color:white;
+
+    padding:
+        7px 12px;
+
+    border-radius:20px;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    margin-bottom:28px;
+
+}
+
+
+.dot{
+
+    width:7px;
+    height:7px;
+
+    background:#ffd27d;
+
+    border-radius:50%;
+
+}
+
+
+.menu-title{
+
+    color:#687377;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    margin:
+        18px 0 10px;
+
+}
+
+
+.menu{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:6px;
+
+}
+
+
+.menu a{
+
+    text-decoration:none;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    color:#59666a;
+
+    transition:.2s;
+
+}
+
+
+.menu a:hover,
+.menu a.active{
+
+    background:white;
+
+    color:#00303c;
+
+    box-shadow:
+        0 4px 15px
+        rgba(0,40,50,.05);
+
+}
+
+
+.huella-settings-trigger{
+
+    border:0;
+
+    width:100%;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    color:#59666a;
+
+    background:transparent;
+
+    text-align:left;
+
+}
+
+
+.huella-settings-trigger:hover{
+
+    background:white;
+
+    color:#00303c;
+
+}
+
+
+.logout{
+
+    margin-top:25px;
+
+    border:0;
+
+    width:100%;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    background:#fff3f3;
+
+    color:#9c3535;
+
+    font-weight:700;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:8px;
+
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.main{
+
+    margin-left:270px;
+
+    min-height:100vh;
+
+}
+
+
+.topbar{
+
+    height:82px;
+
+    background:white;
+
+    border-bottom:
+        1px solid #e6ecee;
+
+    padding:
+        0 30px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:20;
+
+}
+
+
+.topbar small{
+
+    color:#8a9699;
+
+    font-size:10px;
+
+}
+
+
+.topbar strong{
+
+    display:block;
+
+    color:#00303c;
+
+    margin-top:3px;
+
+}
+
+
+.back-button{
+
+    border:0;
+
+    background:#edf5f6;
+
+    color:#00303c;
+
+    width:42px;
+    height:42px;
+
+    border-radius:12px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.content{
+
+    padding:30px;
+
+    max-width:1500px;
+
+    margin:auto;
+
+}
+
+
+.eyebrow{
+
+    display:inline-block;
+
+    background:#073d49;
+
+    color:white;
+
+    padding:
+        6px 11px;
+
+    border-radius:20px;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    margin-bottom:10px;
+
+}
+
+
+.title{
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    color:#00303c;
+
+    font-size:40px;
+
+}
+
+
+.subtitle{
+
+    color:#687377;
+
+    margin-top:7px;
+
+    line-height:1.6;
+
+}
+
+
+/* =========================================================
+   ACTUALIZAR
+========================================================= */
+
+.report-actions{
+
+    margin-top:20px;
+
+    display:flex;
+
+    justify-content:flex-end;
+
+}
+
+
+.refresh{
+
+    border:0;
+
+    border-radius:11px;
+
+    background:#00303c;
+
+    color:white;
+
+    padding:
+        11px 18px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    font-weight:700;
+
+}
+
+
+/* =========================================================
+   STATS
+========================================================= */
+
+.stats{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:15px;
+
+    margin-top:25px;
+
+}
+
+
+.stat{
+
+    background:white;
+
+    border:
+        1px solid #e7edef;
+
+    border-radius:17px;
+
+    padding:20px;
+
+}
+
+
+.stat-top{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+}
+
+
+.stat small{
+
+    color:#7c888c;
+
+    font-size:9px;
+
+    font-weight:700;
+
+}
+
+
+.stat strong{
+
+    display:block;
+
+    margin-top:10px;
+
+    color:#00303c;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size:27px;
+
+}
+
+
+.stat-icon{
+
+    width:42px;
+    height:42px;
+
+    border-radius:12px;
+
+    background:#edf5f6;
+
+    color:#07505e;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+/* =========================================================
+   GRÁFICAS
+========================================================= */
+
+.charts{
+
+    display:grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:18px;
+
+    margin-top:25px;
+
+}
+
+
+.chart-card{
+
+    background:white;
+
+    border:
+        1px solid #e7edef;
+
+    border-radius:18px;
+
+    padding:20px;
+
+}
+
+
+.chart-card h3{
+
+    color:#00303c;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size:20px;
+
+}
+
+
+.chart-card p{
+
+    color:#839094;
+
+    font-size:9px;
+
+    margin-top:4px;
+
+}
+
+
+.chart-container{
+
+    position:relative;
+
+    height:300px;
+
+    margin-top:18px;
+
+}
+
+
+/* =========================================================
+   SECCIONES
+========================================================= */
+
+.section{
+
+    margin-top:25px;
+
+    background:white;
+
+    border:
+        1px solid #e7edef;
+
+    border-radius:18px;
+
+    padding:20px;
+
+}
+
+
+.section-header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:15px;
+
+}
+
+
+.section h3{
+
+    color:#00303c;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size:20px;
+
+}
+
+
+.section-subtitle{
+
+    color:#839094;
+
+    font-size:9px;
+
+    margin-top:4px;
+
+}
+
+
+/* =========================================================
+   RESUMEN
+========================================================= */
+
+.summary{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:12px;
+
+    margin-top:18px;
+
+}
+
+
+.summary-box{
+
+    background:#f7f9fa;
+
+    padding:15px;
+
+    border-radius:12px;
+
+}
+
+
+.summary-box small{
+
+    color:#849094;
+
+    font-size:8px;
+
+    font-weight:700;
+
+}
+
+
+.summary-box strong{
+
+    display:block;
+
+    margin-top:6px;
+
+    color:#00303c;
+
+    font-size:16px;
+
+}
+
+
+/* =========================================================
+   INVENTARIO
+========================================================= */
+
+.inventory-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:12px;
+
+    margin-top:18px;
+
+}
+
+
+.inventory-item{
+
+    background:#f7f9fa;
+
+    border-radius:12px;
+
+    padding:15px;
+
+}
+
+
+.inventory-item small{
+
+    color:#849094;
+
+    font-size:8px;
+
+    font-weight:700;
+
+}
+
+
+.inventory-item strong{
+
+    display:block;
+
+    color:#00303c;
+
+    margin-top:6px;
+
+}
+
+
+.inventory-item p{
+
+    color:#718084;
+
+    font-size:9px;
+
+    margin-top:4px;
+
+}
+
+
+.warning{
+
+    border-left:
+        4px solid #d59a22;
+
+}
+
+
+.danger{
+
+    border-left:
+        4px solid #b54848;
+
+}
+
+
+.ok{
+
+    border-left:
+        4px solid #2d8460;
+
+}
+
+
+/* =========================================================
+   PEDIDOS
+========================================================= */
+
+.order-list{
+
+    margin-top:18px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+}
+
+
+.order{
+
+    display:grid;
+
+    grid-template-columns:
+        1.3fr 1fr 1fr 1fr;
+
+    gap:10px;
+
+    align-items:center;
+
+    background:#f7f9fa;
+
+    border-radius:12px;
+
+    padding:14px;
+
+}
+
+
+.order small{
+
+    display:block;
+
+    color:#899598;
+
+    font-size:7px;
+
+    font-weight:700;
+
+}
+
+
+.order strong{
+
+    display:block;
+
+    color:#354448;
+
+    font-size:10px;
+
+    margin-top:4px;
+
+}
+
+
+.badge{
+
+    display:inline-block;
+
+    padding:
+        5px 9px;
+
+    border-radius:20px;
+
+    font-size:8px;
+
+    font-weight:700;
+
+}
+
+
+.pending{
+
+    background:#fff3d8;
+
+    color:#805b00;
+
+}
+
+
+.preparing{
+
+    background:#e9f1ff;
+
+    color:#355b9a;
+
+}
+
+
+.shipped{
+
+    background:#e9e7ff;
+
+    color:#554b9b;
+
+}
+
+
+.completed{
+
+    background:#dcf5e8;
+
+    color:#176342;
+
+}
+
+
+.cancelled{
+
+    background:#fde5e5;
+
+    color:#9d3535;
+
+}
+
+
+.empty{
+
+    padding:35px;
+
+    text-align:center;
+
+    color:#829094;
+
+    background:#f7f9fa;
+
+    border-radius:12px;
+
+    margin-top:18px;
+
+}
+
+
+/* =========================================================
+   ESTADO DE CARGA
+========================================================= */
+
+.loading{
+
+    margin-top:20px;
+
+    background:white;
+
+    border:
+        1px solid #e7edef;
+
+    border-radius:14px;
+
+    padding:14px;
+
+    display:none;
+
+    align-items:center;
+
+    gap:10px;
+
+    color:#637276;
+
+    font-size:10px;
+
+}
+
+
+.loading.show{
+
+    display:flex;
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1100px){
+
+    .stats,
+    .summary{
+
+        grid-template-columns:
+            repeat(2,1fr);
+
+    }
+
+
+    .charts{
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .inventory-grid{
+
+        grid-template-columns:
+            repeat(2,1fr);
+
+    }
+
+}
+
+
+@media(max-width:700px){
+
+    .sidebar{
+
+        width:75px;
+
+        padding:
+            20px 10px;
+
+    }
+
+
+    .brand-text,
+    .role,
+    .menu-title,
+    .menu a div,
+    .logout div,
+    .huella-settings-trigger span:last-child{
+
+        display:none;
+
+    }
+
+
+    .brand,
+    .menu a,
+    .huella-settings-trigger{
+
+        justify-content:center;
+
+    }
+
+
+    .main{
+
+        margin-left:75px;
+
+    }
+
+
+    .content{
+
+        padding:
+            20px 14px;
+
+    }
+
+
+    .stats,
+    .summary,
+    .inventory-grid{
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .order{
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .title{
+
+        font-size:30px;
+
+    }
+
+}
+
+</style>
+
+
+<!-- =========================================================
+     APARIENCIA GLOBAL
+========================================================= -->
+
+<link
+    href="../../assets/huella-ui.css?v=26"
+    rel="stylesheet"
+>
+
+<script
+    src="../../assets/huella-ui.js?v=26"
+></script>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside class="sidebar">
+
+
+    <div class="brand">
+
+
+        <div class="brand-logo">
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+        </div>
+
+
+        <div class="brand-text">
+
+            <h2>
+                Huella
+            </h2>
+
+            <small>
+                Digital
+            </small>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="role">
+
+        <span class="dot"></span>
+
+        Administrador
+
+    </div>
+
+
+    <div class="menu-title">
+
+        ADMINISTRACIÓN
+
+    </div>
+
+
+    <nav class="menu">
+
+
+        <a href="../administrador.html">
+
+            <span class="material-symbols-outlined">
+                dashboard
+            </span>
+
+            <div>
+                Inicio
+            </div>
+
+        </a>
+
+
+        <a href="usuarios.html">
+
+            <span class="material-symbols-outlined">
+                group
+            </span>
+
+            <div>
+                Usuarios
+            </div>
+
+        </a>
+
+
+        <a href="mascotas.html">
+
+            <span class="material-symbols-outlined">
+                pets
+            </span>
+
+            <div>
+                Mascotas
+            </div>
+
+        </a>
+
+
+        <a href="veterinarios.html">
+
+            <span class="material-symbols-outlined">
+                stethoscope
+            </span>
+
+            <div>
+                Veterinarios
+            </div>
+
+        </a>
+
+
+        <a href="proveedores.html">
+
+            <span class="material-symbols-outlined">
+                storefront
+            </span>
+
+            <div>
+                Proveedores
+            </div>
+
+        </a>
+
+
+        <a href="productos.html">
+
+            <span class="material-symbols-outlined">
+                inventory_2
+            </span>
+
+            <div>
+                Productos
+            </div>
+
+        </a>
+
+
+        <a href="pedidos.html">
+
+            <span class="material-symbols-outlined">
+                package_2
+            </span>
+
+            <div>
+                Pedidos
+            </div>
+
+        </a>
+
+
+        <a
+            class="active"
+            href="reportes.html"
+        >
+
+            <span class="material-symbols-outlined">
+                monitoring
+            </span>
+
+            <div>
+                Reportes
+            </div>
+
+        </a>
+
+
+        <button
+            class="huella-settings-trigger"
+            type="button"
+            onclick="
+                window.location.href=
+                'ajustes.html'
+            "
+        >
+
+            <span class="material-symbols-outlined">
+                settings
+            </span>
+
+            <span>
+                Ajustes
+            </span>
+
+        </button>
+
+
+    </nav>
+
+
+    <button
+        class="logout"
+        type="button"
+        onclick="logout()"
+    >
+
+        <span class="material-symbols-outlined">
+            logout
+        </span>
+
+        <div>
+            Cerrar sesión
+        </div>
+
+    </button>
+
+
+</aside>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="main">
+
+
+    <header class="topbar">
+
+
+        <div>
+
+            <small>
+                ADMINISTRACIÓN
+            </small>
+
+            <strong>
+                Analítica y reportes
+            </strong>
+
+        </div>
+
+
+        <button
+            class="back-button"
+            type="button"
+            onclick="
+                window.location.href=
+                '../administrador.html'
+            "
+        >
+
+            <span class="material-symbols-outlined">
+                arrow_back
+            </span>
+
+        </button>
+
+
+    </header>
+
+
+    <div class="content">
+
+
+        <div class="eyebrow">
+
+            ANALÍTICA HUELLA
+
+        </div>
+
+
+        <h1 class="title">
+
+            Reportes
+
+        </h1>
+
+
+        <p class="subtitle">
+
+            Visualiza información real de usuarios,
+            mascotas, veterinarios, proveedores,
+            productos, pedidos, ventas e inventario
+            registrados dentro de Huella.
+
+        </p>
+
+
+        <div class="report-actions">
+
+
+            <button
+                class="refresh"
+                type="button"
+                onclick="loadReports()"
+            >
+
+                <span class="material-symbols-outlined">
+                    refresh
+                </span>
+
+                Actualizar reporte
+
+            </button>
+
+
+        </div>
+
+
+        <div
+            class="loading"
+            id="loadingBox"
+        >
+
+            <span class="material-symbols-outlined">
+                progress_activity
+            </span>
+
+            Consultando información real de SQLite...
+
+        </div>
+
+
+        <!-- =================================================
+             ESTADÍSTICAS GENERALES
+        ================================================== -->
+
+        <section class="stats">
+
+
+            <article class="stat">
+
+                <div class="stat-top">
+
+                    <small>
+                        USUARIOS
+                    </small>
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            group
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <strong id="userCount">
+                    0
+                </strong>
+
+            </article>
+
+
+            <article class="stat">
+
+                <div class="stat-top">
+
+                    <small>
+                        MASCOTAS
+                    </small>
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            pets
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <strong id="petCount">
+                    0
+                </strong>
+
+            </article>
+
+
+            <article class="stat">
+
+                <div class="stat-top">
+
+                    <small>
+                        VETERINARIOS
+                    </small>
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            stethoscope
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <strong id="vetCount">
+                    0
+                </strong>
+
+            </article>
+
+
+            <article class="stat">
+
+                <div class="stat-top">
+
+                    <small>
+                        PROVEEDORES
+                    </small>
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            storefront
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <strong id="providerCount">
+                    0
+                </strong>
+
+            </article>
+
+
+            <article class="stat">
+
+                <div class="stat-top">
+
+                    <small>
+                        PRODUCTOS ACTIVOS
+                    </small>
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            inventory_2
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <strong id="productCount">
+                    0
+                </strong>
+
+            </article>
+
+
+            <article class="stat">
+
+                <div class="stat-top">
+
+                    <small>
+                        TOTAL PEDIDOS
+                    </small>
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            package_2
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <strong id="orderCount">
+                    0
+                </strong>
+
+            </article>
+
+
+            <article class="stat">
+
+                <div class="stat-top">
+
+                    <small>
+                        VENTAS COMPLETADAS
+                    </small>
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            payments
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <strong id="salesTotal">
+                    $0.00
+                </strong>
+
+            </article>
+
+
+            <article class="stat">
+
+                <div class="stat-top">
+
+                    <small>
+                        UNIDADES EN INVENTARIO
+                    </small>
+
+                    <div class="stat-icon">
+
+                        <span class="material-symbols-outlined">
+                            warehouse
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <strong id="stockTotal">
+                    0
+                </strong>
+
+            </article>
+
+
+        </section>
+
+
+        <!-- =================================================
+             GRÁFICAS
+        ================================================== -->
+
+        <section class="charts">
+
+
+            <article class="chart-card">
+
+
+                <h3>
+                    Estado de pedidos
+                </h3>
+
+
+                <p>
+                    Distribución real de los pedidos registrados.
+                </p>
+
+
+                <div class="chart-container">
+
+                    <canvas id="statusChart"></canvas>
+
+                </div>
+
+
+            </article>
+
+
+            <article class="chart-card">
+
+
+                <h3>
+                    Inventario por producto
+                </h3>
+
+
+                <p>
+                    Unidades disponibles en el catálogo real.
+                </p>
+
+
+                <div class="chart-container">
+
+                    <canvas id="inventoryChart"></canvas>
+
+                </div>
+
+
+            </article>
+
+
+        </section>
+
+
+        <!-- =================================================
+             RESUMEN OPERATIVO
+        ================================================== -->
+
+        <section class="section">
+
+
+            <div class="section-header">
+
+                <div>
+
+                    <h3>
+                        Resumen operativo
+                    </h3>
+
+                    <p class="section-subtitle">
+                        Estado general de los pedidos registrados.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="summary">
+
+
+                <div class="summary-box">
+
+                    <small>
+                        PENDIENTES
+                    </small>
+
+                    <strong id="pendingCount">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-box">
+
+                    <small>
+                        EN PROCESO
+                    </small>
+
+                    <strong id="processCount">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-box">
+
+                    <small>
+                        COMPLETADOS
+                    </small>
+
+                    <strong id="completedCount">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-box">
+
+                    <small>
+                        CANCELADOS
+                    </small>
+
+                    <strong id="cancelledCount">
+                        0
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             INVENTARIO
+        ================================================== -->
+
+        <section class="section">
+
+
+            <div class="section-header">
+
+                <div>
+
+                    <h3>
+                        Estado del inventario
+                    </h3>
+
+                    <p class="section-subtitle">
+                        Productos activos y disponibilidad real.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="inventory-grid"
+                id="inventoryList"
+            ></div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             PEDIDOS RECIENTES
+        ================================================== -->
+
+        <section class="section">
+
+
+            <div class="section-header">
+
+                <div>
+
+                    <h3>
+                        Pedidos recientes
+                    </h3>
+
+                    <p class="section-subtitle">
+                        Últimos movimientos registrados en SQLite.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="order-list"
+                id="recentOrders"
+            ></div>
+
+
+        </section>
+
+
+    </div>
+
+
+</main>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+
+/* ============================================================
+   HUELLA
+   ADMINISTRADOR · REPORTES REALES SQLITE
+============================================================ */
+
+
+let products = [];
+
+let orders = [];
+
+let adminSummary = {};
+
+let orderSummary = {};
+
+
+let statusChart =
+    null;
+
+
+let inventoryChart =
+    null;
+
+
+let loadingReports =
+    false;
+
+
+/* ============================================================
+   INICIO
+============================================================ */
+
+document.addEventListener(
+
+    "DOMContentLoaded",
+
+    async function(){
+
+
+        await loadReports();
+
+
+    }
+
+);
+
+
+/* ============================================================
+   CARGAR REPORTES
+============================================================ */
+
+async function loadReports(){
+
+
+    if(loadingReports){
+
+        return;
+
+    }
+
+
+    loadingReports =
+        true;
+
+
+    showLoading();
+
+
+    try{
+
+
+        const results =
+            await Promise.all([
+
+
+                fetchJSON(
+                    "/api/administrador/resumen"
+                ),
+
+
+                fetchJSON(
+                    "/api/administrador/productos"
+                ),
+
+
+                fetchJSON(
+                    "/api/administrador/pedidos"
+                )
+
+
+            ]);
+
+
+        const summaryData =
+            results[0];
+
+
+        const productData =
+            results[1];
+
+
+        const orderData =
+            results[2];
+
+
+        adminSummary =
+            summaryData
+
+            &&
+
+            typeof summaryData ===
+            "object"
+
+            ?
+
+            summaryData
+
+            :
+
+            {};
+
+
+        products =
+            Array.isArray(
+                productData.productos
+            )
+
+            ?
+
+            productData.productos.map(
+                normalizeProduct
+            )
+
+            :
+
+            [];
+
+
+        orders =
+            Array.isArray(
+                orderData.pedidos
+            )
+
+            ?
+
+            orderData.pedidos.map(
+                normalizeOrder
+            )
+
+            :
+
+            [];
+
+
+        orderSummary =
+            orderData.resumen
+
+            &&
+
+            typeof orderData.resumen ===
+            "object"
+
+            ?
+
+            orderData.resumen
+
+            :
+
+            buildOrderSummary();
+
+
+        updateStatistics();
+
+
+        renderStatusChart();
+
+
+        renderInventoryChart();
+
+
+        renderInventory();
+
+
+        renderRecentOrders();
+
+
+        console.log(
+            "REPORTE REAL ADMINISTRADOR:",
+            {
+                resumen:
+                    adminSummary,
+
+                productos:
+                    products,
+
+                pedidos:
+                    orders
+            }
+        );
+
+
+    }
+    catch(error){
+
+
+        console.error(
+            "ERROR CARGANDO REPORTES:",
+            error
+        );
+
+
+        alert(
+
+            error.message
+
+            ||
+
+            "No fue posible cargar los reportes."
+
+        );
+
+
+    }
+    finally{
+
+
+        loadingReports =
+            false;
+
+
+        hideLoading();
+
+
+    }
+
+
+}
+
+
+/* ============================================================
+   FETCH JSON
+============================================================ */
+
+async function fetchJSON(url){
+
+
+    const response =
+        await fetch(
+
+            url,
+
+            {
+
+                method:
+                    "GET",
+
+                credentials:
+                    "same-origin",
+
+                headers:{
+
+                    "Accept":
+                        "application/json"
+
+                }
+
+            }
+
+        );
+
+
+    let data =
+        {};
+
+
+    try{
+
+
+        data =
+            await response.json();
+
+
+    }
+    catch(error){
+
+
+        throw new Error(
+            "El servidor devolvió una respuesta no válida."
+        );
+
+
+    }
+
+
+    if(
+        !response.ok
+        ||
+        data.ok === false
+    ){
+
+
+        throw new Error(
+
+            data.mensaje
+
+            ||
+
+            data.error
+
+            ||
+
+            (
+                "No fue posible consultar "
+                +
+                url
+            )
+
+        );
+
+
+    }
+
+
+    return data;
+
+
+}
+
+
+/* ============================================================
+   NORMALIZAR PRODUCTO
+============================================================ */
+
+function normalizeProduct(product){
+
+
+    return {
+
+
+        id:
+
+            Number(
+
+                product.id
+
+                ||
+
+                0
+
+            ),
+
+
+        nombre:
+
+            product.nombre
+
+            ||
+
+            "Producto",
+
+
+        categoria:
+
+            product.categoria
+
+            ||
+
+            "Producto",
+
+
+        descripcion:
+
+            product.descripcion
+
+            ||
+
+            "",
+
+
+        precio:
+
+            Number(
+
+                product.precio
+
+                ||
+
+                0
+
+            ),
+
+
+        stock:
+
+            Math.max(
+
+                0,
+
+                Number(
+
+                    product.stock
+
+                    ||
+
+                    0
+
+                )
+
+            ),
+
+
+        estado:
+
+            normalizeProductStatus(
+                product.estado
+            ),
+
+
+        proveedor:
+
+            product.proveedor_nombre
+
+            ||
+
+            product.proveedor
+
+            ||
+
+            "Proveedor Huella",
+
+
+        proveedorId:
+
+            product.proveedor_id
+
+            ||
+
+            null,
+
+
+        creadoEn:
+
+            product.creado_en
+
+            ||
+
+            "",
+
+
+        actualizadoEn:
+
+            product.actualizado_en
+
+            ||
+
+            ""
+
+
+    };
+
+
+}
+
+
+/* ============================================================
+   NORMALIZAR PEDIDO
+============================================================ */
+
+function normalizeOrder(order){
+
+
+    return {
+
+
+        id:
+
+            Number(
+
+                order.id
+
+                ||
+
+                order.pedido_id
+
+                ||
+
+                0
+
+            ),
+
+
+        numeroPedido:
+
+            order.numeroPedido
+
+            ||
+
+            order.numero
+
+            ||
+
+            "Sin número",
+
+
+        cliente:
+
+            order.cliente
+
+            ||
+
+            order.cliente_nombre
+
+            ||
+
+            order.comprador
+
+            ||
+
+            "Cliente",
+
+
+        mascota:
+
+            order.mascota
+
+            ||
+
+            "Sin especificar",
+
+
+        total:
+
+            Number(
+
+                order.total
+
+                ||
+
+                0
+
+            ),
+
+
+        estado:
+
+            normalizeOrderStatus(
+                order.estado
+            ),
+
+
+        fecha:
+
+            order.fecha
+
+            ||
+
+            order.creado_en
+
+            ||
+
+            "",
+
+
+        creadoEn:
+
+            order.creado_en
+
+            ||
+
+            order.fecha
+
+            ||
+
+            ""
+
+
+    };
+
+
+}
+
+
+/* ============================================================
+   RESUMEN LOCAL DE PEDIDOS
+============================================================ */
+
+function buildOrderSummary(){
+
+
+    const summary = {
+
+
+        total:
+            orders.length,
+
+
+        pendientes:
+            0,
+
+
+        preparando:
+            0,
+
+
+        enviados:
+            0,
+
+
+        completados:
+            0,
+
+
+        cancelados:
+            0,
+
+
+        ventas_completadas:
+            0
+
+
+    };
+
+
+    orders.forEach(
+
+        function(order){
+
+
+            if(
+                order.estado ===
+                "Pendiente"
+            ){
+
+
+                summary.pendientes +=
+                    1;
+
+
+            }
+
+
+            else if(
+                order.estado ===
+                "Preparando"
+            ){
+
+
+                summary.preparando +=
+                    1;
+
+
+            }
+
+
+            else if(
+                order.estado ===
+                "Enviado"
+            ){
+
+
+                summary.enviados +=
+                    1;
+
+
+            }
+
+
+            else if(
+                order.estado ===
+                "Completado"
+            ){
+
+
+                summary.completados +=
+                    1;
+
+
+                summary.ventas_completadas +=
+
+                    Number(
+
+                        order.total
+
+                        ||
+
+                        0
+
+                    );
+
+
+            }
+
+
+            else if(
+                order.estado ===
+                "Cancelado"
+            ){
+
+
+                summary.cancelados +=
+                    1;
+
+
+            }
+
+
+        }
+
+    );
+
+
+    return summary;
+
+
+}
+
+
+/* ============================================================
+   ESTADÍSTICAS
+============================================================ */
+
+function updateStatistics(){
+
+
+    const activeProducts =
+        products.filter(
+
+            function(product){
+
+
+                return (
+
+                    product.estado ===
+                    "Activo"
+
+                );
+
+
+            }
+
+        );
+
+
+    const stockTotal =
+        activeProducts.reduce(
+
+            function(total,product){
+
+
+                return (
+
+                    total
+
+                    +
+
+                    Math.max(
+
+                        0,
+
+                        Number(
+
+                            product.stock
+
+                            ||
+
+                            0
+
+                        )
+
+                    )
+
+                );
+
+
+            },
+
+            0
+
+        );
+
+
+    const sales =
+
+        Number(
+
+            adminSummary.ventas_total
+
+            ??
+
+            adminSummary.ventas_completadas
+
+            ??
+
+            orderSummary.ventas_completadas
+
+            ??
+
+            0
+
+        );
+
+
+    /* ========================================================
+       USUARIOS
+    ======================================================== */
+
+    setText(
+
+        "userCount",
+
+        Number(
+
+            adminSummary.usuarios_total
+
+            ||
+
+            0
+
+        )
+
+    );
+
+
+    /* ========================================================
+       MASCOTAS
+    ======================================================== */
+
+    setText(
+
+        "petCount",
+
+        Number(
+
+            adminSummary.mascotas_total
+
+            ||
+
+            0
+
+        )
+
+    );
+
+
+    /* ========================================================
+       VETERINARIOS
+    ======================================================== */
+
+    setText(
+
+        "vetCount",
+
+        Number(
+
+            adminSummary.veterinarios_total
+
+            ||
+
+            0
+
+        )
+
+    );
+
+
+    /* ========================================================
+       PROVEEDORES
+    ======================================================== */
+
+    setText(
+
+        "providerCount",
+
+        Number(
+
+            adminSummary.proveedores_total
+
+            ||
+
+            0
+
+        )
+
+    );
+
+
+    /* ========================================================
+       PRODUCTOS
+    ======================================================== */
+
+    setText(
+
+        "productCount",
+
+        Number(
+
+            adminSummary.productos_activos
+
+            ??
+
+            activeProducts.length
+
+        )
+
+    );
+
+
+    /* ========================================================
+       PEDIDOS
+    ======================================================== */
+
+    setText(
+
+        "orderCount",
+
+        Number(
+
+            adminSummary.pedidos_total
+
+            ??
+
+            orderSummary.total
+
+            ??
+
+            orders.length
+
+        )
+
+    );
+
+
+    /* ========================================================
+       VENTAS
+    ======================================================== */
+
+    setText(
+
+        "salesTotal",
+
+        formatMoney(
+            sales
+        )
+
+    );
+
+
+    /* ========================================================
+       INVENTARIO
+    ======================================================== */
+
+    setText(
+
+        "stockTotal",
+
+        stockTotal
+
+    );
+
+
+    /* ========================================================
+       PENDIENTES
+    ======================================================== */
+
+    setText(
+
+        "pendingCount",
+
+        Number(
+
+            adminSummary.pedidos_pendientes
+
+            ??
+
+            orderSummary.pendientes
+
+            ??
+
+            0
+
+        )
+
+    );
+
+
+    /* ========================================================
+       EN PROCESO
+    ======================================================== */
+
+    const process =
+
+        Number(
+
+            adminSummary.pedidos_en_proceso
+
+            ??
+
+            (
+
+                Number(
+
+                    orderSummary.preparando
+
+                    ||
+
+                    0
+
+                )
+
+                +
+
+                Number(
+
+                    orderSummary.enviados
+
+                    ||
+
+                    0
+
+                )
+
+            )
+
+        );
+
+
+    setText(
+
+        "processCount",
+
+        process
+
+    );
+
+
+    /* ========================================================
+       COMPLETADOS
+    ======================================================== */
+
+    setText(
+
+        "completedCount",
+
+        Number(
+
+            adminSummary.pedidos_completados
+
+            ??
+
+            orderSummary.completados
+
+            ??
+
+            0
+
+        )
+
+    );
+
+
+    /* ========================================================
+       CANCELADOS
+    ======================================================== */
+
+    setText(
+
+        "cancelledCount",
+
+        Number(
+
+            adminSummary.pedidos_cancelados
+
+            ??
+
+            orderSummary.cancelados
+
+            ??
+
+            0
+
+        )
+
+    );
+
+
+}
+
+
+/* ============================================================
+   GRÁFICA ESTADOS DE PEDIDOS
+============================================================ */
+
+function renderStatusChart(){
+
+
+    if(
+        typeof Chart ===
+        "undefined"
+    ){
+
+
+        return;
+
+
+    }
+
+
+    const statuses = [
+
+        "Pendiente",
+
+        "Preparando",
+
+        "Enviado",
+
+        "Completado",
+
+        "Cancelado"
+
+    ];
+
+
+    const values =
+        statuses.map(
+
+            function(status){
+
+
+                return orders.filter(
+
+                    function(order){
+
+
+                        return (
+
+                            order.estado ===
+                            status
+
+                        );
+
+
+                    }
+
+                ).length;
+
+
+            }
+
+        );
+
+
+    const canvas =
+        document.getElementById(
+            "statusChart"
+        );
+
+
+    if(!canvas){
+
+        return;
+
+    }
+
+
+    if(statusChart){
+
+
+        statusChart.destroy();
+
+
+    }
+
+
+    statusChart =
+        new Chart(
+
+            canvas,
+
+            {
+
+                type:
+                    "doughnut",
+
+
+                data:{
+
+                    labels:
+                        statuses,
+
+
+                    datasets:[
+
+                        {
+
+                            data:
+                                values,
+
+
+                            backgroundColor:[
+
+                                "#f2c96d",
+
+                                "#82a7d9",
+
+                                "#9089ce",
+
+                                "#66aa87",
+
+                                "#d97878"
+
+                            ],
+
+
+                            borderWidth:
+                                0
+
+                        }
+
+                    ]
+
+                },
+
+
+                options:{
+
+                    responsive:
+                        true,
+
+
+                    maintainAspectRatio:
+                        false,
+
+
+                    cutout:
+                        "68%",
+
+
+                    plugins:{
+
+                        legend:{
+
+                            position:
+                                "bottom",
+
+
+                            labels:{
+
+                                usePointStyle:
+                                    true,
+
+
+                                boxWidth:
+                                    8,
+
+
+                                padding:
+                                    15,
+
+
+                                font:{
+
+                                    size:
+                                        10
+
+                                }
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        );
+
+
+}
+
+
+/* ============================================================
+   GRÁFICA INVENTARIO
+============================================================ */
+
+function renderInventoryChart(){
+
+
+    if(
+        typeof Chart ===
+        "undefined"
+    ){
+
+
+        return;
+
+
+    }
+
+
+    const active =
+        products
+
+        .filter(
+
+            function(product){
+
+
+                return (
+
+                    product.estado ===
+                    "Activo"
+
+                );
+
+
+            }
+
+        )
+
+        .slice(
+            0,
+            10
+        );
+
+
+    const labels =
+        active.map(
+
+            function(product){
+
+
+                return (
+                    product.nombre
+                );
+
+
+            }
+
+        );
+
+
+    const values =
+        active.map(
+
+            function(product){
+
+
+                return (
+
+                    Number(
+
+                        product.stock
+
+                        ||
+
+                        0
+
+                    )
+
+                );
+
+
+            }
+
+        );
+
+
+    const canvas =
+        document.getElementById(
+            "inventoryChart"
+        );
+
+
+    if(!canvas){
+
+        return;
+
+    }
+
+
+    if(inventoryChart){
+
+
+        inventoryChart.destroy();
+
+
+    }
+
+
+    inventoryChart =
+        new Chart(
+
+            canvas,
+
+            {
+
+                type:
+                    "bar",
+
+
+                data:{
+
+                    labels:
+                        labels,
+
+
+                    datasets:[
+
+                        {
+
+                            label:
+                                "Stock",
+
+
+                            data:
+                                values,
+
+
+                            backgroundColor:
+                                "#07505e",
+
+
+                            borderRadius:
+                                7
+
+                        }
+
+                    ]
+
+                },
+
+
+                options:{
+
+                    responsive:
+                        true,
+
+
+                    maintainAspectRatio:
+                        false,
+
+
+                    plugins:{
+
+                        legend:{
+
+                            display:
+                                false
+
+                        }
+
+                    },
+
+
+                    scales:{
+
+                        y:{
+
+                            beginAtZero:
+                                true,
+
+
+                            ticks:{
+
+                                precision:
+                                    0
+
+                            },
+
+
+                            grid:{
+
+                                color:
+                                    "#edf1f2"
+
+                            }
+
+                        },
+
+
+                        x:{
+
+                            grid:{
+
+                                display:
+                                    false
+
+                            },
+
+
+                            ticks:{
+
+                                font:{
+
+                                    size:
+                                        9
+
+                                }
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        );
+
+
+}
+
+
+/* ============================================================
+   INVENTARIO
+============================================================ */
+
+function renderInventory(){
+
+
+    const container =
+        document.getElementById(
+            "inventoryList"
+        );
+
+
+    if(!container){
+
+        return;
+
+    }
+
+
+    const active =
+        products
+
+        .filter(
+
+            function(product){
+
+
+                return (
+
+                    product.estado ===
+                    "Activo"
+
+                );
+
+
+            }
+
+        )
+
+        .sort(
+
+            function(a,b){
+
+
+                return (
+
+                    Number(
+                        a.stock
+                    )
+
+                    -
+
+                    Number(
+                        b.stock
+                    )
+
+                );
+
+
+            }
+
+        );
+
+
+    if(
+        active.length ===
+        0
+    ){
+
+
+        container.innerHTML = `
+
+            <div
+                class="empty"
+                style="
+                    grid-column:1/-1;
+                "
+            >
+
+                No hay productos activos registrados.
+
+            </div>
+
+        `;
+
+
+        return;
+
+
+    }
+
+
+    container.innerHTML =
+        active.map(
+
+            function(product){
+
+
+                const stock =
+                    Math.max(
+
+                        0,
+
+                        Number(
+
+                            product.stock
+
+                            ||
+
+                            0
+
+                        )
+
+                    );
+
+
+                let className =
+                    "ok";
+
+
+                let message =
+                    "Inventario disponible";
+
+
+                if(
+                    stock ===
+                    0
+                ){
+
+
+                    className =
+                        "danger";
+
+
+                    message =
+                        "Producto agotado";
+
+
+                }
+
+
+                else if(
+                    stock <=
+                    5
+                ){
+
+
+                    className =
+                        "warning";
+
+
+                    message =
+                        "Stock bajo";
+
+
+                }
+
+
+                return `
+
+                    <div
+                        class="
+                            inventory-item
+                            ${className}
+                        "
+                    >
+
+                        <small>
+
+                            ${escapeHTML(
+                                product.categoria
+                            )}
+
+                        </small>
+
+
+                        <strong>
+
+                            ${escapeHTML(
+                                product.nombre
+                            )}
+
+                        </strong>
+
+
+                        <p>
+
+                            ${stock}
+                            unidades ·
+                            ${message}
+
+                        </p>
+
+
+                        <p>
+
+                            Proveedor:
+
+                            ${escapeHTML(
+                                product.proveedor
+                            )}
+
+                        </p>
+
+
+                    </div>
+
+                `;
+
+
+            }
+
+        )
+        .join("");
+
+
+}
+
+
+/* ============================================================
+   PEDIDOS RECIENTES
+============================================================ */
+
+function renderRecentOrders(){
+
+
+    const container =
+        document.getElementById(
+            "recentOrders"
+        );
+
+
+    if(!container){
+
+        return;
+
+    }
+
+
+    const recent =
+        [
+
+            ...orders
+
+        ]
+
+        .sort(
+
+            function(a,b){
+
+
+                return (
+
+                    getTimestamp(
+                        b.fecha
+                    )
+
+                    -
+
+                    getTimestamp(
+                        a.fecha
+                    )
+
+                );
+
+
+            }
+
+        )
+
+        .slice(
+            0,
+            6
+        );
+
+
+    if(
+        recent.length ===
+        0
+    ){
+
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                No hay pedidos registrados.
+
+            </div>
+
+        `;
+
+
+        return;
+
+
+    }
+
+
+    container.innerHTML =
+        recent.map(
+
+            function(order){
+
+
+                return `
+
+                    <div class="order">
+
+
+                        <div>
+
+
+                            <small>
+                                PEDIDO
+                            </small>
+
+
+                            <strong>
+
+                                ${escapeHTML(
+                                    order.numeroPedido
+                                )}
+
+                            </strong>
+
+
+                        </div>
+
+
+                        <div>
+
+
+                            <small>
+                                CLIENTE
+                            </small>
+
+
+                            <strong>
+
+                                ${escapeHTML(
+                                    order.cliente
+                                )}
+
+                            </strong>
+
+
+                        </div>
+
+
+                        <div>
+
+
+                            <small>
+                                TOTAL
+                            </small>
+
+
+                            <strong>
+
+                                ${formatMoney(
+                                    order.total
+                                )}
+
+                            </strong>
+
+
+                        </div>
+
+
+                        <div>
+
+
+                            <small>
+                                ESTADO
+                            </small>
+
+
+                            <strong>
+
+
+                                <span
+                                    class="
+                                        badge
+                                        ${getStatusClass(
+                                            order.estado
+                                        )}
+                                    "
+                                >
+
+                                    ${escapeHTML(
+                                        order.estado
+                                    )}
+
+                                </span>
+
+
+                            </strong>
+
+
+                        </div>
+
+
+                    </div>
+
+                `;
+
+
+            }
+
+        )
+        .join("");
+
+
+}
+
+
+/* ============================================================
+   PRODUCTO
+============================================================ */
+
+function normalizeProductStatus(value){
+
+
+    const status =
+        String(
+
+            value
+
+            ||
+
+            "Activo"
+
+        )
+        .trim()
+        .toLowerCase();
+
+
+    if(
+        status ===
+        "inactivo"
+    ){
+
+
+        return "Inactivo";
+
+
+    }
+
+
+    return "Activo";
+
+
+}
+
+
+/* ============================================================
+   PEDIDO
+============================================================ */
+
+function normalizeOrderStatus(value){
+
+
+    const status =
+        String(
+
+            value
+
+            ||
+
+            ""
+
+        )
+        .trim()
+        .toLowerCase();
+
+
+    if(
+        status ===
+        "preparando"
+    ){
+
+
+        return "Preparando";
+
+
+    }
+
+
+    if(
+        status ===
+        "enviado"
+    ){
+
+
+        return "Enviado";
+
+
+    }
+
+
+    if(
+        status ===
+        "completado"
+
+        ||
+
+        status ===
+        "entregado"
+    ){
+
+
+        return "Completado";
+
+
+    }
+
+
+    if(
+        status ===
+        "cancelado"
+    ){
+
+
+        return "Cancelado";
+
+
+    }
+
+
+    return "Pendiente";
+
+
+}
+
+
+/* ============================================================
+   CLASE ESTADO
+============================================================ */
+
+function getStatusClass(status){
+
+
+    if(
+        status ===
+        "Preparando"
+    ){
+
+
+        return "preparing";
+
+
+    }
+
+
+    if(
+        status ===
+        "Enviado"
+    ){
+
+
+        return "shipped";
+
+
+    }
+
+
+    if(
+        status ===
+        "Completado"
+    ){
+
+
+        return "completed";
+
+
+    }
+
+
+    if(
+        status ===
+        "Cancelado"
+    ){
+
+
+        return "cancelled";
+
+
+    }
+
+
+    return "pending";
+
+
+}
+
+
+/* ============================================================
+   FECHAS
+============================================================ */
+
+function getTimestamp(value){
+
+
+    if(!value){
+
+        return 0;
+
+    }
+
+
+    const date =
+        new Date(
+            value
+        );
+
+
+    const time =
+        date.getTime();
+
+
+    if(
+        Number.isNaN(
+            time
+        )
+    ){
+
+
+        return 0;
+
+
+    }
+
+
+    return time;
+
+
+}
+
+
+/* ============================================================
+   DINERO
+============================================================ */
+
+function formatMoney(value){
+
+
+    return new Intl.NumberFormat(
+
+        "es-MX",
+
+        {
+
+            style:
+                "currency",
+
+
+            currency:
+                "MXN"
+
+        }
+
+    )
+    .format(
+
+        Number(
+
+            value
+
+            ||
+
+            0
+
+        )
+
+    );
+
+
+}
+
+
+/* ============================================================
+   LOADING
+============================================================ */
+
+function showLoading(){
+
+
+    const loading =
+        document.getElementById(
+            "loadingBox"
+        );
+
+
+    if(loading){
+
+
+        loading.classList.add(
+            "show"
+        );
+
+
+    }
+
+
+}
+
+
+function hideLoading(){
+
+
+    const loading =
+        document.getElementById(
+            "loadingBox"
+        );
+
+
+    if(loading){
+
+
+        loading.classList.remove(
+            "show"
+        );
+
+
+    }
+
+
+}
+
+
+/* ============================================================
+   UTILIDADES
+============================================================ */
+
+function setText(
+    id,
+    value
+){
+
+
+    const element =
+        document.getElementById(
+            id
+        );
+
+
+    if(element){
+
+
+        element.textContent =
+            value;
+
+
+    }
+
+
+}
+
+
+function escapeHTML(value){
+
+
+    return String(
+
+        value
+
+        ??
+
+        ""
+
+    )
+
+    .replaceAll(
+        "&",
+        "&amp;"
+    )
+
+    .replaceAll(
+        "<",
+        "&lt;"
+    )
+
+    .replaceAll(
+        ">",
+        "&gt;"
+    )
+
+    .replaceAll(
+        '"',
+        "&quot;"
+    )
+
+    .replaceAll(
+        "'",
+        "&#039;"
+    );
+
+
+}
+
+
+/* ============================================================
+   ACTUALIZAR AL REGRESAR
+============================================================ */
+
+window.addEventListener(
+
+    "focus",
+
+    async function(){
+
+
+        await loadReports();
+
+
+    }
+
+);
+
+
+/* ============================================================
+   CERRAR SESIÓN
+============================================================ */
+
+async function logout(){
+
+
+    const confirmed =
+        confirm(
+            "¿Deseas cerrar la sesión de administrador?"
+        );
+
+
+    if(!confirmed){
+
+        return;
+
+    }
+
+
+    try{
+
+
+        await fetch(
+
+            "/api/logout",
+
+            {
+
+                method:
+                    "POST",
+
+                credentials:
+                    "same-origin"
+
+            }
+
+        );
+
+
+    }
+    catch(error){
+
+
+        console.error(
+            "ERROR CERRANDO SESIÓN:",
+            error
+        );
+
+
+    }
+
+
+    localStorage.removeItem(
+        "huella_sesion"
+    );
+
+
+    localStorage.removeItem(
+        "huella_usuario_actual"
+    );
+
+
+    localStorage.removeItem(
+        "huellaSession"
+    );
+
+
+    window.location.href =
+        "../../index.html";
+
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
